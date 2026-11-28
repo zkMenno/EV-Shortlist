@@ -22,6 +22,7 @@ import {
   RULES,
   scoreFor,
   suggestedScore,
+  type PresetField,
   type UsedBands,
   type Answers,
   type ResolvedProfile,
@@ -168,7 +169,8 @@ describe("release scores (Decision 065)", () => {
   });
   it("a car the release didn't score for this profile is not ranked (counted as unscored)", () => {
     const rows = [scored(row("a"), "road-tripper", 60), row("b"), scored(row("c"), "runabout", 90)];
-    const res = rankHero(rows, roadTripper, { country: "NL", cond: "any", budget: null, filters: defaultFilters(), presetsOff: [], nowYear: 2026 }, { hasScores: true });
+    // Presets off: these rows carry no figures, and an unknown must-have would leave them out first (T-138).
+    const res = rankHero(rows, roadTripper, { country: "NL", cond: "any", budget: null, filters: defaultFilters(), presetsOff: [...PRESET_FIELDS], nowYear: 2026 }, { hasScores: true });
     expect(res.picks.map((p) => p.row.variant_id)).toEqual(["a"]);
     expect(res.unscored).toBe(2);
   });
@@ -429,6 +431,65 @@ describe("budget rule (Decision 064)", async () => {
     });
   });
 
+  describe("an unknown must-have counts as not met (T-138, A-36 B1, A-37 M1)", () => {
+    const q = (budget: number | null, presetsOff: PresetField[] = []) => ({ country: "NL" as const, cond: "any" as const, budget, filters: defaultFilters(), presetsOff, nowYear: 2026 });
+    const on = { hasScores: true };
+    // Release 4 shape: the Spring facelift has a price and a high score but no range, DC or boot figure.
+    const noData = scored(withBands("spring-facelift", [model(2024, 13500)], { model_id: "spring-fl", generation_id: "spring-fl-g", year_start: 2024 }), "road-tripper", 80);
+    const good = (i: number, o: Partial<ExploreRow> = {}) =>
+      scored(withBands(`good${i}`, [model(2021, 12000 + i * 500)], { model_id: `good${i}`, generation_id: `good${i}-g`, dc_km_per_20min: 250, real_range_km: 400, boot_l: 450, ...o }), "road-tripper", 50 + i);
+    const noBoot = good(9, { boot_l: undefined });
+
+    it("the presets of the road-tripper are the three fields the no-data fixture lacks", () => {
+      expect(presetsFor(roadTripper).map((p) => p.field).sort()).toEqual(["boot_l", "dc_km_per_20min", "real_range_km"]);
+      for (const p of presetsFor(roadTripper)) expect(presetCheck(noData, p)).toBe("unknown");
+    });
+    it("a car with no data on the profile's must-haves is never a pick, even as the only priced car", () => {
+      const res = rankHero([noData], roadTripper, q(15000), on);
+      expect(res.picks).toEqual([]);
+      expect(res.priced).toBe(0);
+      expect(res.shortlistN).toBe(0);
+      expect(res.unknownMustHave).toBe(1);
+      expect(res.unknownFields).toEqual(["dc_km_per_20min", "real_range_km", "boot_l"]);
+    });
+    it("with known cars it never takes a place, though it scores highest", () => {
+      for (const budget of [null, 15000, 25000, 35000]) {
+        const res = rankHero([noData, good(0), good(1), good(2)], roadTripper, q(budget), on);
+        expect(res.picks.map((p) => p.row.variant_id)).toEqual(["good2", "good1", "good0"]);
+        expect(res.picks.map((p) => p.rank)).toEqual([1, 2, 3]);
+        expect(res.unknownMustHave).toBe(1);
+      }
+    });
+    it("one unknown must-have is enough to leave a car out (boot unknown, range and DC known)", () => {
+      const res = rankHero([noBoot, good(0)], roadTripper, q(35000), on);
+      expect(res.picks.map((p) => p.row.variant_id)).toEqual(["good0"]);
+      expect(res.unknownMustHave).toBe(1);
+      expect(res.unknownFields).toEqual(["boot_l"]);
+    });
+    it("an unpriced car with unknown must-haves is not a fill-in either", () => {
+      const unpricedNoData = scored(row("ghost", { model_id: "ghost", generation_id: "ghost-g" }), "road-tripper", 90);
+      const res = rankHero([unpricedNoData, good(0)], roadTripper, q(null), on);
+      expect(res.picks.map((p) => p.row.variant_id)).toEqual(["good0"]);
+      expect(res.unpriced).toBe(0);
+      expect(res.unknownMustHave).toBe(1);
+    });
+    it("removing the presets brings it back: the visitor can choose to see it", () => {
+      const res = rankHero([noData, good(0)], roadTripper, q(15000, ["boot_l", "dc_km_per_20min", "real_range_km"]), on);
+      expect(res.picks[0]!.row.variant_id).toBe("spring-facelift");
+      expect(res.unknownMustHave).toBe(0);
+    });
+    it("a sibling version with the figures carries the model; it is not counted as left out", () => {
+      const sibling = good(3, { model_id: "spring-fl", variant_id: "spring-pre" } as Partial<ExploreRow>);
+      const res = rankHero([noData, sibling], roadTripper, q(15000), on);
+      expect(res.picks.map((p) => p.row.variant_id)).toEqual(["spring-pre"]);
+      expect(res.unknownMustHave).toBe(0);
+    });
+    it("a known value outside the preset still fails as before", () => {
+      const res = rankHero([good(0, { boot_l: 300 }), good(1)], roadTripper, q(null), on);
+      expect(res.picks.map((p) => p.row.variant_id)).toEqual(["good1"]);
+      expect(res.unknownMustHave).toBe(0);
+    });
+  });
   describe("ranking", () => {
     const q = (budget: number | null) => ({ country: "NL" as const, cond: "any" as const, budget, filters: defaultFilters(), presetsOff: [...PRESET_FIELDS], nowYear: 2026 });
     const on = { hasScores: true };

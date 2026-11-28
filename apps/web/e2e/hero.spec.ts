@@ -2,6 +2,13 @@ import { expect, test } from "@playwright/test";
 import { SERVED_ROUTES } from "./langs";
 import { HAS_SCORES, HAS_USED_PRICES, NO_SCORES_REASON } from "./release";
 
+/** "N models fit your answers": the number of models that qualified (before the top-10 cut). */
+async function fitCount(page: import("@playwright/test").Page): Promise<number> {
+  const count = page.getByTestId("hero-count");
+  await expect(count).toHaveText(/\d+ models? fits?/);
+  return Number(/(\d+)/.exec(await count.innerText())![1]);
+}
+
 // T-080: the landing-page hero ranks the published release for each profile.
 const PROFILES: [string, string][] = [
   ["road-tripper", "role=only&trips=monthly&charge=home"],
@@ -14,7 +21,12 @@ for (const [name, qs] of PROFILES) {
   test(`hero: ${name} gets a top 10 with the first 5 as the shortlist`, async ({ page }) => {
     test.skip(!HAS_SCORES, NO_SCORES_REASON);
     await page.goto(`/nl/en?${qs}`);
-    await expect(page.getByTestId("hero-card")).toHaveCount(10);
+    // A top 10, or every model that fits when fewer do: T-138 leaves out cars with an unknown must-have,
+    // and release 4 has fewer than 10 road-trippers with range, DC and boot all known.
+    const fit = await fitCount(page);
+    expect(fit, "some models fit this profile").toBeGreaterThan(0);
+    await expect(page.getByTestId("hero-card")).toHaveCount(Math.min(10, fit));
+    const total = Math.min(10, fit);
     // Decision 064: the shortlist holds priced cars only (up to 5); unpriced cars follow under "more".
     const short = page.getByTestId("hero-shortlist").getByTestId("hero-card");
     const n = await short.count();
@@ -27,7 +39,7 @@ for (const [name, qs] of PROFILES) {
     // After the shortlist: more priced cars ("hero-more"), then unpriced cars without a place number.
     const more = await page.getByTestId("hero-more").getByTestId("hero-card").count();
     const noPrice = page.getByTestId("hero-no-price").getByTestId("hero-card");
-    expect(more + (await noPrice.count())).toBe(10 - n);
+    expect(more + (await noPrice.count())).toBe(total - n);
     for (const c of await noPrice.evaluateAll((els) => els.map((e) => [e.getAttribute("data-price-basis"), e.getAttribute("data-rank")]))) expect(c).toEqual(["none", null]);
     await expect(page.getByTestId("hero-why").first()).not.toBeEmpty();
   });
@@ -139,7 +151,9 @@ test("hero: without release scores it says 'ranking not available yet' and ranks
 test("hero: changing the budget re-ranks without a reload", async ({ page }) => {
   test.skip(!HAS_SCORES, NO_SCORES_REASON);
   await page.goto("/nl/en?role=only&trips=monthly&cond=new");
-  await expect(page.getByTestId("hero-card")).toHaveCount(10);
+  // T-138: fewer than 10 new road-trippers may have every must-have figure known.
+  await expect(page.getByTestId("hero-card")).toHaveCount(Math.min(10, await fitCount(page)));
+  await expect(page.getByTestId("hero-card").first()).toBeVisible();
   const marker = await page.evaluate(() => {
     (window as unknown as { __noReload: boolean }).__noReload = true;
     return true;
@@ -282,7 +296,9 @@ test("hero: road-tripper NL at €15k and €35k gives different top 10s; the to
   test.skip(!HAS_SCORES || !HAS_USED_PRICES, "needs a release with shortlist_scores.json and used_prices.json (Decisions 064/065)");
   const top = async (qs: string) => {
     await page.goto(`${ROAD}&${qs}`);
-    await expect(page.getByTestId("hero-card").first()).toBeVisible();
+    // T-138: with its presets on, the €15k road-tripper may have no card at all (an unknown must-have
+    // counts as not met), so wait for the results, not for a card.
+    await expect(page.getByTestId("hero-results")).toBeVisible();
     const all = await page.getByTestId("hero-card").evaluateAll((els) => els.map((e) => e.getAttribute("data-variant")));
     const short = await page
       .getByTestId("hero-shortlist")
@@ -296,7 +312,7 @@ test("hero: road-tripper NL at €15k and €35k gives different top 10s; the to
     const unpricedCards = cards.filter((c) => c.basis === "none").length;
     // Fewer than 5 priced cars: the unpriced section says plainly that no more priced cars fit.
     if (unpricedCards && ranked.length < 5) await expect(page.getByTestId("hero-no-price").getByRole("heading", { level: 3 })).toHaveText(/No more cars with a known price fit/);
-    return { all, short, ranked: ranked.length, noPriced: await page.getByTestId("hero-no-priced").count() };
+    return { all, short, ranked: ranked.length, noPriced: (await page.getByTestId("hero-no-priced").count()) + (await page.getByTestId("hero-empty").count()) };
   };
   const low = await top("budget=15000");
   const lowOff = await top(`budget=15000&${PRESETS_OFF}`);
@@ -306,7 +322,7 @@ test("hero: road-tripper NL at €15k and €35k gives different top 10s; the to
   // Not an empty pass: the release has priced road-tripper cars within both budgets.
   expect(lowOff.short.length, "€15k shortlist (presets off) is empty").toBeGreaterThan(0);
   expect(high.short.length, "€35k shortlist is empty").toBeGreaterThan(0);
-  // An empty shortlist always says why.
+  // An empty shortlist always says why (no priced car fits, or nothing fits at all).
   expect(low.noPriced).toBe(low.short.length === 0 ? 1 : 0);
   for (const [r, b] of [[low, 15000], [lowOff, 15000], [high, 35000]] as const) {
     for (const c of r.short) {
@@ -376,7 +392,8 @@ test("landing: reduced motion shows the flat scenes and no moving layers", async
 test("hero results (desktop): answers sidebar with change buttons, aligned shortlist columns, show-all link keeps the answers", async ({ page }) => {
   test.skip(!HAS_SCORES, NO_SCORES_REASON);
   await page.setViewportSize({ width: 1280, height: 900 });
-  await page.goto("/nl/en?role=main&trips=monthly&budget=25000");
+  // T-138: release 4 has no NL road-tripper at €25k with every must-have known, so €40k.
+  await page.goto("/nl/en?role=main&trips=monthly&budget=40000");
   const rows = page.getByTestId("hero-shortlist").getByTestId("hero-card");
   await expect(rows.first()).toBeVisible();
   // Sidebar beside the list, not above it.
@@ -386,7 +403,7 @@ test("hero results (desktop): answers sidebar with change buttons, aligned short
   const answers = page.getByTestId("hero-answers");
   await expect(answers).toBeVisible();
   await expect(answers).toContainText("Our main car");
-  await expect(answers).toContainText("€25,000");
+  await expect(answers).toContainText("€40,000");
   // Every row's winter figure starts in the same column.
   const xs = await rows.getByTestId("hero-winter").evaluateAll((els) => els.map((e) => Math.round(e.getBoundingClientRect().right)));
   expect(new Set(xs).size, `winter column right edges ${xs}`).toBe(1);
@@ -406,7 +423,8 @@ test("hero results (desktop): answers sidebar with change buttons, aligned short
 test("hero results (phone): compact rows with price, winter range and why; no sidebar list", async ({ page }) => {
   test.skip(!HAS_SCORES, NO_SCORES_REASON);
   await page.setViewportSize({ width: 360, height: 800 });
-  await page.goto("/nl/en?role=main&trips=monthly&budget=25000");
+  // T-138: release 4 has no NL road-tripper at €25k with every must-have known, so €40k.
+  await page.goto("/nl/en?role=main&trips=monthly&budget=40000");
   const first = page.getByTestId("hero-shortlist").getByTestId("hero-card").first();
   await expect(first).toBeVisible();
   await expect(first.getByTestId("hero-why")).toContainText("Why:");
@@ -439,4 +457,46 @@ test("hero: €15k road-tripper and kerbside show at most 3 unpriced fill-ins, n
     await leftOut.getByTestId("hero-raise-budget").click();
     await expect(page.getByTestId("hero")).toHaveAttribute("data-step", "budget");
   }
+});
+
+// T-138 (A-36 B1, A-37 M1, REVIEW R4 second half): profile fit on the published release. An unknown
+// must-have counts as not met, so every numbered card has a known value on every preset field of its
+// profile; release 4's Dacia Spring facelift (no range, DC or boot figure) is never a pick.
+const FIT_COUNTRIES = ["nl", "be", "de", "fr", "es", "it"] as const;
+const FIT_RUNS: [string, string, string[]][] = [
+  ["road-tripper", "role=only&trips=monthly&charge=home", ["dc_km_per_20min", "real_range_km", "boot_l"]],
+  ["road-tripper (main car)", "role=main&trips=monthly&charge=home", ["dc_km_per_20min", "real_range_km", "boot_l"]],
+  ["road-tripper + kerbside", "role=only&trips=often&charge=public_only&area=city", ["dc_km_per_20min", "real_range_km", "boot_l", "ac_kw"]],
+];
+test("hero: every numbered road-tripper and kerbside card has its must-have figures; the no-data Spring facelift is never a pick (T-138)", async ({ page }) => {
+  test.skip(!HAS_SCORES || !HAS_USED_PRICES, "needs a release with shortlist_scores.json and used_prices.json (Decisions 064/065)");
+  test.setTimeout(240_000);
+  type Row = { variant_id: string } & Record<string, unknown>;
+  let rows: Row[] | null = null;
+  let checked = 0;
+  for (const cc of FIT_COUNTRIES) {
+    for (const [name, qs, fields] of FIT_RUNS) {
+      for (const budget of [15000, 25000, 35000]) {
+        await page.goto(`/${cc}/en?${qs}&budget=${budget}`);
+        await expect(page.getByTestId("hero-results")).toBeVisible();
+        if (!rows) {
+          const dataUrl = /\/data\/catalogue-\w+\.json/.exec(await page.content())![0];
+          rows = ((await (await page.request.get(dataUrl)).json()) as { rows: Row[] }).rows;
+        }
+        const cards = await page.getByTestId("hero-card").evaluateAll((els) => els.map((e) => ({ id: e.getAttribute("data-variant")!, rank: e.getAttribute("data-rank") })));
+        for (const c of cards) {
+          const where = `${cc} ${name} €${budget}: ${c.id}`;
+          expect(c.id, where).not.toBe("dacia-spring-gen1-facelift-65");
+          if (c.rank === null) continue;
+          const row = rows.find((r) => r.variant_id === c.id)!;
+          for (const f of fields) expect(typeof row[f], `${where} has no ${f}`).toBe("number");
+          checked++;
+        }
+        // Cars left out for an unknown must-have are counted, never hidden silently.
+        const note = page.getByTestId("hero-left-out-unknown");
+        if (await note.count()) await expect(note).toContainText(/we don't know (their|its) /);
+      }
+    }
+  }
+  expect(checked, "not an empty pass: some numbered cards were checked").toBeGreaterThan(0);
 });
