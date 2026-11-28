@@ -1,6 +1,6 @@
 # T-178 Popular cars: missing boot, range and fast-charging figures
 Role: builder   Lane: WS3 (data/manual cited facts) (+ WS1 rebuild)   Wave: launch (A-37 S5; **must-fix before the QA re-check** since Decision 092)
-Status: todo
+Status: doing (batch: T-178, 2026-11-29)
 
 ## Goal
 The variants buyers see first have a real range and a "km in 20 min".
