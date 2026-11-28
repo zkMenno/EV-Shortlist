@@ -956,5 +956,5 @@
   "landing.popular.how": "How we pick these",
   "landing.popular.method.reg": "Registrations: a model in the top {top} most registered EVs (Netherlands + UK fleets) gets points for its place: #1 gets {top}, #{top} gets 1.",
   "landing.popular.method.owner": "The site owner's verdict (one person's opinion): +{shortlist} for a car on the shortlist, +{consider} for one worth considering, {ruledOut} for one ruled out, and +{fav} for a favourite.",
-  "landing.popular.method.order": "Highest total first. Registrations count per model, so two generations of one model share a place; the verdict tells them apart."
+  "landing.popular.method.order": "Highest total first. On a tie: more registration points, then the newer generation. Registrations count per model, so two generations of one model share a place; the verdict tells them apart. Cars outside the top {top} are listed only if the site owner would buy or consider them."
 }

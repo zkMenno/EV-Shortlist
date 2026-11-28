@@ -944,5 +944,5 @@
   "landing.popular.how": "Hoe we deze kiezen",
   "landing.popular.method.reg": "Registraties: een model in de top {top} meest geregistreerde EV's (wagenpark Nederland + VK) krijgt punten voor zijn plaats: #1 krijgt {top}, #{top} krijgt 1.",
   "landing.popular.method.owner": "Het oordeel van de eigenaar van de site (de mening van één persoon): +{shortlist} voor een auto op de shortlist, +{consider} voor een auto die het overwegen waard is, {ruledOut} voor een afgevallen auto en +{fav} voor een favoriet.",
-  "landing.popular.method.order": "Hoogste totaal eerst. Registraties tellen per model, dus twee generaties van één model delen een plaats; het oordeel onderscheidt ze."
+  "landing.popular.method.order": "Hoogste totaal eerst. Bij gelijke stand: meer registratiepunten, dan de nieuwere generatie. Registraties tellen per model, dus twee generaties van één model delen een plaats; het oordeel onderscheidt ze. Auto's buiten de top {top} staan er alleen in als de eigenaar van de site ze zou kopen of overwegen."
 }

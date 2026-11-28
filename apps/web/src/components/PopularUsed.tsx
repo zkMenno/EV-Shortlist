@@ -6,7 +6,7 @@ import type { Currency } from "@ev/schema";
 import type { T } from "@/i18n/t";
 import { formatMoney, formatNumber, formatYears } from "@/lib/format";
 import { isClaimField } from "@/lib/dc";
-import { POPULAR_USED, type PopularCard, type PopularUsedMethod } from "@/lib/popular-used";
+import { POPULAR_USED, minusSign, popularTitles, type PopularCard, type PopularUsedMethod } from "@/lib/popular-used";
 import { generationHref } from "@/app/[country]/[lang]/ev/_lib/routes";
 import { CarFigure, photoText, type PhotoRef } from "./CarPhoto";
 import { generationTitle } from "@/lib/generation-title";
@@ -59,6 +59,7 @@ export function PopularUsed({
 }) {
   if (!cards.length) return null;
   const text = photoText(t, termText);
+  const titles = popularTitles(cards);
   return (
     <section aria-labelledby="popular-used-title" className="evs-popular mt-12" data-testid="popular-used">
       <h2 id="popular-used-title" className="font-[family-name:var(--font-display)] text-2xl font-bold tracking-tight">
@@ -76,17 +77,17 @@ export function PopularUsed({
             {t("landing.popular.method.owner", {
               shortlist: method.owner_points.shortlist,
               consider: method.owner_points.consider,
-              ruledOut: formatNumber(method.owner_points.ruled_out, locale, 0),
+              ruledOut: minusSign(formatNumber(method.owner_points.ruled_out, locale, 0)),
               fav: method.favourite_bonus,
             })}
           </li>
-          <li>{t("landing.popular.method.order")}</li>
+          <li>{t("landing.popular.method.order", { top: method.registration_top })}</li>
         </ul>
       </details>
       <ol className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {cards.map(({ card: g, why }) => {
+        {cards.map(({ card: g, why }, i) => {
           const r = g.lead;
-          const name = `${r.make_name} ${r.model_name}`;
+          const { title: name, withGeneration } = titles[i] ?? { title: `${r.make_name} ${r.model_name}`, withGeneration: false };
           const used = g.used;
           const w = g.winter;
           return (
@@ -98,11 +99,12 @@ export function PopularUsed({
                 </Link>
               </h3>
               <p className="text-sm text-slate-700">
-                {r.generation_name}
+                {/* T-171: a heading that already names the generation doesn't repeat it here. */}
+                {withGeneration ? null : r.generation_name}
                 {/* T-169: no years twice when the generation name already holds them ("e-tron GT (2021-2024)"). */}
                 {YEAR_RE.test(r.generation_name) ? null : (
                   <>
-                    {" · "}
+                    {withGeneration ? null : " · "}
                     <span className="tabular-nums">{formatYears(g.yearStart, g.yearEnd, t("years.now"))}</span>
                   </>
                 )}
