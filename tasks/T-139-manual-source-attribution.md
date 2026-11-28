@@ -1,6 +1,6 @@
 # T-139 Manual facts show their own citation, not "Volkswagen Ireland, ID. heat pump page"
 Role: builder   Lane: WS1: pipeline/ev_pipeline/manual/, pipeline/ev_pipeline/release/ (+ WS2 for the popover)   Wave: launch fixes (A-36)
-Status: review (batch A-37 data must-fixes, 2026-11-28)
+Status: done (batch A-37 data, 2026-11-28: #255 + follow-up #257, release 5 #256)
 
 ## Goal
 Every number that comes from a hand-entered, cited fact names that fact's own source on the site (A-36 B2).
@@ -26,5 +26,9 @@ New sources.
 - **A-37 S8 was a miscount (🟢):** the 2 353 CSV cells were `seed-manual` (substring "manual"), which has its ATTRIBUTION row; `manual` and `maker-docs` never enter the CC BY bundle (`source_allowed`: `use: cited-facts`). Test `test_release_4_open_data_has_no_attribution_gap` pins it.
 - **Rebuild on fresh staging (2026-11-28):** 117 citations, 583 provenance entries rewritten, 0 bare `manual`/`maker-docs` ids left on cited facts; `source_ids` pass; `ev verify` pass (0 blocking). Spot: Audi e-tron GT facelift quattro WLTP 622 km → "Audi media release 'Entering the premium class…'"; Audi e-tron S 370 kW → "AUDI AG, Audi Media Center, '40 years, 40 figures'".
 
+- **Follow-up #257:** three real-release tests still expected bare ids (they could only fire once a release with citation ids existed, release 5); now base-id aware, and the price test requires the fact's exact citation (mutation-tested).
+- **Release 5:** QA `source_ids` pass: 134 sources, 352 cited facts each on their own citation; open data: all 12 CSV source ids have an ATTRIBUTION row. Left: used_prices.json `list_source_ids` still name bare `manual` (539×; the hero's "list price source" shows the generic name) → follow-up for WS0.
+
 ## Review
 <!-- Reviewer: name, date, head SHA, REVIEW.md items + verdicts; mark A-36 B2 fixed. -->
+- Fresh reviewer (subagent), 2026-11-28: #255 round 1 @cfe8061 R0–R3, D2, D7 pass, 2 should-fix; round 2 @d13f144 pass. #257 @18d40b0 pass (mutation caught). **A-36 B2 fixed** (release 5: every cited value names its own document).

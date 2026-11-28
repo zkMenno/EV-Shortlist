@@ -1,6 +1,6 @@
 # T-173 Used prices for the most popular generations in every € country
 Role: builder   Lane: WS1 (derive/used price) + WS3 (cited list prices in data/manual)   Wave: launch (A-37 M4, must-fix)
-Status: review (batch A-37 data must-fixes, 2026-11-28; code PR → params gate PR → coverage gate PR, G-72)
+Status: done (batch A-37 data, 2026-11-28: #252, gate #253, gate #254, release 5 #256; hero ≥ 5 target open, see notes)
 
 ## Goal
 The cars most buyers look for (Model 3, Model Y Juniper, EV3, EX30 …) have a used price band in every launch country, so the hero can rank them.
@@ -26,4 +26,11 @@ Scraping marketplaces (Decision 004); UK (T-172).
 - **Review #252 round 1 (fixed):** the base list now skips the target country instead of stopping (`continue`, test `test_cross_country_skips_the_target_itself_and_tries_the_next_base`); both EX30 2ZEK groups (315 kW) sit on `volvo-ex30-gen1-twin-motor-performance` (the seed's two twin-motor rows have identical specs); docstring says which year's rate is used. Nits kept: Juniper Performance fact is year 2026 (catalogue `year_end` 2025, reaches 2025 via nearest year, low); Škoda UK prices are on-the-road (+1–2 %, disclosed).
 - **Follow-ups (not in scope):** matcher: RDW rated power for Teslas (a `rated_power_kw` alias per variant would place these groups automatically); Juniper LR RWD NL counted band (€53.8k) above its €50.5k list price: check the marktplaats sample file's trim mix.
 
+- **Merged:** #252 (code + data), gate #253 (params), gate #254 (coverage gate, blocking ≥ 80 % of top 30 in NL BE DE FR ES IT UK), data release 5 #256. Release 5 QA `price_coverage`: **30/30 in all seven countries**; counted bands among them: NL 15, BE 8, others 0 (estimates; A-36 S6 still open).
+- **Release 5 on staging (2026-11-28 21:52 UTC, `/health` → 5) — hero walk** (`workstreams/QA/tools/hero-walk.mjs`, 7 countries × 4 profiles × €/£15k + 35k × 360/1280 px = 112 runs: 0 page errors, 0 px sideways scroll). Ranked cards at 1280 px (roadtripper / daily / runabout / kerbside):
+  - €/£15k: NL 0/4/10/0 · BE 0/3/10/0 · DE 0/4/10/0 · FR 0/3/10/0 · ES 0/3/10/0 · IT 0/3/10/0 · **UK 0/6/10/0** (release 4: UK 0–1)
+  - €/£35k: NL 4/10/10/4 · BE 4/10/10/4 · DE 4/10/10/4 · FR 4/10/10/4 · ES 4/10/10/4 · IT 3/10/10/3 · **UK 4/10/10/4**
+  - **Target "≥ 5 ranked cards each" not met for road-tripper and kerbside (🟢 cause, not prices):** the walk's kerbside answers (`trips=often`) also carry the road-tripper must-haves (DC ≥ 200 km in 20 min, real range ≥ 350 km, boot ≥ 380 l; `data/editorial/shortlist_rules.yaml`), and since T-138 (#251) an unknown must-have counts as not met. At DE €15k all 23 priced variants are out: 22 fail on a known figure, 1 unknown. At DE €35k 8 variants (~4 models: Ioniq 5, EV6, Polestar 2 MY24, i4) pass, 12 more are unknown (boot_l unknown on 52 of the 116 priced variants). So: thresholds vs budget = product/editorial call (WS0/WS3), plus boot data (T-178). Daily driver and runabout reach ≥ 5 at 35k everywhere, and daily at 15k only in the UK (6).
+
 ## Review
+- Fresh reviewer (subagent), 2026-11-28: #252 round 1 @306e4e1 R0–R3, D3, D4 pass, 2 should-fix; round 2 @51f9d20 pass (fixed). Gates #253 @76224ba and #254 @178d44a: R0–R3 pass. Release #256 @60cdd31: R0–R4, D1 pass (after #257). Evidence in each PR's review comment.
