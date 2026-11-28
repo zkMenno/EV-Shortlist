@@ -116,7 +116,9 @@ class Registry:
         from ev_pipeline.release.citations import base_source_id
 
         base = base_source_id(source_id)
-        return base if base in self.sources else source_id
+        entry = self.sources.get(base)
+        # Review #255: only a cited-facts source (manual, maker-docs) has citation ids.
+        return base if entry is not None and entry.use == CITED_FACTS else source_id
 
     def reason_blocked(self, source_id: str) -> str | None:
         """None when releasable, else why not."""

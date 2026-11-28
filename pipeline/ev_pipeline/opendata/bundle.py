@@ -220,8 +220,7 @@ def build_bundle(
 
     def allowed(sids: list[str]) -> bool:
         bad = [s for s in sids if not source_allowed(registry, licences, s)]
-        for s in bad:
-            s = base_source_id(s)  # T-139: count a citation under its base source
+        for s in {base_source_id(x) for x in bad}:  # T-139: one count per base per value
             withheld[s] = withheld.get(s, 0) + 1
         return not bad
 

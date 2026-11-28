@@ -73,6 +73,10 @@ def test_citation_ids_are_stable_valid_ids_and_resolve_to_their_base() -> None:
     assert reg.canonical(citation_id("manual", "u", "n")) == "manual"
     assert reg.releasable(citation_id("manual", "u", "n"))
     assert not reg.releasable("nosuch-cite-1a2b3c4d")  # unknown base stays unknown
+    open_reg = parse_registry({"sources": [entry, {"id": "rdw", "name": "RDW", "licence": "CC0-1.0",
+                                                   "status": "active"}]})  # fmt: skip
+    assert open_reg.canonical("rdw-cite-1a2b3c4d") == "rdw-cite-1a2b3c4d"  # review #255
+    assert not open_reg.releasable("rdw-cite-1a2b3c4d")
 
 
 def test_source_id_check_passes_after_split_and_fails_on_the_release_4_shape() -> None:
