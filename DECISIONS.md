@@ -1043,4 +1043,37 @@ Engineering decisions for this repo, in a light ADR (Architectural Decision Reco
 
 **Consequences:** Launch is later than with option 1; no hide-UK code or redirect is built. If T-172 runs into a source or licence wall, it goes back to Menno as a new question rather than silently falling back to option 1.
 
+## Decision 092: An unknown must-have counts as not met in the hero (supersedes the preset half of Decision 055)
+
+**Status:** Accepted (COORDINATOR, 2026-11-28; T-138, A-36 B1 / A-37 M1)
+**Date:** 2026-11-28
+
+**Context:** Decision 055 let a car with missing data pass the hero's profile filters. A-37 M1: the Dacia Spring facelift, with no data at all, was the only road-tripper pick at €15k. T-138 (#251) implemented the brief's rule.
+
+**Decision:** For the active profile's must-haves, a missing value counts as not met: the car is left out of the hero's ranked picks, counted in a note ("Left out: N more cars … we don't know their …") and still listed in Show all cars with an "unknown" marker. Decision 055's other half (hero on the landing, shared URL params, Explore filters) stands. Explore's own filters keep showing cars with missing data.
+
+**Consequences:** Missing data now costs ranking, so filling cited `boot_l`, range and DC figures for popular cars matters (T-178). Thin results are handled by Decision 094.
+
+## Decision 093: UK used prices may come from € list prices converted at the ECB rate, shown as an estimate (refines Decision 091)
+
+**Status:** Accepted (Menno, 2026-11-28, popup to COORDINATOR)
+**Date:** 2026-11-28
+
+**Context:** Release 5: 556 of 566 UK bands come from € list prices converted at the ECB annual EUR→GBP rate (`cross_country_to`, gate #253); only 10 bands rest on cited GBP list prices. Decision 091 said "from cited UK list prices".
+
+**Decision:** Launch the UK with converted bands. Every converted band is labelled as an estimate from the EU list price (and says so in Nerd mode, with the ECB rate and date). A cited GBP list price always wins over a converted one. Reversible by dropping UK from `cross_country_to`.
+
+**Consequences:** T-182 adds the label; WS3 keeps adding cited GBP list prices for popular cars after launch.
+
+## Decision 094: When fewer than 5 cars pass the must-haves, the hero shows the closest cars and says what they miss
+
+**Status:** Accepted (Menno, 2026-11-28, popup to COORDINATOR)
+**Date:** 2026-11-28
+
+**Context:** Release 5 hero walk: road-tripper and kerbside at €/£15k show 0 ranked cars and 3–4 at 35k, because no cheap used car meets DC ≥ 200 km in 20 min, real range ≥ 350 km and boot ≥ 380 l on known figures.
+
+**Decision:** Keep the must-have bar. When fewer than 5 cars pass, fill the list up to 5 with the nearest misses, shown below the passing cars in a clearly separate "Closest at your budget" group; each says which must-have it misses and by how much (or that the figure is unknown). Passing cars always rank first; unknown counts as a miss (Decision 092).
+
+**Consequences:** T-180 (WS2). The A-37 target "≥ 5 cards" becomes "≥ 5 cards, passing or clearly marked closest".
+
 <!-- Agentic Scaffold v0.5.0 | https://github.com/montymerlin/agentic-scaffold-plugin -->
