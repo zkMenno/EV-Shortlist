@@ -15,6 +15,8 @@ import pytest
 import yaml
 from jsonschema import Draft202012Validator
 
+from ev_pipeline.release.citations import base_source_id
+
 REPO = Path(__file__).resolve().parents[2]
 RELEASES = REPO / "data" / "releases"
 SCHEMA = REPO / "packages" / "schema" / "schemas" / "ev.schema.json"
@@ -128,7 +130,7 @@ def test_every_released_source_is_active_with_a_named_licence(
     used = {s["id"] for s in catalogue["sources"]} | {f["source_id"] for f in facts.values()}
     bad: list[str] = []
     for sid in sorted(used):
-        entry = reg.get(sid)
+        entry = reg.get(base_source_id(sid))  # T-139: a citation id stands for its base
         if entry is None:
             bad.append(f"{sid}: not in data/sources.yaml")
             continue
@@ -285,7 +287,7 @@ def test_price_provenance_per_country_resolves_to_price_facts(
                     bad.append(f"{row['variant_id']}.price_new.{cc}: fact {f['id']} is not it")
             if fs[0]["value_num"] != money["amount"] or fs[0]["unit"] != money["currency"]:
                 bad.append(f"{row['variant_id']}.price_new.{cc}: amount differs from its fact")
-            if fs[0]["source_id"] not in p["source_ids"]:
+            if fs[0]["source_id"] not in {base_source_id(s) for s in p["source_ids"]}:
                 bad.append(f"{row['variant_id']}.price_new.{cc}: source not listed")
     for k in {k for r in rows for k in (r.get("provenance") or {}) if k.startswith("price_new")}:
         assert k.startswith("price_new.") and len(k.split(".", 1)[1]) == 2, k
