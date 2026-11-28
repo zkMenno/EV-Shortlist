@@ -15,7 +15,7 @@ import pytest
 import yaml
 from jsonschema import Draft202012Validator
 
-from ev_pipeline.release.citations import base_source_id
+from ev_pipeline.release.citations import CITED_BASES, base_source_id, citation_id
 
 REPO = Path(__file__).resolve().parents[2]
 RELEASES = REPO / "data" / "releases"
@@ -289,6 +289,15 @@ def test_price_provenance_per_country_resolves_to_price_facts(
                 bad.append(f"{row['variant_id']}.price_new.{cc}: amount differs from its fact")
             if fs[0]["source_id"] not in {base_source_id(s) for s in p["source_ids"]}:
                 bad.append(f"{row['variant_id']}.price_new.{cc}: source not listed")
+            elif (
+                fs[0]["source_id"] in CITED_BASES
+                and fs[0]["source_id"] not in p["source_ids"]
+                and (
+                    citation_id(fs[0]["source_id"], fs[0]["source_url"], fs[0]["source_name"])
+                    not in p["source_ids"]
+                )
+            ):  # review #257: its own document (releases with citation ids, i.e. 5+)
+                bad.append(f"{row['variant_id']}.price_new.{cc}: not the fact's own citation")
     for k in {k for r in rows for k in (r.get("provenance") or {}) if k.startswith("price_new")}:
         assert k.startswith("price_new.") and len(k.split(".", 1)[1]) == 2, k
     assert bad == []
