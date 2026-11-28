@@ -40,6 +40,15 @@ describe("registry (data/sources.yaml → sources.generated.json)", () => {
 });
 
 describe("credits", () => {
+  it("lists a cited source once, not each of its per-document citations (T-139)", () => {
+    const src: Source[] = [
+      { id: "manual", name: "Manual entries (hand-entered, cited by URL)", licence: "facts cited, no licence" },
+      { id: "manual-cite-1a2b3c4d", name: "Manual entries: Audi media release", url: "https://www.audi.com/x", licence: "facts cited, no licence" },
+      { id: "maker-docs-cite-0f0f0f0f", name: "Maker documents: Tesla UK", url: "https://www.tesla.com/x", licence: "facts cited, no licence" },
+    ];
+    expect(credits(src, {}).map((c) => c.id)).toEqual(["manual"]);
+  });
+
   it("Open EV Data (KilowattApp) always carries its required visible attribution", () => {
     expect(all("kilowatt-openev")).toContain(KILOWATT);
     // Even if a release writes its own text without it, and the registry is empty.

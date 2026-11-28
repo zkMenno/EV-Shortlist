@@ -1,6 +1,6 @@
 # T-139 Manual facts show their own citation, not "Volkswagen Ireland, ID. heat pump page"
 Role: builder   Lane: WS1: pipeline/ev_pipeline/manual/, pipeline/ev_pipeline/release/ (+ WS2 for the popover)   Wave: launch fixes (A-36)
-Status: todo
+Status: review (batch A-37 data must-fixes, 2026-11-28)
 
 ## Goal
 Every number that comes from a hand-entered, cited fact names that fact's own source on the site (A-36 B2).
@@ -20,6 +20,11 @@ audits/A-36-launch-review-2.md B2; `data/releases/2/catalogue.json` `sources[id=
 New sources.
 
 ## Handoff notes
+- **Cause:** `release/build.py` kept one `sources` entry per source id (`setdefault`, first fact wins), so every `manual` value showed the first manual fact's document (Volkswagen Ireland) and every `maker-docs` value Tesla UK's. Facts themselves always had their own name + URL.
+- **Fix (option 1 of the AC, no schema change):** `release/citations.py` gives each distinct citation of a cited source (`manual`, `maker-docs`) its own source id `<base>-cite-<8 hex>` (sha1 of base, URL, name) with the fact's own name and URL; row provenance lists those ids. The base entry keeps the registry's generic name (used_prices `list_source_ids` still say `manual`). `Registry.canonical` maps a citation id to its base, so every licence gate (release, QA, open data) decides on the base. The web popover needs no change (names by source id); `/about` credits skip citation ids (one-line WS2 change, `apps/web/src/lib/credits.ts`).
+- **QA (blocking):** `source_ids` check (`qa/source_ids.py`): ids unique; every cited fact has its own citation entry with its own name + URL; no provenance entry lists a bare cited id for facts that have citations. Open data: `finish_release` refuses a bundle whose `variants.csv` cites a source id without an ATTRIBUTION row.
+- **A-37 S8 was a miscount (🟢):** the 2 353 CSV cells were `seed-manual` (substring "manual"), which has its ATTRIBUTION row; `manual` and `maker-docs` never enter the CC BY bundle (`source_allowed`: `use: cited-facts`). Test `test_release_4_open_data_has_no_attribution_gap` pins it.
+- **Rebuild on fresh staging (2026-11-28):** 117 citations, 583 provenance entries rewritten, 0 bare `manual`/`maker-docs` ids left on cited facts; `source_ids` pass; `ev verify` pass (0 blocking). Spot: Audi e-tron GT facelift quattro WLTP 622 km → "Audi media release 'Entering the premium class…'"; Audi e-tron S 370 kW → "AUDI AG, Audi Media Center, '40 years, 40 figures'".
 
 ## Review
 <!-- Reviewer: name, date, head SHA, REVIEW.md items + verdicts; mark A-36 B2 fixed. -->

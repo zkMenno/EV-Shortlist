@@ -493,6 +493,17 @@ def build_release(
     sources: dict[str, dict[str, Any]] = {}
     for mf in all_facts:
         sources.setdefault(mf.source_id, mf.fact.source.model_dump(mode="json", exclude_none=True))
+    # T-139: each cited document (manual, maker-docs) gets its own source id and entry.
+    from ev_pipeline.merge.merge import CITED_SOURCES
+    from ev_pipeline.release.citations import split_citations
+
+    citation_log = split_citations(
+        rows,
+        [_fact_dict(mf) for mf in all_facts if mf.source_id in CITED_SOURCES],
+        sources,
+        CITED_SOURCES,
+        {sid: o for sid in CITED_SOURCES if (o := registry.source_object(sid))},
+    )
     if any(ESTIMATE_SOURCE in p["source_ids"] for r in rows for p in r["provenance"].values()):
         est = registry.source_object(ESTIMATE_SOURCE) or {
             "id": ESTIMATE_SOURCE,
@@ -703,6 +714,7 @@ def build_release(
             "retired_ids": retired.log,
             "shortlist_scores": shortlist.log,
             "used_prices": used.log,
+            "citations": citation_log,  # T-139
             "images": images_log,
             "popularity": popularity_log,
             "real_range_winter_km": winter_log,
