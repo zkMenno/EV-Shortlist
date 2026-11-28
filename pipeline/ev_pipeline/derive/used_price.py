@@ -7,7 +7,9 @@ data/manual/prices/*.yaml, aggregates only, Decision 004) with enough cars repla
 band for that variant and build year, and every sample row is back-tested against the model.
 
 List price per country and build year, in this order: a price_new fact for that year; the
-nearest year within `max_year_gap`; for DE/FR/BE the Dutch price moved to local VAT (low
+nearest year within `max_year_gap`; for the `cross_country_to` countries the first
+`cross_country_from` country's price (T-173: a preference list, NL first) moved to local VAT,
+and for a country in another currency converted at that year's annual rate (`fx`, T-172) (low
 confidence). No list price → no band ("not enough data"), never a guess.
 
 Source gate (T-111, QA A-35 S2): every sample file must resolve to a data/sources.yaml entry
@@ -125,6 +127,7 @@ def pick_list_price(
         return {
             "amount": a,
             "basis": "year",
+            "year": year,
             "sources": src,
             "currency": cur,
             "confidence": "medium",
@@ -141,21 +144,78 @@ def pick_list_price(
             "currency": cur,
             "confidence": "low",
         }
-    base = str(p["cross_country_from"])
-    if cc in p.get("cross_country_to", []) and cc != base:
+    for base in cross_country_bases(p):
+        if cc not in p.get("cross_country_to", []) or base == cc:
+            break
         lp = pick_list_price(prices, vid, base, year, {**p, "cross_country_to": []})
-        if lp and lp["currency"] == "EUR":
-            vat = p["vat"]
-            amount = lp["amount"] / (1 + float(vat[base])) * (1 + float(vat[cc]))
-            return {
-                "amount": amount,
-                "basis": f"from_{base.lower()}_vat_adjusted",
-                "from_year": lp.get("from_year", year),
-                "sources": lp["sources"],
-                "currency": "EUR",
-                "confidence": "low",
-            }
+        if lp is None:
+            continue
+        moved = move_list_price(lp, base, cc, p)
+        if moved is not None:
+            return moved
     return None
+
+
+def cross_country_bases(p: dict[str, Any]) -> list[str]:
+    """T-173: `cross_country_from` is one country (old params) or a preference list: the
+    first base country with a list price for that variant and year wins."""
+    raw = p.get("cross_country_from")
+    if raw is None:
+        return []
+    return [str(raw)] if isinstance(raw, str) else [str(c) for c in raw]
+
+
+def fx_rate(p: dict[str, Any], cur: str, year: int) -> tuple[float, int] | None:
+    """T-172: units of `cur` per EUR for `year` (annual average, `fx` in the params), else the
+    nearest year within `max_year_gap`. None without a rate: no converted price, never a guess."""
+    table = ((p.get("fx") or {}).get(cur) or {}).get("annual") or {}
+    rates = {int(y): float(r) for y, r in table.items()}
+    if year in rates:
+        return rates[year], year
+    near = [y for y in rates if abs(y - year) <= int(p["max_year_gap"])]
+    if not near:
+        return None
+    y = min(near, key=lambda y: (abs(y - year), -y))
+    return rates[y], y
+
+
+def move_list_price(
+    lp: dict[str, Any], base: str, cc: str, p: dict[str, Any]
+) -> dict[str, Any] | None:
+    """A base country's list price ex its VAT, plus `cc`'s VAT; into `cc`'s currency at the
+    registration year's annual rate when the currencies differ (T-172, `fx` in the params)."""
+    vat = p["vat"]
+    ex_vat = lp["amount"] / (1 + float(vat[base])) * (1 + float(vat[cc]))
+    target = str(p["currency"][cc])
+    from_year = lp.get("from_year")
+    out: dict[str, Any] = {
+        "sources": lp["sources"],
+        "confidence": "low",
+    }
+    if lp["currency"] == target:
+        return {
+            **out,
+            "amount": ex_vat,
+            "basis": f"from_{base.lower()}_vat_adjusted",
+            "from_year": from_year if from_year is not None else lp.get("year"),
+            "currency": target,
+        }
+    if lp["currency"] != "EUR":
+        return None  # only EUR prices are converted (the `fx` table is per EUR)
+    year = int(from_year if from_year is not None else lp["year"])
+    rate = fx_rate(p, target, year)
+    if rate is None:
+        return None
+    r, ry = rate
+    fx = (p.get("fx") or {}).get(target) or {}
+    return {
+        **out,
+        "amount": ex_vat * r,
+        "basis": f"from_{base.lower()}_vat_fx_adjusted",
+        "from_year": year,
+        "currency": target,
+        "fx": {"rate": r, "year": ry, "per": "EUR", "source": fx.get("source")},
+    }
 
 
 # --- manual samples ---------------------------------------------------------------------------
@@ -383,6 +443,7 @@ def build_used_prices(
                         "list_price": _round(lp["amount"], step),
                         "list_basis": lp["basis"],
                         "list_source_ids": sorted(lp["sources"]),
+                        **({"list_fx": lp["fx"]} if lp.get("fx") else {}),
                         "confidence": conf,
                     }
                 )
@@ -401,6 +462,7 @@ def build_used_prices(
     bt["holdout"] = holdout_backtest(points, p)
     bt["fit_points"] = len(points)
     # With a fitted curve the plain comparison above is in-sample; `holdout` is the honest one.
+    bt["cross_country"] = cross_country_backtest(prices, p)
     bt["model_curve"] = "fitted" if (p.get("fitted") or {}).get("default") else "published"
     gen_bands = generation_bands(shown, p, as_of)
     licences = attach_source_licences(variants, gen_bands, registry)
@@ -484,6 +546,61 @@ def attach_source_licences(
     for b in gen_bands:
         put(b, f"{b.get('generation_id')}/{b.get('country')}/{b.get('build_year')}")
     return {"by_licence": dict(sorted(counts.items())), "missing": missing[:50]}
+
+
+def cross_country_backtest(
+    prices: dict[tuple[str, str], dict[int, tuple[float, set[str], str]]], p: dict[str, Any]
+) -> dict[str, Any]:
+    """T-173 / T-172 (G-10): the moved list price (base country ex VAT, plus local VAT, x the
+    year's rate) against the country's own list price, wherever both exist for one variant and
+    year. Error = moved / own - 1. Report only."""
+    rows: list[dict[str, Any]] = []
+    for (vid, cc), by_year in sorted(prices.items()):
+        if cc not in p.get("cross_country_to", []):
+            continue
+        for y, (own, _, cur) in sorted(by_year.items()):
+            for base in cross_country_bases(p):
+                if base == cc or y not in prices.get((vid, base), {}):
+                    continue
+                a, src, bcur = prices[(vid, base)][y]
+                moved = move_list_price(
+                    {"amount": a, "sources": src, "currency": bcur, "year": y}, base, cc, p
+                )
+                if moved is None or moved["currency"] != cur:
+                    continue
+                rows.append(
+                    {
+                        "variant_id": vid,
+                        "country": cc,
+                        "from": base,
+                        "year": y,
+                        "own": round(own),
+                        "moved": round(moved["amount"]),
+                        "error": round(moved["amount"] / own - 1, 3),
+                    }
+                )
+                break
+    if not rows:
+        return {"rows_compared": 0}
+    errs = [r["error"] for r in rows]
+    by_cc: dict[str, list[float]] = defaultdict(list)
+    for r in rows:
+        by_cc[r["country"]].append(r["error"])
+    return {
+        "rows_compared": len(rows),
+        "median_error": round(statistics.median(errs), 3),
+        "median_abs_error": round(statistics.median(abs(e) for e in errs), 3),
+        "within_15pct": round(sum(abs(e) <= 0.15 for e in errs) / len(errs), 3),
+        "by_country": {
+            cc: {
+                "rows": len(v),
+                "median_error": round(statistics.median(v), 3),
+                "median_abs_error": round(statistics.median(abs(e) for e in v), 3),
+            }
+            for cc, v in sorted(by_cc.items())
+        },
+        "worst": sorted(rows, key=lambda r: -abs(r["error"]))[:10],
+    }
 
 
 def choose_curve(p: dict[str, Any], cc: str, segment: str) -> tuple[dict[str, Any], dict[str, Any]]:

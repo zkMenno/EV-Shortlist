@@ -1,0 +1,353 @@
+# T-173 (WS3 batch A-37, 2026-11-28): NL list prices for five of the 30 most popular generations,
+# read from the RDW register (CC0-1.0) and placed on a variant by hand.
+# Cause (Handoff notes, tasks/T-173): RDW publishes these groups with a median catalogusprijs, but
+# its power figure is the rated (30-minute) motor power (e.g. "158 kW" for a Model 3 Long Range),
+# not the peak power in the seed, or the group's power fits two variants. The matcher's power gate
+# (rightly) refuses to guess, so the price never reached a variant and no country had a list price.
+# Each fact names the RDW group it comes from; the variant is chosen from the group's own WLTP
+# figure, power and uitvoering code (B = Long Range, P = Performance on Tesla). Not maker claims.
+# Source `manual` with the RDW dataset URL (opendata.rdw.nl is a `manual` cited host): a hand
+# placement, so it ships as a cited fact like the other hand-entered prices, not as `rdw` data.
+# Values: data/staging/rdw.records.jsonl after `ev refresh --force` on 2026-11-28 (adapter query:
+# median and count of catalogusprijs per group, cars sold new in NL only).
+schema: manual-facts/v1
+entered_by: ws3 (agent, T-173 batch)
+facts:
+  - variant_id: tesla-model-3-gen1-sr-plus
+    field: price_new
+    value: 49930
+    unit: EUR
+    country: NL
+    year: 2019
+    source_url: https://opendata.rdw.nl/d/m9d7-ebf2
+    source_name: "RDW Open Data, 'Open Data RDW: Gekentekende_voertuigen' (m9d7-ebf2), median catalogusprijs per group"
+    retrieved: 2026-11-28
+    locator: "Group merk TESLA, handelsbenaming MODEL 3, jaar (first admission) 2019, type 003, variant E1R: median catalogusprijs of 7886 cars registered new in NL (cars sold new in NL only; the rdw adapter's own server-side query)"
+    confidence: medium
+    claim: false
+    notes: "E1R = Standard Range Plus (WLTP 409 km in the same RDW group). RDW names rated motor power, not peak, so the matcher's power gate cannot place this group (T-173 cause)."
+  - variant_id: tesla-model-3-gen1-sr-plus
+    field: price_new
+    value: 48130
+    unit: EUR
+    country: NL
+    year: 2020
+    source_url: https://opendata.rdw.nl/d/m9d7-ebf2
+    source_name: "RDW Open Data, 'Open Data RDW: Gekentekende_voertuigen' (m9d7-ebf2), median catalogusprijs per group"
+    retrieved: 2026-11-28
+    locator: "Group merk TESLA, handelsbenaming MODEL 3, jaar (first admission) 2020, type 003, variant E6R: median catalogusprijs of 2426 cars registered new in NL (cars sold new in NL only; the rdw adapter's own server-side query)"
+    confidence: low
+    claim: false
+    notes: "E6R = China-built Standard Range Plus (WLTP 440 km in the same group). RDW names rated motor power, not peak, so the matcher's power gate cannot place this group (T-173 cause)."
+  - variant_id: tesla-model-3-gen1-sr-plus
+    field: price_new
+    value: 49330
+    unit: EUR
+    country: NL
+    year: 2021
+    source_url: https://opendata.rdw.nl/d/m9d7-ebf2
+    source_name: "RDW Open Data, 'Open Data RDW: Gekentekende_voertuigen' (m9d7-ebf2), median catalogusprijs per group"
+    retrieved: 2026-11-28
+    locator: "Group merk TESLA, handelsbenaming MODEL 3, jaar (first admission) 2021, type 003, variant E6R: median catalogusprijs of 195 cars registered new in NL (cars sold new in NL only; the rdw adapter's own server-side query)"
+    confidence: low
+    claim: false
+    notes: "E6R = China-built Standard Range Plus (WLTP 448 km). RDW names rated motor power, not peak, so the matcher's power gate cannot place this group (T-173 cause)."
+  - variant_id: tesla-model-3-gen1-sr-plus-lfp
+    field: price_new
+    value: 50180
+    unit: EUR
+    country: NL
+    year: 2021
+    source_url: https://opendata.rdw.nl/d/m9d7-ebf2
+    source_name: "RDW Open Data, 'Open Data RDW: Gekentekende_voertuigen' (m9d7-ebf2), median catalogusprijs per group"
+    retrieved: 2026-11-28
+    locator: "Group merk TESLA, handelsbenaming MODEL 3, jaar (first admission) 2021, type 003, variant E6LR: median catalogusprijs of 454 cars registered new in NL (cars sold new in NL only; the rdw adapter's own server-side query)"
+    confidence: medium
+    claim: false
+    notes: "E6LR = Standard Range Plus LFP (WLTP 495 km in the same group). RDW names rated motor power, not peak, so the matcher's power gate cannot place this group (T-173 cause)."
+  - variant_id: tesla-model-3-gen1-sr-plus-lfp
+    field: price_new
+    value: 51990
+    unit: EUR
+    country: NL
+    year: 2022
+    source_url: https://opendata.rdw.nl/d/m9d7-ebf2
+    source_name: "RDW Open Data, 'Open Data RDW: Gekentekende_voertuigen' (m9d7-ebf2), median catalogusprijs per group"
+    retrieved: 2026-11-28
+    locator: "Group merk TESLA, handelsbenaming MODEL 3, jaar (first admission) 2022, type 003, variant E6LR: median catalogusprijs of 305 cars registered new in NL (cars sold new in NL only; the rdw adapter's own server-side query)"
+    confidence: medium
+    claim: false
+    notes: "E6LR = rear-wheel drive LFP (WLTP 491 km). RDW names rated motor power, not peak, so the matcher's power gate cannot place this group (T-173 cause)."
+  - variant_id: tesla-model-3-gen1-sr-plus-lfp
+    field: price_new
+    value: 43340
+    unit: EUR
+    country: NL
+    year: 2023
+    source_url: https://opendata.rdw.nl/d/m9d7-ebf2
+    source_name: "RDW Open Data, 'Open Data RDW: Gekentekende_voertuigen' (m9d7-ebf2), median catalogusprijs per group"
+    retrieved: 2026-11-28
+    locator: "Group merk TESLA, handelsbenaming MODEL 3, jaar (first admission) 2023, type 003, variant E6LR, uitvoering BQB1S5T1: median catalogusprijs of 383 cars registered new in NL (cars sold new in NL only; the rdw adapter's own server-side query)"
+    confidence: low
+    claim: false
+    notes: "E6LR = rear-wheel drive LFP. RDW names rated motor power, not peak, so the matcher's power gate cannot place this group (T-173 cause)."
+  - variant_id: tesla-model-3-gen1-long-range
+    field: price_new
+    value: 60980
+    unit: EUR
+    country: NL
+    year: 2019
+    source_url: https://opendata.rdw.nl/d/m9d7-ebf2
+    source_name: "RDW Open Data, 'Open Data RDW: Gekentekende_voertuigen' (m9d7-ebf2), median catalogusprijs per group"
+    retrieved: 2026-11-28
+    locator: "Group merk TESLA, handelsbenaming MODEL 3, jaar (first admission) 2019, type 003, variant E3D: median catalogusprijs of 15534 cars registered new in NL (cars sold new in NL only; the rdw adapter's own server-side query)"
+    confidence: medium
+    claim: false
+    notes: "E3D 2019 = Long Range AWD (WLTP 560 km in the same group). RDW names rated motor power, not peak, so the matcher's power gate cannot place this group (T-173 cause)."
+  - variant_id: tesla-model-3-gen1-long-range
+    field: price_new
+    value: 60580
+    unit: EUR
+    country: NL
+    year: 2020
+    source_url: https://opendata.rdw.nl/d/m9d7-ebf2
+    source_name: "RDW Open Data, 'Open Data RDW: Gekentekende_voertuigen' (m9d7-ebf2), median catalogusprijs per group"
+    retrieved: 2026-11-28
+    locator: "Group merk TESLA, handelsbenaming MODEL 3, jaar (first admission) 2020, type 003, variant E5D: median catalogusprijs of 803 cars registered new in NL (cars sold new in NL only; the rdw adapter's own server-side query)"
+    confidence: low
+    claim: false
+    notes: "E5D 2020 = Long Range AWD (WLTP 580 km). RDW names rated motor power, not peak, so the matcher's power gate cannot place this group (T-173 cause)."
+  - variant_id: tesla-model-3-gen1-performance
+    field: price_new
+    value: 65680
+    unit: EUR
+    country: NL
+    year: 2020
+    source_url: https://opendata.rdw.nl/d/m9d7-ebf2
+    source_name: "RDW Open Data, 'Open Data RDW: Gekentekende_voertuigen' (m9d7-ebf2), median catalogusprijs per group"
+    retrieved: 2026-11-28
+    locator: "Group merk TESLA, handelsbenaming MODEL 3, jaar (first admission) 2020, type 003, variant E3D, uitvoering PP2N: median catalogusprijs of 294 cars registered new in NL (cars sold new in NL only; the rdw adapter's own server-side query)"
+    confidence: low
+    claim: false
+    notes: "E3D with a P uitvoering = Performance. RDW names rated motor power, not peak, so the matcher's power gate cannot place this group (T-173 cause)."
+  - variant_id: tesla-model-3-gen1-long-range-2021
+    field: price_new
+    value: 58180
+    unit: EUR
+    country: NL
+    year: 2021
+    source_url: https://opendata.rdw.nl/d/m9d7-ebf2
+    source_name: "RDW Open Data, 'Open Data RDW: Gekentekende_voertuigen' (m9d7-ebf2), median catalogusprijs per group"
+    retrieved: 2026-11-28
+    locator: "Group merk TESLA, handelsbenaming MODEL 3, jaar (first admission) 2021, type 003, variant E5LD, uitvoering BGB1S5N: median catalogusprijs of 235 cars registered new in NL (cars sold new in NL only; the rdw adapter's own server-side query)"
+    confidence: low
+    claim: false
+    notes: "E5LD B uitvoering = Long Range AWD. RDW names rated motor power, not peak, so the matcher's power gate cannot place this group (T-173 cause)."
+  - variant_id: tesla-model-3-gen1-long-range-2021
+    field: price_new
+    value: 61190
+    unit: EUR
+    country: NL
+    year: 2022
+    source_url: https://opendata.rdw.nl/d/m9d7-ebf2
+    source_name: "RDW Open Data, 'Open Data RDW: Gekentekende_voertuigen' (m9d7-ebf2), median catalogusprijs per group"
+    retrieved: 2026-11-28
+    locator: "Group merk TESLA, handelsbenaming MODEL 3, jaar (first admission) 2022, type 003, variant E5LD, uitvoering BQB1S5N: median catalogusprijs of 188 cars registered new in NL (cars sold new in NL only; the rdw adapter's own server-side query)"
+    confidence: low
+    claim: false
+    notes: "E5LD B uitvoering = Long Range AWD. RDW names rated motor power, not peak, so the matcher's power gate cannot place this group (T-173 cause)."
+  - variant_id: tesla-model-3-gen1-long-range-2021
+    field: price_new
+    value: 54340
+    unit: EUR
+    country: NL
+    year: 2023
+    source_url: https://opendata.rdw.nl/d/m9d7-ebf2
+    source_name: "RDW Open Data, 'Open Data RDW: Gekentekende_voertuigen' (m9d7-ebf2), median catalogusprijs per group"
+    retrieved: 2026-11-28
+    locator: "Group merk TESLA, handelsbenaming MODEL 3, jaar (first admission) 2023, type 003, variant E5LD, uitvoering BQB1S5T1: median catalogusprijs of 93 cars registered new in NL (cars sold new in NL only; the rdw adapter's own server-side query)"
+    confidence: low
+    claim: false
+    notes: "E5LD B uitvoering = Long Range AWD. RDW names rated motor power, not peak, so the matcher's power gate cannot place this group (T-173 cause)."
+  - variant_id: tesla-model-3-gen1-performance-2021
+    field: price_new
+    value: 65180
+    unit: EUR
+    country: NL
+    year: 2021
+    source_url: https://opendata.rdw.nl/d/m9d7-ebf2
+    source_name: "RDW Open Data, 'Open Data RDW: Gekentekende_voertuigen' (m9d7-ebf2), median catalogusprijs per group"
+    retrieved: 2026-11-28
+    locator: "Group merk TESLA, handelsbenaming MODEL 3, jaar (first admission) 2021, type 003, variant E3LD, uitvoering PGP2S5N: median catalogusprijs of 199 cars registered new in NL (cars sold new in NL only; the rdw adapter's own server-side query)"
+    confidence: low
+    claim: false
+    notes: "E3LD P uitvoering = Performance (WLTP 567 km in the same group). RDW names rated motor power, not peak, so the matcher's power gate cannot place this group (T-173 cause)."
+  - variant_id: tesla-model-3-gen1-performance-2021
+    field: price_new
+    value: 67190
+    unit: EUR
+    country: NL
+    year: 2022
+    source_url: https://opendata.rdw.nl/d/m9d7-ebf2
+    source_name: "RDW Open Data, 'Open Data RDW: Gekentekende_voertuigen' (m9d7-ebf2), median catalogusprijs per group"
+    retrieved: 2026-11-28
+    locator: "Group merk TESLA, handelsbenaming MODEL 3, jaar (first admission) 2022, type 003, variant E5LD, uitvoering PZP2S5N: median catalogusprijs of 72 cars registered new in NL (cars sold new in NL only; the rdw adapter's own server-side query)"
+    confidence: low
+    claim: false
+    notes: "E5LD P uitvoering = Performance. RDW names rated motor power, not peak, so the matcher's power gate cannot place this group (T-173 cause)."
+  - variant_id: tesla-model-y-juniper-long-range-rwd
+    field: price_new
+    value: 51340
+    unit: EUR
+    country: NL
+    year: 2025
+    source_url: https://opendata.rdw.nl/d/m9d7-ebf2
+    source_name: "RDW Open Data, 'Open Data RDW: Gekentekende_voertuigen' (m9d7-ebf2), median catalogusprijs per group"
+    retrieved: 2026-11-28
+    locator: "Group merk TESLA, handelsbenaming MODEL Y, jaar (first admission) 2025, type 003, variant YS5LR: median catalogusprijs of 1470 cars registered new in NL (cars sold new in NL only; the rdw adapter's own server-side query)"
+    confidence: low
+    claim: false
+    notes: "YS5LR = Long Range rear-wheel drive (WLTP 622 km in the same group). RDW names rated motor power, not peak, so the matcher's power gate cannot place this group (T-173 cause)."
+  - variant_id: tesla-model-y-juniper-long-range-awd
+    field: price_new
+    value: 55590
+    unit: EUR
+    country: NL
+    year: 2025
+    source_url: https://opendata.rdw.nl/d/m9d7-ebf2
+    source_name: "RDW Open Data, 'Open Data RDW: Gekentekende_voertuigen' (m9d7-ebf2), median catalogusprijs per group"
+    retrieved: 2026-11-28
+    locator: "Group merk TESLA, handelsbenaming MODEL Y, jaar (first admission) 2025, type 003, variant YS5MD: median catalogusprijs of 2194 cars registered new in NL (cars sold new in NL only; the rdw adapter's own server-side query)"
+    confidence: low
+    claim: false
+    notes: "YS5MD = Long Range AWD (WLTP 600 km, 378 kW in the same group). RDW names rated motor power, not peak, so the matcher's power gate cannot place this group (T-173 cause)."
+  - variant_id: tesla-model-y-juniper-performance
+    field: price_new
+    value: 64640
+    unit: EUR
+    country: NL
+    year: 2026
+    source_url: https://opendata.rdw.nl/d/m9d7-ebf2
+    source_name: "RDW Open Data, 'Open Data RDW: Gekentekende_voertuigen' (m9d7-ebf2), median catalogusprijs per group"
+    retrieved: 2026-11-28
+    locator: "Group merk TESLA, handelsbenaming MODEL Y, jaar (first admission) 2026, type 003, variant YS5MD, uitvoering PKP4S5T3X: median catalogusprijs of 253 cars registered new in NL (cars sold new in NL only; the rdw adapter's own server-side query)"
+    confidence: low
+    claim: false
+    notes: "P uitvoering, 461 kW in RDW = Performance (first registered 2026). RDW names rated motor power, not peak, so the matcher's power gate cannot place this group (T-173 cause)."
+  - variant_id: kia-ev3-gen1-standard-range
+    field: price_new
+    value: 36050
+    unit: EUR
+    country: NL
+    year: 2024
+    source_url: https://opendata.rdw.nl/d/m9d7-ebf2
+    source_name: "RDW Open Data, 'Open Data RDW: Gekentekende_voertuigen' (m9d7-ebf2), median catalogusprijs per group"
+    retrieved: 2026-11-28
+    locator: "Group merk KIA, handelsbenaming EV3, jaar (first admission) 2024, type SV1, variant F5E12: median catalogusprijs of 45 cars registered new in NL (cars sold new in NL only; the rdw adapter's own server-side query)"
+    confidence: medium
+    claim: false
+    notes: "F5E12: WLTP 436 km in the same group = Standard Range 58.3 kWh. RDW names rated motor power, not peak, so the matcher's power gate cannot place this group (T-173 cause)."
+  - variant_id: kia-ev3-gen1-long-range
+    field: price_new
+    value: 49045
+    unit: EUR
+    country: NL
+    year: 2024
+    source_url: https://opendata.rdw.nl/d/m9d7-ebf2
+    source_name: "RDW Open Data, 'Open Data RDW: Gekentekende_voertuigen' (m9d7-ebf2), median catalogusprijs per group"
+    retrieved: 2026-11-28
+    locator: "Group merk KIA, handelsbenaming EV3, jaar (first admission) 2024, type SV1, variant F5E22: median catalogusprijs of 81 cars registered new in NL (cars sold new in NL only; the rdw adapter's own server-side query)"
+    confidence: medium
+    claim: false
+    notes: "F5E22: WLTP 583 km in the same group = Long Range 81.4 kWh. RDW names rated motor power, not peak, so the matcher's power gate cannot place this group (T-173 cause)."
+  - variant_id: volvo-ex30-gen1-base
+    field: price_new
+    value: 38190
+    unit: EUR
+    country: NL
+    year: 2025
+    source_url: https://opendata.rdw.nl/d/m9d7-ebf2
+    source_name: "RDW Open Data, 'Open Data RDW: Gekentekende_voertuigen' (m9d7-ebf2), median catalogusprijs per group"
+    retrieved: 2026-11-28
+    locator: "Group merk VOLVO, handelsbenaming EX30, jaar (first admission) 2025, type 2, variant 2ZEM: median catalogusprijs of 1166 cars registered new in NL (cars sold new in NL only; the rdw adapter's own server-side query)"
+    confidence: medium
+    claim: false
+    notes: "2ZEM: 200 kW, WLTP 337 km in the same group = Single Motor 51 kWh. RDW names rated motor power, not peak, so the matcher's power gate cannot place this group (T-173 cause)."
+  - variant_id: volvo-ex30-gen1-69-kwh
+    field: price_new
+    value: 40140
+    unit: EUR
+    country: NL
+    year: 2025
+    source_url: https://opendata.rdw.nl/d/m9d7-ebf2
+    source_name: "RDW Open Data, 'Open Data RDW: Gekentekende_voertuigen' (m9d7-ebf2), median catalogusprijs per group"
+    retrieved: 2026-11-28
+    locator: "Group merk VOLVO, handelsbenaming EX30, jaar (first admission) 2025, type 2, variant 2ZEL, uitvoering 2ZEL9L02: median catalogusprijs of 2020 cars registered new in NL (cars sold new in NL only; the rdw adapter's own server-side query)"
+    confidence: low
+    claim: false
+    notes: "2ZEL: 200 kW = Single Motor Extended Range 69 kWh. RDW names rated motor power, not peak, so the matcher's power gate cannot place this group (T-173 cause)."
+  - variant_id: volvo-ex30-gen1-twin-motor
+    field: price_new
+    value: 46140
+    unit: EUR
+    country: NL
+    year: 2025
+    source_url: https://opendata.rdw.nl/d/m9d7-ebf2
+    source_name: "RDW Open Data, 'Open Data RDW: Gekentekende_voertuigen' (m9d7-ebf2), median catalogusprijs per group"
+    retrieved: 2026-11-28
+    locator: "Group merk VOLVO, handelsbenaming EX30, jaar (first admission) 2025, type 2, variant 2ZEK, uitvoering 2ZEK9E02: median catalogusprijs of 134 cars registered new in NL (cars sold new in NL only; the rdw adapter's own server-side query)"
+    confidence: low
+    claim: false
+    notes: "2ZEK: 315 kW = Twin Motor Performance (trim level not in RDW). RDW names rated motor power, not peak, so the matcher's power gate cannot place this group (T-173 cause)."
+  - variant_id: volvo-ex30-gen1-twin-motor-performance
+    field: price_new
+    value: 53450
+    unit: EUR
+    country: NL
+    year: 2024
+    source_url: https://opendata.rdw.nl/d/m9d7-ebf2
+    source_name: "RDW Open Data, 'Open Data RDW: Gekentekende_voertuigen' (m9d7-ebf2), median catalogusprijs per group"
+    retrieved: 2026-11-28
+    locator: "Group merk VOLVO, handelsbenaming EX30, jaar (first admission) 2024, type 2, variant 2ZEK: median catalogusprijs of 567 cars registered new in NL (cars sold new in NL only; the rdw adapter's own server-side query)"
+    confidence: low
+    claim: false
+    notes: "2ZEK: 315 kW = Twin Motor Performance. RDW names rated motor power, not peak, so the matcher's power gate cannot place this group (T-173 cause)."
+  - variant_id: zeekr-001-gen1-base
+    field: price_new
+    value: 67490
+    unit: EUR
+    country: NL
+    year: 2023
+    source_url: https://opendata.rdw.nl/d/m9d7-ebf2
+    source_name: "RDW Open Data, 'Open Data RDW: Gekentekende_voertuigen' (m9d7-ebf2), median catalogusprijs per group"
+    retrieved: 2026-11-28
+    locator: "Group merk ZEEKR, handelsbenaming 001, jaar (first admission) 2023: median catalogusprijs of 80 cars registered new in NL (cars sold new in NL only; the rdw adapter's own server-side query)"
+    confidence: low
+    claim: false
+    notes: "2023 group (every 001 registered new in NL that year). RDW names rated motor power, not peak, so the matcher's power gate cannot place this group (T-173 cause)."
+  - variant_id: zeekr-001-gen1-base-2024
+    field: price_new
+    value: 63790
+    unit: EUR
+    country: NL
+    year: 2024
+    source_url: https://opendata.rdw.nl/d/m9d7-ebf2
+    source_name: "RDW Open Data, 'Open Data RDW: Gekentekende_voertuigen' (m9d7-ebf2), median catalogusprijs per group"
+    retrieved: 2026-11-28
+    locator: "Group merk ZEEKR, handelsbenaming 001, jaar (first admission) 2024, type DC1, variant B, uitvoering 11: median catalogusprijs of 128 cars registered new in NL (cars sold new in NL only; the rdw adapter's own server-side query)"
+    confidence: low
+    claim: false
+    notes: "variant B, 400 kW = dual motor 100 kWh. RDW names rated motor power, not peak, so the matcher's power gate cannot place this group (T-173 cause)."
+  - variant_id: zeekr-001-gen1-base-2024
+    field: price_new
+    value: 70790
+    unit: EUR
+    country: NL
+    year: 2025
+    source_url: https://opendata.rdw.nl/d/m9d7-ebf2
+    source_name: "RDW Open Data, 'Open Data RDW: Gekentekende_voertuigen' (m9d7-ebf2), median catalogusprijs per group"
+    retrieved: 2026-11-28
+    locator: "Group merk ZEEKR, handelsbenaming 001, jaar (first admission) 2025, type DC1, variant B: median catalogusprijs of 63 cars registered new in NL (cars sold new in NL only; the rdw adapter's own server-side query)"
+    confidence: low
+    claim: false
+    notes: "variant B, 400 kW, WLTP 586 km in the same group. RDW names rated motor power, not peak, so the matcher's power gate cannot place this group (T-173 cause)."

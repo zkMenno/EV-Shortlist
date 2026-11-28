@@ -94,12 +94,101 @@ def test_nearest_year_within_gap_and_low_confidence(tmp_path: Path) -> None:
 
 
 def test_cross_country_vat_adjusted_not_for_uk(tmp_path: Path) -> None:
-    res = run(tmp_path, [row(ys=2024, ye=2024)], [(fact("m-gen1-a", "NL", 48400), 2024)])
+    # Pinned params (T-173): UK is not a target and there is no fx table.
+    res = run(
+        tmp_path,
+        [row(ys=2024, ye=2024)],
+        [(fact("m-gen1-a", "NL", 48400), 2024)],
+        cross_country_from="NL",
+        cross_country_to=["DE", "FR", "BE", "ES", "IT"],
+        fx={},
+    )
     de = bands(res, "m-gen1-a", "DE")[2024]
     assert de["list_basis"] == "from_nl_vat_adjusted"
     assert de["list_price"] == round(48400 / 1.21 * 1.19 / 100) * 100
     assert de["confidence"] == "low"
     assert bands(res, "m-gen1-a", "UK") == {}
+
+
+FX = {"GBP": {"annual": {2024: 0.84662}, "source": {"name": "ECB", "url": "https://x"}}}
+
+
+def test_cross_country_next_base_when_nl_has_no_price(tmp_path: Path) -> None:
+    # T-173: Volvo EX30 had a BE list price only; DE now gets it, moved to German VAT.
+    res = run(
+        tmp_path,
+        [row(ys=2024, ye=2024)],
+        [(fact("m-gen1-a", "BE", 44240, "manual"), 2024)],
+        cross_country_from=["NL", "BE", "DE"],
+        cross_country_to=["DE", "FR", "BE", "ES", "IT"],
+    )
+    de = bands(res, "m-gen1-a", "DE")[2024]
+    assert de["list_basis"] == "from_be_vat_adjusted"
+    assert de["list_price"] == round(44240 / 1.21 * 1.19 / 100) * 100
+    assert de["confidence"] == "low"
+    assert bands(res, "m-gen1-a", "NL") == {}  # NL is not a target country
+
+
+def test_cross_country_prefers_the_first_base(tmp_path: Path) -> None:
+    res = run(
+        tmp_path,
+        [row(ys=2024, ye=2024)],
+        [(fact("m-gen1-a", "NL", 48400), 2024), (fact("m-gen1-a", "BE", 30000, "manual"), 2024)],
+        cross_country_from=["NL", "BE"],
+        cross_country_to=["DE"],
+    )
+    assert bands(res, "m-gen1-a", "DE")[2024]["list_basis"] == "from_nl_vat_adjusted"
+
+
+def test_uk_from_nl_price_converted_at_the_years_rate(tmp_path: Path) -> None:
+    # T-172: NL price ex Dutch VAT, plus UK VAT, x the year's EUR->GBP annual average.
+    res = run(
+        tmp_path,
+        [row(ys=2024, ye=2024)],
+        [(fact("m-gen1-a", "NL", 48400), 2024)],
+        cross_country_from=["NL"],
+        cross_country_to=["UK"],
+        fx=FX,
+    )
+    uk = bands(res, "m-gen1-a", "UK")[2024]
+    assert uk["currency"] == "GBP"
+    assert uk["list_basis"] == "from_nl_vat_fx_adjusted"
+    assert uk["list_price"] == round(48400 / 1.21 * 1.20 * 0.84662 / 100) * 100
+    assert uk["list_fx"] == {
+        "rate": 0.84662,
+        "year": 2024,
+        "per": "EUR",
+        "source": FX["GBP"]["source"],
+    }
+    assert uk["confidence"] == "low"
+
+
+def test_uk_conversion_needs_a_rate(tmp_path: Path) -> None:
+    common = {"cross_country_from": ["NL"], "cross_country_to": ["UK"]}
+    facts = [(fact("m-gen1-a", "NL", 48400), 2020)]
+    assert (
+        bands(run(tmp_path, [row(ys=2020, ye=2020)], facts, fx={}, **common), "m-gen1-a", "UK")
+        == {}
+    )
+    # 2020 is 4 years from the only rate (2024): more than max_year_gap, so no band.
+    res = run(tmp_path, [row(ys=2020, ye=2020)], facts, fx=FX, **common)
+    assert bands(res, "m-gen1-a", "UK") == {}
+
+
+def test_uk_own_gbp_price_beats_conversion(tmp_path: Path) -> None:
+    res = run(
+        tmp_path,
+        [row(ys=2024, ye=2024)],
+        [
+            (fact("m-gen1-a", "NL", 48400), 2024),
+            (fact("m-gen1-a", "UK", 39990, "manual", "GBP"), 2024),
+        ],
+        cross_country_from=["NL"],
+        cross_country_to=["UK"],
+        fx=FX,
+    )
+    uk = bands(res, "m-gen1-a", "UK")[2024]
+    assert uk["list_basis"] == "year" and "list_fx" not in uk
 
 
 def test_own_country_price_beats_cross_country(tmp_path: Path) -> None:
@@ -447,3 +536,28 @@ def test_registry_entries_have_no_split_values() -> None:
     doc = yaml.safe_load(path.read_text(encoding="utf-8"))
     bad = [(s.get("id"), k) for s in doc["sources"] for k, v in s.items() if v is None]
     assert bad == []
+
+
+def test_cross_country_backtest_compares_moved_and_own_price() -> None:
+    # T-173 / T-172 (G-10): one EUR pair (DE) and one GBP pair (UK) from one NL price.
+    facts = [
+        fact("m-gen1-a", "NL", 48400),
+        fact("m-gen1-a", "DE", 47600, "openev"),
+        fact("m-gen1-a", "UK", 40000, "manual", "GBP"),
+    ]
+    prices = up.list_prices(facts, [2024, 2024, 2024])
+    p = {
+        **up.load_params(),
+        "cross_country_from": ["NL"],
+        "cross_country_to": ["DE", "UK"],
+        "fx": FX,
+    }
+    bt = up.cross_country_backtest(prices, p)
+    assert bt["rows_compared"] == 2
+    de = next(r for r in bt["worst"] if r["country"] == "DE")
+    assert de["moved"] == round(48400 / 1.21 * 1.19) and de["error"] == round(
+        47600 / 47600 - 1 + (48400 / 1.21 * 1.19) / 47600 - 1, 3
+    )
+    uk = next(r for r in bt["worst"] if r["country"] == "UK")
+    assert uk["moved"] == round(48400 / 1.21 * 1.2 * 0.84662)
+    assert set(bt["by_country"]) == {"DE", "UK"}
