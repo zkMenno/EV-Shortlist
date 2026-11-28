@@ -1,6 +1,6 @@
 # T-138 Hero: a car with no data on its profile's must-have fields is never a ranked pick
 Role: builder   Lane: WS2: apps/web/src/lib/shortlist.ts, hero components (+ WS0 decides the rule; WS3 fills the Spring facelift row)   Wave: launch fixes (A-36)
-Status: review (batch T-138, 2026-11-28: PR #250 rubric, code PR below)
+Status: done (WS2 rule #250 + #251, 2026-11-28; Decision 092. WS3 Spring facelift row moved to T-178)
 
 ## Goal
 The road-tripper and kerbside shortlists never put a car first whose range and fast-charging figures are unknown (A-36 B1: Dacia Spring 2024 facelift is the only road-tripper and kerbside pick at €15k in NL, DE, FR, ES and IT).
@@ -29,3 +29,4 @@ Changing the release scores or the shortlist rules themselves (WS1 / WS0).
 ## Review
 <!-- Reviewer: name, date, head SHA, REVIEW.md items + verdicts; mark A-36 B1 fixed. -->
 - fresh subagent, 2026-11-28: #250 4ee12f3 R0–R4 pass; #251 e3b3170 R0–R4, D3, D6 pass, D8 partial (e2e 360 px, no axe) → PASS WITH NITS both. **A-36 B1 / A-37 M1 fixed (code)**: Spring facelift never a card in 54 e2e runs on release 4. Should-fix 1 (data-dependent note check in the #250 map) fixed in 24ce480; should-fix 2 (Test-change line for the €15k/€35k e2e) added to the #251 body. Nits left: a model can appear in both left-out notes (rare); DE/ES draft wording of the note; hero-results e2e vs map use different answer sets.
+COORDINATOR 2026-11-28: done. #250 (rubric) + #251 (code) fresh review PASS WITH NITS, should-fixes fixed; staging walk on 63e936c: Spring facelift on 0 of 19 runs, left-out note on all 19. Rule logged as Decision 092. Open WS3 part (cited Spring facelift row) → T-178. → done
