@@ -1,12 +1,12 @@
 // QA catalogue walk (A-36): provenance in Nerd mode, parked price modes, /learn, languages, themes.
 // Usage: copy into apps/web (so @playwright/test resolves), start a production build, then
 //   node catalogue-walk.mjs http://localhost:3200 ../../audits/A-36-screens > catalogue.json
-import { chromium } from "@playwright/test";
+import { launch } from "./launch.mjs";
 import { mkdirSync } from "node:fs";
 
 const [base = "http://localhost:3200", out = "screens"] = process.argv.slice(2);
 mkdirSync(out, { recursive: true });
-const browser = await chromium.launch();
+const browser = await launch();
 const report = {};
 const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
 const errors = [];

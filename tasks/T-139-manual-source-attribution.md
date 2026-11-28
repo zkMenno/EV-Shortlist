@@ -13,6 +13,7 @@ Every number that comes from a hand-entered, cited fact names that fact's own so
 - [ ] Next release carries the fix; fresh review (REVIEW.md from origin/main) passes; `## Review` marks A-36 B2 fixed
 
 ## Inputs
+**A-37 addendum (2026-11-28, QA):** still open on release 4 and wider: `maker-docs` has the same bug (all 281 values say "Tesla Support United Kingdom, Vehicle Power Consumption"; e.g. Audi e-tron S 370 kW). Open data: `open.variants.csv` cites `manual` in 2 353 cells with no ATTRIBUTION row and no per-fact URL. Fix both ids; ATTRIBUTION lists every source id used in the CSV. audits/A-37-launch-review-3.md M2, S8.
 audits/A-36-launch-review-2.md B2; `data/releases/2/catalogue.json` `sources[id=manual]`; AGENTS.md data rule 1; REVIEW D7
 
 ## Out of scope

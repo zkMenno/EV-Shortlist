@@ -13,6 +13,7 @@ The road-tripper and kerbside shortlists never put a car first whose range and f
 - [ ] Fresh review (REVIEW.md from origin/main) passes; `## Review` marks A-36 B1 fixed
 
 ## Inputs
+**A-37 (2026-11-28, QA):** still the only road-tripper pick at €15k in NL/BE/DE/FR/ES/IT on release 4, and the only pick at DE €25k for `role=main&trips=monthly&charge=home`. audits/A-37-launch-review-3.md M1.
 audits/A-36-launch-review-2.md B1; screenshots `audits/A-36-screens/hero-*-roadtripper-15k-*.png`; Decisions 050, 064, 065; launch-scope.md §1 ("hard filters first")
 
 ## Out of scope
