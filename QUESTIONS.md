@@ -8,7 +8,7 @@ Format: `Q-NNN` · task id (if any) · who asked · date.
 
 **Only questions Menno must answer live here** (money, legal or licence risk, public or irreversible steps, his accounts and settings, scope). Engineering judgement calls are not questions: agents take the reversible default, log it in DECISIONS or the task file, and move on. Closed and triaged questions: `_archive/questions-closed.md` (archive: open only when Menno asks).
 
-## Open — needs Menno (7)
+## Open — needs Menno (6)
 
 ### Q-003 · Pull requests on `main` · coordinator · 2026-11-15
 Right now `main` only blocks force-pushes and deletion. Once code arrives, should `main` require a pull request with green CI (agents can't push straight to `main`)? Recommended: yes, from wave 1.
@@ -40,14 +40,11 @@ One settings switch for you, no cost. `.github/workflows/data-refresh.yml` runs 
 
 **Answer:**
 
-### Q-095 · UK at launch without prices, or UK later? · T-172 / A-37 M3 · QA · 2026-11-28
-Release 4 has used prices for 1 UK car (other countries 155–196), so a UK visitor gets 0–1 ranked cars. **Options:** (1, recommended) hide the UK until it has £ prices, launch with the six € countries, UK follows; (2) build UK prices first (T-172) and launch all seven together, later. Why 1: the € countries are ready apart from the A-37 must-fixes, and an empty UK page makes a bad first impression.
-
-**Answer:**
-
----
 
 ## Recently answered (logged in DECISIONS.md)
+
+### Q-095 · UK at launch without prices, or UK later? · T-172 / A-37 M3 · QA · 2026-11-28
+**Answer:** Build UK prices first; launch all seven countries together (Menno, 2026-11-28, popup to COORDINATOR) — **Decision 091**.
 
 ### Q-008 · Maker documents and unclear-licence registries · coordinator · 2026-11-15
 **Answer:** Yes, single cited facts (Menno, 2026-11-17, popup) — **Decision 068**, widened to any number of single facts per car (never a whole table/price list) in **Decision 087**. KBA, SDES and EU Safety Gate stay blocked until reuse terms are checked.
