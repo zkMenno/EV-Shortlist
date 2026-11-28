@@ -18,7 +18,7 @@ import { compareStore, COMPARE_MAX } from "@/lib/compare-store";
 import type { ExploreRow } from "@/lib/explore-data";
 import { onFilters, publishAnswers, publishFilters } from "@/lib/filter-bus";
 import { effectiveLoan, monthlyFor, type FinanceProfileView } from "@/lib/finance";
-import { formatMoney, formatNumber, formatYears, localeFor } from "@/lib/format";
+import { formatList, formatMoney, formatNumber, formatYears, localeFor } from "@/lib/format";
 import { nerdValue, numberParts } from "@/lib/nerd-value";
 import { priceHowText } from "@/lib/price-how";
 import {
@@ -109,13 +109,15 @@ const QUICK_BUDGETS: Record<Currency, number[]> = {
   GBP: [12000, 17000, 20000, 25000, 35000],
 };
 
-/** Preset field → the factor label that names it ("not known yet" lists). */
+/** Preset field → the factor label that names it ("not known yet" lists, T-138 left-out note). */
 const PRESET_FACTOR: Partial<Record<PresetField, string>> = {
   dc_km_per_20min: "dc-speed",
   real_range_km: "winter-range",
   boot_l: "space",
   length_mm: "size",
   ac_kw: "ac-speed",
+  seats: "seats",
+  towing_kg: "towing",
 };
 
 /** Score factors for parked features (bidirectional charging is parked, launch-scope.md): they still
@@ -1146,6 +1148,18 @@ function Results(r: ResultsProps) {
           </ul>
         </div>
       ) : null}
+      {result?.status === "ranked" && result.unknownMustHave > 0 ? (
+        // T-138: an unknown must-have counts as not met, so say how many cars that left out and which figures we lack.
+        <p className="mt-4 rounded-md border border-[var(--line)] p-3 text-sm" role="note" data-testid="hero-left-out-unknown">
+          {t(result.unknownMustHave === 1 ? "hero.results.leftOutUnknown.one" : "hero.results.leftOutUnknown", {
+            n: result.unknownMustHave,
+            what: formatList(
+              result.unknownFields.map((f) => PRESET_FACTOR[f]).filter((x): x is string => !!x).map((id) => t(`hero.factor.${id}` as MsgKey)),
+              r.locale,
+            ),
+          })}
+        </p>
+      ) : null}
       {result?.status === "ranked" && r.hero.budget !== null && (result.unpricedFar > 0 || result.unpricedCapped > 0) ? (
         // T-152: fewer fill-ins than before, so say which were left out and why, and offer a way on.
         <div className="mt-4 rounded-md border border-[var(--line)] p-3 text-sm" role="note" data-testid="hero-left-out">
@@ -1335,10 +1349,8 @@ function Card({ pick, r }: { pick: HeroPick; r: ResultsProps }) {
   const heroNumLabels = numLabels(t);
   const site = props.listingSites[0];
   const monthly = pick.price ? monthlyFor(pick.price.amount, r.loan) : null;
-  const unknownLabels = [
-    ...pick.result.unknown,
-    ...pick.presetUnknown.map((f) => PRESET_FACTOR[f]).filter((x): x is string => !!x),
-  ]
+  // Must-have fields are always known on a pick (T-138); only score factors can be unknown here.
+  const unknownLabels = pick.result.unknown
     .filter((x, i, a) => a.indexOf(x) === i && !PARKED_FACTORS.has(x))
     .map((id) => t(`hero.factor.${id}` as MsgKey));
   const priceNote =
