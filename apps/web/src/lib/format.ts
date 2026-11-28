@@ -33,6 +33,15 @@ export function formatNumber(value: number | null | undefined, locale: string, m
   return nf(locale, { maximumFractionDigits: maxFractionDigits }).format(value);
 }
 
+/** "a, b and c" in the language's own words (Intl.ListFormat, conjunction). */
+export function formatList(items: readonly string[], locale: string): string {
+  try {
+    return new Intl.ListFormat(locale, { style: "long", type: "conjunction" }).format(items);
+  } catch {
+    return items.join(", ");
+  }
+}
+
 export function formatMoney(amount: number | null | undefined, currency: Currency, locale: string): string {
   if (amount === null || amount === undefined || !Number.isFinite(amount)) return DASH;
   return nf(locale, { style: "currency", currency, maximumFractionDigits: 0 }).format(amount);
