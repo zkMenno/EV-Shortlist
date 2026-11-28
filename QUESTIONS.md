@@ -8,7 +8,7 @@ Format: `Q-NNN` · task id (if any) · who asked · date.
 
 **Only questions Menno must answer live here** (money, legal or licence risk, public or irreversible steps, his accounts and settings, scope). Engineering judgement calls are not questions: agents take the reversible default, log it in DECISIONS or the task file, and move on. Closed and triaged questions: `_archive/questions-closed.md` (archive: open only when Menno asks).
 
-## Open — needs Menno (6)
+## Open — needs Menno (7)
 
 ### Q-003 · Pull requests on `main` · coordinator · 2026-11-15
 Right now `main` only blocks force-pushes and deletion. Once code arrives, should `main` require a pull request with green CI (agents can't push straight to `main`)? Recommended: yes, from wave 1.
@@ -37,6 +37,11 @@ The loan calculator shows the CCD2 warning in the page language: EN "Borrowing m
 
 ### Q-079 · Weekly data refresh: let GitHub Actions open "Data release N" pull requests? · ADDENDUM-6 P4 · pipeline builder · 2026-11-15
 One settings switch for you, no cost. `.github/workflows/data-refresh.yml` runs every Monday (and on demand), refreshes the open sources and opens a PR with only the new release folder and its QA report. **To make it work:** GitHub → repo Settings → Actions → General → tick "Allow GitHub Actions to create and approve pull requests". **Good to know:** PRs opened by the workflow's own token don't start CI by themselves; close and reopen the PR (one click) to run CI before you merge. Later option: a small GitHub App token so CI starts on its own (no cost, a bit of setup). **Default until you answer:** the workflow runs; if the setting is off, the PR step fails and the run's summary page still shows what changed. Also open: the S3 snapshot backend (Scaleway) is an interface only tonight; raw snapshots stay on the machine that runs the refresh (Decision 021).
+
+**Answer:**
+
+### Q-095 · UK at launch without prices, or UK later? · T-172 / A-37 M3 · QA · 2026-11-28
+Release 4 has used prices for 1 UK car (other countries 155–196), so a UK visitor gets 0–1 ranked cars. **Options:** (1, recommended) hide the UK until it has £ prices, launch with the six € countries, UK follows; (2) build UK prices first (T-172) and launch all seven together, later. Why 1: the € countries are ready apart from the A-37 must-fixes, and an empty UK page makes a bad first impression.
 
 **Answer:**
 

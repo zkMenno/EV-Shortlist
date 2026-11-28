@@ -2,10 +2,10 @@
 // Usage: copy into apps/web (so @playwright/test resolves), start a production build, then
 //   node hero-walk.mjs http://localhost:3200 ../../audits/A-36-screens > walk.json
 // Prints one JSON record per run; screenshots are small PNGs (top of the result list only).
-import { chromium } from "@playwright/test";
+import { launch } from "./launch.mjs";
 import { mkdirSync } from "node:fs";
 
-const [base = "http://localhost:3200", out = "screens", countries = "nl,de,fr,es,it", lang = "en"] = process.argv.slice(2);
+const [base = "http://localhost:3200", out = "screens", countries = "nl,be,de,fr,es,it,uk", lang = "en"] = process.argv.slice(2);
 mkdirSync(out, { recursive: true });
 const PROFILES = {
   roadtripper: "role=only&trips=monthly&charge=home",
@@ -15,7 +15,7 @@ const PROFILES = {
 };
 const BUDGETS = [15000, 35000];
 
-const browser = await chromium.launch();
+const browser = await launch();
 const runs = [];
 for (const cc of countries.split(",")) {
   for (const [name, qs] of Object.entries(PROFILES)) {
