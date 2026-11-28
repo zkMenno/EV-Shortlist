@@ -107,8 +107,5 @@ def test_release_4_open_data_has_no_attribution_gap() -> None:
     """A-37 S8 counted 'manual' in 2 353 CSV cells: they were `seed-manual`, which has its
     ATTRIBUTION row; `manual` and `maker-docs` never enter the CC BY bundle."""
     open_dir = Path(__file__).resolve().parents[2] / "data" / "releases" / "4" / "open"
-    if not (open_dir / "variants.csv").exists():
-        import pytest
-
-        pytest.skip("release 4 open bundle not fetched (uv run ev release fetch latest)")
+    assert (open_dir / "variants.csv").exists(), "run `uv run ev release fetch latest` first"
     assert attribution_gaps(open_dir) == []
