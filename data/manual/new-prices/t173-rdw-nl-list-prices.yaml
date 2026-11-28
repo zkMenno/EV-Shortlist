@@ -286,7 +286,7 @@ facts:
     confidence: low
     claim: false
     notes: "2ZEL: 200 kW = Single Motor Extended Range 69 kWh. RDW names rated motor power, not peak, so the matcher's power gate cannot place this group (T-173 cause)."
-  - variant_id: volvo-ex30-gen1-twin-motor
+  - variant_id: volvo-ex30-gen1-twin-motor-performance
     field: price_new
     value: 46140
     unit: EUR
@@ -298,7 +298,7 @@ facts:
     locator: "Group merk VOLVO, handelsbenaming EX30, jaar (first admission) 2025, type 2, variant 2ZEK, uitvoering 2ZEK9E02: median catalogusprijs of 134 cars registered new in NL (cars sold new in NL only; the rdw adapter's own server-side query)"
     confidence: low
     claim: false
-    notes: "2ZEK: 315 kW = Twin Motor Performance (trim level not in RDW). RDW names rated motor power, not peak, so the matcher's power gate cannot place this group (T-173 cause)."
+    notes: "2ZEK: 315 kW = Twin Motor Performance (the seed's twin-motor and twin-motor-performance rows have identical specs; both RDW years go on this one). RDW names rated motor power, not peak, so the matcher's power gate cannot place this group (T-173 cause)."
   - variant_id: volvo-ex30-gen1-twin-motor-performance
     field: price_new
     value: 53450
@@ -311,7 +311,7 @@ facts:
     locator: "Group merk VOLVO, handelsbenaming EX30, jaar (first admission) 2024, type 2, variant 2ZEK: median catalogusprijs of 567 cars registered new in NL (cars sold new in NL only; the rdw adapter's own server-side query)"
     confidence: low
     claim: false
-    notes: "2ZEK: 315 kW = Twin Motor Performance. RDW names rated motor power, not peak, so the matcher's power gate cannot place this group (T-173 cause)."
+    notes: "2ZEK: 315 kW = Twin Motor Performance (the seed's twin-motor and twin-motor-performance rows have identical specs; both RDW years go on this one). RDW names rated motor power, not peak, so the matcher's power gate cannot place this group (T-173 cause)."
   - variant_id: zeekr-001-gen1-base
     field: price_new
     value: 67490

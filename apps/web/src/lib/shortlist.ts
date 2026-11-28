@@ -184,7 +184,8 @@ function fieldValue(row: ExploreRow, field: string): number | null {
   return typeof v === "number" && Number.isFinite(v) ? v : null;
 }
 
-/** "fail" only on a known value outside the preset; unknown values pass (shown as not known yet). */
+/** "fail" on a known value outside the preset; "unknown" when we have no value. The hero treats
+ *  "unknown" as not met (T-138, WS0 rule): such a car is left out of the ranking and counted. */
 export function presetCheck(row: ExploreRow, p: RulePreset): "pass" | "fail" | "unknown" {
   const v = fieldValue(row, p.field);
   if (v === null) return "unknown";
@@ -500,8 +501,6 @@ export interface HeroPick {
   row: ExploreRow;
   result: PickScore;
   price: PriceFit | null;
-  /** Presets this car passes only because the value is not known yet. */
-  presetUnknown: PresetField[];
   /** Other variants of the same model that also qualified. */
   alternatives: number;
 }
@@ -522,6 +521,11 @@ export interface HeroResult {
   unpricedFar: number;
   /** T-152: unpriced models that fit but were cut by the UNPRICED_MAX cap. */
   unpricedCapped: number;
+  /** T-138: models left out because a must-have figure of the profile (an active preset) is not known
+   *  yet. An unknown must-have counts as not met; Show all cars still lists them, marked "—". */
+  unknownMustHave: number;
+  /** T-138: the must-have fields that are unknown on those left-out models (PRESET_FIELDS order). */
+  unknownFields: PresetField[];
   ruledOutByGate: number;
   overBudget: number;
   /** Variants that passed the filters but have no release score for this profile. */
@@ -613,7 +617,7 @@ export function rankHero(
   opts: { hasScores: boolean },
   rules: ShortlistRules = RULES,
 ): HeroResult {
-  const empty: HeroResult = { status: "no-scores", picks: [], shortlistN: 0, priced: 0, qualifying: 0, unpriced: 0, unpricedFar: 0, unpricedCapped: 0, ruledOutByGate: 0, overBudget: 0, unscored: 0 };
+  const empty: HeroResult = { status: "no-scores", picks: [], shortlistN: 0, priced: 0, qualifying: 0, unpriced: 0, unpricedFar: 0, unpricedCapped: 0, unknownMustHave: 0, unknownFields: [], ruledOutByGate: 0, overBudget: 0, unscored: 0 };
   if (!opts.hasScores) return empty;
   const presets = presetsFor(rp).filter((p) => !q.presetsOff.includes(p.field));
   let ruledOutByGate = 0;
@@ -630,6 +634,7 @@ export function rankHero(
   const over = siblingsOverBudget(rows, q, pf);
   const far = farOverBudget(rows, q);
   const farModels = new Set<string>();
+  const unknownModels = new Map<string, Set<PresetField>>();
   for (const row of applyFilters([...rows], q.filters, q.country)) {
     if (q.cond === "new" && row.on_sale_new !== true) continue;
     const checks = presets.map((p) => [p.field, presetCheck(row, p)] as const);
@@ -657,12 +662,21 @@ export function rankHero(
       farModels.add(row.model_id);
       continue;
     }
+    // T-138 (A-36 B1, A-37 M1): an unknown must-have counts as not met, so a car with no data on
+    // the profile's fields is never a pick. Checked last, so the count holds only cars that would
+    // otherwise have been shown.
+    const unknown = checks.filter(([, c]) => c === "unknown").map(([f]) => f);
+    if (unknown.length) {
+      const seen = unknownModels.get(row.model_id) ?? new Set<PresetField>();
+      for (const f of unknown) seen.add(f);
+      unknownModels.set(row.model_id, seen);
+      continue;
+    }
     const pick = {
       rank: 0,
       row,
       result,
       price: fit,
-      presetUnknown: checks.filter(([, c]) => c === "unknown").map(([f]) => f),
       alternatives: 0,
       count: 1,
     };
@@ -698,7 +712,10 @@ export function rankHero(
   const fill = unpricedAll.slice(0, q.budget === null ? room : Math.min(room, UNPRICED_MAX));
   const picks = [...pricedTop, ...fill].map(({ count, ...p }, i) => ({ ...p, rank: p.price !== null ? i + 1 : null, alternatives: count - 1 }));
   const priced = pricedTop.length;
-  for (const m of best.keys()) farModels.delete(m);
+  for (const m of best.keys()) {
+    farModels.delete(m);
+    unknownModels.delete(m);
+  }
   return {
     status: "ranked",
     picks,
@@ -708,6 +725,8 @@ export function rankHero(
     unpriced: fill.length,
     unpricedFar: room > 0 ? farModels.size : 0,
     unpricedCapped: Math.min(unpricedAll.length, room) - fill.length,
+    unknownMustHave: unknownModels.size,
+    unknownFields: PRESET_FIELDS.filter((f) => [...unknownModels.values()].some((s) => s.has(f))),
     ruledOutByGate,
     overBudget,
     unscored,

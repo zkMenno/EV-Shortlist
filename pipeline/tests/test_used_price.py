@@ -561,3 +561,16 @@ def test_cross_country_backtest_compares_moved_and_own_price() -> None:
     uk = next(r for r in bt["worst"] if r["country"] == "UK")
     assert uk["moved"] == round(48400 / 1.21 * 1.2 * 0.84662)
     assert set(bt["by_country"]) == {"DE", "UK"}
+
+
+def test_cross_country_skips_the_target_itself_and_tries_the_next_base(tmp_path: Path) -> None:
+    # Review #252: BE in the base list must not end the search for BE's own price.
+    res = run(
+        tmp_path,
+        [row(ys=2024, ye=2024)],
+        [(fact("m-gen1-a", "DE", 47600, "openev"), 2024)],
+        cross_country_from=["NL", "BE", "DE"],
+        cross_country_to=["BE", "FR"],
+    )
+    assert bands(res, "m-gen1-a", "BE")[2024]["list_basis"] == "from_de_vat_adjusted"
+    assert bands(res, "m-gen1-a", "FR")[2024]["list_basis"] == "from_de_vat_adjusted"
