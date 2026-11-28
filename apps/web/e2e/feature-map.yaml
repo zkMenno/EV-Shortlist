@@ -32,11 +32,20 @@ features:
       - click: "@hero-show"
       - wait: "@hero-card"
     expect:
+      # T-138 (WS0 rule, A-36 B1 / A-37 M1): an unknown must-have counts as not met, so the top 10 can be
+      # shorter; cars left out that way are counted in a note, never dropped without a word.
       - count: "@hero-card"
-        eq: 10
+        max: 10
+        what: at most 10 cars
+        why: the top 10 holds more than ten cars
+      - visible: "@hero-left-out-unknown"
         on: release
-        what: the top 10 cars
-        why: presets, gates or the budget dropped cars it shouldn't (missing data must never drop a car, Decision 055)
+        what: the note that counts cars left out because a must-have figure is not known yet
+        why: cars without a range, fast-charging or boot figure vanish from the list without a word (T-138)
+      - count: '@hero-card[data-variant="dacia-spring-gen1-facelift-65"]'
+        eq: 0
+        what: no car without range, fast-charging and boot figures among the picks
+        why: a car we know nothing about is a road-tripper pick (A-36 B1, A-37 M1)
       - count: "@hero-card"
         min: 1
         what: at least one ranked car
@@ -179,7 +188,9 @@ features:
     title: "Hero results: shortlist rows, 'Also worth a look', the answers sidebar and Show all cars"
     triggers: [src/components/Hero.tsx, src/components/HeroSteps.tsx, src/lib/hero-state.ts, src/lib/shortlist.ts, "src/app/[[]country]/[[]lang]/page.tsx", src/i18n/en.json]
     steps:
-      - goto: /nl/en?role=main&trips=monthly&charge=home&budget=40000
+      # T-138: release 4 has at most 5 priced NL road-trippers with range, DC and boot all known, so this
+      # layout flow uses the runabout (10 picks), which still has "Also worth a look".
+      - goto: /nl/en?role=second&charge=home&area=city&budget=25000
       - wait: "@hero-shortlist @hero-card"
     expect:
       - count: "@hero-shortlist @hero-card"
@@ -196,15 +207,15 @@ features:
         what: the answers sidebar beside the results
         why: the visitor can't see what the ranking is based on
       - text: "@hero-answers"
-        contains: Our main car
+        contains: A second car
         what: every answer listed in the sidebar
         why: the sidebar doesn't say what the visitor picked
-      - visible: "@hero-answer-trips"
+      - visible: "@hero-answer-role"
         what: a change button next to each answer
         why: changing one answer means starting over
       - attr: "@hero-all-cars-link"
         name: href
-        match: "/nl/en/cars\\?.*role=main.*sort=-suggested"
+        match: "/nl/en/cars\\?.*role=second.*sort=-suggested"
         what: the Show all cars link under the results
         why: the full list loses the answers or the suggested order
   - id: hero-results-edit
