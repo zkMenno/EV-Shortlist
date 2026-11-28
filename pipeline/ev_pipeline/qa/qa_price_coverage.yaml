@@ -1,0 +1,9 @@
+# T-173 (A-37 rule 2, Decisions 066 / 091): release QA `price_coverage` (qa/price_coverage.py).
+# Per launch country, the share of the `top_n` most popular generations (release
+# `generations[].popularity.rank`) with a used price band. Under `min_share` in any listed
+# country fails the release: staging and production serve what release QA lets through.
+# Gate file (G-06): change it in its own PR, approved by WS0.
+blocking: true
+top_n: 30
+min_share: 0.80
+countries: [NL, BE, DE, FR, ES, IT, UK]
