@@ -28,12 +28,13 @@ rounding: 100                    # round amounts to this many currency units
 # List price at registration. Order of preference per country and build year:
 #   1. a price_new fact for that country and that record year (median if several)
 #   2. the nearest record year in that country, at most `max_year_gap` away
-#   3. EU countries only: the NL price for that year, ex Dutch VAT, plus local VAT (low confidence)
+#   3. cross_country_to countries only: the first cross_country_from country's price for that
+#      year (or its nearest year), ex its VAT, plus local VAT; into GBP for the UK (low confidence)
 max_year_gap: 2
 vat: {NL: 0.21, DE: 0.19, FR: 0.20, BE: 0.21, UK: 0.20, ES: 0.21, IT: 0.22}   # standard rates, 2026
 # T-173: a preference list; the first base country with a list price for that variant and year
 # wins (EX30 had a BE price only). T-172 (Decision 091): the UK too, converted from EUR at the
-# registration year's annual rate (`fx`), low confidence; a cited UK GBP price always wins.
+# annual rate of the base price's year (`fx`), low confidence; a cited UK GBP price always wins.
 cross_country_from: [NL, BE, DE, FR, IT, ES]
 cross_country_to: [DE, FR, BE, ES, IT, UK]
 
