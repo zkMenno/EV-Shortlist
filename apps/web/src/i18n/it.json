@@ -846,7 +846,7 @@
   "sort.years": "Più recenti prima",
   "sort.popular.why": "Più popolari = auto in circolazione nei Paesi Bassi e nel Regno Unito, più le scelte del proprietario del sito.",
   "sort.popular.how": "Come ordiniamo",
-  "card.popular": "#{n} popolare",
+  "card.popular": "N. {n} tra i più popolari",
   "catalogue.title": "Tutte le auto elettriche",
   "catalogue.intro": "Ogni auto elettrica che seguiamo, le più popolari prima. Filtra, ordina e confronta; le tue scelte restano nel link.",
   "catalogue.how.title": "Come ordiniamo «Più popolari»",
@@ -945,5 +945,5 @@
   "landing.popular.how": "Come li scegliamo",
   "landing.popular.method.reg": "Immatricolazioni: un modello tra le {top} auto elettriche più immatricolate (parco circolante di Paesi Bassi e Regno Unito) riceve punti in base alla posizione: il n. 1 ne riceve {top}, il n. {top} ne riceve 1.",
   "landing.popular.method.owner": "Il giudizio del proprietario del sito (l'opinione di una sola persona): +{shortlist} per un'auto nella sua shortlist, +{consider} per una da considerare, {ruledOut} per una scartata e +{fav} per una preferita.",
-  "landing.popular.method.order": "Prima il totale più alto. Le immatricolazioni contano per modello, quindi due generazioni dello stesso modello condividono una posizione; il giudizio le distingue."
+  "landing.popular.method.order": "Prima il totale più alto. A parità: più punti di immatricolazione, poi la generazione più recente. Le immatricolazioni contano per modello, quindi due generazioni dello stesso modello condividono una posizione; il giudizio le distingue. Le auto fuori dalla top {top} compaiono solo se il proprietario del sito le comprerebbe o le prenderebbe in considerazione."
 }

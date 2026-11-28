@@ -53,7 +53,8 @@ function DeedLink({ photo, text, className }: { photo: PhotoRef; text: PhotoText
   const href = licenceUrl(photo.licence);
   if (!href || !text.licence) return null;
   return (
-    <a href={href} target="_blank" rel="noopener nofollow" className={className} data-testid="photo-licence">
+    // T-171: "Licence terms" stays on one line (it wrapped in the 1280 px landing cards).
+    <a href={href} target="_blank" rel="noopener nofollow" className={`${className} whitespace-nowrap`} data-testid="photo-licence">
       {text.licence}
       <NewTab text={text} />
     </a>

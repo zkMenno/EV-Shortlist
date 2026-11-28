@@ -6,6 +6,7 @@ import type { Country } from "@ev/schema";
 import data from "@/config/popular-used.generated.json";
 import type { ExploreRow } from "./explore-data";
 import { generationCards, type GenCard } from "./generation-cards";
+import { generationTitle } from "./generation-title";
 
 /** The points behind the list (shown under "How we pick these", T-169). */
 export interface PopularUsedMethod {
@@ -43,4 +44,27 @@ export function popularUsedCards(rows: readonly ExploreRow[], country: Country, 
     if (card) out.push({ card, why: g.why });
   }
   return out;
+}
+
+/**
+ * Card headings for the landing (T-171): "Make Model", unless two cards would read the same
+ * ("Kia Niro EV" gen 1 and gen 2); those get the full generation title ("Kia e-Niro (Gen 1, DE)").
+ * `withGeneration` tells the card its heading already names the generation (no second mention).
+ */
+export function popularTitles(cards: readonly Pick<PopularCard, "card">[]): { title: string; withGeneration: boolean }[] {
+  const plain = cards.map(({ card }) => `${card.lead.make_name} ${card.lead.model_name}`);
+  const count = new Map<string, number>();
+  for (const n of plain) count.set(n, (count.get(n) ?? 0) + 1);
+  return cards.map(({ card }, i) => {
+    const name = plain[i] ?? "";
+    if ((count.get(name) ?? 0) < 2) return { title: name, withGeneration: false };
+    const full = generationTitle(card.lead);
+    // A generation name that adds nothing ("Niro EV") can't tell them apart: fall back to the years.
+    return full === name ? { title: `${name} (${card.yearStart}–${card.yearEnd ?? ""})`, withGeneration: false } : { title: full, withGeneration: true };
+  });
+}
+
+/** A negative number with a real minus sign (U+2212), not an ASCII hyphen ("−10", T-171). */
+export function minusSign(text: string): string {
+  return text.replace(/^-/, "\u2212");
 }

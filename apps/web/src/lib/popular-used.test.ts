@@ -3,7 +3,7 @@ import * as yaml from "js-yaml";
 import { describe, expect, it } from "vitest";
 import { buildPopularUsed, IN_FILE, OUT_FILE } from "../../scripts/popular-used.mjs";
 import type { ExploreRow } from "./explore-data";
-import { popularUsedCards } from "./popular-used";
+import { minusSign, popularTitles, popularUsedCards } from "./popular-used";
 
 const row = (generation_id: string, variant_id: string, extra: Partial<ExploreRow> = {}) =>
   ({ generation_id, variant_id, make_id: "m", make_name: "M", model_name: "X", generation_name: generation_id, year_start: 2020, year_end: 2023, provenance: {}, ...extra }) as unknown as ExploreRow;
@@ -32,6 +32,43 @@ describe("popularUsedCards", () => {
   it("shows fewer cards rather than empty ones when the release has too few", () => {
     expect(popularUsedCards([row("c", "c1")], "NL", list).map((c) => c.card.generation_id)).toEqual(["c"]);
     expect(popularUsedCards([], "NL", list)).toEqual([]);
+  });
+});
+
+describe("popularTitles (T-171)", () => {
+  const card = (make_name: string, model_name: string, generation_name: string, yearStart = 2020, yearEnd: number | null = 2023) =>
+    ({ card: { lead: { make_name, model_name, generation_name }, yearStart, yearEnd } }) as unknown as Parameters<typeof popularTitles>[0][number];
+
+  it("keeps 'Make Model' when the name is unique on the landing", () => {
+    expect(popularTitles([card("Skoda", "Enyaq", "Enyaq"), card("Kia", "EV6", "EV6 (Gen 1)")])).toEqual([
+      { title: "Skoda Enyaq", withGeneration: false },
+      { title: "Kia EV6", withGeneration: false },
+    ]);
+  });
+
+  it("tells two generations of one model apart: Kia Niro EV gen 1 and gen 2, Hyundai Kona Electric OS and SX2", () => {
+    const t = popularTitles([
+      card("Kia", "Niro EV", "Niro EV (Gen 2, SG2)"),
+      card("Kia", "Niro EV", "e-Niro (Gen 1, DE)"),
+      card("Hyundai", "Kona Electric", "Kona Electric (SX2)"),
+      card("Hyundai", "Kona Electric", "Kona Electric (OS)"),
+    ]);
+    expect(t.map((x) => x.title)).toEqual(["Kia Niro EV (Gen 2, SG2)", "Kia e-Niro (Gen 1, DE)", "Hyundai Kona Electric (SX2)", "Hyundai Kona Electric (OS)"]);
+    expect(new Set(t.map((x) => x.title)).size).toBe(4);
+    expect(t.every((x) => x.withGeneration)).toBe(true);
+  });
+
+  it("falls back to the years when the generation name adds nothing", () => {
+    const t = popularTitles([card("Mg", "Zs", "Zs", 2018, 2021), card("Mg", "Zs", "Zs", 2022, null)]);
+    expect(t.map((x) => x.title)).toEqual(["Mg Zs (2018–2021)", "Mg Zs (2022–)"]);
+  });
+});
+
+describe("minusSign (T-171)", () => {
+  it("turns a leading hyphen into a minus sign and leaves other text alone", () => {
+    expect(minusSign("-10")).toBe("\u221210");
+    expect(minusSign("20")).toBe("20");
+    expect(minusSign("10-20")).toBe("10-20");
   });
 });
 

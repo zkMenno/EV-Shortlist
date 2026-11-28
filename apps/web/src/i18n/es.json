@@ -846,7 +846,7 @@
   "sort.years": "Más nuevos primero",
   "sort.popular.why": "Más populares = coches en circulación en los Países Bajos y el Reino Unido, más las elecciones del propietario del sitio.",
   "sort.popular.how": "Cómo ordenamos",
-  "card.popular": "#{n} popular",
+  "card.popular": "N.º {n} entre los más populares",
   "catalogue.title": "Todos los coches eléctricos",
   "catalogue.intro": "Cada coche eléctrico que seguimos, los más populares primero. Filtra, ordena y compara; tus elecciones quedan en el enlace.",
   "catalogue.how.title": "Cómo ordenamos «Más populares»",
@@ -945,5 +945,5 @@
   "landing.popular.how": "Cómo los elegimos",
   "landing.popular.method.reg": "Matriculaciones: un modelo entre los {top} VE más matriculados (parques de Países Bajos y Reino Unido) recibe puntos según su puesto: el n.º 1 recibe {top} y el n.º {top}, 1.",
   "landing.popular.method.owner": "La opinión del dueño del sitio (la de una sola persona): +{shortlist} por un coche de su lista corta, +{consider} por uno que vale la pena considerar, {ruledOut} por uno descartado y +{fav} por un favorito.",
-  "landing.popular.method.order": "Primero el total más alto. Las matriculaciones cuentan por modelo, así que dos generaciones de un mismo modelo comparten puesto; la opinión las distingue."
+  "landing.popular.method.order": "Primero el total más alto. En caso de empate: más puntos de matriculación y, después, la generación más reciente. Las matriculaciones cuentan por modelo, así que dos generaciones de un mismo modelo comparten puesto; la opinión las distingue. Los coches fuera del top {top} solo aparecen si el dueño del sitio los compraría o los consideraría."
 }

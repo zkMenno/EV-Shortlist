@@ -846,7 +846,7 @@
   "sort.years": "Neueste zuerst",
   "sort.popular.why": "Am beliebtesten = Autos auf der Straße in den Niederlanden und im Vereinigten Königreich, plus die Favoriten des Betreibers.",
   "sort.popular.how": "So ordnen wir",
-  "card.popular": "#{n} beliebt",
+  "card.popular": "Platz {n} der beliebtesten",
   "catalogue.title": "Alle Elektroautos",
   "catalogue.intro": "Jedes Elektroauto, das wir erfassen, die beliebtesten zuerst. Filtern, sortieren und vergleichen; deine Auswahl bleibt im Link.",
   "catalogue.how.title": "So ordnen wir „Am beliebtesten“",
@@ -945,5 +945,5 @@
   "landing.popular.how": "Wie wir sie auswählen",
   "landing.popular.method.reg": "Zulassungen: Ein Modell unter den {top} meistzugelassenen E-Autos (Fahrzeugbestand Niederlande + Vereinigtes Königreich) bekommt Punkte für seinen Platz: #1 bekommt {top}, #{top} bekommt 1.",
   "landing.popular.method.owner": "Das Urteil des Seitenbetreibers (die Meinung einer Person): +{shortlist} für ein Auto auf der Shortlist, +{consider} für eines, das eine Überlegung wert ist, {ruledOut} für ein aussortiertes und +{fav} für einen Favoriten.",
-  "landing.popular.method.order": "Höchste Summe zuerst. Zulassungen zählen pro Modell, daher teilen sich zwei Generationen eines Modells einen Platz; das Urteil unterscheidet sie."
+  "landing.popular.method.order": "Höchste Summe zuerst. Bei Gleichstand: mehr Zulassungspunkte, dann die neuere Generation. Zulassungen zählen pro Modell, daher teilen sich zwei Generationen eines Modells einen Platz; das Urteil unterscheidet sie. Autos außerhalb der Top {top} stehen nur auf der Liste, wenn der Seitenbetreiber sie kaufen oder in Betracht ziehen würde."
 }

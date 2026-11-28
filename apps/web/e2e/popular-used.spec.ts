@@ -71,12 +71,19 @@ test("landing: 'How we pick these' explains this list's points, credits say they
   await how.getByText("How we pick these").click();
   await expect(how).toContainText("top 40 most registered EVs");
   await expect(how).toContainText("+20 for a car on the shortlist");
-  await expect(how).toContainText("-10 for one ruled out");
+  // T-171: a real minus sign (U+2212), and the tie-break is named.
+  await expect(how).toContainText("\u221210 for one ruled out");
+  await expect(how).toContainText("On a tie: more registration points, then the newer generation");
   await expect(page.getByTestId("popular-used-intro")).toContainText("the site owner's own picks");
   for (const why of await page.getByTestId("popular-why").allInnerTexts()) expect(why).not.toMatch(/\bthe owner\b/);
   const caption = page.getByTestId("popular-used").getByTestId("photo-caption").first();
   await expect(caption.getByRole("link").first()).toHaveAccessibleName(/\(opens in a new tab\)$/);
   await expect(caption.getByTestId("photo-licence")).toHaveAttribute("href", /^https:\/\/creativecommons\.org\/(licenses|publicdomain)\//);
+  // T-171: no two landing cards share a heading (Kia Niro EV gen 1 + gen 2 are told apart).
+  const titles = await page.getByTestId("popular-card").locator("h3").allInnerTexts();
+  expect(new Set(titles).size, titles.join(" | ")).toBe(titles.length);
+  // T-171: "Licence terms" never wraps.
+  await expect(caption.getByTestId("photo-licence")).toHaveCSS("white-space", "nowrap");
   // Years once: a generation name that holds years gets no second "· 2021–2024".
   for (const line of await page.getByTestId("popular-card").locator("h3 + p").allInnerTexts()) {
     expect(line.match(/\b(19|20)\d{2}\b/g)?.length ?? 0, line).toBeLessThanOrEqual(2);
