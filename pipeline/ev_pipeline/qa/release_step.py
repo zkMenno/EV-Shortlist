@@ -17,6 +17,7 @@ import yaml
 from ev_pipeline.backtest.harness import release_backtest
 from ev_pipeline.merge.policy import load_policies
 from ev_pipeline.opendata.bundle import write_open_bundle
+from ev_pipeline.qa.checks import Check
 from ev_pipeline.qa.report import qa_document, qa_md, run_qa
 from ev_pipeline.qa.top40 import top40_section
 from ev_pipeline.release.gate import load_registry
@@ -62,6 +63,19 @@ def registration_order(data_dir: Path) -> tuple[str, ...]:
     return tuple(spec.get("primary") or []) + tuple(spec.get("fallbacks") or [])
 
 
+def price_coverage_check(catalogue: dict[str, Any], release_dir: Path) -> Check:
+    """T-173: top-30 generations priced per launch country; blocking once
+    qa_price_coverage.yaml (a gate file) exists."""
+    from ev_pipeline.derive.used_price import FILE_NAME, load_params
+    from ev_pipeline.qa.price_coverage import check_price_coverage, load_config
+
+    path = release_dir / FILE_NAME
+    used = json.loads(path.read_text(encoding="utf-8")) if path.exists() else None
+    return check_price_coverage(
+        catalogue, used, [str(c) for c in load_params()["countries"]], load_config()
+    )
+
+
 def finish_release(
     catalogue: dict[str, Any],
     facts: list[dict[str, Any]],
@@ -92,6 +106,7 @@ def finish_release(
         else {"catalogue.json": catalogue},
     )
     checks.append(diff_check)
+    checks.append(price_coverage_check(catalogue, out_dir))  # T-173 (A-37 rule 2)
     backtest = release_backtest(data_dir, registry.releasable, prev_bt)
     doc = qa_document(catalogue, checks, backtest)
     doc["release_diff"] = diff_check.details or {"status": diff_check.status}
