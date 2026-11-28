@@ -28,3 +28,4 @@ Changing the release scores or the shortlist rules themselves (WS1 / WS0).
 
 ## Review
 <!-- Reviewer: name, date, head SHA, REVIEW.md items + verdicts; mark A-36 B1 fixed. -->
+- fresh subagent, 2026-11-28: #250 4ee12f3 R0–R4 pass; #251 e3b3170 R0–R4, D3, D6 pass, D8 partial (e2e 360 px, no axe) → PASS WITH NITS both. **A-36 B1 / A-37 M1 fixed (code)**: Spring facelift never a card in 54 e2e runs on release 4. Should-fix 1 (data-dependent note check in the #250 map) fixed in 24ce480; should-fix 2 (Test-change line for the €15k/€35k e2e) added to the #251 body. Nits left: a model can appear in both left-out notes (rare); DE/ES draft wording of the note; hero-results e2e vs map use different answer sets.
