@@ -692,7 +692,7 @@ Engineering decisions for this repo, in a light ADR (Architectural Decision Reco
 
 ## Decision 055: Hero on top of the landing page; profile filters never drop a car for missing data
 
-**Status:** Accepted (WS2, 2026-11-15; T-080)
+**Status:** Accepted (WS2, 2026-11-15; T-080). Preset half superseded by Decision 092 (2026-11-28): an unknown must-have now counts as not met for hero ranking.
 **Date:** 2026-11-15
 
 **Context:** Decision 051 makes the three-step hero the landing page, while Explore (and every e2e test and internal link) already lives at `/{country}/{lang}/`. Release 1 has no used prices and no winter-range field, and many cars miss boot or mass values.
