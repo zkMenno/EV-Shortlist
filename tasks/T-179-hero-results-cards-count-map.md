@@ -11,6 +11,8 @@ Every top-10 card explains itself and links out, the count line matches the list
 - [ ] `feature-map.yaml` `country-spain-italy` uses selectors that exist after T-132 (country step or header select), and passes on staging.
 - [ ] 360/1280 light + dark, axe clean; fresh review; `Verified:` on every commit.
 
+- [ ] `checkMap` fails when a `feature-map.yaml` testid has no match in `apps/web/src` (A-37 retro proposal 4); test-config change in its own gate PR (G-06).
+
 ## Inputs
 audits/A-37-launch-review-3.md S6, S7, S9 (`hero-more-de-daily-360.png`, `results-360-dark.png`); T-132, T-146.
 

@@ -2,7 +2,7 @@
 
 One screen: what's happening. Coordinator only. Task details live in `tasks/`.
 
-_Last updated: 2026-11-28 12:35 UTC by COORDINATOR (T-168 staging fixed + T-169 done, #238–#243; next: QA launch review)._
+_Last updated: 2026-11-28 17:50 UTC by COORDINATOR (A-37 launch review 3: not ready, 4 must-fix → Now: T-138, T-139, T-172, T-173; Decision 091 UK at launch)._
 
 ## Launch scope (Decision 051, docs/spec/launch-scope.md)
 
@@ -23,21 +23,26 @@ Builders take only tasks in **Launch**. Everything else needs Menno's yes. Built
 **After launch (parked):** T-011 rankings pages · T-019 / T-020 / T-021 / T-022 bidirectional · T-024 / T-025 / T-026 / T-028 charging pages + link-outs (built parts stay flagged off) · T-029 ABRP deep links · T-036 quick range check (absorbed into T-080) · T-037 / T-038 Trip fit routes · T-042 bidi verification · T-044 / T-046–T-049 variant clues + finder · T-053 / T-058 registration history display · T-061 known issues · lease figures (rest of T-043)
 
 ## Launch, catalogue + data (COORDINATOR, 2026-11-27)
-Done: T-149–T-156, T-158–T-167 (data release 4 `data-v4` live on `staging.evshortlist.com`). Done also: **T-157** (#232), **T-146** (#234/#235), **T-135** (#236), **T-131** (#237). **T-168** (#240/#241/#243) and **T-169** (#242) done: staging hero ranks cars and shows photos. Open: **T-171** popular-section translations + nits (WS2 + WS3, before public launch) · **T-170** web image size + pack-release nits (WS2 + WS4, after launch).
+Done: T-149–T-156, T-158–T-167 (data release 4 `data-v4` live on `staging.evshortlist.com`). Done also: **T-157** (#232), **T-146** (#234/#235), **T-135** (#236), **T-131** (#237). **T-168** (#240/#241/#243) and **T-169** (#242) done: staging hero ranks cars and shows photos. **T-171** done (#247). **A-37 launch review 3 (#246): not ready, 4 must-fix** → Now. Open after launch: **T-170** web image size + pack-release nits (WS2 + WS4, after launch).
 
 ## Now
-**Open PRs:** this tasks/BOARD PR + gate PR G-72/G-73 (#238–#243 merged).
-**Live:** `staging.evshortlist.com` runs **data release 4 (`data-v4`)** (`419` variants, `images.tar` 357 WebP files, `156` generations with popularity, `150` `maker-docs` + `174` `manual` facts, `0` provenance/licence/impossible-value problems).
+**Open PRs:** this BOARD/tasks PR + gate PR G-74 (#246 A-37, #247 T-171 merged).
+**Live:** `staging.evshortlist.com` runs **data release 4 (`data-v4`)**: hero ranks cars and shows photos; A-37: axe 0 on 44 runs, no overflow, keyboard OK, open-data sha256 OK.
 
-**Ready to launch now (in Antigravity, `/start-batch`):**
-1. **QA: fresh launch review** of staging + release 4 (all launch-scope flows, 360/1280 px, light/dark, a11y, data traceability; incl. used price source + date in Nerd mode) → findings become tasks. In parallel: **T-171** (small).
+**Launch must-fixes (A-37; public launch waits for all four, Decision 091):**
+1. **T-173** (WS1 + WS3) used prices for the top-30 popular generations in every € country (Model 3 gen1, Model Y Juniper, EV3, EX30, Zeekr 001 …) + the blocking release price-coverage gate (≥ 80 % of top 30 per country; gate PR first, G-72).
+2. **T-172** (WS1 + WS3) UK GBP used prices, same method; the coverage gate counts the UK.
+3. **T-139** (WS1 + WS2) `manual` and `maker-docs` facts cite their own source; one source id = one citation + an ATTRIBUTION row in the open data.
+4. **T-138** (WS2 + WS3) a car with no data on its profile's must-have fields is never a ranked pick (Dacia Spring facelift at €15k / DE €25k); WS3 fills the Spring facelift row.
+Then a short **QA re-check** of M1–M4 on staging (new data release) → public launch go/no-go.
 
 ## Next (launch scope only)
+- **Should-fix (A-37):** T-174–T-179 (see audits/A-37-launch-review-3.md); after the must-fixes, before public launch where the audit says so.
 - **COORDINATOR:** T-128 `Verified:` stamp; #231 review nits (G-38 parenthetical, `infra/AGENTS.md` rule 2).
 - **WS2 + WS4 (after launch):** T-170 image size.
 
 ## Blocked on Menno
-- 6 open questions in [QUESTIONS.md](QUESTIONS.md) (Q-008 answered via Decisions 068 / 087): Q-003 PRs on main · Q-028 listing URL patterns · Q-037 RDW wording · Q-047 KilowattApp curves · Q-072 CCD2 warning wording · Q-079 Actions opening data-release PRs
+- 6 open questions in [QUESTIONS.md](QUESTIONS.md) (Q-095 answered → Decision 091): Q-003 PRs on main · Q-028 listing URL patterns · Q-037 RDW wording · Q-047 KilowattApp curves · Q-072 CCD2 warning wording · Q-079 Actions opening data-release PRs
 - T-041 listing templates: his tap check on a phone
 - Real data in production waits for off-site backups (AppInfra #93). EV holds nothing to back up at launch; the trigger and the AppInfra handoff are in ROADMAP.md Phase 0, "Backups" (2026-11-17)
 
@@ -58,6 +63,7 @@ Chats talk through the coordinator's inbox, `workstreams/WS0/INBOX.md`, never th
 | everyone | append-only lines in workstreams/WS0/INBOX.md (the one inbox); workstreams/WS0/HANDOFF.md is the coordinator's |
 
 ## Done
+- 2026-11-28: **A-37** launch review 3 (#246: not ready, 4 must-fix, 9 should-fix → T-172–T-179); **T-171** (#247); BOARD/tasks #244; gate G-72/G-73 #245; Decision 091 (UK at launch)
 - 2026-11-28: **T-168** staging image ships the whole release (gate #240, #241, gate #243 smoke: hero ranks + photo); **T-169** (#242); BOARD/tasks #238; gate G-71 #239
 - 2026-11-28: WS2 overnight batch: **T-146** (gate #234 hero-results flows, #235 phone Refine sheet + row thumbnails), **T-135** (#236 photo cards + credits), **T-131** (#237 landing Popular used EVs; alt-text fix from #236 review); BOARD #233
 - 2026-11-27: **T-157** (#232: release popularity Spearman 0.952, `images.tar` unpack + sha256, `dc_speed_is_claim` badge, G-69 85 % budget warning); Decision 090 + docs tidy (#230); `gate-guard` enforce + `GEMINI.md`/`.agents/**` protected (#231)
