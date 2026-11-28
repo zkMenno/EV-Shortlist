@@ -24,6 +24,7 @@ import {
   CONDITIONS,
   isComplete,
   PRESET_FIELDS,
+  presetsFor,
   rankHero,
   resolveProfile,
   ROLES,
@@ -269,21 +270,38 @@ describe("compare URL", () => {
   });
 });
 
-// ── 2. The hero never drops a car for missing data (Decision 055) ──────────────────────────
+// ── 2. Missing data never rules a car out, except on a must-have (Decision 055, T-138) ──────────
+// Decision 055 let unknown values pass every preset. T-138 (WS0 rule, A-36 B1 / A-37 M1): an unknown
+// must-have (an active preset field) counts as not met, so the car is left out and counted. Missing
+// data on any other field still never rules a car out.
+
+const presetFields = (rp: ResolvedProfile) => new Set<string>(presetsFor(rp).map((p) => p.field));
+const qualifiesAllOff = (row: ExploreRow, rp: ResolvedProfile) =>
+  rankHero([withScore(row, rp)], rp, { ...heroQuery, presetsOff: [...PRESET_FIELDS] }, { hasScores: true }).qualifying === 1;
 
 describe("hero ranking", () => {
-  it(`a scored car we know nothing else about qualifies for every profile (${PROFILES.length} answer sets)`, () => {
-    for (const rp of PROFILES) expect(qualifies(baseRow(0), rp), rp.base.id).toBe(true);
+  it(`a scored car we know nothing else about is left out of every profile with must-haves, and qualifies with them off (${PROFILES.length} answer sets)`, () => {
+    for (const rp of PROFILES) {
+      const res = rankHero([withScore(baseRow(0), rp)], rp, heroQuery, { hasScores: true });
+      if (presetsFor(rp).length) {
+        expect(res.qualifying, rp.base.id).toBe(0);
+        expect(res.unknownMustHave, rp.base.id).toBe(1);
+      } else expect(res.qualifying, rp.base.id).toBe(1);
+      expect(qualifiesAllOff(baseRow(0), rp), rp.base.id).toBe(true);
+    }
   });
 
-  it("removing any data from a car that qualifies never rules it out", () => {
+  it("removing data from a car that qualifies rules it out only when a must-have field goes missing", () => {
     fc.assert(
       fc.property(knownValues, fc.subarray([...FIELD_KEYS], { minLength: 1 }), fc.constantFrom(...PROFILES), (vals, drop, rp) => {
         const full = { ...baseRow(1), ...vals } as ExploreRow;
         fc.pre(qualifies(full, rp));
         const less = { ...full } as Record<string, unknown>;
         for (const k of drop) delete less[k];
-        expect(qualifies(less as ExploreRow, rp)).toBe(true);
+        const mustHave = presetFields(rp);
+        expect(qualifies(less as ExploreRow, rp)).toBe(!drop.some((k) => mustHave.has(k)));
+        // With the must-haves switched off, missing data never rules it out (Decision 055).
+        expect(qualifiesAllOff(less as ExploreRow, rp)).toBe(true);
       }),
     );
   });

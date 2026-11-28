@@ -1,0 +1,35 @@
+# T-172 (WS3 batch A-37, 2026-11-28, Decision 091): official UK list prices in GBP from a maker
+# page, single facts per car (Decisions 068 / 087), never the whole list. They give the UK its own
+# list price where cited and serve as the UK back-test of the converted estimate
+# (used_prices.json backtest.cross_country, NL price ex VAT + UK VAT x ECB annual rate).
+# Škoda UK "Manufacturer Direct Price": per skoda.co.uk it includes delivery, number plates,
+# first registration fee, first-year VED and VAT at 20 %.
+schema: manual-facts/v1
+entered_by: ws3 (agent, T-172 batch)
+facts:
+  - variant_id: skoda-enyaq-gen1-60-2024
+    field: price_new
+    value: 39520
+    unit: GBP
+    country: UK
+    year: 2025
+    source_url: https://www.skoda.co.uk/news/details/skoda-announces-final-uk-prices-specifications-for-the-new-enyaq
+    source_name: "Škoda UK press release 'Škoda names UK prices and specifications for the New Enyaq' (13.01.2025)"
+    retrieved: 2026-11-28
+    quote: "Enyaq SE L 60 SUV £39,520*"
+    locator: "Section 'New Enyaq prices (Manufacturer Direct Price)', entry-level trim"
+    confidence: medium
+    notes: "Entry trim of the 2025 Enyaq 60 (63 kWh, 59 kWh net, 150 kW). UK arrival Q2 2025."
+  - variant_id: skoda-enyaq-gen1-85
+    field: price_new
+    value: 44820
+    unit: GBP
+    country: UK
+    year: 2025
+    source_url: https://www.skoda.co.uk/news/details/skoda-announces-final-uk-prices-specifications-for-the-new-enyaq
+    source_name: "Škoda UK press release 'Škoda names UK prices and specifications for the New Enyaq' (13.01.2025)"
+    retrieved: 2026-11-28
+    quote: "Enyaq Edition 85 SUV £44,820*"
+    locator: "Section 'New Enyaq prices (Manufacturer Direct Price)'"
+    confidence: medium
+    notes: "2025 Enyaq 85 SUV (82 kWh, 77 kWh net, 210 kW), the cheapest 85 in this list."
