@@ -72,6 +72,8 @@ One owner per path; others write to the coordinator's INBOX (`workstreams/WS0/IN
 - Loop guard: the same error 3 times or 30 minutes without progress means stop that path, log it, try one alternative, otherwise park it (task file + one INBOX line) and take the next unblocked task. Never sit idle.
 - Time-box research: answer the question, don't explore everything.
 - Git: never rebase a pushed branch (merge main in); grep for conflict markers before pushing; after a push from a Claude session, start CI with workflow_dispatch and trust the run on the PR head; if `gh pr create` fails, use `gh api repos/zkMenno/EV-Shortlist/pulls`.
+- Worktrees (G-71): every agent, reviewers and mergers included, works in its own git worktree or clone; never switch branches in a checkout another agent may be using. Playwright reads `E2E_PORT` (not `PORT`): give each agent its own port so it never reuses another chat's server on 3100 (G-73).
+- Ordered PRs (G-72): when a fix needs gate and code PRs in a set order, the brief names the order and the batch opens them all at once, then merges in that order.
 - Merge: run `sh scripts/merge_ready.sh <pr>` as its own step right before the merge command (G-52, G-59, G-54); merge only when it says READY.
 
 ## 7. Context hygiene and efficiency
