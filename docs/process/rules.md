@@ -77,6 +77,8 @@ Find unverified work: `git log --grep="Verified: none" --oneline` (stamp lands w
 | G-69 | `apps/web/scripts/budget.mjs` prints an early warning when the client catalogue exceeds 85 % of its 300 KB gzip budget (`255 KB`), without changing the 300 KB failure limit | T-167 retro (27 Nov): release 3 sat at 293.8 KB (98 % of budget) with no warning until release 4's +44 rows pushed it to 337.4 KB (#227) | `apps/web/scripts/budget.mjs` (to build: T-157) | WS2 | 2026-11-27 | — |
 | G-70 | In Antigravity VMs, publish data releases via `gh workflow run data-refresh.yml` (rather than local `gh release upload`, which hits `uploads.github.com` HTTP 401 through the VM proxy) | T-167 retro (27 Nov): local `gh release upload` returned HTTP 401 from the Antigravity VM proxy; `data-refresh.yml` published `data-v4` cleanly and exercised the full CI path | *prose* (`GEMINI.md`, `workstreams/WS1/START.md`) | WS1 | 2026-11-27 | — |
 | G-71 | Every agent (builder, reviewer, merger) works in its own git worktree or clone; never switch branches in a checkout another agent may be using | WS2 overnight retro (28 Nov): the builder switched branches in the folder a fresh reviewer was reading, which slowed the batch; giving each agent its own worktree fixed it | *prose* (this row; batch briefs) | WS0 | 2026-11-28 | — |
+| G-72 | When a fix needs gate and code PRs in a set order, the coordinator's brief names the order up front; the batch opens them all at once and merges them in that order | Staging-fix retro (28 Nov): T-168 needed gate → code → gate; opening them one by one meant main merged in + CI again each time (~10 min each) | *prose* (`docs/process/README.md` §6, coordinator briefs) | WS0 | 2026-11-28 | — |
+| G-73 | Playwright reads `E2E_PORT`, not `PORT`: each agent sets its own `E2E_PORT` so it never reuses another chat's server on 3100 | Staging-fix batch (28 Nov): parallel reviewers on one host could hit another chat's server | *prose* (`docs/process/README.md` §6) | WS0 | 2026-11-28 | — |
 
 **Old P-ids** (verification chat's seed list, 17 Nov) map here: P-07→G-04/G-05 · P-08→G-09 · P-09→G-03 · P-10→G-08 · P-11→G-15/G-16 · P-12→G-10 · P-14→G-07 · P-15→G-06 · P-20→G-17 · P-21 (CI budget)→G-33; the rest became G-21–G-31.
 
@@ -173,6 +175,8 @@ Added later on 18 Nov: web batch → G-46 accepted; merge batch 4 → G-47 accep
 | From | Proposal | Verdict |
 |---|---|---|
 | Batch: WS2 overnight | One worktree per agent, never share a checkout | Accepted → G-71 |
+| Batch: staging fix | Brief names gate/code PR order; open all at once | Accepted → G-72 |
+| Batch: staging fix | Playwright `E2E_PORT` per agent | Accepted → G-73 |
 
 ## Retro questions (every session end)
 1. What slowed us down? 2. What did Menno have to do by hand? 3. Which rule would have prevented it? **4. What did a check miss, and which check would have caught it?** (answer 4 adds or sharpens a row here or a REVIEW.md item).
