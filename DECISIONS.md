@@ -1032,4 +1032,15 @@ Engineering decisions for this repo, in a light ADR (Architectural Decision Reco
 
 **Consequences:** Mixed PRs touching gate files and code/data files without `gate-ok`, or deleting/weakening tests without a `Test-change:` line, now fail CI `gate-guard` instead of only warning. Reversible: changing `mode: enforce` back to `observe` in a one-line gate PR restores warning-only mode immediately.
 
+## Decision 091: UK launches together with the € countries, after it has used prices (Q-095)
+
+**Status:** Accepted (Menno, 2026-11-28, popup to COORDINATOR)
+**Date:** 2026-11-28
+
+**Context:** A-37 M3: release 4 prices 1 UK car (other launch countries 155–196), so a UK visitor gets 0–1 ranked cars. Q-095 offered (1) hide the UK and launch the six € countries first, or (2) build UK prices first and launch all seven together.
+
+**Decision:** Option 2. **T-172** (GBP used price bands from cited UK list prices, same estimate method as the € countries, ≥ 80 % of the top-30 popular generations, UK hero ≥ 5 ranked cards at £15k and £35k) is a launch must-fix. The release price-coverage gate (T-173, A-37 rule 2) counts the UK. Public launch waits for it; Decision 066's country list stands.
+
+**Consequences:** Launch is later than with option 1; no hide-UK code or redirect is built. If T-172 runs into a source or licence wall, it goes back to Menno as a new question rather than silently falling back to option 1.
+
 <!-- Agentic Scaffold v0.5.0 | https://github.com/montymerlin/agentic-scaffold-plugin -->

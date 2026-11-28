@@ -1,6 +1,6 @@
 # T-171 Popular used EVs: translations and last wording nits
 Role: builder   Lane: WS2 (apps/web) + WS3 (content, data/editorial `why` lines)   Wave: launch (before public launch; small)
-Status: review (batch: QA launch review 3 + T-171, https://claude.ai/code/session_01JuyZEXv4dqqXhS6WXQA3WM, 2026-11-28)
+Status: done (#247 merged 2026-11-28 as 6e1312c)
 
 ## Goal
 The popular section and catalogue badges read naturally in every launch language.
@@ -28,3 +28,4 @@ Used price source + date in Nerd mode (QA launch review); hero scoring.
 - Evidence: lint, typecheck, vitest 65 files / 541 tests; Playwright popular-used, photos, catalogue, a11y 70/70 after the `-10` assertion update (Test-change); local build of release 4, popular section 360/1280 light + dark + 360 wide letters: 0 overflow, axe 0, 0 wrapped licence links.
 
 ## Review
+COORDINATOR 2026-11-28: #247 fresh review PASS WITH NITS on 52cd924 (https://github.com/zkMenno/EV-Shortlist/pull/247), CI green on a0fe02d (only main merged in since review), merge_ready READY. → done
