@@ -2,7 +2,7 @@
 
 One screen: what's happening. Coordinator only. Task details live in `tasks/`.
 
-_Last updated: 2026-11-28 17:50 UTC by COORDINATOR (A-37 launch review 3: not ready, 4 must-fix → Now: T-138, T-139, T-172, T-173; Decision 091 UK at launch)._
+_Last updated: 2026-11-28 23:10 UTC by COORDINATOR (release 5 live; T-138/T-139/T-172/T-173 done; Now: T-178 boot fill + T-180 closest cars, then QA re-check; Decisions 092–094)._
 
 ## Launch scope (Decision 051, docs/spec/launch-scope.md)
 
@@ -26,17 +26,19 @@ Builders take only tasks in **Launch**. Everything else needs Menno's yes. Built
 Done: T-149–T-156, T-158–T-167 (data release 4 `data-v4` live on `staging.evshortlist.com`). Done also: **T-157** (#232), **T-146** (#234/#235), **T-135** (#236), **T-131** (#237). **T-168** (#240/#241/#243) and **T-169** (#242) done: staging hero ranks cars and shows photos. **T-171** done (#247). **A-37 launch review 3 (#246): not ready, 4 must-fix** → Now. Open after launch: **T-170** web image size + pack-release nits (WS2 + WS4, after launch).
 
 ## Now
-**Open PRs:** this BOARD/tasks PR + gate PR G-74 (#246 A-37, #247 T-171 merged).
-**Live:** `staging.evshortlist.com` runs **data release 4 (`data-v4`)**: hero ranks cars and shows photos; A-37: axe 0 on 44 runs, no overflow, keyboard OK, open-data sha256 OK.
+**Open PRs:** this BOARD/tasks/decisions PR (#250–#258 merged).
+**Live:** `staging.evshortlist.com` runs **data release 5**: top-30 popular generations priced 30/30 in NL BE DE FR ES IT UK; every cited fact on its own citation; coverage gate blocking (#254). Hero walk: daily/runabout fine; road-tripper/kerbside 0 at €/£15k, 3–4 at 35k.
 
-**Launch must-fixes (A-37; public launch waits for all four, Decision 091):**
-1. **T-173** (WS1 + WS3) used prices for the top-30 popular generations in every € country (Model 3 gen1, Model Y Juniper, EV3, EX30, Zeekr 001 …) + the blocking release price-coverage gate (≥ 80 % of top 30 per country; gate PR first, G-72).
-2. **T-172** (WS1 + WS3) UK GBP used prices, same method; the coverage gate counts the UK.
-3. **T-139** (WS1 + WS2) `manual` and `maker-docs` facts cite their own source; one source id = one citation + an ATTRIBUTION row in the open data.
-4. **T-138** (WS2 + WS3) a car with no data on its profile's must-have fields is never a ranked pick (Dacia Spring facelift at €15k / DE €25k); WS3 fills the Spring facelift row.
-Then a short **QA re-check** of M1–M4 on staging (new data release) → public launch go/no-go.
+**Done from A-37 must-fixes:** T-173 (#252/#253/#254), T-172 (UK, Decision 091 + 093), T-139 (#255/#257), T-138 (#250/#251, Decision 092), release 5 (#256).
+
+**Before the QA re-check (one batch, two lanes in parallel):**
+1. **T-178** (WS3 + WS1) cited `boot_l` for top-30 variants + the Dacia Spring facelift row + range/DC gaps → data release 6.
+2. **T-180** (WS2) hero shows the closest cars when fewer than 5 pass (Decision 094).
+3. **T-182** (WS2) UK converted prices labelled as estimates (Decision 093).
+Then **QA re-check of A-37 M1–M4** on staging (release 6) → public launch go/no-go.
 
 ## Next (launch scope only)
+- **T-181** data follow-ups from release 5 + real-release test check (before public launch).
 - **Should-fix (A-37):** T-174–T-179 (see audits/A-37-launch-review-3.md); after the must-fixes, before public launch where the audit says so.
 - **COORDINATOR:** T-128 `Verified:` stamp; #231 review nits (G-38 parenthetical, `infra/AGENTS.md` rule 2).
 - **WS2 + WS4 (after launch):** T-170 image size.
@@ -63,6 +65,7 @@ Chats talk through the coordinator's inbox, `workstreams/WS0/INBOX.md`, never th
 | everyone | append-only lines in workstreams/WS0/INBOX.md (the one inbox); workstreams/WS0/HANDOFF.md is the coordinator's |
 
 ## Done
+- 2026-11-28: A-37 must-fixes: **T-173**, **T-172**, **T-139**, **T-138**; data release 5 (#256) on staging; notes #258; Decisions 092–094
 - 2026-11-28: **A-37** launch review 3 (#246: not ready, 4 must-fix, 9 should-fix → T-172–T-179); **T-171** (#247); BOARD/tasks #244; gate G-72/G-73 #245; Decision 091 (UK at launch)
 - 2026-11-28: **T-168** staging image ships the whole release (gate #240, #241, gate #243 smoke: hero ranks + photo); **T-169** (#242); BOARD/tasks #238; gate G-71 #239
 - 2026-11-28: WS2 overnight batch: **T-146** (gate #234 hero-results flows, #235 phone Refine sheet + row thumbnails), **T-135** (#236 photo cards + credits), **T-131** (#237 landing Popular used EVs; alt-text fix from #236 review); BOARD #233
