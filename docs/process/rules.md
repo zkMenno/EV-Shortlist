@@ -79,6 +79,7 @@ Find unverified work: `git log --grep="Verified: none" --oneline` (stamp lands w
 | G-71 | Every agent (builder, reviewer, merger) works in its own git worktree or clone; never switch branches in a checkout another agent may be using | WS2 overnight retro (28 Nov): the builder switched branches in the folder a fresh reviewer was reading, which slowed the batch; giving each agent its own worktree fixed it | *prose* (this row; batch briefs) | WS0 | 2026-11-28 | — |
 | G-72 | When a fix needs gate and code PRs in a set order, the coordinator's brief names the order up front; the batch opens them all at once and merges them in that order | Staging-fix retro (28 Nov): T-168 needed gate → code → gate; opening them one by one meant main merged in + CI again each time (~10 min each) | *prose* (`docs/process/README.md` §6, coordinator briefs) | WS0 | 2026-11-28 | — |
 | G-73 | Playwright reads `E2E_PORT`, not `PORT`: each agent sets its own `E2E_PORT` so it never reuses another chat's server on 3100 | Staging-fix batch (28 Nov): parallel reviewers on one host could hit another chat's server | *prose* (`docs/process/README.md` §6) | WS0 | 2026-11-28 | — |
+| G-74 | Audit must-fixes go on BOARD "Now" in the same coordinator session that processes the audit | A-37 (28 Nov): A-36 blocker B1 (T-138) stayed `todo` and never reached the Launch board | *prose* (this row; coordinator INBOX processing) | WS0 | 2026-11-28 | — |
 
 **Old P-ids** (verification chat's seed list, 17 Nov) map here: P-07→G-04/G-05 · P-08→G-09 · P-09→G-03 · P-10→G-08 · P-11→G-15/G-16 · P-12→G-10 · P-14→G-07 · P-15→G-06 · P-20→G-17 · P-21 (CI budget)→G-33; the rest became G-21–G-31.
 
@@ -177,6 +178,10 @@ Added later on 18 Nov: web batch → G-46 accepted; merge batch 4 → G-47 accep
 | Batch: WS2 overnight | One worktree per agent, never share a checkout | Accepted → G-71 |
 | Batch: staging fix | Brief names gate/code PR order; open all at once | Accepted → G-72 |
 | Batch: staging fix | Playwright `E2E_PORT` per agent | Accepted → G-73 |
+| QA: launch review 3 | Audit must-fixes on BOARD Now same session | Accepted → G-74 |
+| QA: launch review 3 | Release gate: ≥ 80 % of top-30 priced per country | Accepted → T-173 AC |
+| QA: launch review 3 | One source id = one citation + ATTRIBUTION row | Accepted → T-139 addendum |
+| QA: launch review 3 | `checkMap` fails on a missing testid | Accepted → T-179 AC |
 
 ## Retro questions (every session end)
 1. What slowed us down? 2. What did Menno have to do by hand? 3. Which rule would have prevented it? **4. What did a check miss, and which check would have caught it?** (answer 4 adds or sharpens a row here or a REVIEW.md item).
