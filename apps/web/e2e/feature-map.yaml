@@ -33,15 +33,11 @@ features:
       - wait: "@hero-card"
     expect:
       # T-138 (WS0 rule, A-36 B1 / A-37 M1): an unknown must-have counts as not met, so the top 10 can be
-      # shorter; cars left out that way are counted in a note, never dropped without a word.
+      # shorter. The left-out note is checked in e2e/hero.spec.ts, not here: it depends on release gaps.
       - count: "@hero-card"
         max: 10
         what: at most 10 cars
         why: the top 10 holds more than ten cars
-      - visible: "@hero-left-out-unknown"
-        on: release
-        what: the note that counts cars left out because a must-have figure is not known yet
-        why: cars without a range, fast-charging or boot figure vanish from the list without a word (T-138)
       - count: '@hero-card[data-variant="dacia-spring-gen1-facelift-65"]'
         eq: 0
         what: no car without range, fast-charging and boot figures among the picks
