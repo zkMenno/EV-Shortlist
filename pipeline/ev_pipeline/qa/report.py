@@ -5,6 +5,7 @@ from __future__ import annotations
 from typing import Any
 
 from ev_pipeline.images.qa import check_images
+from ev_pipeline.merge.merge import CITED_SOURCES
 from ev_pipeline.merge.policy import Policies
 from ev_pipeline.qa.checks import (
     Check,
@@ -16,6 +17,7 @@ from ev_pipeline.qa.checks import (
     check_top40_coverage,
 )
 from ev_pipeline.qa.plausibility import check_plausibility
+from ev_pipeline.qa.source_ids import check_source_ids
 from ev_pipeline.release.gate import Registry
 
 
@@ -38,6 +40,7 @@ def run_qa(
         check_sections(catalogue, charging),
         check_plausibility(catalogue.get("rows", []), plausibility_cfg, plausibility_withheld),
         check_images(catalogue),
+        check_source_ids(catalogue, facts, CITED_SOURCES),  # T-139
     ]
 
 

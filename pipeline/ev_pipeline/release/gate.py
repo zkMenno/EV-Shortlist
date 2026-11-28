@@ -108,7 +108,16 @@ class Registry:
 
     def canonical(self, source_id: str) -> str:
         """The registry id for `source_id` (itself unless it is a known alias)."""
-        return source_id if source_id in self.sources else self.aliases.get(source_id, source_id)
+        if source_id in self.sources:
+            return source_id
+        if source_id in self.aliases:
+            return self.aliases[source_id]
+        # T-139: a release citation id (`manual-cite-1a2b3c4d`) stands for its base source.
+        from ev_pipeline.release.citations import CITED_BASES, base_source_id
+
+        base = base_source_id(source_id)
+        # Review #255: only the cited sources (manual, maker-docs) have citation ids.
+        return base if base in CITED_BASES and base in self.sources else source_id
 
     def reason_blocked(self, source_id: str) -> str | None:
         """None when releasable, else why not."""

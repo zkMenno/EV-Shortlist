@@ -97,9 +97,14 @@ export function creditFor(source: Source, reg: Registry = registry): Credit {
 }
 
 /** Credits for every source in the release, external sources first, then our own, by name. */
+const CITATION_ID = /-cite-[0-9a-f]{8}$/;
+
 export function credits(sources: readonly Source[], reg: Registry = registry): Credit[] {
   const own = (c: Credit) => (reg[c.id]?.owner === "EV Finder" ? 1 : 0);
   return sources
+    // T-139: one citation per cited document (`manual-cite-1a2b3c4d`) names its value's own
+    // source in popovers; the credits list keeps their base entry (`manual`, `maker-docs`) only.
+    .filter((s) => !CITATION_ID.test(s.id))
     .map((s) => creditFor(s, reg))
     .sort((a, b) => own(a) - own(b) || a.name.localeCompare(b.name));
 }
