@@ -112,9 +112,12 @@ def test_attribution_gaps(tmp_path: Path) -> None:
     assert attribution_gaps(tmp_path) == ["seed-manual"]
 
 
-def test_release_4_open_data_has_no_attribution_gap() -> None:
-    """A-37 S8 counted 'manual' in 2 353 CSV cells: they were `seed-manual`, which has its
-    ATTRIBUTION row; `manual` and `maker-docs` never enter the CC BY bundle."""
-    open_dir = Path(__file__).resolve().parents[2] / "data" / "releases" / "4" / "open"
+def test_latest_release_open_data_has_no_attribution_gap() -> None:
+    """A-37 S8 counted 'manual' in 2 353 release-4 CSV cells: they were `seed-manual`, which has
+    its ATTRIBUTION row; `manual` and `maker-docs` never enter the CC BY bundle. Checked on the
+    latest release (the one CI fetches), whatever its number."""
+    releases = Path(__file__).resolve().parents[2] / "data" / "releases"
+    n = (releases / "latest").read_text(encoding="utf-8").strip()
+    open_dir = releases / n / "open"
     assert (open_dir / "variants.csv").exists(), "run `uv run ev release fetch latest` first"
     assert attribution_gaps(open_dir) == []
