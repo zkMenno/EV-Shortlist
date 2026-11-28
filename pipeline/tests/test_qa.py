@@ -371,6 +371,7 @@ def test_qa_document_and_markdown(cat, facts) -> None:
         "sections",
         "plausibility",  # T-111
         "images",  # T-134
+        "source_ids",  # T-139
     }
     md = qa_md(doc)
     assert "Release QA, release 1" in md and "Back-test" in md

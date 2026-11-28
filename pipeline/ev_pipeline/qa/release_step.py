@@ -144,6 +144,12 @@ def finish_release(
             msg += "\n" + "\n".join(summary_md(doc.get("release_diff") or None)[:40])
         raise ReleaseError(msg)
     doc["open_data"] = write_open_bundle(catalogue, registry, out_dir, registration_order(data_dir))
+    from ev_pipeline.qa.source_ids import attribution_gaps
+
+    gaps = attribution_gaps(out_dir / "open")  # T-139 (A-37 S8): every CSV source credited
+    if gaps:
+        shutil.rmtree(out_dir, ignore_errors=True)
+        raise ReleaseError(f"open data cites source id(s) without an ATTRIBUTION row: {gaps}")
     (out_dir / "qa.json").write_text(
         json.dumps(doc, indent=1, ensure_ascii=False) + "\n", encoding="utf-8"
     )

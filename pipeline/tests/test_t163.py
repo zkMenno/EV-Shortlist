@@ -14,6 +14,7 @@ import yaml
 from ev_pipeline.opendata import bundle as ob
 from ev_pipeline.qa import checks as qc
 from ev_pipeline.release.build import build_release
+from ev_pipeline.release.citations import base_source_id
 from ev_pipeline.release.gate import load_registry, parse_registry
 from ev_pipeline.schema_models import ChargeCurve, PublishedVariant
 from tests.test_derive_edges import _curve_fact, _fact, _row
@@ -321,11 +322,13 @@ def test_build_release_publishes_maker_hosted_cited_facts_and_withholds_third_pa
 
     r_ok = by_id["skoda-elroq-gen1-85"]
     assert r_ok["power_kw"] == 210
-    assert r_ok["provenance"]["power_kw"]["source_ids"] == ["maker-docs"]
+    # T-139: the value cites its own document, a citation id of `maker-docs`.
+    (sid,) = r_ok["provenance"]["power_kw"]["source_ids"]
+    assert base_source_id(sid) == "maker-docs" and sid != "maker-docs"
     assert r_ok["provenance"]["power_kw"]["confidence"] == "high"
     # battery_kwh_net derived from the published cited battery_kwh_gross (0.93 * 82 = 76.3)
     assert r_ok["battery_kwh_net"] == pytest.approx(76.3, abs=0.1)
-    assert "maker-docs" in r_ok["provenance"]["battery_kwh_net"]["source_ids"]
+    assert "maker-docs" in map(base_source_id, r_ok["provenance"]["battery_kwh_net"]["source_ids"])
     # Shipped facts keep only the maker URLs (never the dealer URL)
     ok_urls = {f["source"]["url"] for f in res.facts if f["source"]["id"] == "maker-docs"}
     assert ok_urls == {

@@ -30,6 +30,7 @@ from typing import Any
 
 import yaml
 
+from ev_pipeline.release.citations import base_source_id
 from ev_pipeline.release.gate import CITED_FACTS, Registry, licence_problem
 
 BRAND_ENV = "EV_BRAND_NAME"
@@ -220,6 +221,7 @@ def build_bundle(
     def allowed(sids: list[str]) -> bool:
         bad = [s for s in sids if not source_allowed(registry, licences, s)]
         for s in bad:
+            s = base_source_id(s)  # T-139: count a citation under its base source
             withheld[s] = withheld.get(s, 0) + 1
         return not bad
 
