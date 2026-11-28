@@ -144,9 +144,11 @@ def pick_list_price(
             "currency": cur,
             "confidence": "low",
         }
+    if cc not in p.get("cross_country_to", []):
+        return None
     for base in cross_country_bases(p):
-        if cc not in p.get("cross_country_to", []) or base == cc:
-            break
+        if base == cc:
+            continue  # review #252: skip the country itself, keep trying the next base
         lp = pick_list_price(prices, vid, base, year, {**p, "cross_country_to": []})
         if lp is None:
             continue
@@ -183,7 +185,8 @@ def move_list_price(
     lp: dict[str, Any], base: str, cc: str, p: dict[str, Any]
 ) -> dict[str, Any] | None:
     """A base country's list price ex its VAT, plus `cc`'s VAT; into `cc`'s currency at the
-    registration year's annual rate when the currencies differ (T-172, `fx` in the params)."""
+    annual rate of the base price's year (the registration year, or the nearest year the base
+    price came from) when the currencies differ (T-172, `fx` in the params)."""
     vat = p["vat"]
     ex_vat = lp["amount"] / (1 + float(vat[base])) * (1 + float(vat[cc]))
     target = str(p["currency"][cc])
