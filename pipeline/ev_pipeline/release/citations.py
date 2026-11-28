@@ -22,6 +22,8 @@ import re
 from typing import Any
 
 CITE_INFIX = "-cite-"
+# Sources whose facts each cite their own document (= merge.CITED_SOURCES).
+CITED_BASES = frozenset({"manual", "maker-docs"})
 _CITE_RE = re.compile(r"^(?P<base>[a-z0-9]+(?:-[a-z0-9]+)*?)-cite-[0-9a-f]{8}$")
 
 

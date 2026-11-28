@@ -6,8 +6,9 @@ import copy
 from pathlib import Path
 from typing import Any
 
+from ev_pipeline.merge.merge import CITED_SOURCES
 from ev_pipeline.qa.source_ids import attribution_gaps, check_source_ids
-from ev_pipeline.release.citations import base_source_id, citation_id, split_citations
+from ev_pipeline.release.citations import CITED_BASES, base_source_id, citation_id, split_citations
 from ev_pipeline.release.gate import parse_registry
 
 CITED = frozenset({"manual", "maker-docs"})
@@ -97,6 +98,10 @@ def test_source_id_check_catches_a_renamed_citation_and_duplicates() -> None:
     c = check_source_ids({"rows": rs, "sources": [*src, src[0]]}, facts(), CITED)
     text = " ".join(c.details["errors"])
     assert c.status == "fail" and "Something else" in text and "more than once" in text
+
+
+def test_cited_bases_match_the_merge() -> None:
+    assert CITED_BASES == CITED_SOURCES
 
 
 def test_attribution_gaps(tmp_path: Path) -> None:
