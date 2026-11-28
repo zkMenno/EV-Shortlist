@@ -8,7 +8,7 @@ The variants buyers see first have a real range and a "km in 20 min".
 ## Acceptance criteria
 - [x] Cited `boot_l` (l, rear seats up, VDA/maker figure; Decisions 068/087 single cited facts) for every top-30-generation variant that lacks it (release 5: `boot_l` unknown on 52 of 116 hero-relevant variants, 256 of 419 overall): list filled / not found with why in the PR.
 - [x] `dacia-spring-gen1-facelift-65` seed row filled from a cited source (locator names the Dacia NL price list PDF: 308 l boot, 225 km WLTP); if a fetch needs an approval nobody can give, use another public maker page and note it.
-- [x] Cited WLTP (→ real range, winter range) for `skoda-enyaq-gen1-85`, `polestar-2-gen1-lr-dual-2020`, `polestar-2-gen1-lr-single-fwd`, `polestar-2-gen1-sr-single-fwd`, `cupra-born-gen1-45kwh` (Decisions 068/087: single cited facts).
+- [ ] (4 of 5 done; Born 45 kWh not found, see Handoff) Cited WLTP (→ real range, winter range) for `skoda-enyaq-gen1-85`, `polestar-2-gen1-lr-dual-2020`, `polestar-2-gen1-lr-single-fwd`, `polestar-2-gen1-sr-single-fwd`, `cupra-born-gen1-45kwh` (Decisions 068/087: single cited facts).
 - [x] DC figures for as many as possible of the 16 top-30-generation variants without `dc_km_per_20min` (list in the PR); the rest listed with why.
 - [x] Release QA reports the count of top-30 variants missing real range / DC km in 20 min.
 - [ ] Data release; fresh review; `Verified:` on every commit.
