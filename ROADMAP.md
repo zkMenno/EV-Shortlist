@@ -22,7 +22,7 @@ Staging (`staging.evshortlist.com`) runs data release 6 in all 7 launch countrie
 - [ ] Before public launch: T-175 car-page provenance, T-179, T-181 data follow-ups, #275 data cleanliness → data release 7
 - [ ] Production cut-over (domain, prod route, robots open) — Menno's step, after the go
 
-## Phase 0 — Foundations `status: done` (checked 2026-11-29)
+## Phase 0 — Foundations `status: active` (code done; backups, permissions and business items open; checked 2026-11-29)
 
 Repo and infrastructure:
 - [x] GitHub repo, licences, agent scaffold, CI skeleton, issue templates
@@ -44,11 +44,12 @@ Data:
 - [x] Country config for the 7 launch countries; UI strings English only at launch (Decision 082)
 
 App:
-- [x] Staff area v0 (`apps/web/src/app/staff`)
+- [ ] Staff area v0: review queue (read-only, `apps/web/src/app/staff/review`) done; vehicle editor not built (after launch)
 
 Non-code (Menno):
 - [x] Working name EV Shortlist (Decision 018; final brand still open); evshortlist.com in use for staging
 - [ ] Permission emails: Bjørn Nyland, NAF/Motor, Spritmonitor, EV Database
+- [ ] Open-data coverage check for the full catalogue (~1,500 variants, incl. pre-2020)
 - [ ] Affiliate programmes and pre-filled search URLs per launch country (Q-028)
 - [ ] Book a legal check on automated price sampling (layer 3)
 - [ ] Draft partner pitch: Autonex, Adevinta, Vend, OLX Group
