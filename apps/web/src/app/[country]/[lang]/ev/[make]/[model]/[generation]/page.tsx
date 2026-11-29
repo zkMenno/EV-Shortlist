@@ -168,6 +168,7 @@ export default async function GenerationPage({ params }: Props) {
         dict={getClientDict(ctx.lang)}
         base={base}
         terms={financeTerms(ctx.tax.terms)}
+        leaseEnabled={parkedEnabled("lease")}
       />
       <div className="mt-6">
         <SeeListings

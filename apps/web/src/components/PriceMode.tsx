@@ -12,10 +12,11 @@ import {
   financeLinksAllowed,
   isPayMode,
   monthlyFor,
-  PAY_MODES,
+  normalizePayMode,
   readLoanSettings,
   readPayMode,
   TERM_CHOICES,
+  visiblePayModes,
   writeLoanSettings,
   writePayMode,
   type EffectiveLoan,
@@ -43,12 +44,15 @@ export function PayModeToggle({
   value,
   onChange,
   ui,
+  leaseEnabled = false,
 }: {
   value: PayMode;
   onChange: (m: PayMode) => void;
   ui: FinanceUi;
+  leaseEnabled?: boolean;
 }) {
   const { t } = ui;
+  const active = normalizePayMode(value, leaseEnabled);
   return (
     <div className="flex flex-wrap items-center gap-1" data-testid="pay-mode">
       <div
@@ -56,20 +60,20 @@ export function PayModeToggle({
         aria-label={t("pay.label")}
         className="inline-flex rounded-md border border-slate-400 p-0.5"
       >
-        {PAY_MODES.map((m) => (
+        {visiblePayModes(leaseEnabled).map((m) => (
           <button
             key={m}
             type="button"
-            aria-pressed={value === m}
+            aria-pressed={active === m}
             onClick={() => onChange(m)}
-            className={`rounded px-3 py-1 text-sm ${value === m ? "bg-slate-900 text-white" : "text-slate-900 hover:bg-slate-100"}`}
+            className={`rounded px-3 py-1 text-sm ${active === m ? "bg-slate-900 text-white" : "text-slate-900 hover:bg-slate-100"}`}
           >
             {t(`pay.${m}`)}
           </button>
         ))}
       </div>
       <TermInfo
-        term={ui.terms[value === "lease" ? "lease" : "loan"]}
+        term={ui.terms[active === "lease" ? "lease" : "loan"]}
         base={ui.base}
         text={ui.termText}
       />
@@ -357,21 +361,24 @@ export function payCellText(
  * Mode + loan settings for a page without Explore's state (variant, compare): `?pay=` wins, else
  * the remembered mode; changes go to localStorage and the URL (replaceState).
  */
-export function usePayMode(initial: PayMode = "buy"): [PayMode, (m: PayMode) => void] {
-  const [mode, setMode] = useState<PayMode>(initial);
+export function usePayMode(initial: PayMode = "buy", leaseEnabled = false): [PayMode, (m: PayMode) => void] {
+  const safeInitial = normalizePayMode(initial, leaseEnabled);
+  const [mode, setMode] = useState<PayMode>(safeInitial);
   useEffect(() => {
     const fromUrl = new URLSearchParams(window.location.search).get("pay");
-    const next = isPayMode(fromUrl) ? fromUrl : readPayMode();
+    const raw = isPayMode(fromUrl) ? fromUrl : readPayMode();
+    const next = raw ? normalizePayMode(raw, leaseEnabled) : null;
     // Browser-only state after hydration (URL of a static page, localStorage).
     // eslint-disable-next-line react-hooks/set-state-in-effect
-    if (next && next !== initial) setMode(next);
-  }, [initial]);
+    if (next && next !== safeInitial) setMode(next);
+  }, [safeInitial, leaseEnabled]);
   const set = (m: PayMode) => {
-    setMode(m);
-    writePayMode(m);
+    const next = normalizePayMode(m, leaseEnabled);
+    setMode(next);
+    writePayMode(next);
     const url = new URL(window.location.href);
-    if (m === "buy") url.searchParams.delete("pay");
-    else url.searchParams.set("pay", m);
+    if (next === "buy") url.searchParams.delete("pay");
+    else url.searchParams.set("pay", next);
     window.history.replaceState(null, "", url.pathname + url.search + url.hash);
   };
   return [mode, set];
@@ -403,6 +410,7 @@ export function PricePanel({
   base,
   terms,
   level = "detailed",
+  leaseEnabled = false,
 }: {
   cars: { id: string; label: string; price: number | null }[];
   profile: FinanceProfileView | null;
@@ -413,9 +421,10 @@ export function PricePanel({
   base: string;
   terms: Record<string, UiTerm | undefined>;
   level?: Level;
+  leaseEnabled?: boolean;
 }) {
   const t = useMemo(() => makeT(dict), [dict]);
-  const [mode, setMode] = usePayMode();
+  const [mode, setMode] = usePayMode("buy", leaseEnabled);
   const [settings, setSettings] = useLoanSettings();
   const [lvl, setLvl] = useState<Level>(level);
   useEffect(() => {
@@ -442,7 +451,7 @@ export function PricePanel({
       className="mt-6 flex max-w-3xl flex-col gap-3 print:hidden"
       data-testid="price-panel"
     >
-      <PayModeToggle value={mode} onChange={setMode} ui={ui} />
+      <PayModeToggle value={mode} onChange={setMode} ui={ui} leaseEnabled={leaseEnabled} />
       {mode === "loan" ? (
         <>
           <LoanBox
@@ -472,7 +481,7 @@ export function PricePanel({
           ) : null}
         </>
       ) : null}
-      {mode === "lease" ? <LeaseNotice ui={ui} /> : null}
+      {leaseEnabled && mode === "lease" ? <LeaseNotice ui={ui} /> : null}
     </section>
   );
 }
