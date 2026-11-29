@@ -26,3 +26,31 @@ test("hero cards never name parked bidirectional features", async ({ page }) => 
     for (const text of await page.getByTestId("hero-card").allInnerTexts()) expect(text).not.toMatch(/V2[LHG]/);
   }
 });
+
+// A-37 S1 / T-174 (Decision 051): lease toggle and favourites hearts are parked and off at launch.
+test("lease mode is hidden and ?pay=lease falls back to buy on /cars, car pages and Compare", async ({ page }) => {
+  const routes = [
+    "/nl/en/cars?pay=lease",
+    "/nl/en/cars?view=table&pay=lease",
+    "/nl/en/ev/renault/zoe/ph1?pay=lease",
+    "/nl/en/ev/renault/zoe/ph1/r240?pay=lease",
+    "/nl/en/compare?ids=renault-zoe-ph1-r240,renault-zoe-ph2-r135&pay=lease",
+  ];
+  for (const url of routes) {
+    await page.goto(url);
+    const mode = page.getByTestId("pay-mode");
+    await expect(mode, url).toBeVisible();
+    await expect(mode.getByRole("group").getByRole("button"), url).toHaveText(["Buy outright", "Loan per month"]);
+    await expect(mode.getByRole("button", { name: "Buy outright" }), url).toHaveAttribute("aria-pressed", "true");
+    await expect(mode.getByRole("button", { name: /Lease/i }), url).toHaveCount(0);
+    await expect(page.getByTestId("lease-notice"), url).toHaveCount(0);
+  }
+});
+
+test("favourites hearts are hidden on catalogue cards, table rows and variant pages", async ({ page }) => {
+  for (const url of ["/nl/en/cars", "/nl/en/cars?view=table", "/nl/en/ev/renault/zoe/ph1/r240"]) {
+    await page.goto(url);
+    await expect(page.getByTestId("compare-toggle").first(), url).toBeVisible();
+    await expect(page.getByRole("button", { name: /favourites/i }), url).toHaveCount(0);
+  }
+});
