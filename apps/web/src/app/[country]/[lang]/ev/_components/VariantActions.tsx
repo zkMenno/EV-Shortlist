@@ -12,7 +12,17 @@ export interface VariantActionsText {
   compare: string;
 }
 
-export function VariantActions({ id, name, text }: { id: string; name: string; text: VariantActionsText }) {
+export function VariantActions({
+  id,
+  name,
+  text,
+  favouritesEnabled = false,
+}: {
+  id: string;
+  name: string;
+  text: VariantActionsText;
+  favouritesEnabled?: boolean;
+}) {
   const favs = useListStore(favouriteStore);
   const cmp = useListStore(compareStore);
   const fav = favs.includes(id);
@@ -34,17 +44,19 @@ export function VariantActions({ id, name, text }: { id: string; name: string; t
         {/* Name = the visible word + the car (WCAG 2.5.3 Label in Name; T-096). */}
         <span className="sr-only">: {name}</span>
       </button>
-      <button
-        type="button"
-        aria-pressed={fav}
-        aria-label={fav ? text.favRemove : text.favAdd}
-        onClick={() => favouriteStore.toggle(id)}
-        className="grid h-11 w-11 place-items-center rounded-full border border-slate-400 hover:bg-slate-100"
-      >
-        <svg viewBox="0 0 24 24" aria-hidden="true" className={`h-5 w-5 ${fav ? "fill-red-700 stroke-red-700" : "fill-none stroke-slate-700"}`} strokeWidth="2">
-          <path d="M12 21s-7.5-4.6-9.5-9.2C1 8.2 3.4 4.5 7 4.5c2 0 3.6 1.1 5 3 1.4-1.9 3-3 5-3 3.6 0 6 3.7 4.5 7.3C19.5 16.4 12 21 12 21z" />
-        </svg>
-      </button>
+      {favouritesEnabled ? (
+        <button
+          type="button"
+          aria-pressed={fav}
+          aria-label={fav ? text.favRemove : text.favAdd}
+          onClick={() => favouriteStore.toggle(id)}
+          className="grid h-11 w-11 place-items-center rounded-full border border-slate-400 hover:bg-slate-100"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true" className={`h-5 w-5 ${fav ? "fill-red-700 stroke-red-700" : "fill-none stroke-slate-700"}`} strokeWidth="2">
+            <path d="M12 21s-7.5-4.6-9.5-9.2C1 8.2 3.4 4.5 7 4.5c2 0 3.6 1.1 5 3 1.4-1.9 3-3 5-3 3.6 0 6 3.7 4.5 7.3C19.5 16.4 12 21 12 21z" />
+          </svg>
+        </button>
+      ) : null}
     </div>
   );
 }
