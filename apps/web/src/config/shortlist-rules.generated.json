@@ -196,21 +196,21 @@
       "filter_presets": [
         {
           "field": "dc_km_per_20min",
-          "min": 200,
+          "min": 90,
           "why": {
-            "en": "Adds 200+ km in 20 minutes of fast charging"
+            "en": "Adds 90+ km in 20 minutes of fast charging"
           }
         },
         {
           "field": "real_range_km",
-          "min": 350,
+          "min": 300,
           "why": {
-            "en": "350+ km real range (about 280+ in winter)"
+            "en": "300+ km real range (about 240+ in winter)"
           }
         },
         {
           "field": "boot_l",
-          "min": 380,
+          "min": 350,
           "why": {
             "en": "Room for holiday luggage"
           }

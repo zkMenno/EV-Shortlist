@@ -56,7 +56,7 @@ test("T-137: every hero country tile opens /{country}/en (T-132 answer tiles)", 
   for (const country of COUNTRIES) {
     await page.goto("/nl/en");
     await page.locator(`label:has([data-testid="hero-country-${country}"])`).click();
-    await expect(page, country).toHaveURL(new RegExp(`^[^?]*/${country}/en\\?q=role$`));
+    await expect(page, country).toHaveURL(new RegExp(`^[^?]*/${country}/en\\?q=area$`));
     await expect(page.locator("html"), country).toHaveAttribute("lang", "en");
   }
 });

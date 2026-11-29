@@ -22,8 +22,8 @@ import { formatList, formatMoney, formatNumber, formatYears, localeFor } from "@
 import { nerdValue, numberParts } from "@/lib/nerd-value";
 import { priceHowText } from "@/lib/price-how";
 import {
+  answersForCarUse,
   DRIVING_STEPS,
-  drivingQuestion,
   heroFromSearchParams,
   heroStep,
   heroToSearchParams,
@@ -31,22 +31,23 @@ import {
   nextStep,
   prevStep,
   roadStop,
+  stopQuestion,
+  carUseOf,
+  CAR_USES,
   type HeroState,
   type HeroStep,
+  type CarUse,
 } from "@/lib/hero-state";
 import { AnswerTiles, AnswerTrail, BackChevron, Pencil, ProgressRoad, type TrailItem } from "./HeroSteps";
 import { buildListingUrl, type ListingSite } from "@/lib/listing-url";
 import {
   AREAS,
-  asksTrips,
   CHARGES,
   presetsFor,
   rankHero,
   SHORTLIST_N,
   reasons,
   resolveProfile,
-  ROLES,
-  TRIPS,
   type ActivePreset,
   type Answers,
   type Condition,
@@ -338,7 +339,7 @@ export function Hero(props: HeroProps) {
     const answers = setAnswers(patch);
     const here: HeroState = { ...hero, answers, presetsOff: [], step };
     writeUrl(here, "replace");
-    const go = () => goTo(nextStep(step, answers), here);
+    const go = () => goTo(nextStep(step), here);
     if (advanceTimer.current) clearTimeout(advanceTimer.current);
     if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) go();
     else advanceTimer.current = setTimeout(go, 250);
@@ -379,11 +380,11 @@ export function Hero(props: HeroProps) {
   /** Another country is another page: same answers, next question. */
   const countryHref = (slug: CountrySlug) => {
     const lang = isServed(slug, props.lang) ? props.lang : COUNTRIES[slug].defaultLang;
-    const qs = heroToSearchParams({ ...hero, step: nextStep("country", hero.answers) }).toString();
+    const qs = heroToSearchParams({ ...hero, step: nextStep("country") }).toString();
     return `/${slug}/${lang}${qs ? `?${qs}` : ""}`;
   };
   const pickCountry = (slug: CountrySlug) => {
-    if (slug === props.country) goTo(nextStep("country", hero.answers));
+    if (slug === props.country) goTo(nextStep("country"));
     else window.location.assign(countryHref(slug));
   };
 
@@ -419,23 +420,28 @@ export function Hero(props: HeroProps) {
   const a = hero.answers;
   const stop = roadStop(step);
   const trail: TrailItem[] = [];
-  if (stop > 0) trail.push({ key: "country", text: t(`hero.country.${props.country}` as MsgKey), to: "country" });
+  const use = carUseOf(a);
+  /** Short text of an answered question (trail pill, sidebar value). */
+  const answerText = (st: "area" | "use" | "charge"): string | null => {
+    if (st === "use") return use ? t(`hero.a.use.${use}` as MsgKey) : null;
+    const v = a[st];
+    return v === null ? null : t(`hero.a.${st}.${v}` as MsgKey);
+  };
+  if (step !== "country") trail.push({ key: "country", text: t(`hero.country.${props.country}` as MsgKey), to: "country" });
   if (stop === 1) {
-    for (const st of DRIVING_STEPS) {
-      if (st === step || (st === "trips" && !asksTrips(a))) continue;
-      const v = a[st];
-      if (v !== null) trail.push({ key: st, text: t(`hero.a.${st}.${v}` as MsgKey), to: st });
+    for (const st of ["area", ...DRIVING_STEPS] as const) {
+      const text = st === step ? null : answerText(st);
+      if (text) trail.push({ key: st, text, to: st });
     }
   } else if (stop >= 2 && rp) {
-    // After step 2 the four answers collapse into the profile name.
-    trail.push({ key: "profile", text: profileName(rp, t), to: "role" });
+    // After step 2 the answers collapse into the profile name (it names where you live too).
+    trail.push({ key: "profile", text: profileName(rp, t), to: "use" });
   }
   // Desktop sidebar on the results (T-132 part 2): every answer with its own change button.
   const sideAnswers: SideAnswer[] = [{ key: "country", label: t("hero.side.country"), value: t(`hero.country.${props.country}` as MsgKey), to: "country" }];
-  for (const st of DRIVING_STEPS) {
-    if (st === "trips" && !asksTrips(a)) continue;
-    const v = a[st];
-    if (v !== null) sideAnswers.push({ key: st, label: t(`hero.side.${st}` as MsgKey), value: t(`hero.a.${st}.${v}` as MsgKey), to: st });
+  for (const st of ["area", ...DRIVING_STEPS] as const) {
+    const text = answerText(st);
+    if (text) sideAnswers.push({ key: st, label: t(`hero.side.${st}` as MsgKey), value: text, to: st });
   }
   sideAnswers.push({
     key: "budget",
@@ -449,10 +455,10 @@ export function Hero(props: HeroProps) {
     if (rp) q.set("sort", "-suggested");
     return q.toString();
   })();
-  const dq = drivingQuestion(step, a);
-  const stepLine = dq ? t("hero.stepQuestion", { n: 2, q: dq.n, of: dq.of }) : t("hero.stepOf", { n: stop + 1 });
+  const sq = stopQuestion(step);
+  const stepLine = sq ? t("hero.stepQuestion", { n: stop + 1, q: sq.n, of: sq.of }) : t("hero.stepOf", { n: stop + 1 });
   const titleId = `${qid}-${step}`;
-  const tiles = <V extends string>(kind: "role" | "trips" | "charge" | "area", values: readonly V[], hints: readonly V[] = []) =>
+  const tiles = <V extends string>(kind: "use" | "charge" | "area", values: readonly V[], hints: readonly V[] = []) =>
     values.map((v) => ({
       value: v,
       label: t(`hero.a.${kind}.${v}` as MsgKey),
@@ -480,7 +486,7 @@ export function Hero(props: HeroProps) {
   );
 
   const back = (
-    <button type="button" className="evs-lnk" onClick={() => goTo(prevStep(step, a))} data-testid="hero-back">
+    <button type="button" className="evs-lnk" onClick={() => goTo(prevStep(step))} data-testid="hero-back">
       <BackChevron />
       {t("hero.back")}
     </button>
@@ -505,25 +511,26 @@ export function Hero(props: HeroProps) {
             <p className="mt-4 text-[15px] text-[var(--ink-2)]">{t("hero.ask.country.foot")}</p>
           </>
         );
-      case "role":
-      case "trips":
+      case "use":
       case "charge":
       case "area": {
         const kind = step;
-        const values = { role: ROLES, trips: TRIPS, charge: CHARGES, area: AREAS }[kind] as readonly string[];
-        const hints = { role: [], trips: ["never", "few_a_year", "often"], charge: CHARGES, area: [] }[kind] as readonly string[];
+        const values = { use: CAR_USES, charge: CHARGES, area: AREAS }[kind] as readonly string[];
+        const hints = { use: CAR_USES, charge: CHARGES, area: [] }[kind] as readonly string[];
+        // "use" stores car role + long trips (T-183): same answers, same profiles, one tap.
+        const patch = (v: string): Partial<Answers> => (kind === "use" ? answersForCarUse(v as CarUse, a) : ({ [kind]: v } as Partial<Answers>));
         return (
           <>
             <AnswerTiles
               name={kind}
               title={t(`hero.ask.${kind}.title` as MsgKey)}
               titleId={titleId}
-              help={kind === "trips" ? undefined : t(`hero.ask.${kind}.help` as MsgKey)}
+              help={t(`hero.ask.${kind}.help` as MsgKey)}
               info={kind === "area" ? tip("home-area") : undefined}
               tiles={tiles(kind, values, hints)}
-              value={a[kind]}
-              onPick={(v) => setAnswers({ [kind]: v } as Partial<Answers>)}
-              onAnswer={(v) => answer({ [kind]: v } as Partial<Answers>)}
+              value={kind === "use" ? use : a[kind]}
+              onPick={(v) => setAnswers(patch(v))}
+              onAnswer={(v) => answer(patch(v))}
             />
             <div className="evs-qnav">
               {back}
@@ -543,32 +550,9 @@ export function Hero(props: HeroProps) {
               {t("hero.ask.budget.help")} {tip("budget")}
             </p>
             <BudgetField value={hero.budget} currency={props.currency} t={t} money={money} labelId={titleId} locale={locale} onChange={(budget) => update({ budget })} />
-            <div className="evs-month" data-testid="hero-monthly">
-              {hero.budget === null ? (
-                <p>{t("hero.budget.noLimitNote")}</p>
-              ) : monthly ? (
-                <>
-                  <p className="text-lg font-bold">
-                    {t("hero.monthly", { amount: money(monthly.monthly) })} <TermInfo term={props.terms.loan} base={props.base} text={termText} />
-                  </p>
-                  <p>
-                    {t("hero.monthly.how", {
-                      deposit: formatNumber(loan.depositPct, locale, 1),
-                      term: loan.termMonths,
-                      apr: formatNumber(loan.aprPct, locale, 2),
-                    })}
-                  </p>
-                </>
-              ) : (
-                <p>{t("hero.monthly.noRate")}</p>
-              )}
-              {hero.budget !== null ? <LoanWarning t={t} /> : null}
-              <details className="mt-1" onToggle={(e) => setLoanOpen(e.currentTarget.open)}>
-                <summary className="min-h-11 cursor-pointer py-2 text-[var(--link)] underline underline-offset-2">{t("hero.monthly.edit")}</summary>
-                {loanOpen ? <LoanBox profile={props.finance} settings={loanSettings} onChange={setLoanSettings} ui={ui} price={hero.budget} /> : null}
-              </details>
-            </div>
-            <fieldset className="mt-5" data-testid="hero-q-cond">
+            {/* T-183: the two inputs, then the button, so "Show my top 10" is on the first screen. The
+                monthly estimate is a footnote under it, closed by default (the warning stays with the figure). */}
+            <fieldset className="mt-4" data-testid="hero-q-cond">
               <legend className="text-base font-bold">{t("hero.cond.label")}</legend>
               <div className="evs-seg">
                 {(["used", "new", "any"] as const).map((c) => (
@@ -579,14 +563,41 @@ export function Hero(props: HeroProps) {
                 ))}
               </div>
             </fieldset>
-            <button type="button" className="evs-cta" onClick={() => goTo("results")} data-testid="hero-show">
-              {t("hero.cta")}
-            </button>
+            <div className="evs-cta-dock">
+              <button type="button" className="evs-cta" onClick={() => goTo("results")} data-testid="hero-show">
+                {t("hero.cta")}
+              </button>
+            </div>
             <div className="evs-qnav mt-2">
               {back}
               <button type="button" className="evs-lnk" onClick={() => setRefineOpen((o) => !o)} aria-expanded={refineOpen} data-testid="hero-more-filters">
                 {t("hero.step4")}
               </button>
+            </div>
+            <div className="evs-month evs-month--note" data-testid="hero-monthly">
+              {hero.budget === null ? (
+                <p>{t("hero.budget.noLimitNote")}</p>
+              ) : monthly ? (
+                <>
+                  <p>
+                    <strong>{t("hero.monthly", { amount: money(monthly.monthly) })}</strong> <TermInfo term={props.terms.loan} base={props.base} text={termText} />
+                  </p>
+                  <p>
+                    {t("hero.monthly.how", {
+                      deposit: formatNumber(loan.depositPct, locale, 1),
+                      term: loan.termMonths,
+                      apr: formatNumber(loan.aprPct, locale, 2),
+                    })}
+                  </p>
+                  <LoanWarning t={t} />
+                </>
+              ) : (
+                <p>{t("hero.monthly.noRate")}</p>
+              )}
+              <details className="mt-1" onToggle={(e) => setLoanOpen(e.currentTarget.open)}>
+                <summary className="min-h-11 cursor-pointer py-2 text-[var(--link)] underline underline-offset-2">{t("hero.monthly.edit")}</summary>
+                {loanOpen ? <LoanBox profile={props.finance} settings={loanSettings} onChange={setLoanSettings} ui={ui} price={hero.budget} /> : null}
+              </details>
             </div>
             {refineOpen ? refine(t("hero.step4")) : null}
           </>
@@ -604,7 +615,7 @@ export function Hero(props: HeroProps) {
       {/* One scene, placed by the grid: phone = under the title on the first question only; desktop =
           beside the questions (T-132 frames t132-m1 and t132-d1). Results take the whole width. */}
       <div className={`grid items-start gap-x-6 ${asking ? "md:grid-cols-[minmax(0,1fr)_minmax(0,22rem)]" : ""}`}>
-        <div className={`min-w-0 md:col-start-1 md:row-start-1 ${step === "country" ? "" : "sr-only md:not-sr-only"}`}>
+        <div className={`min-w-0 md:col-start-1 md:row-start-1 ${step === "country" || !asking ? "" : "sr-only"}`}>
           <h1 className="font-[family-name:var(--font-display)] text-[2.375rem] font-extrabold leading-tight tracking-tight sm:text-[3.25rem]">{t("hero.title")}</h1>
           <p className="mt-3 max-w-2xl text-lg text-[var(--ink-2)]">{t("hero.intro")}</p>
         </div>
@@ -1413,6 +1424,12 @@ function Card({ pick, r }: { pick: HeroPick; r: ResultsProps }) {
           <span aria-hidden="true">❄ </span>
           {winter !== undefined ? <strong>{`${formatNumber(winter, locale, 0)} km`}</strong> : <Unknown t={t} />}
           <span className="lg:hidden" aria-hidden="true"> {t("hero.card.winterShort")}</span>
+          {/* T-183 (Menno): mixed real range next to winter, so a good all-year car reads as one. */}
+          {row.real_range_km != null ? (
+            <span className="block text-[15px] text-[var(--ink-2)]" data-testid="hero-mixed">
+              {t("hero.card.mixed", { km: formatNumber(row.real_range_km, locale, 0) })}
+            </span>
+          ) : null}
         </p>
         <p style={{ gridArea: "dc" }} className="tabular-nums">
           <span className="sr-only">{t("hero.col.dc")}: </span>
