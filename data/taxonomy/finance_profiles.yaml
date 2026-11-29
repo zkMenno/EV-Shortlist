@@ -16,16 +16,29 @@ finance_profiles:
   - id: nl-used-car-loan
     country: NL
     product: used-car-loan
-    typical_apr: null
+    typical_apr: 5.44
     default_term_months: null
     default_deposit_pct: null
-    source: null
-    retrieved_at: null
+    source:
+      name: De Nederlandsche Bank (DNB), Table 5.2.7.1 — MFI household deposits and loans, interest rates (Month)
+      url: https://www.dnb.nl/en/statistics/data-search/#/details/mfi-households-deposits-and-loans-interest-rates-adjusted-for-breaks-month/dataset/efba2d4e-fb53-49a8-a1fe-d5ee3263e14c/resource/fa3ecc16-6bc1-4b35-b5de-c56b13d9cd36
+      licence: >-
+        CC BY 4.0 (DNB disclaimer: https://www.dnb.nl/en/accountability/disclaimer/, read 2026-11-29 —
+        free reuse with DNB cited as source and licence referenced)
+      series_id: 5_2_7_1_BVR
+      series_title: >-
+        Netherlands, MFI household deposits and loans interest rates (Table 5.2.7.1), Assets — Consumer
+        credit and other loans - Total, New business, Total original maturity, Total initial rate
+        fixation, EUR
+      period: "2026-09"
+    retrieved_at: "2026-11-29"
     notes: >-
-      No current central-bank series found on 2026-11-15. The ECB MFI interest rate statistics for the
-      Netherlands stop for consumer credit: the APRC series MIR.M.NL.B.A2B.A.C.A.2250.EUR.N ends in
-      2010-05 and the agreed-rate series MIR.M.NL.B.A2B.K.R.A.2250.EUR.N ends in 2017-07. No DNB table
-      with a current consumer-credit rate was found. The calculator asks the user for a rate.
+      The ECB MIR pure consumer-credit series for NL stopped (APRC MIR.M.NL.B.A2B.A.C.A.2250.EUR.N
+      ends 2010-05; agreed rate MIR.M.NL.B.A2B.K.R.A.2250.EUR.N ends 2017-07), so this uses DNB's
+      official combined new-business interest rate for consumer credit and other household loans
+      (excluding mortgages). Annualised agreed rate, not APRC, and not car-loan-only. 2026-08 was
+      5.34, 2026-07 5.12 and 2026-06 5.35 (>1–5 year initial fixation was 5.75 in 2026-09). No
+      sourced term or deposit.
     review: true
 
   - id: de-used-car-loan

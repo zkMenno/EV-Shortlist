@@ -65,7 +65,7 @@ describe("inputs: user → sourced profile → labelled default; no made-up APR"
     expect(e).toMatchObject({ aprPct: 8.91, termMonths: DEFAULT_TERM_MONTHS, depositPct: DEFAULT_DEPOSIT_PCT });
     expect(e.origin).toEqual({ apr: "profile", term: "assumption", deposit: "assumption" });
   });
-  it("NL (typical_apr null): no rate until the user enters one", () => {
+  it("typical_apr null: no rate until the user enters one", () => {
     const e = effectiveLoan(nl, none);
     expect(e.aprPct).toBeNull();
     expect(e.origin.apr).toBe("missing");
@@ -102,15 +102,14 @@ describe("finance_profiles.yaml (scripts/finance.mjs)", () => {
   it("the committed JSON matches data/taxonomy/finance_profiles.yaml", () => {
     expect(readFileSync(OUT_FILE, "utf8")).toBe(serialize(loadFinance()));
   });
-  it("a rate always has a source and a date; NL has no rate", () => {
-    for (const c of ["NL", "DE", "FR", "BE", "UK"] as const) {
+  it("every launch country has a sourced APR, URL and retrieval date (T-177)", () => {
+    for (const c of ["NL", "DE", "FR", "BE", "UK", "ES", "IT"] as const) {
       const p = financeProfile(c);
-      if (p?.typical_apr != null) {
-        expect(p.source?.url).toMatch(/^https:\/\//);
-        expect(p.retrieved_at).toMatch(/^\d{4}-\d{2}-\d{2}$/);
-      }
+      expect(p?.typical_apr, `${c} typical_apr`).toBeGreaterThan(0);
+      expect(p?.source?.url, `${c} source.url`).toMatch(/^https:\/\//);
+      expect(p?.retrieved_at, `${c} retrieved_at`).toMatch(/^\d{4}-\d{2}-\d{2}$/);
     }
-    expect(financeProfile("NL")?.typical_apr ?? null).toBeNull();
+    expect(financeProfile("NL")?.source?.series_id).toBe("5_2_7_1_BVR");
   });
   it("rejects an APR without a source", () => {
     const row = { id: "x", country: "DE", product: "used-car-loan", typical_apr: 5, default_term_months: null, default_deposit_pct: null, source: null, retrieved_at: null, review: true };

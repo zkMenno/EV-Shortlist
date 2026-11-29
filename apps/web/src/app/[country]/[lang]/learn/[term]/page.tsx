@@ -6,6 +6,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ChargingLinks } from "@/components/ChargingLinks";
 import { isCountrySlug, isServed } from "@/config/countries";
+import { isGlossaryTermHidden } from "@/config/features";
 import { getT } from "@/i18n";
 import { getCatalogue } from "@/lib/catalogue";
 import { chargingLinks } from "@/lib/charging-links";
@@ -19,12 +20,16 @@ import { pageMeta, servedRoute } from "../../ev/_lib/context";
 type Props = { params: Promise<{ country: string; lang: string; term: string }> };
 
 function findTerm(id: string) {
+  if (isGlossaryTermHidden(id)) return undefined;
   return getCatalogue().taxonomy().glossary_terms.find((g) => g.id === id);
 }
 
-/** One static page per glossary term and served country × language (pairs come from the layout). */
+/** One static page per visible glossary term / launch article and served country × language. */
 export function generateStaticParams() {
-  const ids = new Set([...getCatalogue().taxonomy().glossary_terms.map((g) => g.id), ...articles().map((a) => a.slug)]);
+  const ids = new Set([
+    ...getCatalogue().taxonomy().glossary_terms.filter((g) => !isGlossaryTermHidden(g.id)).map((g) => g.id),
+    ...articles().map((a) => a.slug),
+  ]);
   return [...ids].map((term) => ({ term }));
 }
 
@@ -109,7 +114,11 @@ export default async function LearnPage({ params }: Props) {
   const base = siteBase(country, lang);
   // `related` may point at glossary terms or at chemistry / cooling / voltage-class rows.
   const tax = getCatalogue().taxonomy();
-  const terms = new Map(tax.glossary_terms.map((x) => [x.id, { label: x.label, href: `${base}/learn/${x.id}` }]));
+  const terms = new Map(
+    tax.glossary_terms
+      .filter((x) => !isGlossaryTermHidden(x.id))
+      .map((x) => [x.id, { label: x.label, href: `${base}/learn/${x.id}` }]),
+  );
   const rows = [...tax.chemistries.map((x) => ({ x, term: "chemistry" })), ...tax.cooling_types.map((x) => ({ x, term: "cooling" })), ...tax.voltage_classes.map((x) => ({ x, term: "voltage-class" }))];
   for (const { x, term: parent } of rows) if (!terms.has(x.id)) terms.set(x.id, { label: x.label, href: `${base}/learn/${parent}` });
   const related = (g.related ?? []).flatMap((id) => {

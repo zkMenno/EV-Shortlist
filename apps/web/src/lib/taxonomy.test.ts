@@ -12,9 +12,13 @@ describe("taxonomy (Decision 010)", () => {
   it("localises with English fallback", () => {
     expect(loc({ en: "Air", nl: "Lucht" }, "nl")).toBe("Lucht");
     expect(loc({ en: "Air" }, "de")).toBe("Air");
-    const ui = localizeTaxonomy(tax, "nl");
+    const ui = localizeTaxonomy(tax, "nl", {});
     expect(ui.coolings.find((c) => c.id === "liquid")?.label).toBe("Vloeistofkoeling");
     expect(ui.terms["real-range"]?.technical).toBeTruthy();
+    expect(ui.terms["v2g"]).toBeUndefined();
+    expect(ui.terms["lease"]).toBeUndefined();
+    expect(ui.terms["registrations-nl"]).toBeUndefined();
+    expect(localizeTaxonomy(tax, "en", { PARKED: "1" }).terms["registrations-nl"]).toBeDefined();
   });
 
   it("a new taxonomy row needs no code change", () => {

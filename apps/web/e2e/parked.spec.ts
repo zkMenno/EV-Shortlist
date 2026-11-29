@@ -54,3 +54,41 @@ test("favourites hearts are hidden on catalogue cards, table rows and variant pa
     await expect(page.getByRole("button", { name: /favourites/i }), url).toHaveCount(0);
   }
 });
+
+// A-37 S3 / T-176 (Decision 051): /learn lists only the 3 launch guides and hides parked glossary entries.
+test("/learn hides non-launch guides and parked glossary entries from index, related links and sitemap", async ({ page, request }) => {
+  const hiddenGuides = ["plugs-and-bidirectional", "chemistries", "voltage-classes"];
+  const hiddenTerms = ["v2g", "v2h", "v2b", "v2l", "lease", "private-lease", "trip-fit", "known-issues", "registrations-nl"];
+
+  await page.goto("/nl/en/learn");
+  const articleLinks = page.getByTestId("learn-articles").getByRole("link");
+  await expect(articleLinks).toHaveCount(3);
+  await expect(articleLinks).toHaveText([
+    "Charging in 2026: what's changed",
+    "Winter range explained",
+    "Batteries and used battery health",
+  ]);
+
+  const termHrefs = await page
+    .getByTestId("learn-terms")
+    .getByRole("link")
+    .evaluateAll((els) => els.map((a) => a.getAttribute("href") ?? ""));
+  for (const id of [...hiddenGuides, ...hiddenTerms]) {
+    expect(termHrefs, `/learn index links to ${id}`).not.toContain(`/nl/en/learn/${id}`);
+    expect((await request.get(`/nl/en/learn/${id}`)).status(), `/learn/${id} status`).toBe(404);
+  }
+
+  // Related links on launch glossary pages must not link to parked entries (e.g. loan -> lease, new-price -> registrations-nl).
+  for (const [pageTerm, forbidden] of [
+    ["loan", "/nl/en/learn/lease"],
+    ["new-price", "/nl/en/learn/registrations-nl"],
+  ] as const) {
+    await page.goto(`/nl/en/learn/${pageTerm}`);
+    await expect(page.locator(`a[href="${forbidden}"]`), `${pageTerm} -> ${forbidden}`).toHaveCount(0);
+  }
+
+  const sitemap = await (await request.get("/sitemap.xml")).text();
+  for (const id of [...hiddenGuides, ...hiddenTerms]) {
+    expect(sitemap, `sitemap contains /learn/${id}`).not.toContain(`/learn/${id}</loc>`);
+  }
+});
