@@ -724,7 +724,7 @@ export function rankHero(
   // (release 5, NL €15k: 20 of the 27 priced near misses are gated; without them only 3 models).
   const near = new Map<string, Omit<ClosestPick, "rank" | "alternatives"> & { count: number }>();
   const keepNear = (row: ExploreRow, fit: PriceFit | null, result: PickScore) => {
-    if (!fit) return;
+    if (!fit || eras[row.generation_id] === "ruled_out") return;
     const misses = missesOf(row, presets);
     const cand = { row, result, price: fit, misses, shortfall: misses.reduce((s, m) => s + shortfall(m), 0) };
     const cur = near.get(row.model_id);
