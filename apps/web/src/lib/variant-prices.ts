@@ -73,8 +73,8 @@ export interface PriceHow {
   list?: number;
   ls?: string[];
   kept?: number;
-  /** T-182: converted from another country's € list price: the ECB rate (per €), its year, source name, link, date, and that country (`from_<cc>_vat_fx_adjusted`). */
-  fx?: { r: number; y: number; s?: string; u?: string; d?: string; cc?: string };
+  /** T-182: converted from another country's € list price: the ECB rate (per €), its year, source name, retrieval date, and that country (`from_<cc>_vat_fx_adjusted`). The link stays server-side (not used in the browser; review S4). */
+  fx?: { r: number; y: number; s?: string; d?: string; cc?: string };
 }
 
 /**

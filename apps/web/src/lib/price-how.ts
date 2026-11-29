@@ -12,8 +12,8 @@ function regionName(cc: string, locale: string): string {
   }
 }
 
-/** "£0.8466" per €: four decimals, in the band's currency when known. */
-function fxRate(r: number, currency: string | undefined, locale: string): string {
+/** "£0.8466" per €: four decimals, in the band's currency when known (T-182; also the variant page and Explore cards). */
+export function fxRate(r: number, currency: string | undefined, locale: string): string {
   try {
     if (currency) return new Intl.NumberFormat(locale, { style: "currency", currency, minimumFractionDigits: 4, maximumFractionDigits: 4 }).format(r);
   } catch {
@@ -40,7 +40,8 @@ export function priceHowText(p: PriceFit, t: T, locale: string, money: (n: numbe
           ? t("hero.card.curvePublished")
           : unknown;
     const how = t("hero.card.estimateHow", {
-      list: h.list ? money(h.list) : unknown,
+      // T-182 review S3: a converted list price says so right next to the figure.
+      list: h.list ? (h.fx ? `${money(h.list)} ${t("hero.card.listConverted")}` : money(h.list)) : unknown,
       kept: h.kept ? `${formatNumber(h.kept * 100, locale, 0)} %` : unknown,
       curve,
       source: h.src ?? unknown,

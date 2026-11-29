@@ -51,7 +51,8 @@ describe("UK bands from a converted € list price (T-182, Decision 093)", () =>
   it("the compact band carries the FX flag and the rate, its year, source, date and the € country", () => {
     const [b22, b24] = bands.UK!;
     expect(b24![4] & BAND_FX).toBe(BAND_FX);
-    expect(b24![5]!.fx).toEqual({ r: 0.84662, y: 2024, s: ECB.name, u: ECB.url, d: ECB.date, cc: "DE" });
+    // The rate's link stays out of the browser catalogue (review S4: it isn't shown there).
+    expect(b24![5]!.fx).toEqual({ r: 0.84662, y: 2024, s: ECB.name, d: ECB.date, cc: "DE" });
     expect(b22![4] & BAND_FX).toBe(0);
     expect(b22![5]!.fx).toBeUndefined();
   });
@@ -64,13 +65,15 @@ describe("UK bands from a converted € list price (T-182, Decision 093)", () =>
   it("Nerd mode names the ECB rate, its year, the source and its date, and the € list price country", () => {
     const fit = variantFit(row, "UK", 50000, { from: 2024, to: 2024 })!;
     const s = priceHowText(fit, t, "en-GB", (n) => `£${n}`, { manual: "Maker price lists" }, "GBP")!;
-    expect(s).toContain("£66000");
+    // Review S3: the converted figure says so right where it stands.
+    expect(s).toContain("£66000 (converted from euros, see below)");
     expect(s).toContain("List price source: Maker price lists");
     expect(s).toContain("List price country: Germany (in euros, its VAT swapped for UK VAT)");
-    expect(s).toContain("ECB 2024 annual average rate of £0.8466 per €");
-    expect(s).toContain(`source: ${ECB.name}, retrieved 2026-11-28`);
+    expect(s).toContain("ECB 2024 annual average rate of £0.8466 per €.");
+    expect(s).toContain(`Rate source: ${ECB.name}, retrieved 2026-11-28.`);
     const s22 = priceHowText(variantFit(row, "UK", 50000, { from: 2022, to: 2022 })!, t, "en-GB", (n) => `£${n}`, {}, "GBP")!;
     expect(s22).not.toContain("ECB");
+    expect(s22).not.toContain("converted");
   });
   it("Explore cards: the span is converted when any band in scope is", () => {
     expect(usedSpan([row], "UK", { yearMin: 2024 })!.converted).toBe(true);

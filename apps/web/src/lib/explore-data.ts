@@ -188,7 +188,6 @@ function priceHow(b: VariantBand): PriceHow | undefined {
     h.fx = { r: b.list_fx.rate, y: b.list_fx.year };
     if (b.list_fx.source) {
       h.fx.s = b.list_fx.source.name;
-      if (b.list_fx.source.url) h.fx.u = b.list_fx.source.url;
       if (b.list_fx.source.date) h.fx.d = b.list_fx.source.date;
     }
     if (cc) h.fx.cc = cc;
