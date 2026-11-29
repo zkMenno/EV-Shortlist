@@ -3,11 +3,16 @@
     "id": "nl-used-car-loan",
     "country": "NL",
     "product": "used-car-loan",
-    "typical_apr": null,
+    "typical_apr": 5.44,
     "default_term_months": null,
     "default_deposit_pct": null,
-    "source": null,
-    "retrieved_at": null,
+    "source": {
+      "name": "De Nederlandsche Bank (DNB), Table 5.2.7.1 — MFI household deposits and loans, interest rates (Month)",
+      "url": "https://www.dnb.nl/en/statistics/data-search/#/details/mfi-households-deposits-and-loans-interest-rates-adjusted-for-breaks-month/dataset/efba2d4e-fb53-49a8-a1fe-d5ee3263e14c/resource/fa3ecc16-6bc1-4b35-b5de-c56b13d9cd36",
+      "series_id": "5_2_7_1_BVR",
+      "period": "2026-09"
+    },
+    "retrieved_at": "2026-11-29",
     "review": true
   },
   "DE": {
