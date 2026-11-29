@@ -3550,9 +3550,30 @@ export interface UsedPriceYearBand {
   kept_share?: number;
   list_price?: number | null;
   /**
-   * year | nearest_year | from_<cc>_vat_adjusted
+   * year | nearest_year | from_<cc>_vat_adjusted | from_<cc>_vat_fx_adjusted (T-172: converted from another currency's list price; see list_fx)
    */
   list_basis?: string;
+  /**
+   * Set when list_price was converted from a euro list price (T-172, Decision 093): the annual ECB rate used. The UI labels such bands as an estimate from an EU list price (T-182).
+   */
+  list_fx?: {
+    /**
+     * units of the band currency per 1 EUR
+     */
+    rate: number;
+    year: number;
+    per: "EUR";
+    /**
+     * the rate table, as in used_price_params.yaml fx.<cur>.source
+     */
+    source?: {
+      name?: string;
+      url?: string;
+      date?: string;
+      terms?: string;
+      [k: string]: unknown;
+    } | null;
+  };
   list_source_ids?: string[];
   observed_at?: string;
   /**

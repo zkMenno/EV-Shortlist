@@ -187,7 +187,14 @@ export function loadLearn(dir = CONTENT_DIR) {
       if (!existsSync(p)) throw new Error(`index.yaml lists ${a.slug}/${lang}.md but it doesn't exist`);
       files[lang] = parseArticle(readFileSync(p, "utf8"), `${a.slug}/${lang}.md`, { slug: a.slug, lang });
     }
-    articles.push({ slug: a.slug, order: Number(a.order ?? 0), title: a.title ?? {}, langs, files });
+    articles.push({
+      slug: a.slug,
+      order: Number(a.order ?? 0),
+      ...(a.parked === true ? { parked: true } : {}),
+      title: a.title ?? {},
+      langs,
+      files,
+    });
   }
   articles.sort((x, y) => x.order - y.order);
   return { articles };

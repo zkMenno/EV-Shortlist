@@ -2,7 +2,7 @@
 // pair (a country's own languages + EN), from the current release's model / generation /
 // variant ids. Compare and staff pages are noindex and left out.
 import { COUNTRIES, servedPairs } from "@/config/countries";
-import { parkedEnabled } from "@/config/features";
+import { isGlossaryTermHidden, parkedEnabled } from "@/config/features";
 import {
   generationParams,
   modelParams,
@@ -17,6 +17,7 @@ import { siteBase } from "@/lib/site-paths";
 /** Page paths below /{country}/{lang} ("" = Explore). */
 export function pagePaths(cat: Catalogue): string[] {
   const rows = cat.rows();
+  const visibleArticles = articles();
   return [
     "",
     // Parked features (Decision 051) are only listed when switched on.
@@ -25,8 +26,11 @@ export function pagePaths(cat: Catalogue): string[] {
     "/data",
     ...(parkedEnabled("chargingPages") ? ["/charging"] : []),
     "/learn",
-    ...articles().map((a) => `/learn/${a.slug}`),
-    ...cat.taxonomy().glossary_terms.filter((g) => !articles().some((a) => a.slug === g.id)).map((g) => `/learn/${g.id}`),
+    ...visibleArticles.map((a) => `/learn/${a.slug}`),
+    ...cat
+      .taxonomy()
+      .glossary_terms.filter((g) => !isGlossaryTermHidden(g.id) && !visibleArticles.some((a) => a.slug === g.id))
+      .map((g) => `/learn/${g.id}`),
     ...modelParams(rows).map((p) => `/ev/${p.make}/${p.model}`),
     ...generationParams(rows).map((p) => `/ev/${p.make}/${p.model}/${p.generation}`),
     ...variantParams(rows).map((p) => `/ev/${p.make}/${p.model}/${p.generation}/${p.variant}`),
