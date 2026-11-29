@@ -10,12 +10,12 @@ Engineering decisions for this repo, in a light ADR (Architectural Decision Reco
 
 | Block | Owner |
 |---|---|
-| 001–039, 050–051, 062–069, 080–090 | WS0 / COORDINATOR |
+| 001–039, 050–051, 062–069, 080–096 | WS0 / COORDINATOR |
 | 040–049 | WS1 pipeline |
 | 052–056 | WS2 web (052–054 went to the Dependabot fix chat) |
 | 057–061 | WS3 curation |
 | 070–079 | WS4 infra, WS5 growth, UX (ask WS0 for a sub-range) |
-| 091–099 | spare; ask COORDINATOR |
+| 097–099 | spare; ask COORDINATOR |
 
 
 ---
@@ -1075,5 +1075,31 @@ Engineering decisions for this repo, in a light ADR (Architectural Decision Reco
 **Decision:** Keep the must-have bar. When fewer than 5 cars pass, fill the list up to 5 with the nearest misses, shown below the passing cars in a clearly separate "Closest at your budget" group; each says which must-have it misses and by how much (or that the figure is unknown). Passing cars always rank first; unknown counts as a miss (Decision 092).
 
 **Consequences:** T-180 (WS2). The A-37 target "≥ 5 cards" becomes "≥ 5 cards, passing or clearly marked closest".
+
+## Decision 095: Hero use question asks the furthest distance without charging (T-185)
+
+**Status:** Accepted (Menno, 2026-11-29, chat)
+**Date:** 2026-11-29
+
+**Context:** Menno (chat, 2026-11-29): the hero's *"What's this car for?"* step (stop 2, question 1) should simply ask the distance of the furthest destination the visitor wants to reach without charging, with one way / there and back calculated automatically. Decision 051 parks the full Trip fit route/consumption module; this is a single distance → single range must-have, not Trip fit.
+
+**Decision:**
+- Replace the hero's use question with *"How far is the furthest place you want to reach without charging?"* (km field, quick picks 50–400 km, One way / There and back toggle that doubles the trip; *"It's a second car"* stays as runabout; *"Not sure, skip"* defaults to daily driver with no distance).
+- Map total trip distance to profile: ≤ 180 km = daily driver, > 180 km = road-tripper.
+- Convert the trip into a removable real-range must-have (`trip ÷ (0.8 winter share × 0.9 arrival buffer)`, rounded up to 10 km; provisional until checked against release `winter_range_km`), overriding the profile's own range floor only when stricter.
+- Keep `km` and `back=1` in the URL (clamped to 1000 km); legacy `role`/`trips` links continue to work.
+
+**Consequences:** Implemented in **T-185** (PR #280, WS2). Because A-38 (#282) audited the pre-T-185 hero, the full hero walk must repeat on staging after #280 + T-186 deploy before public launch GO. Open follow-up: check the trip against each variant's release `real_range_winter_km` when present. Reversible: the legacy profile params stay supported.
+
+## Decision 096: Owner-vetted generations keep ranking with one unknown must-have (refines Decision 092)
+
+**Status:** Accepted (COORDINATOR, 2026-11-29; T-183 / A-38 M1, reversible)
+**Date:** 2026-11-29
+
+**Context:** Decision 092 dropped any car missing a profile must-have from the hero's ranked picks. Under T-183 (#270, Menno 2026-11-29), a popular generation the owner already vetted in `data/editorial/menno-picks.yaml` (any entry except `ruled_out`) could be dropped solely because one secondary figure (such as Tesla Model 3 boot space before T-178, or Hyundai Ioniq 6 `boot_l` / Kia EV3 Standard `ac_kw` / Škoda Elroq 50 `ac_kw` on release 7) had not been sourced yet. Flagged for formal logging in T-183 review and A-38 M1 (#282).
+
+**Decision:** Refine Decision 092: a generation present in `menno-picks.yaml` with any verdict other than `ruled_out` (`vetted(row)` in `apps/web/src/lib/shortlist.ts`) may still rank with **at most one** unknown must-have, provided no same-generation sibling with a known value fails that must-have (`!siblingsFail(...)`), and the card displays *"Not known yet: <field>"*. Cars with two or more unknown must-haves, or non-vetted cars with any unknown must-have, stay excluded per Decision 092.
+
+**Consequences:** Prevents a single missing secondary fact on a known good EV from hiding it from the shortlist while still blocking data-poor cars like Dacia Spring facelift (0/84 road-tripper/kerbside runs in A-38). WS3 still fills the remaining missing facts (e.g. Ioniq 6 `boot_l` 401 l queued in T-181). Reversible by removing the `vetted(row)` exemption in `shortlist.ts`.
 
 <!-- Agentic Scaffold v0.5.0 | https://github.com/montymerlin/agentic-scaffold-plugin -->

@@ -27,6 +27,11 @@ INBOX 2026-11-28 22:10 UTC follow-ups + retro; T-139, T-173 notes.
 - [ ] Tesla boot figures are low confidence (not VDA): find VDA figures or keep the flag.
 - [ ] EEA fetch timed out again (release 6 used the release-5 cache).
 
+## Added from A-38 (2026-11-29)
+- [ ] Cite `boot_l` (401 l) for `hyundai-ioniq-6-gen1` (A-38 M1 note; currently triggers Decision 096 1-unknown exception).
+- [ ] Fix `manual-cite-cc5673a9` (`audi-e-tron-gt-facelift-rs-performance`) URL returning HTTP 404 with `/download` on `audi-mediacenter.com` (drop `/download` → HTTP 200 on `www.audi.com/en/media-releases/...`, A-38 N5).
+- [ ] Optional advisory `--check-links` flag on `ev manual check` (manual / off-CI only, never called in tests per G-12) to spot OEM CMS `/download` 404 migrations.
+
 ## Handoff notes
 
 ## Review
