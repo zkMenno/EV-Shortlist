@@ -21,6 +21,7 @@ import {
   PRESET_FIELDS,
   RULES,
   scoreFor,
+  shortfall,
   suggestedScore,
   type PresetField,
   type UsedBands,
@@ -449,6 +450,20 @@ describe("budget rule (Decision 064)", async () => {
       expect(res.picks).toEqual([]);
       expect(res.priced).toBe(0);
       expect(res.shortlistN).toBe(0);
+      // T-180 (Decision 094): fewer than 5 pass, so it is shown apart as a closest car, its three
+      // must-haves marked not known; shown there, it is no longer counted as left out.
+      expect(res.closest.map((c) => c.row.variant_id)).toEqual(["spring-facelift"]);
+      expect(res.closest[0]!.misses.map((m) => [m.field, m.have])).toEqual([
+        ["dc_km_per_20min", null],
+        ["real_range_km", null],
+        ["boot_l", null],
+      ]);
+      expect(res.unknownMustHave).toBe(0);
+    });
+    it("with 5 known cars passing, it is left out and counted (the T-138 note), never closest", () => {
+      const res = rankHero([noData, good(0), good(1), good(2), good(3), good(4)], roadTripper, q(15000), on);
+      expect(res.picks).toHaveLength(5);
+      expect(res.closest).toEqual([]);
       expect(res.unknownMustHave).toBe(1);
       expect(res.unknownFields).toEqual(["dc_km_per_20min", "real_range_km", "boot_l"]);
     });
@@ -457,14 +472,17 @@ describe("budget rule (Decision 064)", async () => {
         const res = rankHero([noData, good(0), good(1), good(2)], roadTripper, q(budget), on);
         expect(res.picks.map((p) => p.row.variant_id)).toEqual(["good2", "good1", "good0"]);
         expect(res.picks.map((p) => p.rank)).toEqual([1, 2, 3]);
-        expect(res.unknownMustHave).toBe(1);
+        // T-180: it may follow them as a closest car (never ranked); with no budget it has no fit.
+        expect(res.closest.every((c) => c.rank === null)).toBe(true);
+        expect(res.unknownMustHave + res.closest.length).toBe(1);
       }
     });
     it("one unknown must-have is enough to leave a car out (boot unknown, range and DC known)", () => {
       const res = rankHero([noBoot, good(0)], roadTripper, q(35000), on);
       expect(res.picks.map((p) => p.row.variant_id)).toEqual(["good0"]);
-      expect(res.unknownMustHave).toBe(1);
-      expect(res.unknownFields).toEqual(["boot_l"]);
+      // T-180: shown as closest, missing only the boot figure.
+      expect(res.closest.map((c) => [c.row.variant_id, c.misses.map((m) => m.field)])).toEqual([["good9", ["boot_l"]]]);
+      expect(res.unknownMustHave).toBe(0);
     });
     it("an unpriced car with unknown must-haves is not a fill-in either", () => {
       const unpricedNoData = scored(row("ghost", { model_id: "ghost", generation_id: "ghost-g" }), "road-tripper", 90);
@@ -488,6 +506,79 @@ describe("budget rule (Decision 064)", async () => {
       const res = rankHero([good(0, { boot_l: 300 }), good(1)], roadTripper, q(null), on);
       expect(res.picks.map((p) => p.row.variant_id)).toEqual(["good1"]);
       expect(res.unknownMustHave).toBe(0);
+    });
+  });
+  describe("closest cars when fewer than 5 pass (T-180, Decision 094)", () => {
+    const q = (budget: number | null) => ({ country: "NL" as const, cond: "any" as const, budget, filters: defaultFilters(), presetsOff: [] as PresetField[], nowYear: 2026 });
+    const on = { hasScores: true };
+    // Road-tripper must-haves: DC ≥ 200 km/20 min, real range ≥ 350 km, boot ≥ 380 l (data/editorial/shortlist_rules.yaml).
+    const car = (id: string, o: Partial<ExploreRow> = {}, score = 50, price = 13000) =>
+      scored(withBands(id, [model(2021, price)], { model_id: id, generation_id: `${id}-g`, dc_km_per_20min: 250, real_range_km: 400, boot_l: 450, ...o }), "road-tripper", score);
+    const pass = (n: number) => Array.from({ length: n }, (_, i) => car(`pass${i}`, {}, 40 + i));
+    const misses = [
+      car("boot330", { boot_l: 330 }, 30), // 1 miss, 13 % short
+      car("boot370", { boot_l: 370 }, 20), // 1 miss, 2.6 % short: nearer than boot330 despite the lower score
+      car("noboot", { boot_l: undefined }, 90), // 1 miss, unknown = 100 %
+      car("two", { boot_l: 375, real_range_km: 345 }, 95), // 2 misses: after every 1-miss car
+      car("range300", { real_range_km: 300 }, 10), // 1 miss, 14 %
+      car("dear", { boot_l: 379 }, 99, 40000), // over budget: never closest
+    ];
+
+    it("documents the nearest formula: relative shortfall, unknown = 1", () => {
+      expect(shortfall({ field: "boot_l", dir: "min", need: 380, have: 330 })).toBeCloseTo(50 / 380);
+      expect(shortfall({ field: "length_mm", dir: "max", need: 4300, have: 4515 })).toBeCloseTo(215 / 4300);
+      expect(shortfall({ field: "boot_l", dir: "min", need: 380, have: null })).toBe(1);
+    });
+    it("0 passing: 5 closest cars, nearest first (fewest misses, then smallest shortfall), none ranked", () => {
+      const res = rankHero(misses, roadTripper, q(15000), on);
+      expect(res.picks).toEqual([]);
+      expect(res.closest.map((c) => c.row.variant_id)).toEqual(["boot370", "boot330", "range300", "noboot", "two"]);
+      expect(res.closest.every((c) => c.rank === null && c.price !== null && c.price.amount <= 15000)).toBe(true);
+      expect(res.closest[1]!.misses).toEqual([{ field: "boot_l", dir: "min", need: 380, have: 330 }]);
+      expect(res.closest[3]!.misses).toEqual([{ field: "boot_l", dir: "min", need: 380, have: null }]);
+    });
+    it("3 passing: passing cars first, then 2 closest", () => {
+      const res = rankHero([...misses, ...pass(3)], roadTripper, q(15000), on);
+      expect(res.picks.map((p) => p.row.variant_id)).toEqual(["pass2", "pass1", "pass0"]);
+      expect(res.closest.map((c) => c.row.variant_id)).toEqual(["boot370", "boot330"]);
+    });
+    it("5 or more passing: no closest group", () => {
+      for (const n of [5, 7]) expect(rankHero([...misses, ...pass(n)], roadTripper, q(15000), on).closest).toEqual([]);
+    });
+    it("a known near miss comes before an unknown figure; the unknown one still counts in the left-out note when it doesn't fit", () => {
+      const res = rankHero([...misses, ...pass(4)], roadTripper, q(15000), on);
+      expect(res.closest.map((c) => c.row.variant_id)).toEqual(["boot370"]);
+      // noboot (unknown boot, otherwise a pick) is not shown, so the T-138 note counts it.
+      expect(res.unknownMustHave).toBe(1);
+      expect(res.unknownFields).toEqual(["boot_l"]);
+    });
+    it("one card per model: the model's nearest version; a model with a passing version is never closest", () => {
+      const nearV = car("m-near", { model_id: "m", boot_l: 375 }, 10);
+      const farV = car("m-far", { model_id: "m", boot_l: 300 }, 90);
+      const res = rankHero([farV, nearV], roadTripper, q(15000), on);
+      expect(res.closest.map((c) => [c.row.variant_id, c.alternatives])).toEqual([["m-near", 1]]);
+      const passV = car("m-pass", { model_id: "m" }, 5);
+      const res2 = rankHero([farV, nearV, passV], roadTripper, q(15000), on);
+      expect(res2.picks.map((p) => p.row.variant_id)).toEqual(["m-pass"]);
+      expect(res2.closest).toEqual([]);
+    });
+    it("a car ruled out by a gate may be closest, but only after every ungated near miss", () => {
+      const gated = scored(withBands("slowdc", [model(2021, 12000)], { model_id: "slowdc", generation_id: "slowdc-g", dc_km_per_20min: 60, real_range_km: 400, boot_l: 450 }), "road-tripper", 99, "ruled-out");
+      const res = rankHero([gated, ...misses], roadTripper, q(15000), on);
+      expect(res.closest.map((c) => c.row.variant_id)).toEqual(["boot370", "boot330", "range300", "noboot", "two"]);
+      const res2 = rankHero([gated, misses[0]!], roadTripper, q(15000), on);
+      expect(res2.closest.map((c) => c.row.variant_id)).toEqual(["boot330", "slowdc"]);
+      expect(res2.closest[1]!.misses).toEqual([{ field: "dc_km_per_20min", dir: "min", need: 200, have: 60 }]);
+      expect(res2.ruledOutByGate).toBe(0);
+    });
+    it("left-out counters are unchanged: a car failing a must-have is not counted over budget", () => {
+      const res = rankHero(misses, roadTripper, q(15000), on);
+      expect(res.overBudget).toBe(0);
+    });
+    it("no presets active: nothing can miss, so no closest group", () => {
+      const res = rankHero(misses, roadTripper, { ...q(15000), presetsOff: [...PRESET_FIELDS] }, on);
+      expect(res.closest).toEqual([]);
+      expect(res.picks.length).toBeGreaterThanOrEqual(5);
     });
   });
   describe("ranking", () => {
