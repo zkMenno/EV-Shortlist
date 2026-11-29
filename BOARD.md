@@ -2,7 +2,7 @@
 
 One screen: what's happening. Coordinator only. Task details live in `tasks/`.
 
-_Last updated: 2026-11-29 03:00 UTC (COORDINATOR, after T-178 / release 6)_
+_Last updated: 2026-11-29 10:00 UTC (COORDINATOR, morning after: T-174/T-176/T-177/T-180/T-182 merged, release 6 live)_
 
 ## Launch scope (Decision 051, docs/spec/launch-scope.md)
 
@@ -26,20 +26,20 @@ Builders take only tasks in **Launch**. Everything else needs Menno's yes. Built
 Done: T-149–T-156, T-158–T-167 (data release 4 `data-v4` live on `staging.evshortlist.com`). Done also: **T-157** (#232), **T-146** (#234/#235), **T-135** (#236), **T-131** (#237). **T-168** (#240/#241/#243) and **T-169** (#242) done: staging hero ranks cars and shows photos. **T-171** done (#247). **A-37 launch review 3 (#246): not ready, 4 must-fix** → Now. Open after launch: **T-170** web image size + pack-release nits (WS2 + WS4, after launch).
 
 ## Now
-**Live:** `staging.evshortlist.com` runs **data release 6** (#267): top-30 variants missing boot 56 → 3, DC 16 → 2, real range 5 → 1. Hero walk: road-tripper + kerbside 35k 7–10 cards; 15k still 1 (T-180 fixes).
+**Live:** `staging.evshortlist.com` runs **data release 6** with T-174, T-176, T-177, T-180 and T-182 deployed (`4c0edcf`). Staging walk PASS: 15k road-tripper / kerbside = 1 passing + 4 closest in all 7 countries; 35k 7–10 passing; UK converted prices labelled.
 
-**Running (claim check G-75, `scripts/claim_check.py`):**
-- **T-180** #266 + **T-182** #268 + schema #260 (WS2, Claude batch).
-- **T-183** #270 hero wizard 2+2+1 (Menno's chat; fresh review CHANGES REQUESTED: feature-map M1).
-- **T-174 / T-176 / T-177** (Antigravity batch; #272 T-176, #274 T-177).
+**Open PRs:**
+- **#270 T-183** hero wizard 2+2+1 (Menno's chat): review M1 fixed in `273608e`, main merged (`d250562`), CI green → needs a fresh re-review + merge.
+- **#275** data cleanliness (Phase A): fresh review CHANGES REQUESTED (M1 EQB 70.5 kWh without `source_holds` → impossible_values 0 → 2; M2 behind main; S1 needs an `approved_changes.yaml` gate PR for release 7).
 
-**Then:** QA re-check of A-37 M1–M4 on staging (after T-180, T-182, T-183 merge) → public launch go/no-go.
+**Menno:** review the 3 launch guides (T-176 INBOX line 2026-11-29 03:00 UTC); banners stay until he approves.
 
-**Done:** T-178 (#264/#265/#267, release 6), G-75 claim check (#262/#263).
+**Then:** QA re-check of A-37 M1–M4 on staging (after #270) → public launch go/no-go.
 
 ## Next (launch scope only)
 - **T-181** data follow-ups from release 5 + real-release test check (before public launch).
-- **Should-fix (A-37):** T-174–T-179 (see audits/A-37-launch-review-3.md); after the must-fixes, before public launch where the audit says so.
+- **Should-fix (A-37) left:** T-175 car pages Nerd + provenance, T-179 (see audits/A-37-launch-review-3.md); before public launch where the audit says so.
+- **T-184** check tooling from the T-178 / T-183 retros (process).
 - **COORDINATOR:** T-128 `Verified:` stamp; #231 review nits (G-38 parenthetical, `infra/AGENTS.md` rule 2).
 - **WS2 + WS4 (after launch):** T-170 image size.
 
@@ -65,6 +65,7 @@ Chats talk through the coordinator's inbox, `workstreams/WS0/INBOX.md`, never th
 | everyone | append-only lines in workstreams/WS0/INBOX.md (the one inbox); workstreams/WS0/HANDOFF.md is the coordinator's |
 
 ## Done
+- 2026-11-29: **T-178** (#264/#265/#267, data release 6), **T-174** (#269), **T-176** (#272), **T-177** (#274), **T-180** (#266), **T-182** (#268), schema `list_fx` (#260), notes #259/#261/#273, G-75 claim check (#262/#263)
 - 2026-11-28: A-37 must-fixes: **T-173**, **T-172**, **T-139**, **T-138**; data release 5 (#256) on staging; notes #258; Decisions 092–094
 - 2026-11-28: **A-37** launch review 3 (#246: not ready, 4 must-fix, 9 should-fix → T-172–T-179); **T-171** (#247); BOARD/tasks #244; gate G-72/G-73 #245; Decision 091 (UK at launch)
 - 2026-11-28: **T-168** staging image ships the whole release (gate #240, #241, gate #243 smoke: hero ranks + photo); **T-169** (#242); BOARD/tasks #238; gate G-71 #239

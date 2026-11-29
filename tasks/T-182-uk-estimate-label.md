@@ -1,6 +1,6 @@
 # T-182 UK: label converted prices as estimates (Decision 093)
 Role: builder   Lane: WS2 (apps/web price display, Nerd mode, i18n) (release 5 already carries `list_basis: from_<cc>_vat_fx_adjusted` + `list_fx`, typed in the schema by #260: no WS1 change needed)   Wave: launch (before public launch)
-Status: review (batch T-180 + T-182, Claude https://claude.ai/code/session_01JuyZETTiFt4BpPyWwHkRg3, 2026-11-29)
+Status: done (2026-11-29; #268 `4c0edcf`; merged + staging walk PASS on release 6 by Antigravity 03:48 UTC, INBOX)
 
 ## Goal
 A UK buyer can tell a converted € list price from a real UK one.

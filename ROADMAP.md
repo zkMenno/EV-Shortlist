@@ -8,37 +8,53 @@ Where this project is going. The full plan, with phase gates and durations, live
 
 ---
 
-## Phase 0 — Foundations `status: active`
+## Launch — public go/no-go `status: active` (updated 2026-11-29)
+
+Staging (`staging.evshortlist.com`) runs data release 6 in all 7 launch countries (NL BE DE FR ES IT UK, Decision 091), English only (Decision 082). Scope: docs/spec/launch-scope.md (Decision 051).
+
+- [x] A-37 must-fixes: T-138 hero ranks on known must-haves (Decision 092), T-139 citations, T-172 UK prices (Decisions 091, 093), T-173 price coverage (gate: ≥ 80 % of the top 30 × 7 countries)
+- [x] Hero never shows fewer than 5 cars: closest cars with what they miss (T-180, Decision 094)
+- [x] Popular cars' figures filled from cited maker sources (T-178, release 6)
+- [x] Parked features off (T-174), /learn launch guides only (T-176), NL monthly estimate (T-177)
+- [ ] Hero wizard 2+2+1 (T-183, #270)
+- [ ] Menno approves the 3 launch guides (banners stay until then)
+- [ ] QA re-check of A-37 M1–M4 → go/no-go (next)
+- [ ] Before public launch: T-175 car-page provenance, T-179, T-181 data follow-ups, #275 data cleanliness → data release 7
+- [ ] Production cut-over (domain, prod route, robots open) — Menno's step, after the go
+
+## Phase 0 — Foundations `status: active` (code done; backups, permissions and business items open; checked 2026-11-29)
 
 Repo and infrastructure:
 - [x] GitHub repo, licences, agent scaffold, CI skeleton, issue templates
-- [ ] Monorepo skeleton: `apps/web`, `pipeline`, `packages/schema`, `infra`, each with a nested `AGENTS.md`
-- [ ] Deploy on the AppInfra server: database + login in shared Postgres, Caddy route, staging, watchdog `/health` (Decision 006)
+- [x] Monorepo skeleton: `apps/web`, `pipeline`, `packages/schema`, `infra`, each with a nested `AGENTS.md`
+- [x] Deploy on the AppInfra server: staging, Caddy route, `/health` (Decision 006; no database in use at launch, Decision 008)
 - [ ] **Backups** (AppInfra #93): before live, or before staging gets real users, AppInfra adds EV's data to the nightly backup + off-site copy.
-  - Not needed yet (checked 2026-11-17): at launch EV stores nothing that can't be rebuilt. The catalogue is release files (git + GitHub Releases), the web containers are read-only, no database is in use (Decision 008), and `/srv/ev/data` holds only pipeline working files rebuilt from git and object storage. Staging runs the same image with public catalogue data only, so it is not backed up.
-  - Trigger: the first data only the server holds (the `ev` Postgres database getting real rows, e.g. accounts, favourites or alerts, all after launch; uploaded files; or real users on staging). Then open an AppInfra issue, label `handoff`, "From: EV Shortlist: add EV data to the nightly backup" (what, container/volume/database name, expected size, staging yes/no). AppInfra's `scripts/backup.sh` only dumps databases it names, so a new `ev` database is **not** backed up by default.
+  - Not needed yet (checked 2026-11-17): at launch EV stores nothing that can't be rebuilt. The catalogue is release files (git + GitHub Releases), the web containers are read-only, no database is in use (Decision 008), and `/srv/ev/data` holds only pipeline working files rebuilt from git and object storage.
+  - Trigger: the first data only the server holds (the `ev` Postgres database getting real rows, e.g. accounts, favourites or alerts, all after launch; uploaded files; or real users on staging). Then open an AppInfra issue, label `handoff`, "From: EV Shortlist: add EV data to the nightly backup".
   - Privacy page (when EV gets one): backup copies are kept at most 32 days (AppInfra README, "How long backups are kept").
-- [ ] CI builds arm64 images and preview deploys per branch
+- [x] CI builds arm64 images and deploys staging (`images.yml`)
+- [ ] Preview deploys per branch (not needed for launch)
 
 Data:
-- [ ] JSON Schema for Make → Model → Generation → Variant → Market variant → Fact
-- [ ] Pipeline v0: OpenEV import, Bjørn Nyland sheet import, merge, validate, publish a release
-- [ ] Real-range fallback model and back-test report
-- [ ] Generations defined for every model, with change markers; top 40 used models hand-checked
-- [ ] Country config for NL, DE, FR, BE, UK; UI strings in EN, NL, DE, FR, ES, IT
+- [x] JSON Schema for Make → Model → Generation → Variant → Market variant → Fact
+- [x] Pipeline: OpenEV import, merge, validate, numbered releases (6 so far) with QA gates
+- [ ] Bjørn Nyland sheet import: waiting for his permission (`data/sources.yaml` `nyland`)
+- [x] Real-range fallback model and back-test report (T-032/T-033)
+- [x] Generations for the top popular models, hand-checked; long tail after launch
+- [x] Country config for the 7 launch countries; UI strings English only at launch (Decision 082)
 
 App:
-- [ ] Staff area v0: vehicle editor and review queue
+- [ ] Staff area v0: review queue (read-only, `apps/web/src/app/staff/review`) done; vehicle editor not built (after launch)
 
 Non-code (Menno):
-- [ ] Working name and domain
+- [x] Working name EV Shortlist (Decision 018; final brand still open); evshortlist.com in use for staging
 - [ ] Permission emails: Bjørn Nyland, NAF/Motor, Spritmonitor, EV Database
 - [ ] Open-data coverage check for the full catalogue (~1,500 variants, incl. pre-2020)
-- [ ] Affiliate programmes and pre-filled search URLs per launch country
+- [ ] Affiliate programmes and pre-filled search URLs per launch country (Q-028)
 - [ ] Book a legal check on automated price sampling (layer 3)
 - [ ] Draft partner pitch: Autonex, Adevinta, Vend, OLX Group
 
-## Phases 1–2 — Core product `status: idea`
+## Phases 1–2 — Core product `status: active` (launch subset built; rest after launch)
 
 Explore table, generation pages, compare tray, rankings, "See listings" links, light accounts. See spec §2–9.
 
