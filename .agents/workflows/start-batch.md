@@ -2,6 +2,7 @@
 description: Start a throwaway batch conversation for one or more EV Shortlist tasks
 ---
 
+0. **Claim check first (G-75):** `python3 scripts/claim_check.py --claim "<this chat>" <task ids>`. RUNNING → append the printed `DUPLICATE` line to `workstreams/WS0/INBOX.md`, tell Menno in one line, stop. FREE → it has claimed; carry on.
 1. `git checkout main && git pull`.
 2. Read `GEMINI.md`, `AGENTS.md`, `docs/process/README.md`, and `workstreams/<lane>/START.md` for every lane the brief touches. UI work: also `docs/design/brand-design-decisions.md` and `docs/design/SOURCE.md`.
 3. Add a `batch: <what>` row to `CHATS.md` in your first commit.
