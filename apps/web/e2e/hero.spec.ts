@@ -537,7 +537,12 @@ test("hero: road-tripper and kerbside at 15k and 35k show at least 5 cards, pass
         }
         // A car the profile's own rules rule out says so and why (T-180 review S1).
         const gated = closest.and(page.locator("[data-ruled-out]"));
-        for (const g of await gated.getByTestId("hero-closest-gate").allInnerTexts()) expect(g, where).toMatch(/^Ruled out by our rules for this profile: \S/);
+        for (const g of await gated.getByTestId("hero-closest-gate").allInnerTexts()) {
+          expect(g, where).toMatch(/^Ruled out by our rules for this profile: \S/);
+          // The road-trip floor is checked on the winter range (shortlist_params field_overrides), so it
+          // must never claim "real range" next to a real range above 250 km (#266 review round 2, M1).
+          expect(g, where).not.toMatch(/250 km real range/);
+        }
         expect(await gated.getByTestId("hero-closest-gate").count(), where).toBe(await gated.count());
         for (const p of await closest.evaluateAll((els) => els.map((e) => Number(e.getAttribute("data-price"))))) {
           expect(p, `${where}: a closest car fits the budget`).toBeLessThanOrEqual(budget);

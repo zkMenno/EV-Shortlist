@@ -829,7 +829,7 @@
   "suggested.needProfile": "Répondez aux questions en haut de la page pour trier selon votre profil.",
   "sort.suggested": "Suggéré",
   "hero.gate.dc-not-terrible": "la recharge rapide ajoute moins de 100 km en 20 minutes ;",
-  "hero.gate.winter-range-floor": "moins de 250 km d'autonomie réelle ;",
+  "hero.gate.winter-range-floor": "moins de 250 km d'autonomie en hiver ;",
   "hero.gate.winter-range-daily": "moins de 200 km d'autonomie réelle (250 km à la campagne) ;",
   "hero.gate.winter-range-runabout": "moins de 120 km d'autonomie réelle (160 km à la campagne).",
   "owner.title": "Note d'un propriétaire",

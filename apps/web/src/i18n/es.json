@@ -819,7 +819,7 @@
   "suggested.needProfile": "Responde a las preguntas de arriba para ordenar según tu perfil.",
   "sort.suggested": "Sugerido",
   "hero.gate.dc-not-terrible": "la carga rápida añade menos de 100 km en 20 minutos;",
-  "hero.gate.winter-range-floor": "menos de 250 km de autonomía real;",
+  "hero.gate.winter-range-floor": "menos de 250 km de autonomía en invierno;",
   "hero.gate.winter-range-daily": "menos de 200 km de autonomía real (250 km en zonas rurales);",
   "hero.gate.winter-range-runabout": "menos de 120 km de autonomía real (160 km en zonas rurales).",
   "owner.title": "Nota de un propietario",
