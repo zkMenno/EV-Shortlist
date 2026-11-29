@@ -161,14 +161,15 @@ test("T-009/T-010: spec sheets show no 400 V charger behaviour for a car without
   // all-no-DC generation to check; the rule itself is unit-tested in src/lib/dc.test.ts.)
 });
 
-test("T-008: table Tab stops — name link, heart and compare per row; Nerd adds one sources button", async ({ page }) => {
+test("T-008: table Tab stops — name link and compare per row (+ heart when PARKED=1); Nerd adds one sources button", async ({ page }) => {
+  const baseStops = process.env.E2E_PARKED === "1" ? 3 : 2;
   await page.goto("/nl/en/cars?view=table&level=detailed");
   await exploreReady(page);
   const row = page.getByTestId("explore-row").first();
   const stops = await row.evaluate((tr) =>
     [...tr.querySelectorAll<HTMLElement>("a[href], button, input, [tabindex]")].filter((el) => el.tabIndex >= 0 && !el.hidden).length,
   );
-  expect(stops).toBe(3);
+  expect(stops).toBe(baseStops);
   // Numbers still open their provenance on hover.
   await row.locator("td button").first().hover();
   await expect(page.getByRole("tooltip").filter({ hasText: /Source|No source/ }).first()).toBeVisible();
@@ -179,7 +180,7 @@ test("T-008: table Tab stops — name link, heart and compare per row; Nerd adds
   const nerdStops = await nerdRow.evaluate((tr) =>
     [...tr.querySelectorAll<HTMLElement>("a[href], button, input, [tabindex]")].filter((el) => el.tabIndex >= 0).length,
   );
-  expect(nerdStops).toBe(4);
+  expect(nerdStops).toBe(baseStops + 1);
   const sources = nerdRow.getByTestId("row-sources");
   await expect(sources).toHaveAccessibleName(/^Sources for /);
   // The table sits below the hero (T-080); the popover closes on scroll, so scroll first.

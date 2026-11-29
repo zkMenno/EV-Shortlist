@@ -23,6 +23,10 @@ export const PARKED_FLAGS = {
   registrations: "REGISTRATIONS",
   /** Rankings pages /top (T-011). */
   rankings: "RANKINGS",
+  /** Lease per month price mode + placeholder notice (Decision 051, T-174). */
+  lease: "LEASE",
+  /** Local favourites heart buttons on catalogue and variant pages (Decision 051, T-174). */
+  favourites: "FAVOURITES",
 } as const;
 export type ParkedFeature = keyof typeof PARKED_FLAGS;
 

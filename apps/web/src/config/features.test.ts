@@ -11,5 +11,9 @@ describe("feature flags (Decision 051)", () => {
     expect(parkedEnabled("knownIssues", { RANKINGS: "1" })).toBe(false);
     expect(parkedEnabled("chargingLinks", { PARKED: "1" })).toBe(true);
     expect(parkedEnabled("chargingLinks", { CHARGING_LINKS: "true" })).toBe(false);
+    expect(parkedEnabled("lease", { LEASE: "1" })).toBe(true);
+    expect(parkedEnabled("lease", { FAVOURITES: "1" })).toBe(false);
+    expect(parkedEnabled("favourites", { FAVOURITES: "1" })).toBe(true);
+    expect(parkedEnabled("favourites", { PARKED: "1" })).toBe(true);
   });
 });

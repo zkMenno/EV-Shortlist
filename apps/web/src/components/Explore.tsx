@@ -22,7 +22,16 @@ import { favouriteStore } from "@/lib/favourites";
 import { activeGroups, applyFilters, displayName, mostRestrictive, priceFor, sortRows, withoutGroup, type FilterGroup } from "@/lib/filters";
 import { generationCards, generationCount, type GenCard, type Span } from "@/lib/generation-cards";
 import { formatMoney, formatNumber, formatYears, localeFor } from "@/lib/format";
-import { effectiveLoan, monthlyFor, readPayMode, writePayMode, type EffectiveLoan, type FinanceProfileView, type PayMode } from "@/lib/finance";
+import {
+  effectiveLoan,
+  monthlyFor,
+  normalizePayMode,
+  readPayMode,
+  writePayMode,
+  type EffectiveLoan,
+  type FinanceProfileView,
+  type PayMode,
+} from "@/lib/finance";
 import { LeaseNotice, LoanBox, PayModeToggle, useLoanSettings, type FinanceUi } from "@/components/PriceMode";
 import { siteBase } from "@/lib/site-paths";
 import {
@@ -87,6 +96,10 @@ export interface ExploreProps {
   asOf: string;
   /** TRIP_FIT=1 (server env): shows the trip fit quick check. Off → no trip UI at all. */
   tripFit?: boolean;
+  /** LEASE=1 / PARKED=1 (server env): shows the Lease per month toggle and notice (T-174). */
+  leaseEnabled?: boolean;
+  /** FAVOURITES=1 / PARKED=1 (server env): shows the favourites heart button (T-174). */
+  favouritesEnabled?: boolean;
   /** This country's finance profile (data/taxonomy/finance_profiles.yaml), Decision 017. */
   finance: FinanceProfileView | null;
   /** The URL sets ?pay= (else the remembered price mode wins). */
@@ -135,6 +148,8 @@ interface Ctx {
   inTable?: boolean;
   /** Generation photos (T-135). */
   photos?: Record<string, PhotoRef>;
+  /** FAVOURITES=1 / PARKED=1: show favourites hearts on cards and rows (T-174). */
+  favouritesEnabled?: boolean;
   /** Trip fit verdicts (T-036) once the user entered a trip; drives the "Your trips" column. */
   trip?: { mod: TripModule; fits: Map<string, CarFit>; ui: TripModuleNs.TripUi };
 }
@@ -142,8 +157,13 @@ interface Ctx {
 export function Explore(props: ExploreProps) {
   const t = useMemo(() => makeT(props.dict), [props.dict]);
   const locale = localeFor(props.lang);
+  const leaseEnabled = props.leaseEnabled === true;
+  const favouritesEnabled = props.favouritesEnabled === true;
 
-  const [state, setState] = useState<ExploreState>(props.initialState);
+  const [state, setState] = useState<ExploreState>(() => ({
+    ...props.initialState,
+    pay: normalizePayMode(props.initialState.pay, leaseEnabled),
+  }));
   const [answers, setAnswers] = useState<Answers | null>(props.initialAnswers ?? null);
   useEffect(() => onAnswers(setAnswers), []);
   const rp = useMemo(() => (answers ? resolveProfile(answers) : null), [answers]);
@@ -188,6 +208,7 @@ export function Explore(props: ExploreProps) {
       asOf: props.asOf,
       popAsOf: props.popularityAsOf,
       photos: props.photos,
+      favouritesEnabled,
       pay: state.pay,
       loan,
       trip: tripMod && fits ? { mod: tripMod, fits, ui: {
@@ -199,7 +220,7 @@ export function Explore(props: ExploreProps) {
               gloss: { base: siteBase(props.country, props.lang), terms: props.taxonomy.terms, text: { about: t("term.about"), learnMore: t("term.learnMore") } },
             } } : undefined,
     }),
-    [t, locale, sources, props.code, props.currency, props.country, props.lang, props.taxonomy, state.level, props.asOf, props.popularityAsOf, props.photos, state.pay, loan, tripMod, fits],
+    [t, locale, sources, props.code, props.currency, props.country, props.lang, props.taxonomy, state.level, props.asOf, props.popularityAsOf, props.photos, favouritesEnabled, state.pay, loan, tripMod, fits],
   );
 
   const openTrip = () => {
@@ -280,14 +301,16 @@ export function Explore(props: ExploreProps) {
       if ((LEVELS as readonly string[]).includes(stored ?? "") && stored !== props.initialState.level) patch.level = stored as Level;
     }
     if (!props.payFromUrl) {
-      const stored = readPayMode();
-      if (stored && stored !== props.initialState.pay) patch.pay = stored;
+      const rawStored = readPayMode();
+      const stored = rawStored ? normalizePayMode(rawStored, leaseEnabled) : null;
+      const initialPay = normalizePayMode(props.initialState.pay, leaseEnabled);
+      if (stored && stored !== initialPay) patch.pay = stored;
     }
     // One-off read of browser-only preferences after hydration (reading them during render would
     // mismatch the server HTML), so a setState here is intended.
     // eslint-disable-next-line react-hooks/set-state-in-effect
     if (Object.keys(patch).length) setState((s) => ({ ...s, ...patch }));
-  }, [props.viewFromUrl, props.levelFromUrl, props.payFromUrl, props.initialState.view, props.initialState.level, props.initialState.pay]);
+  }, [props.viewFromUrl, props.levelFromUrl, props.payFromUrl, props.initialState.view, props.initialState.level, props.initialState.pay, leaseEnabled]);
 
   // State → URL (replaceState: no server round trip, links stay shareable).
   useEffect(() => {
@@ -316,8 +339,9 @@ export function Explore(props: ExploreProps) {
     setState({ ...state, level });
   };
   const setPay = (pay: PayMode) => {
-    writePayMode(pay);
-    setState({ ...state, pay });
+    const next = normalizePayMode(pay, leaseEnabled);
+    writePayMode(next);
+    setState({ ...state, pay: next });
   };
   const financeUi: FinanceUi = {
     t,
@@ -458,9 +482,9 @@ export function Explore(props: ExploreProps) {
           hasScores={props.hasScores !== false}
         />
         <div className="mb-3 flex flex-col gap-2">
-          <PayModeToggle value={state.pay} onChange={setPay} ui={financeUi} />
+          <PayModeToggle value={state.pay} onChange={setPay} ui={financeUi} leaseEnabled={leaseEnabled} />
           {state.pay === "loan" ? <LoanBox profile={props.finance} settings={loanSettings} onChange={setLoanSettings} ui={financeUi} /> : null}
-          {state.pay === "lease" ? <LeaseNotice ui={financeUi} /> : null}
+          {leaseEnabled && state.pay === "lease" ? <LeaseNotice ui={financeUi} /> : null}
         </div>
 
         {tripFit ? (
@@ -1515,7 +1539,7 @@ function ExploreTable({ rows, state, onSort, ctx: outer }: { rows: ExploreRow[];
                   above the sticky column headers (z-20/30), or an upward popover sits under them. */}
               <th scope="row" className="sticky left-0 z-10 bg-white px-3 py-2 text-left font-medium has-[[role=tooltip]:not([hidden])]:z-40">
                 <div className="flex items-center gap-2">
-                  <RowActions row={r} t={t} />
+                  <RowActions row={r} t={t} favouritesEnabled={ctx.favouritesEnabled} />
                   <span className="flex flex-col">
                     <Link href={variantHref(ctx.base, r)} className="inline-block min-h-6 whitespace-nowrap py-0.5 text-blue-800 underline underline-offset-2 hover:text-blue-950">
                       {r.make_name} {r.model_name}
@@ -1754,7 +1778,7 @@ function GenerationCard({ card: g, ctx: c, countryName }: { card: GenCard; ctx: 
             {r.generation_name} · <span className="tabular-nums">{formatYears(g.yearStart, g.yearEnd, t("years.now"))}</span>
           </p>
         </div>
-        <RowActions row={r} t={t} />
+        <RowActions row={r} t={t} favouritesEnabled={c.favouritesEnabled} />
       </div>
       <div data-testid="card-used">
         {used ? (
@@ -1866,7 +1890,17 @@ function IconPlug() {
 
 /* ---------- favourite + compare ---------- */
 
-function RowActions({ row, t, withText = false }: { row: ExploreRow; t: T; withText?: boolean }) {
+function RowActions({
+  row,
+  t,
+  withText = false,
+  favouritesEnabled = false,
+}: {
+  row: ExploreRow;
+  t: T;
+  withText?: boolean;
+  favouritesEnabled?: boolean;
+}) {
   const favs = useListStore(favouriteStore);
   const cmp = useListStore(compareStore);
   const fullId = useId();
@@ -1876,17 +1910,19 @@ function RowActions({ row, t, withText = false }: { row: ExploreRow; t: T; withT
   const full = !inCmp && cmp.length >= COMPARE_MAX;
   return (
     <div className="flex items-center gap-1">
-      <button
-        type="button"
-        aria-pressed={fav}
-        aria-label={t(fav ? "fav.remove" : "fav.add", { name })}
-        onClick={() => favouriteStore.toggle(row.variant_id)}
-        className="grid h-8 w-8 place-items-center rounded-full hover:bg-slate-100"
-      >
-        <svg viewBox="0 0 24 24" aria-hidden="true" className={`h-5 w-5 ${fav ? "fill-red-700 stroke-red-700" : "fill-none stroke-slate-700"}`} strokeWidth="2">
-          <path d="M12 21s-7.5-4.6-9.5-9.2C1 8.2 3.4 4.5 7 4.5c2 0 3.6 1.1 5 3 1.4-1.9 3-3 5-3 3.6 0 6 3.7 4.5 7.3C19.5 16.4 12 21 12 21z" />
-        </svg>
-      </button>
+      {favouritesEnabled ? (
+        <button
+          type="button"
+          aria-pressed={fav}
+          aria-label={t(fav ? "fav.remove" : "fav.add", { name })}
+          onClick={() => favouriteStore.toggle(row.variant_id)}
+          className="grid h-8 w-8 place-items-center rounded-full hover:bg-slate-100"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true" className={`h-5 w-5 ${fav ? "fill-red-700 stroke-red-700" : "fill-none stroke-slate-700"}`} strokeWidth="2">
+            <path d="M12 21s-7.5-4.6-9.5-9.2C1 8.2 3.4 4.5 7 4.5c2 0 3.6 1.1 5 3 1.4-1.9 3-3 5-3 3.6 0 6 3.7 4.5 7.3C19.5 16.4 12 21 12 21z" />
+          </svg>
+        </button>
+      ) : null}
       {/* Full tray: aria-disabled (not disabled) so keyboard and screen-reader users still reach it and hear why. */}
       <button
         type="button"

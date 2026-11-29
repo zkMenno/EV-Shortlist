@@ -5,13 +5,14 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Explore } from "@/components/Explore";
 import { COUNTRIES, isCountrySlug, isServed } from "@/config/countries";
-import { tripFitEnabled } from "@/config/features";
+import { parkedEnabled, tripFitEnabled } from "@/config/features";
 import popularityInputs from "@/config/popularity.generated.json";
 import { getClientDict, getT } from "@/i18n";
 import { clientCatalogueKey, getCatalogue } from "@/lib/catalogue";
 import { sourceNames, toExploreRow } from "@/lib/explore-data";
 import { applyFilters, sortRows } from "@/lib/filters";
 import { brandCounts, generationCount } from "@/lib/generation-cards";
+import { normalizePayMode } from "@/lib/finance";
 import { financeProfile } from "@/lib/finance-profiles";
 import { heroFromSearchParams } from "@/lib/hero-state";
 import { resolveProfile, suggestedScore } from "@/lib/shortlist";
@@ -63,6 +64,9 @@ export default async function CataloguePage({ params, searchParams }: Props) {
     state.dir = "desc";
   }
   if (!hasViewParam(sp)) state.view = "cards";
+  const leaseEnabled = parkedEnabled("lease");
+  const favouritesEnabled = parkedEnabled("favourites");
+  state.pay = normalizePayMode(state.pay, leaseEnabled);
   const tripFit = tripFitEnabled() && hasTowns(country);
   if (!tripFit) state.filters.tripFit = false;
   const hero = heroFromSearchParams(sp);
@@ -113,6 +117,8 @@ export default async function CataloguePage({ params, searchParams }: Props) {
         dataUrl={`/data/catalogue-${clientCatalogueKey(cat)}.json`}
         sources={sourceNames(cat.sources())}
         tripFit={tripFit}
+        leaseEnabled={leaseEnabled}
+        favouritesEnabled={favouritesEnabled}
         hasScores={scores !== null}
         finance={financeProfile(cfg.code)}
         payFromUrl={hasPayParam(sp)}
