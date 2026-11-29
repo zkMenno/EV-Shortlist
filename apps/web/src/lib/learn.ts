@@ -1,5 +1,6 @@
 // /learn articles (content/learn, WS3) as parsed at build time by scripts/learn.mjs. Server only.
 import type { Lang } from "@/config/countries";
+import { parkedEnabled } from "@/config/features";
 import generated from "@/config/learn.generated.json";
 
 export type Inline =
@@ -28,6 +29,8 @@ export interface ArticleFile {
 export interface Article {
   slug: string;
   order: number;
+  /** Non-launch guide (Decision 051, T-176): kept in repo, hidden unless EXTRA_LEARN=1 / PARKED=1. */
+  parked?: boolean;
   title: Partial<Record<Lang, string>>;
   langs: Lang[];
   files: Partial<Record<Lang, ArticleFile>>;
@@ -35,12 +38,12 @@ export interface Article {
 
 const data = generated as unknown as { articles: Article[] };
 
-export function articles(): Article[] {
-  return data.articles;
+export function articles(env?: Record<string, string | undefined>): Article[] {
+  return parkedEnabled("extraLearn", env) ? data.articles : data.articles.filter((a) => !a.parked);
 }
 
-export function article(slug: string): Article | undefined {
-  return data.articles.find((a) => a.slug === slug);
+export function article(slug: string, env?: Record<string, string | undefined>): Article | undefined {
+  return articles(env).find((a) => a.slug === slug);
 }
 
 /** The file for `lang`, else EN (`fallback: true`). */
