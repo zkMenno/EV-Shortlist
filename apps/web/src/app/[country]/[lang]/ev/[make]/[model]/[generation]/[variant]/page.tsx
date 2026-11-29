@@ -87,6 +87,7 @@ export default async function VariantPage({ params }: Props) {
         <VariantActions
           id={row.variant_id}
           name={name}
+          favouritesEnabled={parkedEnabled("favourites")}
           text={{
             favAdd: t("fav.add", { name }),
             favRemove: t("fav.remove", { name }),
@@ -161,6 +162,7 @@ export default async function VariantPage({ params }: Props) {
         dict={getClientDict(ctx.lang)}
         base={base}
         terms={financeTerms(ctx.tax.terms)}
+        leaseEnabled={parkedEnabled("lease")}
       />
       <div className="mt-8">
         <SeeListings
