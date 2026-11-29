@@ -183,12 +183,27 @@ body {
 .evs-seg label:has(input:focus-visible) { outline: 3px solid var(--focus); outline-offset: 2px; }
 .evs-cta { display: flex; width: 100%; align-items: center; justify-content: center; margin-top: 20px; min-height: 56px; border-radius: 10px; background: var(--action); color: var(--on-action); font-weight: 700; font-size: 18px; border: 0; cursor: pointer; box-shadow: var(--shadow-sticker); }
 .evs-cta:hover { background: var(--action-hover); }
-.evs-cta { transition: transform 160ms cubic-bezier(0.23, 1, 0.32, 1), background-color 150ms ease; }
-.evs-cta:active { transform: scale(0.97); }
+@media (prefers-reduced-motion: no-preference) {
+  .evs-cta { transition: transform 160ms cubic-bezier(0.23, 1, 0.32, 1), background-color 150ms ease; }
+  .evs-cta:active { transform: scale(0.97); }
+}
 /* T-183: the budget step's button stays on screen; it docks at the bottom while the panel runs past the fold. */
 .evs-cta-dock { position: sticky; bottom: 0; z-index: 5; margin: 16px -4px 0; padding: 8px 4px calc(8px + env(safe-area-inset-bottom)); background: linear-gradient(to bottom, transparent, var(--surface) 12px); }
 .evs-cta-dock .evs-cta { margin-top: 0; }
 .evs-month--note { margin-top: 16px; font-size: 14px; line-height: 20px; }
+/* Review N1: never dock over the budget box while the visitor types in it; short screens get tighter spacing
+   (tap targets stay 44 px) so the button fits without docking, wider letters (G-44) included. */
+.evs-q__step:has(.evs-money:focus-within) .evs-cta-dock { position: static; }
+@media (max-height: 700px) {
+  .evs-q__title { font-size: 22px; line-height: 28px; }
+  .evs-money { min-height: 52px; margin-top: 10px; }
+  .evs-qb { min-height: 44px; }
+  .evs-quick { gap: 6px; margin-top: 8px; }
+  .evs-cta-dock { margin-top: 12px; }
+  /* The road already shows where you are: on the budget step the trail and step line give way to the inputs. */
+  [data-step="budget"] .evs-trail { display: none; }
+  [data-step="budget"] .evs-q__count { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+}
 
 /* ── T-132 part 2: hero results rows (frames t132-m4 phone / t132-d2 desktop) ───────────────── */
 /* Shortlist row: phone = rank, car, compare on top; facts; why; details. Desktop = one aligned row
