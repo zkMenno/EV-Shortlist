@@ -1290,40 +1290,40 @@ variants:
         source_url: https://www.hyundai.news/newsroom/dam/eu/models/20230907_kona_electric_driving_experience/hyundai-kona-electric-technical-data-0923.pdf
         source_name: "Hyundai Motor Europe, KONA Electric Technical Data (09/2023)"
         retrieved: 2026-11-28
-        quote: "Battery capacity (kWh): 48.4"
-        locator: "Technical Data table, Standard-range column, row 'Battery capacity (kWh)'"
+        quote: "Capacity (kWh): 48.4"
+        locator: "Page 1, Battery section, Standard-range column, row 'Capacity (kWh)'"
         confidence: high
       power_kw:
         value: 114.6
         source_url: https://www.hyundai.news/newsroom/dam/eu/models/20230907_kona_electric_driving_experience/hyundai-kona-electric-technical-data-0923.pdf
         source_name: "Hyundai Motor Europe, KONA Electric Technical Data (09/2023)"
         retrieved: 2026-11-28
-        quote: "Max. power (PS / kW): 156 / 114.6"
-        locator: "Technical Data table, Standard-range column, row 'Max. power (PS / kW)'"
+        quote: "Maximum power: 156 PS / 114.6 kW"
+        locator: "Page 1, Electric motor section, Standard-range column, row 'Maximum power'"
         confidence: high
       wltp_range_km:
         value: 377
         source_url: https://www.hyundai.news/newsroom/dam/eu/models/20230907_kona_electric_driving_experience/hyundai-kona-electric-technical-data-0923.pdf
         source_name: "Hyundai Motor Europe, KONA Electric Technical Data (09/2023)"
         retrieved: 2026-11-28
-        quote: "All-electric range (WLTP, km): 377"
-        locator: "Technical Data table, Standard-range column, row 'All-electric range (WLTP, km)'"
+        quote: "All-electric range (WLTP) [km]: 377"
+        locator: "Page 1, Electric motor section, Standard-range column, row 'All-electric range (WLTP) [km]'"
         confidence: high
       consumption_kwh_100km:
         value: 14.6
         source_url: https://www.hyundai.news/newsroom/dam/eu/models/20230907_kona_electric_driving_experience/hyundai-kona-electric-technical-data-0923.pdf
         source_name: "Hyundai Motor Europe, KONA Electric Technical Data (09/2023)"
         retrieved: 2026-11-28
-        quote: "Power consumption (WLTP combined, kWh/100 km): 14.6"
-        locator: "Technical Data table, Standard-range column, row 'Power consumption'"
+        quote: "Efficiency (kWh/100 km): 14.6"
+        locator: "Page 1, Electric motor section, Standard-range column, row 'Efficiency (kWh/100 km)'"
         confidence: high
       ac_kw:
         value: 10.4
         source_url: https://www.hyundai.news/newsroom/dam/eu/models/20230907_kona_electric_driving_experience/hyundai-kona-electric-technical-data-0923.pdf
         source_name: "Hyundai Motor Europe, KONA Electric Technical Data (09/2023)"
         retrieved: 2026-11-28
-        quote: "On-board charger (kW): 10.4 (3-phase)"
-        locator: "Technical Data table, Standard-range column, row 'On-board charger (kW)'"
+        quote: "On-board charger Max. capacity (kW): 10.4 (3-phase)"
+        locator: "Page 1, On-board charger section, row 'Max. capacity (kW)'"
         confidence: high
       dc_peak_kw:
         value: 102.3
@@ -1339,48 +1339,48 @@ variants:
         source_url: https://www.hyundai.news/newsroom/dam/eu/models/20230907_kona_electric_driving_experience/hyundai-kona-electric-technical-data-0923.pdf
         source_name: "Hyundai Motor Europe, KONA Electric Technical Data (09/2023)"
         retrieved: 2026-11-28
-        quote: "0-100 km/h (s): 8.8"
-        locator: "Technical Data table, Standard-range column, row '0-100 km/h (s)'"
+        quote: "0-100 km/h [s]: 8.8"
+        locator: "Page 1, Electric motor section, Standard-range column, row '0-100 km/h [s]'"
         confidence: high
       top_speed_kmh:
         value: 162
         source_url: https://www.hyundai.news/newsroom/dam/eu/models/20230907_kona_electric_driving_experience/hyundai-kona-electric-technical-data-0923.pdf
         source_name: "Hyundai Motor Europe, KONA Electric Technical Data (09/2023)"
         retrieved: 2026-11-28
-        quote: "Top speed (km/h): 162"
-        locator: "Technical Data table, Standard-range column, row 'Top speed (km/h)'"
+        quote: "Top speed [km/h]: 162"
+        locator: "Page 1, Electric motor section, Standard-range column, row 'Top speed [km/h]'"
         confidence: high
       boot_l:
         value: 466
         source_url: https://www.hyundai.news/newsroom/dam/eu/models/20230907_kona_electric_driving_experience/hyundai-kona-electric-technical-data-0923.pdf
         source_name: "Hyundai Motor Europe, KONA Electric Technical Data (09/2023)"
         retrieved: 2026-11-28
-        quote: "Luggage capacity (VDA, litres): 466"
-        locator: "Technical Data table, Dimensions section, row 'Luggage capacity (VDA, litres)'"
+        quote: "Luggage capacity VDA [l] - seats up: 466"
+        locator: "Page 2, Dimensions interior section, row 'Luggage capacity VDA [l] - seats up'"
         confidence: high
       length_mm:
         value: 4355
         source_url: https://www.hyundai.news/newsroom/dam/eu/models/20230907_kona_electric_driving_experience/hyundai-kona-electric-technical-data-0923.pdf
         source_name: "Hyundai Motor Europe, KONA Electric Technical Data (09/2023)"
         retrieved: 2026-11-28
-        quote: "Length (mm): 4,355"
-        locator: "Technical Data table, Dimensions section, row 'Length (mm)'"
+        quote: "Overall length [mm]: 4,355"
+        locator: "Page 1, Dimensions exterior section, row 'Overall length [mm]'"
         confidence: high
       width_mm:
         value: 1825
         source_url: https://www.hyundai.news/newsroom/dam/eu/models/20230907_kona_electric_driving_experience/hyundai-kona-electric-technical-data-0923.pdf
         source_name: "Hyundai Motor Europe, KONA Electric Technical Data (09/2023)"
         retrieved: 2026-11-28
-        quote: "Width (mm): 1,825"
-        locator: "Technical Data table, Dimensions section, row 'Width (mm)'"
+        quote: "Overall width [mm]: 1,825"
+        locator: "Page 1, Dimensions exterior section, row 'Overall width [mm]'"
         confidence: high
       wheelbase_mm:
         value: 2660
         source_url: https://www.hyundai.news/newsroom/dam/eu/models/20230907_kona_electric_driving_experience/hyundai-kona-electric-technical-data-0923.pdf
         source_name: "Hyundai Motor Europe, KONA Electric Technical Data (09/2023)"
         retrieved: 2026-11-28
-        quote: "Wheelbase (mm): 2,660"
-        locator: "Technical Data table, Dimensions section, row 'Wheelbase (mm)'"
+        quote: "Wheelbase [mm]: 2,660"
+        locator: "Page 1, Dimensions exterior section, row 'Wheelbase [mm]'"
         confidence: high
       towing_kg:
         value: 750
@@ -1388,7 +1388,7 @@ variants:
         source_name: "Hyundai Motor Europe, All-new KONA Press Kit (July 2025)"
         retrieved: 2026-11-28
         quote: "the EV variant offers a maximum towing capacity of 750 kg"
-        locator: "Practicality / towing capacity paragraph"
+        locator: "Convenience section, towing capacity paragraph"
         confidence: medium
     notes: "Second-generation Kona Electric (SX2), 48.4 kWh usable, 114.6 kW (156 PS), 377 km WLTP (Hyundai Motor Europe technical data 09/2023, cited). RDW registrations agree on 380 km / 14.6 kWh/100 km."
     confidence: high
@@ -1405,40 +1405,40 @@ variants:
         source_url: https://www.hyundai.news/newsroom/dam/eu/models/20230907_kona_electric_driving_experience/hyundai-kona-electric-technical-data-0923.pdf
         source_name: "Hyundai Motor Europe, KONA Electric Technical Data (09/2023)"
         retrieved: 2026-11-28
-        quote: "Battery capacity (kWh): 65.4"
-        locator: "Technical Data table, Long-range column, row 'Battery capacity (kWh)'"
+        quote: "Capacity (kWh): 65.4"
+        locator: "Page 1, Battery section, Long-range column, row 'Capacity (kWh)'"
         confidence: high
       power_kw:
         value: 160
         source_url: https://www.hyundai.news/newsroom/dam/eu/models/20230907_kona_electric_driving_experience/hyundai-kona-electric-technical-data-0923.pdf
         source_name: "Hyundai Motor Europe, KONA Electric Technical Data (09/2023)"
         retrieved: 2026-11-28
-        quote: "Max. power (PS / kW): 218 / 160"
-        locator: "Technical Data table, Long-range column, row 'Max. power (PS / kW)'"
+        quote: "Maximum power: 218 PS / 160 kW"
+        locator: "Page 1, Electric motor section, Long-range column, row 'Maximum power'"
         confidence: high
       wltp_range_km:
         value: 514
         source_url: https://www.hyundai.news/newsroom/dam/eu/models/20230907_kona_electric_driving_experience/hyundai-kona-electric-technical-data-0923.pdf
         source_name: "Hyundai Motor Europe, KONA Electric Technical Data (09/2023)"
         retrieved: 2026-11-28
-        quote: "All-electric range (WLTP, km): 514"
-        locator: "Technical Data table, Long-range column, row 'All-electric range (WLTP, km)'"
+        quote: "All-electric range (WLTP) [km]: 514"
+        locator: "Page 1, Electric motor section, Long-range column, row 'All-electric range (WLTP) [km]'"
         confidence: high
       consumption_kwh_100km:
         value: 14.7
         source_url: https://www.hyundai.news/newsroom/dam/eu/models/20230907_kona_electric_driving_experience/hyundai-kona-electric-technical-data-0923.pdf
         source_name: "Hyundai Motor Europe, KONA Electric Technical Data (09/2023)"
         retrieved: 2026-11-28
-        quote: "Power consumption (WLTP combined, kWh/100 km): 16.6 - 14.7"
-        locator: "Technical Data table, Long-range column, row 'Power consumption' (17-inch wheel figure: 14.7)"
+        quote: "Efficiency (kWh/100 km): 16.6 - 14.7"
+        locator: "Page 1, Electric motor section, Long-range column, row 'Efficiency (kWh/100 km)' (17-inch wheel figure: 14.7)"
         confidence: high
       ac_kw:
         value: 10.4
         source_url: https://www.hyundai.news/newsroom/dam/eu/models/20230907_kona_electric_driving_experience/hyundai-kona-electric-technical-data-0923.pdf
         source_name: "Hyundai Motor Europe, KONA Electric Technical Data (09/2023)"
         retrieved: 2026-11-28
-        quote: "On-board charger (kW): 10.4 (3-phase)"
-        locator: "Technical Data table, Long-range column, row 'On-board charger (kW)'"
+        quote: "On-board charger Max. capacity (kW): 10.4 (3-phase)"
+        locator: "Page 1, On-board charger section, row 'Max. capacity (kW)'"
         confidence: high
       dc_peak_kw:
         value: 102.3
@@ -1453,48 +1453,48 @@ variants:
         source_url: https://www.hyundai.news/newsroom/dam/eu/models/20230907_kona_electric_driving_experience/hyundai-kona-electric-technical-data-0923.pdf
         source_name: "Hyundai Motor Europe, KONA Electric Technical Data (09/2023)"
         retrieved: 2026-11-28
-        quote: "0-100 km/h (s): 7.8"
-        locator: "Technical Data table, Long-range column, row '0-100 km/h (s)'"
+        quote: "0-100 km/h [s]: 7.8"
+        locator: "Page 1, Electric motor section, Long-range column, row '0-100 km/h [s]'"
         confidence: high
       top_speed_kmh:
         value: 172
         source_url: https://www.hyundai.news/newsroom/dam/eu/models/20230907_kona_electric_driving_experience/hyundai-kona-electric-technical-data-0923.pdf
         source_name: "Hyundai Motor Europe, KONA Electric Technical Data (09/2023)"
         retrieved: 2026-11-28
-        quote: "Top speed (km/h): 172"
-        locator: "Technical Data table, Long-range column, row 'Top speed (km/h)'"
+        quote: "Top speed [km/h]: 172"
+        locator: "Page 1, Electric motor section, Long-range column, row 'Top speed [km/h]'"
         confidence: high
       boot_l:
         value: 466
         source_url: https://www.hyundai.news/newsroom/dam/eu/models/20230907_kona_electric_driving_experience/hyundai-kona-electric-technical-data-0923.pdf
         source_name: "Hyundai Motor Europe, KONA Electric Technical Data (09/2023)"
         retrieved: 2026-11-28
-        quote: "Luggage capacity (VDA, litres): 466"
-        locator: "Technical Data table, Dimensions section, row 'Luggage capacity (VDA, litres)'"
+        quote: "Luggage capacity VDA [l] - seats up: 466"
+        locator: "Page 2, Dimensions interior section, row 'Luggage capacity VDA [l] - seats up'"
         confidence: high
       length_mm:
         value: 4355
         source_url: https://www.hyundai.news/newsroom/dam/eu/models/20230907_kona_electric_driving_experience/hyundai-kona-electric-technical-data-0923.pdf
         source_name: "Hyundai Motor Europe, KONA Electric Technical Data (09/2023)"
         retrieved: 2026-11-28
-        quote: "Length (mm): 4,355"
-        locator: "Technical Data table, Dimensions section, row 'Length (mm)'"
+        quote: "Overall length [mm]: 4,355"
+        locator: "Page 1, Dimensions exterior section, row 'Overall length [mm]'"
         confidence: high
       width_mm:
         value: 1825
         source_url: https://www.hyundai.news/newsroom/dam/eu/models/20230907_kona_electric_driving_experience/hyundai-kona-electric-technical-data-0923.pdf
         source_name: "Hyundai Motor Europe, KONA Electric Technical Data (09/2023)"
         retrieved: 2026-11-28
-        quote: "Width (mm): 1,825"
-        locator: "Technical Data table, Dimensions section, row 'Width (mm)'"
+        quote: "Overall width [mm]: 1,825"
+        locator: "Page 1, Dimensions exterior section, row 'Overall width [mm]'"
         confidence: high
       wheelbase_mm:
         value: 2660
         source_url: https://www.hyundai.news/newsroom/dam/eu/models/20230907_kona_electric_driving_experience/hyundai-kona-electric-technical-data-0923.pdf
         source_name: "Hyundai Motor Europe, KONA Electric Technical Data (09/2023)"
         retrieved: 2026-11-28
-        quote: "Wheelbase (mm): 2,660"
-        locator: "Technical Data table, Dimensions section, row 'Wheelbase (mm)'"
+        quote: "Wheelbase [mm]: 2,660"
+        locator: "Page 1, Dimensions exterior section, row 'Wheelbase [mm]'"
         confidence: high
       towing_kg:
         value: 750
@@ -1502,7 +1502,7 @@ variants:
         source_name: "Hyundai Motor Europe, All-new KONA Press Kit (July 2025)"
         retrieved: 2026-11-28
         quote: "the EV variant offers a maximum towing capacity of 750 kg"
-        locator: "Practicality / towing capacity paragraph"
+        locator: "Convenience section, towing capacity paragraph"
         confidence: medium
     notes: "Second-generation Kona Electric (SX2), 65.4 kWh usable, 160 kW (218 PS), 514 km WLTP (Hyundai Motor Europe technical data 09/2023, cited). KilowattApp agrees on 65.4 kWh / 105 kW DC; RDW and RDW TGK agree on 509-514 km / 14.7 kWh/100 km."
     confidence: high
@@ -2912,6 +2912,198 @@ variants:
       seats: 5
     notes: "Dual motor, about 168 / 215 kW. WLTP roughly 400 km."
     confidence: low
+  # Phase A data cleanliness (M1): OpenEV's MY2023-2025 EQB "Base" / "7-Seater" files repeat
+  # pre-facelift 66.5 kWh gross / 60 kWh net and 419 / 410 km WLTP figures. Those files are held
+  # (source_holds, bottom of file) and the two facelift EQB 250+ rows become cited seed rows under
+  # the same stable ids so no URL changes and usable_gt_gross (70.5 > 66.5) is eliminated.
+  - generation_id: mercedes-eqb-gen1
+    id: mercedes-eqb-gen1-base
+    name: "EQB 250+"
+    years: [2023, 2025]
+    drivetrain: fwd
+    specs:
+      seats: 5
+    cited:
+      battery_kwh_net:
+        value: 70.5
+        source_url: https://mercedes-benz-media.co.uk/assets/applications/original/46936-a-new-look-and-even-more-intelligence-eqa-and-eqb-upgraded-throughout-august-2023.pdf
+        source_name: "Mercedes-Benz AG, 'A new look and even more intelligence: EQA and EQB upgraded throughout' (24 Aug 2023)"
+        retrieved: 2026-11-29
+        quote: "Usable battery capacity kWh | 70.5"
+        locator: "Page 14, 'The most important technical data', column 'EQB 250+'"
+        confidence: high
+      power_kw:
+        value: 140
+        source_url: https://mercedes-benz-media.co.uk/assets/applications/original/46936-a-new-look-and-even-more-intelligence-eqa-and-eqb-upgraded-throughout-august-2023.pdf
+        source_name: "Mercedes-Benz AG, 'A new look and even more intelligence: EQA and EQB upgraded throughout' (24 Aug 2023)"
+        retrieved: 2026-11-29
+        quote: "Power kW | 140"
+        locator: "Page 14, 'The most important technical data', column 'EQB 250+'"
+        confidence: high
+      wltp_range_km:
+        value: 536
+        source_url: https://mercedes-benz-media.co.uk/assets/applications/original/46936-a-new-look-and-even-more-intelligence-eqa-and-eqb-upgraded-throughout-august-2023.pdf
+        source_name: "Mercedes-Benz AG, 'A new look and even more intelligence: EQA and EQB upgraded throughout' (24 Aug 2023)"
+        retrieved: 2026-11-29
+        quote: "Range (WLTP) km | 463-536"
+        locator: "Page 14, 'The most important technical data', column 'EQB 250+' (footnote 30 provisional WLTP range)"
+        confidence: medium
+      consumption_kwh_100km:
+        value: 15.2
+        source_url: https://mercedes-benz-media.co.uk/assets/applications/original/46936-a-new-look-and-even-more-intelligence-eqa-and-eqb-upgraded-throughout-august-2023.pdf
+        source_name: "Mercedes-Benz AG, 'A new look and even more intelligence: EQA and EQB upgraded throughout' (24 Aug 2023)"
+        retrieved: 2026-11-29
+        quote: "Power consumption (WLTP) kWh/100 km | 15.2-17.5"
+        locator: "Page 14, 'The most important technical data', column 'EQB 250+' (footnote 30 provisional WLTP)"
+        confidence: medium
+      ac_kw:
+        value: 11
+        source_url: https://mercedes-benz-media.co.uk/assets/applications/original/46936-a-new-look-and-even-more-intelligence-eqa-and-eqb-upgraded-throughout-august-2023.pdf
+        source_name: "Mercedes-Benz AG, 'A new look and even more intelligence: EQA and EQB upgraded throughout' (24 Aug 2023)"
+        retrieved: 2026-11-29
+        quote: "Max. AC charging power (onboard charger series) kW | 11"
+        locator: "Page 14, 'The most important technical data', column 'EQB 250+'"
+        confidence: high
+      dc_peak_kw:
+        value: 100
+        source_url: https://mercedes-benz-media.co.uk/assets/applications/original/46936-a-new-look-and-even-more-intelligence-eqa-and-eqb-upgraded-throughout-august-2023.pdf
+        source_name: "Mercedes-Benz AG, 'A new look and even more intelligence: EQA and EQB upgraded throughout' (24 Aug 2023)"
+        retrieved: 2026-11-29
+        quote: "Max. DC charging power kW | 100"
+        locator: "Page 14, 'The most important technical data', column 'EQB 250+'"
+        confidence: high
+      boot_l:
+        value: 495
+        source_url: https://mercedes-benz-media.co.uk/assets/applications/original/46936-a-new-look-and-even-more-intelligence-eqa-and-eqb-upgraded-throughout-august-2023.pdf
+        source_name: "Mercedes-Benz AG, 'A new look and even more intelligence: EQA and EQB upgraded throughout' (24 Aug 2023)"
+        retrieved: 2026-11-29
+        quote: "Boot volume VDA L | 495-1,710/465-1,620"
+        locator: "Page 14, 'The most important technical data' (footnote 29: 'Specifications for five/seven-seater'; p. 13 confirms 495 L for five-seater)"
+        confidence: high
+      towing_kg:
+        value: 1400
+        source_url: https://mercedes-benz-media.co.uk/assets/applications/original/46936-a-new-look-and-even-more-intelligence-eqa-and-eqb-upgraded-throughout-august-2023.pdf
+        source_name: "Mercedes-Benz AG, 'A new look and even more intelligence: EQA and EQB upgraded throughout' (24 Aug 2023)"
+        retrieved: 2026-11-29
+        quote: "The maximum towing capacity with brakes is 1,400 kg or 1,700 kg (data for front-wheel drive/4MATIC version)."
+        locator: "Page 13, 'Can now also be used as a towing vehicle' (five-seater optional trailer hitch)"
+        confidence: high
+      length_mm:
+        value: 4684
+        source_url: https://mercedes-benz-media.co.uk/assets/applications/original/46936-a-new-look-and-even-more-intelligence-eqa-and-eqb-upgraded-throughout-august-2023.pdf
+        source_name: "Mercedes-Benz AG, 'A new look and even more intelligence: EQA and EQB upgraded throughout' (24 Aug 2023)"
+        retrieved: 2026-11-29
+        quote: "Length/width/height mm | 4,684/1,834/1,654"
+        locator: "Page 14, 'The most important technical data', Vehicle section"
+        confidence: high
+      width_mm:
+        value: 1834
+        source_url: https://mercedes-benz-media.co.uk/assets/applications/original/46936-a-new-look-and-even-more-intelligence-eqa-and-eqb-upgraded-throughout-august-2023.pdf
+        source_name: "Mercedes-Benz AG, 'A new look and even more intelligence: EQA and EQB upgraded throughout' (24 Aug 2023)"
+        retrieved: 2026-11-29
+        quote: "Length/width/height mm | 4,684/1,834/1,654"
+        locator: "Page 14, 'The most important technical data', Vehicle section"
+        confidence: high
+      wheelbase_mm:
+        value: 2829
+        source_url: https://mercedes-benz-media.co.uk/assets/applications/original/46936-a-new-look-and-even-more-intelligence-eqa-and-eqb-upgraded-throughout-august-2023.pdf
+        source_name: "Mercedes-Benz AG, 'A new look and even more intelligence: EQA and EQB upgraded throughout' (24 Aug 2023)"
+        retrieved: 2026-11-29
+        quote: "Wheelbase mm | 2,829"
+        locator: "Page 14, 'The most important technical data', Vehicle section"
+        confidence: high
+    notes: "Facelift EQB 250+ five-seater (X243), 70.5 kWh usable, 140 kW FWD, 463-536 km WLTP, 100 kW DC / 32 min 10-80%, 495 L boot, 1,400 kg braked towing (Mercedes-Benz AG press info 24 Aug 2023 & Mercedes-Benz UK Sep 2024 brochure, cited)."
+    confidence: high
+  - generation_id: mercedes-eqb-gen1
+    id: mercedes-eqb-gen1-7-seater
+    name: "EQB 250+ (7-seater)"
+    years: [2023, 2025]
+    drivetrain: fwd
+    specs:
+      seats: 7
+    cited:
+      battery_kwh_net:
+        value: 70.5
+        source_url: https://mercedes-benz-media.co.uk/assets/applications/original/46936-a-new-look-and-even-more-intelligence-eqa-and-eqb-upgraded-throughout-august-2023.pdf
+        source_name: "Mercedes-Benz AG, 'A new look and even more intelligence: EQA and EQB upgraded throughout' (24 Aug 2023)"
+        retrieved: 2026-11-29
+        quote: "Usable battery capacity kWh | 70.5"
+        locator: "Page 14, 'The most important technical data', column 'EQB 250+'"
+        confidence: high
+      power_kw:
+        value: 140
+        source_url: https://mercedes-benz-media.co.uk/assets/applications/original/46936-a-new-look-and-even-more-intelligence-eqa-and-eqb-upgraded-throughout-august-2023.pdf
+        source_name: "Mercedes-Benz AG, 'A new look and even more intelligence: EQA and EQB upgraded throughout' (24 Aug 2023)"
+        retrieved: 2026-11-29
+        quote: "Power kW | 140"
+        locator: "Page 14, 'The most important technical data', column 'EQB 250+'"
+        confidence: high
+      wltp_range_km:
+        value: 536
+        source_url: https://mercedes-benz-media.co.uk/assets/applications/original/46936-a-new-look-and-even-more-intelligence-eqa-and-eqb-upgraded-throughout-august-2023.pdf
+        source_name: "Mercedes-Benz AG, 'A new look and even more intelligence: EQA and EQB upgraded throughout' (24 Aug 2023)"
+        retrieved: 2026-11-29
+        quote: "Range (WLTP) km | 463-536"
+        locator: "Page 14, 'The most important technical data', column 'EQB 250+' (footnote 30 provisional WLTP range; five/seven-seater share the column)"
+        confidence: medium
+      consumption_kwh_100km:
+        value: 15.2
+        source_url: https://mercedes-benz-media.co.uk/assets/applications/original/46936-a-new-look-and-even-more-intelligence-eqa-and-eqb-upgraded-throughout-august-2023.pdf
+        source_name: "Mercedes-Benz AG, 'A new look and even more intelligence: EQA and EQB upgraded throughout' (24 Aug 2023)"
+        retrieved: 2026-11-29
+        quote: "Power consumption (WLTP) kWh/100 km | 15.2-17.5"
+        locator: "Page 14, 'The most important technical data', column 'EQB 250+' (footnote 30 provisional WLTP; five/seven-seater share the column)"
+        confidence: medium
+      ac_kw:
+        value: 11
+        source_url: https://mercedes-benz-media.co.uk/assets/applications/original/46936-a-new-look-and-even-more-intelligence-eqa-and-eqb-upgraded-throughout-august-2023.pdf
+        source_name: "Mercedes-Benz AG, 'A new look and even more intelligence: EQA and EQB upgraded throughout' (24 Aug 2023)"
+        retrieved: 2026-11-29
+        quote: "Max. AC charging power (onboard charger series) kW | 11"
+        locator: "Page 14, 'The most important technical data', column 'EQB 250+'"
+        confidence: high
+      dc_peak_kw:
+        value: 100
+        source_url: https://mercedes-benz-media.co.uk/assets/applications/original/46936-a-new-look-and-even-more-intelligence-eqa-and-eqb-upgraded-throughout-august-2023.pdf
+        source_name: "Mercedes-Benz AG, 'A new look and even more intelligence: EQA and EQB upgraded throughout' (24 Aug 2023)"
+        retrieved: 2026-11-29
+        quote: "Max. DC charging power kW | 100"
+        locator: "Page 14, 'The most important technical data', column 'EQB 250+'"
+        confidence: high
+      boot_l:
+        value: 465
+        source_url: https://mercedes-benz-media.co.uk/assets/applications/original/46936-a-new-look-and-even-more-intelligence-eqa-and-eqb-upgraded-throughout-august-2023.pdf
+        source_name: "Mercedes-Benz AG, 'A new look and even more intelligence: EQA and EQB upgraded throughout' (24 Aug 2023)"
+        retrieved: 2026-11-29
+        quote: "Boot volume VDA L | 495-1,710/465-1,620"
+        locator: "Page 14, 'The most important technical data' (footnote 29: 'Specifications for five/seven-seater'; p. 13 confirms 465 L for seven-seater)"
+        confidence: high
+      length_mm:
+        value: 4684
+        source_url: https://mercedes-benz-media.co.uk/assets/applications/original/46936-a-new-look-and-even-more-intelligence-eqa-and-eqb-upgraded-throughout-august-2023.pdf
+        source_name: "Mercedes-Benz AG, 'A new look and even more intelligence: EQA and EQB upgraded throughout' (24 Aug 2023)"
+        retrieved: 2026-11-29
+        quote: "Length/width/height mm | 4,684/1,834/1,654"
+        locator: "Page 14, 'The most important technical data', Vehicle section"
+        confidence: high
+      width_mm:
+        value: 1834
+        source_url: https://mercedes-benz-media.co.uk/assets/applications/original/46936-a-new-look-and-even-more-intelligence-eqa-and-eqb-upgraded-throughout-august-2023.pdf
+        source_name: "Mercedes-Benz AG, 'A new look and even more intelligence: EQA and EQB upgraded throughout' (24 Aug 2023)"
+        retrieved: 2026-11-29
+        quote: "Length/width/height mm | 4,684/1,834/1,654"
+        locator: "Page 14, 'The most important technical data', Vehicle section"
+        confidence: high
+      wheelbase_mm:
+        value: 2829
+        source_url: https://mercedes-benz-media.co.uk/assets/applications/original/46936-a-new-look-and-even-more-intelligence-eqa-and-eqb-upgraded-throughout-august-2023.pdf
+        source_name: "Mercedes-Benz AG, 'A new look and even more intelligence: EQA and EQB upgraded throughout' (24 Aug 2023)"
+        retrieved: 2026-11-29
+        quote: "Wheelbase mm | 2,829"
+        locator: "Page 14, 'The most important technical data', Vehicle section"
+        confidence: high
+    notes: "Facelift EQB 250+ seven-seater (X243), 70.5 kWh usable, 140 kW FWD, 463-536 km WLTP, 100 kW DC / 32 min 10-80%, 465 L boot with third row folded (Mercedes-Benz AG press info 24 Aug 2023 & Mercedes-Benz UK Sep 2024 brochure, cited). Trailer hitch is five-seater only."
+    confidence: high
   - generation_id: mercedes-eqc-n293
     id: mercedes-eqc-n293-400
     name: "EQC 400 4MATIC"
@@ -4368,4 +4560,15 @@ source_holds:
       Joined to SX2 they poisoned battery_kwh_net and tripped the range-per-kWh plausibility gate
       against RDW/TGK's 380 / 514 km WLTP; review instead. The two rows are cited seed rows now
       under the same stable ids.
+  - generation_id: mercedes-eqb-gen1
+    source: openev
+    names: ["Base", "7-Seater"]
+    reason: >-
+      Phase A data cleanliness (M1): OpenEV's EQB MY2023-2025 "Base" / "7-Seater" files repeat
+      pre-facelift 66.5 kWh gross / 60 kWh net and 419 / 410 km WLTP figures. Joined to the
+      facelift EQB 250+ rows (70.5 kWh usable, 463-536 km WLTP; Mercedes-Benz AG press info
+      24 Aug 2023, p. 14) they made QA flag usable 70.5 > gross 66.5 kWh and mixed a 70.5 kWh
+      pack with pre-facelift 419 / 410 km WLTP; review instead. The two rows are cited seed rows
+      now under the same stable ids.
+
 
