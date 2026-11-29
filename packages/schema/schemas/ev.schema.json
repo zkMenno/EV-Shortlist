@@ -5840,7 +5840,29 @@
         },
         "list_basis": {
           "type": "string",
-          "description": "year | nearest_year | from_<cc>_vat_adjusted"
+          "description": "year | nearest_year | from_<cc>_vat_adjusted | from_<cc>_vat_fx_adjusted (T-172: converted from another currency's list price; see list_fx)"
+        },
+        "list_fx": {
+          "type": "object",
+          "description": "Set when list_price was converted from a euro list price (T-172, Decision 093): the annual ECB rate used. The UI labels such bands as an estimate from an EU list price (T-182).",
+          "required": ["rate", "year", "per"],
+          "additionalProperties": false,
+          "properties": {
+            "rate": { "type": "number", "exclusiveMinimum": 0, "description": "units of the band currency per 1 EUR" },
+            "year": { "type": "integer", "minimum": 1999 },
+            "per": { "type": "string", "const": "EUR" },
+            "source": {
+              "type": ["object", "null"],
+              "description": "the rate table, as in used_price_params.yaml fx.<cur>.source",
+              "additionalProperties": true,
+              "properties": {
+                "name": { "type": "string" },
+                "url": { "type": "string" },
+                "date": { "type": "string" },
+                "terms": { "type": "string" }
+              }
+            }
+          }
         },
         "list_source_ids": {
           "type": "array",

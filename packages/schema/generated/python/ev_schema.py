@@ -2560,6 +2560,28 @@ class Method(Enum):
     samples = 'samples'
 
 
+class Source3(BaseModel):
+    model_config = ConfigDict(
+        extra='allow',
+    )
+    name: str | None = None
+    url: str | None = None
+    date: str | None = None
+    terms: str | None = None
+
+
+class ListFx(BaseModel):
+    model_config = ConfigDict(
+        extra='forbid',
+    )
+    rate: float = Field(..., description='units of the band currency per 1 EUR', gt=0.0)
+    year: int = Field(..., ge=1999)
+    per: Literal['EUR']
+    source: Source3 | None = Field(
+        None, description='the rate table, as in used_price_params.yaml fx.<cur>.source'
+    )
+
+
 class UsedPriceYearBand(BaseModel):
     model_config = ConfigDict(
         extra='forbid',
@@ -2585,7 +2607,12 @@ class UsedPriceYearBand(BaseModel):
     kept_share: float | None = Field(None, ge=0.0, le=1.5)
     list_price: float | None = Field(None, ge=0.0)
     list_basis: str | None = Field(
-        None, description='year | nearest_year | from_<cc>_vat_adjusted'
+        None,
+        description="year | nearest_year | from_<cc>_vat_adjusted | from_<cc>_vat_fx_adjusted (T-172: converted from another currency's list price; see list_fx)",
+    )
+    list_fx: ListFx | None = Field(
+        None,
+        description='Set when list_price was converted from a euro list price (T-172, Decision 093): the annual ECB rate used. The UI labels such bands as an estimate from an EU list price (T-182).',
     )
     list_source_ids: list[str] | None = None
     observed_at: str | None = None

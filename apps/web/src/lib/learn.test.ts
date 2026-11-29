@@ -60,4 +60,30 @@ describe("learn articles in the app", () => {
     expect(urls).toContain("https://x.example/be/en/learn");
     expect(article("winter-range")?.files.nl?.review).toBe("needed");
   });
+
+  it("hides non-launch guides and parked glossary entries by default, kept when PARKED=1 (T-176)", () => {
+    expect(articles({}).map((a) => a.slug)).toEqual(["charging-2026", "winter-range", "batteries-health"]);
+    for (const slug of ["plugs-and-bidirectional", "chemistries", "voltage-classes"]) {
+      expect(article(slug, {})).toBeUndefined();
+      expect(article(slug, { PARKED: "1" })?.slug).toBe(slug);
+    }
+    expect(articles({ PARKED: "1" })).toHaveLength(6);
+    const urls = sitemapUrls(getCatalogue(), "https://x.example");
+    for (const hidden of [
+      "plugs-and-bidirectional",
+      "chemistries",
+      "voltage-classes",
+      "v2g",
+      "v2h",
+      "v2b",
+      "v2l",
+      "lease",
+      "private-lease",
+      "trip-fit",
+      "known-issues",
+      "registrations-nl",
+    ]) {
+      expect(urls, hidden).not.toContain(`https://x.example/nl/en/learn/${hidden}`);
+    }
+  });
 });

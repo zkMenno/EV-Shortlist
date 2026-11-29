@@ -5,7 +5,7 @@ import { ENGLISH_ONLY, ENGLISH_ONLY_REASON } from "./langs";
 test("Learn index lists guides and terms; an article renders with ⓘ terms, draft banner and sources", async ({ page }) => {
   await page.goto("/nl/en/learn");
   await expect(page.locator("html")).toHaveAttribute("lang", "en");
-  await expect(page.getByTestId("learn-articles").getByRole("listitem")).toHaveCount(6);
+  await expect(page.getByTestId("learn-articles").getByRole("listitem")).toHaveCount(process.env.E2E_PARKED === "1" ? 6 : 3);
   await page.getByTestId("learn-articles").getByRole("link", { name: "Winter range explained" }).click();
   await expect(page).toHaveURL(/\/nl\/en\/learn\/winter-range$/);
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Winter range explained");
