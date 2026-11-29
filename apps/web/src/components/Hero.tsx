@@ -63,7 +63,7 @@ import { useListStore } from "@/lib/use-list-store";
 import { generationHref } from "@/app/[country]/[lang]/ev/_lib/routes";
 import { LoanBox, LoanWarning, useLoanSettings, type FinanceUi } from "./PriceMode";
 import { profileName } from "./SuggestedSort";
-import { TermInfo, type TermText } from "./Term";
+import { InfoTip, TermInfo, type TermText } from "./Term";
 import { OfficialRange } from "./OfficialRange";
 import { CarThumb, photoText, type PhotoRef } from "./CarPhoto";
 import { generationTitle } from "@/lib/generation-title";
@@ -1353,13 +1353,17 @@ function Card({ pick, r }: { pick: HeroPick; r: ResultsProps }) {
   const unknownLabels = pick.result.unknown
     .filter((x, i, a) => a.indexOf(x) === i && !PARKED_FACTORS.has(x))
     .map((id) => t(`hero.factor.${id}` as MsgKey));
+  // T-182 (Decision 093): a UK band from a converted € list price says so, with a tooltip.
+  const converted = pick.price?.basis === "estimate" && pick.price.converted === true;
   const priceNote =
-    pick.price?.basis === "estimate"
+    converted
+      ? null
+      : pick.price?.basis === "estimate"
       ? t(pick.price.lowConfidence ? "hero.card.estimateLow" : "hero.card.estimate")
       : pick.price?.basis === "band" && pick.price.scope === "generation"
         ? t("hero.card.generationBand")
         : null;
-  const priceHow = level === "nerd" && pick.price ? priceHowText(pick.price, t, locale, r.money, props.sources) : null;
+  const priceHow = level === "nerd" && pick.price ? priceHowText(pick.price, t, locale, r.money, props.sources, props.currency) : null;
   const cond = pick.price ? t(pick.price.kind === "new" ? "hero.card.cond.new" : "hero.card.cond.used") : null;
   const tt = { about: t("term.about"), learnMore: t("term.learnMore") };
   const photo = props.photos?.[row.generation_id];
@@ -1411,6 +1415,14 @@ function Card({ pick, r }: { pick: HeroPick; r: ResultsProps }) {
           {monthly ? <> · {t("hero.monthly", { amount: r.money(monthly.monthly) })}</> : null}
         </p>
         {priceNote ? <p data-testid="hero-price-note">{priceNote}</p> : null}
+        {converted ? (
+          <p className="flex items-center gap-1" data-testid="hero-price-converted">
+            {t("price.converted")}
+            <InfoTip label={t("price.converted")} text={tt}>
+              {t("price.converted.tip")}
+            </InfoTip>
+          </p>
+        ) : null}
         {priceHow ? <p data-testid="hero-price-how">{priceHow}</p> : null}
         <p className="flex flex-wrap items-center gap-x-3">
           <span>

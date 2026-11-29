@@ -1716,7 +1716,8 @@ function GenerationCard({ card: g, ctx: c, countryName }: { card: GenCard; ctx: 
     </div>
   );
   const used = g.used;
-  const note = used ? (used.estimate ? t(used.lowConfidence ? "card.used.estimateLow" : "card.used.estimate") : null) : null;
+  // T-182: a converted € list price says so before the general estimate wording (Decision 093).
+  const note = used ? (used.converted ? t("price.converted") : used.estimate ? t(used.lowConfidence ? "card.used.estimateLow" : "card.used.estimate") : null) : null;
   const how = level === "nerd" && used?.how ? [used.how.src, used.how.date].filter(Boolean).join(", ") : "";
   return (
     <li

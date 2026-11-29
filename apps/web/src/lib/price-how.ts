@@ -12,11 +12,21 @@ function regionName(cc: string, locale: string): string {
   }
 }
 
+/** "£0.8466" per €: four decimals, in the band's currency when known. */
+function fxRate(r: number, currency: string | undefined, locale: string): string {
+  try {
+    if (currency) return new Intl.NumberFormat(locale, { style: "currency", currency, minimumFractionDigits: 4, maximumFractionDigits: 4 }).format(r);
+  } catch {
+    /* unknown currency code: plain number below */
+  }
+  return formatNumber(r, locale, 4);
+}
+
 /**
  * Nerd mode (Decision 064): how the price was made and where it comes from, built from the release
  * row's own fields (basis, scope, curve, curve_fitted_on, source, date), never a fixed citation.
  */
-export function priceHowText(p: PriceFit, t: T, locale: string, money: (n: number) => string, sources: Record<string, string>): string | null {
+export function priceHowText(p: PriceFit, t: T, locale: string, money: (n: number) => string, sources: Record<string, string>, currency?: string): string | null {
   const unknown = t("hero.card.notKnown");
   const h = p.how ?? {};
   const date = h.date ?? unknown;
@@ -29,7 +39,7 @@ export function priceHowText(p: PriceFit, t: T, locale: string, money: (n: numbe
         : kind === "published"
           ? t("hero.card.curvePublished")
           : unknown;
-    return t("hero.card.estimateHow", {
+    const how = t("hero.card.estimateHow", {
       list: h.list ? money(h.list) : unknown,
       kept: h.kept ? `${formatNumber(h.kept * 100, locale, 0)} %` : unknown,
       curve,
@@ -37,6 +47,16 @@ export function priceHowText(p: PriceFit, t: T, locale: string, money: (n: numbe
       date,
       sources: (h.ls ?? []).map((id) => sources[id] ?? id).join(", ") || unknown,
     });
+    // T-182 (Decision 093): a list price converted from another country's € list price names the
+    // ECB rate, its year, the rate's source and date, all from the band's own `list_fx`.
+    if (!h.fx) return how;
+    return `${how} ${t("hero.card.fxHow", {
+      country: h.fx.cc ? regionName(h.fx.cc, locale) : unknown,
+      year: h.fx.y,
+      rate: fxRate(h.fx.r, currency, locale),
+      source: h.fx.s ?? unknown,
+      date: h.fx.d ?? unknown,
+    })}`;
   }
   if (p.basis === "band") {
     const source = h.src ?? ((p.sourceIds ?? []).map((id) => sources[id] ?? id).join(", ") || unknown);

@@ -123,7 +123,7 @@ export function PopularUsed({
                   )}
                   <p className="text-xs text-slate-700">
                     {t("card.used.where", { country: countryName })}
-                    {used?.estimate ? <span className="block">{t(used.lowConfidence ? "card.used.estimateLow" : "card.used.estimate")}</span> : null}
+                    {used?.estimate ? <span className="block">{t(used.converted ? "price.converted" : used.lowConfidence ? "card.used.estimateLow" : "card.used.estimate")}</span> : null}
                   </p>
                 </div>
                 <div className="text-right" data-testid="popular-winter">

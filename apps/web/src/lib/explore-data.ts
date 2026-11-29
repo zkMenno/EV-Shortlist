@@ -9,6 +9,15 @@ import type { CompactBand, CompactBands, PriceHow, VariantBand, VariantUsedPrice
 export const BAND_ESTIMATE = 1;
 export const BAND_LOW = 2;
 export const BAND_GENERATION = 4;
+/** T-182 (Decision 093): the list price was another country's € list price, converted at the ECB rate. */
+export const BAND_FX = 8;
+
+/** "from_de_vat_fx_adjusted" → "DE": the country whose € list price was converted (T-182). */
+export function fxBaseCountry(listBasis: string | null | undefined): string | null {
+  const m = /^from_([a-z]{2})_vat_fx_adjusted$/.exec(listBasis ?? "");
+  return m ? m[1]!.toUpperCase() : null;
+}
+
 
 export const EXPLORE_FIELDS = [
   "variant_id",
@@ -174,6 +183,16 @@ function priceHow(b: VariantBand): PriceHow | undefined {
   if (b.list_price !== null) h.list = b.list_price;
   if (b.list_source_ids.length) h.ls = b.list_source_ids;
   if (b.kept_share !== null) h.kept = b.kept_share;
+  if (b.list_fx) {
+    const cc = fxBaseCountry(b.list_basis);
+    h.fx = { r: b.list_fx.rate, y: b.list_fx.year };
+    if (b.list_fx.source) {
+      h.fx.s = b.list_fx.source.name;
+      if (b.list_fx.source.url) h.fx.u = b.list_fx.source.url;
+      if (b.list_fx.source.date) h.fx.d = b.list_fx.source.date;
+    }
+    if (cc) h.fx.cc = cc;
+  }
   return Object.keys(h).length ? h : undefined;
 }
 
@@ -183,7 +202,7 @@ export function compactBands(per: Record<string, VariantBand[]> | undefined): Co
   const out: CompactBands = {};
   for (const [cc, list] of Object.entries(per)) {
     out[cc] = list.map((b) => {
-      const flags = (b.basis === "estimate" ? BAND_ESTIMATE : 0) | (b.confidence === "low" ? BAND_LOW : 0) | (b.scope === "generation" ? BAND_GENERATION : 0);
+      const flags = (b.basis === "estimate" ? BAND_ESTIMATE : 0) | (b.confidence === "low" ? BAND_LOW : 0) | (b.scope === "generation" ? BAND_GENERATION : 0) | (b.list_fx ? BAND_FX : 0);
       const how = priceHow(b);
       const row: CompactBand = how ? [b.build_year, b.p25, b.median, b.p75, flags, how] : [b.build_year, b.p25, b.median, b.p75, flags];
       return row;
