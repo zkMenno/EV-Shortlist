@@ -5,6 +5,7 @@ One named chat, the **coordinator**; every other chat is a throwaway batch chat 
 | Workstream | Purpose | Link | Since |
 |---|---|---|---|
 | COORDINATOR | **COORDINATOR (current)**: post-release-4 wave (T-157, T-146, QA launch review), coordinator docs/gate tidy | Antigravity: COORDINATOR 2026-11-27 | 2026-11-27 |
+| batch: T-185 | WS2: hero wizard asks the furthest place you want to reach without charging (one way / there and back), checked against real range | https://claude.ai/code/session_01JuyZEWPY4YV7EGcPWvQ7gG | 2026-11-29 |
 | batch: T-178 | WS3 + WS1: #259 review/merge, T-178 cited boot_l / range / DC fills for top-30 variants + Dacia Spring facelift row, release QA top-figures report, data release 6 + hero walk | https://claude.ai/code/session_01JuyZEUjAiXA98tMZKG6F8n | 2026-11-29 |
 | batch: T-157 | WS2: T-157 release popularity, photo bundle unpack in fetch-release, dc_speed_is_claim badge, G-69 85 % catalogue budget warning | Antigravity: batch T-157 (2026-11-27) | 2026-11-27 |
 | COORDINATOR (2026-11-26) | Coordinator (history): Antigravity takeover, migration #208, T-162–T-167, data release 4 (#224–#229) | Antigravity: COORDINATOR 2026-11-26 | 2026-11-26 |
