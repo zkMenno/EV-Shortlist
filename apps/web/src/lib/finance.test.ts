@@ -9,8 +9,10 @@ import {
   loanPayment,
   monthlyFor,
   monthlyRate,
+  normalizePayMode,
   parseLoanSettings,
   readLoanSettings,
+  visiblePayModes,
   writeLoanSettings,
   type FinanceProfileView,
 } from "./finance";
@@ -85,6 +87,14 @@ describe("inputs: user → sourced profile → labelled default; no made-up APR"
   it("no finance or lease links for the UK", () => {
     expect(financeLinksAllowed("UK")).toBe(false);
     expect(financeLinksAllowed("NL")).toBe(true);
+  });
+  it("parked lease mode is hidden and falls back to buy when off (Decision 051, T-174)", () => {
+    expect(visiblePayModes(false)).toEqual(["buy", "loan"]);
+    expect(visiblePayModes(true)).toEqual(["buy", "loan", "lease"]);
+    expect(normalizePayMode("lease", false)).toBe("buy");
+    expect(normalizePayMode("loan", false)).toBe("loan");
+    expect(normalizePayMode("buy", false)).toBe("buy");
+    expect(normalizePayMode("lease", true)).toBe("lease");
   });
 });
 

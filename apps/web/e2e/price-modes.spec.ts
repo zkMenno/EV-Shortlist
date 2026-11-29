@@ -55,6 +55,7 @@ test("Variant page (DE): sourced APR, monthly amount, total over the term; Nerd 
 });
 
 test("Lease mode: a labelled placeholder, no figures; none at all in the UK", async ({ page }) => {
+  test.skip(process.env.E2E_PARKED !== "1", "lease mode is parked (Decision 051, T-174); off-state covered in parked.spec.ts");
   await page.goto("/nl/en/cars?view=table&pay=lease");
   await expect(page.getByTestId("lease-notice")).toBeVisible();
   await expect(page.getByTestId("lease-link-placeholder")).toHaveText("Lease offers for this car");
