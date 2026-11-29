@@ -22,6 +22,7 @@ import { favouriteStore } from "@/lib/favourites";
 import { activeGroups, applyFilters, displayName, mostRestrictive, priceFor, sortRows, withoutGroup, type FilterGroup } from "@/lib/filters";
 import { generationCards, generationCount, type GenCard, type Span } from "@/lib/generation-cards";
 import { formatMoney, formatNumber, formatYears, localeFor } from "@/lib/format";
+import { fxRate } from "@/lib/price-how";
 import {
   effectiveLoan,
   monthlyFor,
@@ -1740,8 +1741,13 @@ function GenerationCard({ card: g, ctx: c, countryName }: { card: GenCard; ctx: 
     </div>
   );
   const used = g.used;
-  const note = used ? (used.estimate ? t(used.lowConfidence ? "card.used.estimateLow" : "card.used.estimate") : null) : null;
-  const how = level === "nerd" && used?.how ? [used.how.src, used.how.date].filter(Boolean).join(", ") : "";
+  // T-182: a converted € list price says so before the general estimate wording (Decision 093).
+  const note = used ? (used.converted ? null : used.estimate ? t(used.lowConfidence ? "card.used.estimateLow" : "card.used.estimate") : null) : null;
+  const fx = used?.how?.fx;
+  const how =
+    level === "nerd" && used?.how
+      ? [used.how.src, used.how.date, fx ? t("card.used.fx", { rate: fxRate(fx.r, c.currency, c.locale), year: fx.y, source: fx.s ?? "—", date: fx.d ?? "—" }) : null].filter(Boolean).join(", ")
+      : "";
   return (
     <li
       className={`flex min-w-0 flex-col gap-2 rounded-xl border border-slate-300 bg-white p-4 ${fit?.verdict === "fail" ? "opacity-70" : ""}`}
@@ -1791,6 +1797,15 @@ function GenerationCard({ card: g, ctx: c, countryName }: { card: GenCard; ctx: 
         <p className="text-sm text-slate-700">
           {t("card.used.where", { country: countryName })}
           {note ? <span className="block text-xs">{note}</span> : null}
+          {used?.converted ? (
+            // T-182 (Decision 093): a band from a converted € list price says so, with the same tooltip as the hero.
+            <span className="flex items-center gap-1 text-xs" data-testid="card-used-converted">
+              {t("price.converted")}
+              <InfoTip label={t("price.converted")} text={c.termText}>
+                {t("price.converted.tip")}
+              </InfoTip>
+            </span>
+          ) : null}
           {how ? <span className="block text-xs" data-testid="card-used-how">{t("card.used.how", { how })}</span> : null}
         </p>
       </div>
