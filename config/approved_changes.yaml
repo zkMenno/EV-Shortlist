@@ -724,3 +724,47 @@ approved:
   - {<<: *phasea_scores, id: mercedes-eqb-gen1-7-seater}
   - {<<: *phasea_scores, id: mercedes-eqb-gen1-base}
   - {<<: *phasea_scores, id: tesla-model-s-facelift-raven-long-range}
+  # Release 7 live-refresh follow-up approvals (Data refresh run 46259199711 on PR #275 ee79c25):
+  # 171 blocking lines that only appear on live RDW/RDW-TGK re-matching (not Release 6 facts.parquet replay):
+  # (1) Kona SX2 RDW price re-attachment after holding mis-spec'd 100/150 kW OpenEV OS-gen records (80 lines),
+  # (2) Lucid Air & Hongqi E-HS9 matching live RDW TGK under PR #275's new make aliases (89 lines),
+  # (3) Tesla Model S 100D sibling band nudge when Raven LR exits plausibility withhold (2 lines).
+  - &phasea_kona_price
+    release: 7
+    file: catalogue.json
+    approved_by: "PR #275 (Release 7 live refresh 46259199711; Decisions 068 / 087)"
+    reason: "PR #275: holding OpenEV's mis-spec'd OS-gen Kona records (100/150 kW) stops outgoing OS-gen RDW list prices (32,795 / 38,795 EUR) from attaching to SX2 (114.6 / 160 kW). Long Range moves to its real 160 kW SX2 RDW price (38,795 -> 43,790 EUR, clearing 21 mis-attached 2023 OS used-price bands); Standard Range clears the mis-attached 100 kW OS price (32,795 -> None) and its 57 derived used-price bands (top-30 coverage stays 30/30 in all 7 countries). Measured: Data refresh run 46259199711 (80 lines)."
+    id: hyundai-kona-electric-sx2-long-range
+    field: "price_new.NL.amount"
+    change: changed
+  - {<<: *phasea_kona_price, file: used_prices.json, id: hyundai-kona-electric-sx2-long-range, field: "bands.*", change: cleared}
+  - {<<: *phasea_kona_price, id: hyundai-kona-electric-sx2-standard-range, field: "price_new.NL.amount", change: cleared}
+  - {<<: *phasea_kona_price, file: used_prices.json, id: hyundai-kona-electric-sx2-standard-range, field: "bands.*", change: cleared}
+  - &phasea_lucid_rdw
+    release: 7
+    file: catalogue.json
+    approved_by: "PR #275 (Release 7 live refresh 46259199711; make alias LUCID MOTORS)"
+    reason: "PR #275: adding 'LUCID MOTORS' / 'LUCID USA INC' to lucid make_aliases_by_source for rdw/rdw-tgk matches live RDW TGK official WLTP consumption (15.8 kWh/100 km, replacing the old 13.2 battery-basis estimate), updating motorway consumption (17.2 -> 20.5), real range (799.5 -> 719 km), DC km/10-20 min (196/392.1 -> 164.1/328.2), 45 consumption_matrix cells, and 10 shortlist score/band lines. Measured: Data refresh run 46259199711 (60 lines)."
+    id: lucid-air-gen1-pure-grand-touring
+    field: consumption_kwh_100km
+    change: changed
+  - {<<: *phasea_lucid_rdw, field: consumption_motorway_kwh_100km}
+  - {<<: *phasea_lucid_rdw, field: "dc_*"}
+  - {<<: *phasea_lucid_rdw, field: real_range_km}
+  - {<<: *phasea_lucid_rdw, file: consumption_matrix.json, field: "cells*wh_km"}
+  - {<<: *phasea_lucid_rdw, file: shortlist_scores.json, field: "scores.*"}
+  - release: 7
+    file: shortlist_scores.json
+    approved_by: "PR #275 (Release 7 live refresh 46259199711; make alias FAW)"
+    reason: "PR #275: adding 'FAW' to hongqi make_aliases_by_source for rdw/rdw-tgk matches live RDW TGK WLTP range and consumption on hongqi-e-hs9-gen1-base, moving it out of not-enough-data into consider/fallback across 29 shortlist score/band lines. Measured: Data refresh run 46259199711 (29 lines)."
+    id: hongqi-e-hs9-gen1-base
+    field: "scores.*"
+    change: changed
+  - release: 7
+    file: shortlist_scores.json
+    approved_by: "PR #275 (Release 7 live refresh 46259199711; Decision 088 / 092)"
+    reason: "PR #275: un-withholding sibling tesla-model-s-facelift-raven-long-range via the tesla-s-100-raven pack split shifts trim-line peer comparison on tesla-model-s-facelift-100d, moving scores.road-tripper.rural.band and scores.road-tripper+kerbside.rural.band from consider to fallback. Measured: Data refresh run 46259199711 (2 lines)."
+    id: tesla-model-s-facelift-100d
+    field: "scores.road-tripper*.rural.band"
+    change: changed
+
