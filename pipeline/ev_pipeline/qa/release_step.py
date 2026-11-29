@@ -107,6 +107,9 @@ def finish_release(
     )
     checks.append(diff_check)
     checks.append(price_coverage_check(catalogue, out_dir))  # T-173 (A-37 rule 2)
+    from ev_pipeline.qa.top_figures import check_top_figures
+
+    checks.append(check_top_figures(catalogue))  # T-178 (A-37 S5), report only
     backtest = release_backtest(data_dir, registry.releasable, prev_bt)
     doc = qa_document(catalogue, checks, backtest)
     doc["release_diff"] = diff_check.details or {"status": diff_check.status}

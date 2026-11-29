@@ -593,3 +593,71 @@ approved:
     field: "scores.daily-driver+kerbside.urban.band"
     change: changed
 
+  # T-178 (batch T-178, 2026-11-29): cited boot_l / WLTP / DC facts fill unknowns on top-30 variants
+  # (data/manual/specs/t178-top30-figures.yaml, Dacia Spring facelift seed row). Every blocking line of
+  # `ev verify --base-release-from origin/main` (2026-11-28 staging, 448 lines) is on one of these 57 variants.
+  - &t178scores
+    release: 6
+    file: shortlist_scores.json
+    approved_by: "Decision 092 (T-178 gate; Decisions 068 / 087)"
+    reason: "T-178: a must-have or score factor that was unknown (boot_l, real range from WLTP, DC km in 20 min) now has a cited maker value, so scores and bands move (Decision 092: an unknown must-have counted as not met). Only variants that received a new cited fact move; measured with ev verify --base-release-from origin/main (448 blocking lines, 443 score/band lines on 57 variants)."
+    id: bmw-i4-g26-xdrive40
+    field: "scores.*"
+    change: changed
+  - {<<: *t178scores, id: cupra-born-gen1-77kwh-2023}
+  - {<<: *t178scores, id: dacia-spring-gen1-facelift-65}
+  - {<<: *t178scores, id: hyundai-ioniq-5-facelift-63kwh-rwd}
+  - {<<: *t178scores, id: hyundai-ioniq-5-facelift-awd}
+  - {<<: *t178scores, id: hyundai-ioniq-5-facelift-base}
+  - {<<: *t178scores, id: hyundai-ioniq-5-facelift-n}
+  - {<<: *t178scores, id: kia-ev3-gen1-long-range}
+  - {<<: *t178scores, id: kia-ev3-gen1-standard-range}
+  - {<<: *t178scores, id: kia-ev6-facelift-63kwh-rwd}
+  - {<<: *t178scores, id: kia-ev6-facelift-84kwh-awd}
+  - {<<: *t178scores, id: kia-ev6-facelift-84kwh-rwd}
+  - {<<: *t178scores, id: kia-ev6-gen1-gt}
+  - {<<: *t178scores, id: mercedes-eqa-h243-300-4matic}
+  - {<<: *t178scores, id: mercedes-eqa-h243-350-4matic}
+  - {<<: *t178scores, id: mercedes-eqa-h243-base}
+  - {<<: *t178scores, id: mg-mg4-gen1-standard-long-range}
+  - {<<: *t178scores, id: mg-mg4-gen1-xpower}
+  - {<<: *t178scores, id: polestar-2-gen1-lr-dual-2020}
+  - {<<: *t178scores, id: polestar-2-gen1-lr-single-fwd}
+  - {<<: *t178scores, id: polestar-2-gen1-sr-single-fwd}
+  - {<<: *t178scores, id: skoda-elroq-gen1-50}
+  - {<<: *t178scores, id: skoda-elroq-gen1-60}
+  - {<<: *t178scores, id: skoda-elroq-gen1-85}
+  - {<<: *t178scores, id: skoda-elroq-gen1-rs}
+  - {<<: *t178scores, id: skoda-enyaq-gen1-60-2024}
+  - {<<: *t178scores, id: skoda-enyaq-gen1-80x}
+  - {<<: *t178scores, id: skoda-enyaq-gen1-85}
+  - {<<: *t178scores, id: skoda-enyaq-gen1-rs}
+  - {<<: *t178scores, id: tesla-model-3-gen1-long-range}
+  - {<<: *t178scores, id: tesla-model-3-gen1-long-range-2021}
+  - {<<: *t178scores, id: tesla-model-3-gen1-performance}
+  - {<<: *t178scores, id: tesla-model-3-gen1-performance-2021}
+  - {<<: *t178scores, id: tesla-model-3-gen1-sr-plus}
+  - {<<: *t178scores, id: tesla-model-3-gen1-sr-plus-lfp}
+  - {<<: *t178scores, id: tesla-model-3-highland-long-range}
+  - {<<: *t178scores, id: tesla-model-3-highland-performance}
+  - {<<: *t178scores, id: tesla-model-3-highland-rear-wheel-drive}
+  - {<<: *t178scores, id: tesla-model-y-gen1-long-range}
+  - {<<: *t178scores, id: tesla-model-y-gen1-long-range-rwd}
+  - {<<: *t178scores, id: tesla-model-y-gen1-performance}
+  - {<<: *t178scores, id: tesla-model-y-gen1-rwd}
+  - {<<: *t178scores, id: tesla-model-y-juniper-long-range-awd}
+  - {<<: *t178scores, id: tesla-model-y-juniper-long-range-rwd}
+  - {<<: *t178scores, id: tesla-model-y-juniper-performance}
+  - {<<: *t178scores, id: volkswagen-id3-gen1-gtx}
+  - {<<: *t178scores, id: volkswagen-id3-gen1-pro-2023}
+  - {<<: *t178scores, id: volkswagen-id3-gen1-pure}
+  - {<<: *t178scores, id: volkswagen-id4-gen1-pure}
+  - {<<: *t178scores, id: volkswagen-id7-gen1-gtx}
+  - {<<: *t178scores, id: volkswagen-id7-gen1-pro-77kwh}
+  - {<<: *t178scores, id: volkswagen-id7-gen1-pro-s}
+  - {<<: *t178scores, id: volvo-ex30-gen1-base}
+  - {<<: *t178scores, id: zeekr-001-gen1-140-kwh-extended-range}
+  - {<<: *t178scores, id: zeekr-001-gen1-140-kwh-extended-range-2024}
+  - {<<: *t178scores, id: zeekr-001-gen1-base}
+  - {<<: *t178scores, id: zeekr-001-gen1-base-2024}
+  - {<<: *t178scores, file: catalogue.json, id: kia-ev6-gen1-gt, field: "*", reason: "T-178: Kia EV6 GT (gen1) gets its cited Kia Austria WLTP 424 km and Kia Spain 20.6 kWh/100 km (provisional sheet); real range, consumption and DC km derive from those instead of the EPA-based estimate (297 -> 339 km real range, 24.2 -> 20.6 kWh/100 km)."}
