@@ -1,6 +1,7 @@
 import { expect, test } from "@playwright/test";
 import { SERVED_ROUTES } from "./langs";
 import { HAS_SCORES, HAS_USED_PRICES, NO_SCORES_REASON } from "./release";
+import ownerNotes from "../src/config/owner-notes.generated.json" with { type: "json" };
 
 /** "N models fit your answers": the number of models that qualified (before the top-10 cut). */
 async function fitCount(page: import("@playwright/test").Page): Promise<number> {
@@ -45,37 +46,38 @@ for (const [name, qs] of PROFILES) {
   });
 }
 
-// T-132: one question per screen; the step is in the URL and Back goes to the previous question.
+// T-132 + T-183: two questions per stop, one per screen; the step is in the URL and Back goes to the previous question.
 test("hero: one question at a time, from country to the top 10", async ({ page }) => {
   await page.goto("/nl/en");
   const hero = page.getByTestId("hero");
   await expect(hero).toHaveAttribute("data-step", "country");
-  await expect(page.getByTestId("hero-road").locator('[aria-current="step"]')).toContainText("Country");
+  await expect(page.getByTestId("hero-road").locator('[aria-current="step"]')).toContainText("Where");
   await expect(page.getByRole("radio", { name: "Netherlands" })).toBeChecked();
   await expect(page.getByRole("group", { name: "Where are you buying?" })).toBeVisible();
+  await expect(page.getByTestId("hero-stepline")).toHaveText("Step 1 of 3 · question 1 of 2");
   await page.getByText("Netherlands", { exact: true }).click();
-  await expect(hero).toHaveAttribute("data-step", "role");
-  await expect(page).toHaveURL(/q=role/);
+  await expect(hero).toHaveAttribute("data-step", "area");
+  await expect(page).toHaveURL(/q=area/);
   // The heading of the new question takes focus (screen readers hear it, keyboard starts there).
-  await expect(page.getByRole("heading", { name: "What will this car be?" })).toBeFocused();
+  await expect(page.getByRole("heading", { name: "Where do you live?" })).toBeFocused();
   await expect(page.getByTestId("hero-trail")).toContainText("Netherlands");
-  await page.getByText("Our main car").click();
-  await expect(hero).toHaveAttribute("data-step", "trips");
-  await expect(page).toHaveURL(/role=main/);
-  await expect(page.getByTestId("hero-stepline")).toHaveText("Step 2 of 3 · question 2 of 4");
+  await page.getByText("Town or suburb").click();
+  await expect(hero).toHaveAttribute("data-step", "use");
+  await expect(page).toHaveURL(/area=town/);
+  await expect(page.getByTestId("hero-stepline")).toHaveText("Step 2 of 3 · question 1 of 2");
   // Browser back = previous question, answer kept.
   await page.goBack();
-  await expect(hero).toHaveAttribute("data-step", "role");
-  await expect(page.getByRole("radio", { name: "Our main car" })).toBeChecked();
-  await page.goForward();
-  await expect(hero).toHaveAttribute("data-step", "trips");
-  await page.getByText("A few times a year").click();
-  await expect(hero).toHaveAttribute("data-step", "charge");
-  await page.getByText("At home", { exact: true }).click();
   await expect(hero).toHaveAttribute("data-step", "area");
-  await page.getByText("Town or suburb").click();
+  await expect(page.getByRole("radio", { name: "Town or suburb" })).toBeChecked();
+  await page.goForward();
+  await expect(hero).toHaveAttribute("data-step", "use");
+  await page.getByText("Everything, road trips too").click();
+  await expect(hero).toHaveAttribute("data-step", "charge");
+  await expect(page).toHaveURL(/role=main/);
+  await expect(page).toHaveURL(/trips=few_a_year/);
+  await page.getByText("At home", { exact: true }).click();
   await expect(hero).toHaveAttribute("data-step", "budget");
-  // After the driving questions the trail shows the profile name, not four pills.
+  // After the driving questions the trail shows the profile name, not the single answers.
   await expect(page.getByTestId("hero-trail-profile")).toContainText("Road-tripper");
   await expect(page.getByTestId("hero-trail").getByRole("button")).toHaveCount(2);
   await page.getByTestId("hero-budget-30000").click();
@@ -83,6 +85,8 @@ test("hero: one question at a time, from country to the top 10", async ({ page }
   await expect(page.getByTestId("hero-monthly")).toContainText(/≈ .+ a month|official typical loan rate/);
   await page.getByTestId("hero-q-cond").getByText("Used", { exact: true }).click();
   await expect(page.getByTestId("hero-cond-used")).toBeChecked();
+  // T-183: "Show my top 10" is on the first screen (it was below the fold).
+  await expect(page.getByTestId("hero-show")).toBeInViewport();
   await page.getByTestId("hero-show").click();
   await expect(hero).toHaveAttribute("data-step", "results");
   await expect(page).not.toHaveURL(/[?&]q=/);
@@ -96,36 +100,38 @@ test("hero: one question at a time, from country to the top 10", async ({ page }
   await expect(hero).toHaveAttribute("data-step", "country");
 });
 
-test("hero: a second car skips the long-trips question", async ({ page }) => {
+test("hero: a second car is one tap; old q=role links open the use question", async ({ page }) => {
   await page.goto("/nl/en?q=role");
+  await expect(page.getByTestId("hero")).toHaveAttribute("data-step", "use");
   await page.getByText("A second car").click();
   await expect(page.getByTestId("hero")).toHaveAttribute("data-step", "charge");
-  await expect(page.getByTestId("hero-stepline")).toHaveText("Step 2 of 3 · question 2 of 3");
+  await expect(page).toHaveURL(/role=second/);
+  await expect(page.getByTestId("hero-stepline")).toHaveText("Step 2 of 3 · question 2 of 2");
   await page.getByTestId("hero-back").click();
-  await expect(page.getByTestId("hero")).toHaveAttribute("data-step", "role");
+  await expect(page.getByTestId("hero")).toHaveAttribute("data-step", "use");
 });
 
 test("hero: arrow keys only move the selection; Enter answers and moves on", async ({ page }) => {
-  await page.goto("/nl/en?q=charge&role=main&trips=never");
+  await page.goto("/nl/en?q=charge&role=main&trips=never&area=town");
   await page.getByRole("radio", { name: /At home/ }).focus();
   await page.keyboard.press("ArrowDown");
   await expect(page.getByRole("radio", { name: /At work/ })).toBeChecked();
   await page.waitForTimeout(400);
   await expect(page.getByTestId("hero")).toHaveAttribute("data-step", "charge");
   await page.keyboard.press("Enter");
-  await expect(page.getByTestId("hero")).toHaveAttribute("data-step", "area");
+  await expect(page.getByTestId("hero")).toHaveAttribute("data-step", "budget");
   await expect(page).toHaveURL(/charge=work/);
 });
 
 test("hero: picking another country opens that country at the next question", async ({ page }) => {
   await page.goto("/nl/en?q=country&role=main");
   await page.getByText("Belgium", { exact: true }).click();
-  await expect(page).toHaveURL(/\/be\/en\?.*q=role/);
+  await expect(page).toHaveURL(/\/be\/en\?.*q=area/);
   await expect(page).toHaveURL(/role=main/);
-  await expect(page.getByTestId("hero")).toHaveAttribute("data-step", "role");
+  await expect(page.getByTestId("hero")).toHaveAttribute("data-step", "area");
 });
 
-for (const q of ["country", "role", "trips", "charge", "area", "budget"]) {
+for (const q of ["country", "area", "use", "charge", "budget"]) {
   test(`hero: the ${q} question fits a 360 px phone`, async ({ page }) => {
     await page.setViewportSize({ width: 360, height: 800 });
     await page.goto(`/nl/en?q=${q}&role=only&trips=often&charge=home&area=city&budget=25000`);
@@ -402,7 +408,7 @@ test("hero results (desktop): answers sidebar with change buttons, aligned short
   expect(side!.x + side!.width).toBeLessThanOrEqual(list!.x);
   const answers = page.getByTestId("hero-answers");
   await expect(answers).toBeVisible();
-  await expect(answers).toContainText("Our main car");
+  await expect(answers).toContainText("Everything, road trips too");
   await expect(answers).toContainText("€40,000");
   // Every row's winter figure starts in the same column.
   const xs = await rows.getByTestId("hero-winter").evaluateAll((els) => els.map((e) => Math.round(e.getBoundingClientRect().right)));
@@ -413,9 +419,9 @@ test("hero results (desktop): answers sidebar with change buttons, aligned short
   const all = page.getByTestId("hero-all-cars-link");
   await expect(all).toHaveAttribute("href", /\/nl\/en\/cars\?.*role=main.*sort=-suggested/);
   // A change button goes straight to that question.
-  await page.getByTestId("hero-answer-trips").click();
-  await expect(page).toHaveURL(/q=trips/);
-  await expect(page.getByTestId("hero-q-trips")).toBeVisible();
+  await page.getByTestId("hero-answer-use").click();
+  await expect(page).toHaveURL(/q=use/);
+  await expect(page.getByTestId("hero-q-use")).toBeVisible();
   // Back on a question, the landing's box shows again.
   await expect(page.getByTestId("show-all-cars")).toBeVisible();
 });
@@ -489,7 +495,11 @@ test("hero: every numbered road-tripper and kerbside card has its must-have figu
           expect(c.id, where).not.toBe("dacia-spring-gen1-facelift-65");
           if (c.rank === null) continue;
           const row = rows.find((r) => r.variant_id === c.id)!;
-          for (const f of fields) expect(typeof row[f], `${where} has no ${f}`).toBe("number");
+          // T-183: a generation Menno vetted (his sheet) may miss one figure; anything else has them all.
+          const missing = fields.filter((f) => typeof row[f] !== "number");
+          const vetted = (ownerNotes.eras as Record<string, string>)[row.generation_id as string];
+          const allowed = vetted && vetted !== "ruled_out" ? 1 : 0;
+          expect(missing.length, `${where} has no ${missing.join(", ")}`).toBeLessThanOrEqual(allowed);
           checked++;
         }
         // Cars left out for an unknown must-have are counted, never hidden silently.

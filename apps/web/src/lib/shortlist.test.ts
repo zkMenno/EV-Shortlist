@@ -81,7 +81,8 @@ describe("picker → profile (Decision 050)", () => {
     const kerb = resolveProfile(A({ role: "only", trips: "often", charge: "work" }))!;
     const dc = presetsFor(kerb).filter((p) => p.field === "dc_km_per_20min");
     expect(dc).toHaveLength(1);
-    expect(dc[0]!.min).toBe(200);
+    // Road-tripper 90 (T-183 floor), kerbside charger 120: the stricter wins.
+    expect(dc[0]!.min).toBe(120);
     expect(presetsFor(kerb).some((p) => p.field === "ac_kw")).toBe(true);
   });
   it("an unknown value passes a preset as 'unknown', never 'fail'", () => {
@@ -591,7 +592,7 @@ describe("budget rule (Decision 064)", async () => {
         const gbp = unp("gbp", 90, { price_new: { UK: { amount: 90000, currency: "GBP" } } });
         expect(rankHero([gbp, spring], roadTripper, q(15000), on).picks.map((p) => p.row.variant_id)).toEqual(["spring", "gbp"]);
       });
-      it("no price for the car: its generation's prices elsewhere, else its segment's cheapest car", () => {
+      it("no price for the car: its generation's prices elsewhere, else its segment's median list price", () => {
         const sib = scored(row("sib", { model_id: "g", generation_id: "g-g", price_new: { DE: { amount: 50000, currency: "EUR" } } }), "road-tripper", 10);
         const noPriceSameGen = scored(row("same-gen", { model_id: "g2", generation_id: "g-g" }), "road-tripper", 90);
         const lux = scored(row("lux-priced", { model_id: "lux", generation_id: "lux-g", segment: "F", price_new: { DE: { amount: 132000, currency: "EUR" } } }), "road-tripper", 10);
@@ -603,6 +604,31 @@ describe("budget rule (Decision 064)", async () => {
         expect(res.picks.map((p) => p.row.variant_id)).toEqual(["spring", "small-free", "no-seg"]);
         // sib and lux-priced (only priced abroad, far over), same-gen (via sib), lux-free (via segment F).
         expect(res.unpricedFar).toBe(4);
+      });
+      it("no price anywhere: a cheap used car of another model doesn't vouch for its segment (T-183, Lotus Eletre at €25k)", () => {
+        // Segment J-large: one old model cheap used, typical new list prices far over a €25k budget.
+        const oldUsed = scored(row("old-used", { model_id: "old", generation_id: "old-g", segment: "J-large", used_bands: { FR: [[2019, null, 24000, null, 0]] } as never }), "road-tripper", 5);
+        const listA = scored(row("list-a", { model_id: "a", generation_id: "a-g", segment: "J-large", price_new: { DE: { amount: 52000, currency: "EUR" } } }), "road-tripper", 5);
+        const listB = scored(row("list-b", { model_id: "b", generation_id: "b-g", segment: "J-large", price_new: { DE: { amount: 82000, currency: "EUR" } } }), "road-tripper", 5);
+        const listC = scored(row("list-c", { model_id: "c", generation_id: "c-g", segment: "J-large", price_new: { DE: { amount: 110000, currency: "EUR" } } }), "road-tripper", 5);
+        const eletre = unp("eletre", 99, { segment: "J-large" });
+        const res = rankHero([oldUsed, listA, listB, listC, eletre, spring], roadTripper, q(25000), on);
+        expect(res.picks.map((p) => p.row.variant_id)).not.toContain("eletre");
+        // Median list price €82k ≤ 2 × €45k: at that budget it may fill in again.
+        expect(rankHero([oldUsed, listA, listB, listC, eletre, spring], roadTripper, q(45000), on).picks.map((p) => p.row.variant_id)).toContain("eletre");
+      });
+      it("owner verdicts (T-183): a ruled-out generation never shows; a vetted one isn't dropped for a missing figure", () => {
+        // Every road-tripper floor met except the boot, which we don't know for m3.
+        const ok = { dc_km_per_20min: 150, real_range_km: 400, boot_l: 450 };
+        const leaf = scored(withBands("leaf", [model(2020, 14000)], { model_id: "leaf", generation_id: "leaf-ze1", ...ok }), "road-tripper", 80);
+        const m3 = scored(withBands("m3", [model(2019, 14500)], { model_id: "m3", generation_id: "m3-gen1", ...ok, boot_l: undefined }), "road-tripper", 70);
+        const eras = { "leaf-ze1": "ruled_out", "m3-gen1": "unrated" } as const;
+        const withPresets = { ...q(15000), presetsOff: [] };
+        const ids = (o?: typeof eras) => rankHero([leaf, m3], roadTripper, withPresets, { ...on, ownerEras: o ?? {} }).picks.map((p) => p.row.variant_id);
+        expect(ids()).toContain("leaf");
+        expect(ids(eras)).not.toContain("leaf");
+        expect(ids(eras)).toContain("m3");
+        expect(ids()).not.toContain("m3");
       });
       it("at most 3 unpriced fill-ins with a budget, after every priced car; none dropped without a budget", () => {
         const many = Array.from({ length: 8 }, (_, i) => unp(`free-${i}`, 90 - i));

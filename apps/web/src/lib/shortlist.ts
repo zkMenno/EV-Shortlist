@@ -8,6 +8,7 @@
 // still gives the picker, the presets, the factor names and their weights (display only).
 import type { Country, ShortlistBand, UsedPriceBand } from "@ev/schema";
 import generated from "@/config/shortlist-rules.generated.json";
+import ownerNotes from "@/config/owner-notes.generated.json";
 import { BAND_ESTIMATE, BAND_GENERATION, BAND_LOW, type ExploreRow } from "./explore-data";
 import type { PriceHow } from "./variant-prices";
 import { comboFrom } from "./release-scores";
@@ -90,6 +91,10 @@ export interface ShortlistRules {
 }
 
 export const RULES = generated as unknown as ShortlistRules;
+
+/** T-183: Menno's verdict per generation (his "New Car" sheet, Decision 038). */
+export type OwnerVerdict = "ruled_out" | "shortlist" | "consider" | "fallback" | "unrated";
+export const OWNER_ERAS = ((ownerNotes as { eras?: Record<string, OwnerVerdict> }).eras ?? {}) as Readonly<Record<string, OwnerVerdict>>;
 
 // ── Picker answers ──────────────────────────────────────────────────────────────────────────
 
@@ -583,9 +588,10 @@ export function heldPrices(row: ExploreRow, currency: string): number[] {
  * T-152: an unpriced car (no price where the visitor lives) is not used as a fill-in when the
  * cheapest price we hold for it elsewhere is more than FAR_OVER_FACTOR × the budget. Evidence, in
  * order: the car's own prices in other countries; else its generation's; else, for a car with no
- * price anywhere, the cheapest car of its segment (an E or F segment car isn't shown at €15k
- * because no E/F car we know of costs under €30k). Same currency only. It only ever removes a car;
- * no price is made up or shown for it. No budget: never.
+ * price anywhere, the median new list price of its segment (T-183, Menno 2026-11-29: a Lotus Eletre
+ * came up at €25k because the cheapest J-large price we held was a used car of another model; a
+ * median of list prices says what a car of that size typically costs). Same currency only. It only
+ * ever removes a car; no price is made up or shown for it. No budget: never.
  */
 export function farOverBudget(rows: readonly ExploreRow[], q: Pick<HeroQuery, "budget" | "country">): (row: ExploreRow) => boolean {
   if (q.budget === null) return () => false;
@@ -594,7 +600,7 @@ export function farOverBudget(rows: readonly ExploreRow[], q: Pick<HeroQuery, "b
   const limit = q.budget * FAR_OVER_FACTOR;
   const own = new Map<ExploreRow, number>();
   const gen = new Map<string, number>();
-  const seg = new Map<string, number>();
+  const segNew = new Map<string, number[]>();
   const lower = (m: Map<string, number>, k: string, v: number) => m.set(k, Math.min(m.get(k) ?? Infinity, v));
   for (const r of rows) {
     const held = heldPrices(r, currency);
@@ -602,7 +608,13 @@ export function farOverBudget(rows: readonly ExploreRow[], q: Pick<HeroQuery, "b
     const min = Math.min(...held);
     own.set(r, min);
     lower(gen, r.generation_id, min);
-    if (r.segment) lower(seg, r.segment, min);
+    const list = Object.values(r.price_new ?? {}).filter((m) => m && m.currency === currency).map((m) => m!.amount);
+    if (r.segment && list.length) segNew.set(r.segment, [...(segNew.get(r.segment) ?? []), Math.min(...list)]);
+  }
+  const seg = new Map<string, number>();
+  for (const [k, v] of segNew) {
+    const sorted = [...v].sort((x, y) => x - y);
+    seg.set(k, sorted[Math.floor((sorted.length - 1) / 2)]!);
   }
   return (row) => {
     const cheapest = own.get(row) ?? gen.get(row.generation_id) ?? (row.segment ? seg.get(row.segment) : undefined);
@@ -614,7 +626,7 @@ export function rankHero(
   rows: readonly ExploreRow[],
   rp: ResolvedProfile,
   q: HeroQuery,
-  opts: { hasScores: boolean },
+  opts: { hasScores: boolean; ownerEras?: Readonly<Record<string, OwnerVerdict>> },
   rules: ShortlistRules = RULES,
 ): HeroResult {
   const empty: HeroResult = { status: "no-scores", picks: [], shortlistN: 0, priced: 0, qualifying: 0, unpriced: 0, unpricedFar: 0, unpricedCapped: 0, unknownMustHave: 0, unknownFields: [], ruledOutByGate: 0, overBudget: 0, unscored: 0 };
@@ -633,6 +645,21 @@ export function rankHero(
   };
   const over = siblingsOverBudget(rows, q, pf);
   const far = farOverBudget(rows, q);
+  const eras = opts.ownerEras ?? OWNER_ERAS;
+  // Same generation, same body: a sibling's known figure (boot) that fails the preset counts for the
+  // version we lack it for (Corsa Electric 51 kWh: no boot figure, the 50 kWh one has 267 l).
+  const byGen = new Map<string, ExploreRow[]>();
+  for (const r of rows) byGen.set(r.generation_id, [...(byGen.get(r.generation_id) ?? []), r]);
+  const siblingsFail = (row: ExploreRow, field: PresetField) => {
+    const p = presets.find((x) => x.field === field);
+    if (!p) return false;
+    const known = (byGen.get(row.generation_id) ?? []).map((r) => presetCheck(r, p)).filter((c) => c !== "unknown");
+    return known.length > 0 && known.every((c) => c === "fail");
+  };
+  const vetted = (row: ExploreRow) => {
+    const v = eras[row.generation_id];
+    return v !== undefined && v !== "ruled_out";
+  };
   const farModels = new Set<string>();
   const unknownModels = new Map<string, Set<PresetField>>();
   for (const row of applyFilters([...rows], q.filters, q.country)) {
@@ -651,7 +678,7 @@ export function rankHero(
       unscored++;
       continue;
     }
-    if (result.band === "ruled-out") {
+    if (result.band === "ruled-out" || eras[row.generation_id] === "ruled_out") {
       ruledOutByGate++;
       continue;
     }
@@ -666,7 +693,9 @@ export function rankHero(
     // the profile's fields is never a pick. Checked last, so the count holds only cars that would
     // otherwise have been shown.
     const unknown = checks.filter(([, c]) => c === "unknown").map(([f]) => f);
-    if (unknown.length) {
+    // T-183: a generation the owner vetted for this use (any verdict but ruled out) isn't dropped
+    // for one figure we haven't sourced yet (Tesla Model 3 boot, Menno 2026-11-29). Two or more unknown: still out.
+    if (unknown.length && !(vetted(row) && unknown.length === 1 && !siblingsFail(row, unknown[0]!))) {
       const seen = unknownModels.get(row.model_id) ?? new Set<PresetField>();
       for (const f of unknown) seen.add(f);
       unknownModels.set(row.model_id, seen);

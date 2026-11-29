@@ -219,15 +219,15 @@ features:
     triggers: [src/components/Hero.tsx, src/components/HeroSteps.tsx, src/lib/hero-state.ts]
     steps:
       - goto: /nl/en?role=main&trips=monthly&charge=home&budget=25000
-      - wait: "@hero-answer-trips"
-      - click: "@hero-answer-trips"
-      - wait: "@hero-q-trips"
+      - wait: "@hero-answer-use"
+      - click: "@hero-answer-use"
+      - wait: "@hero-q-use"
     expect:
-      - url: "q=trips"
-        what: the trips question in the address bar
+      - url: "q=use"
+        what: the use question in the address bar
         why: Back won't return to the results (every question is a history entry, T-132)
-      - visible: "@hero-q-trips"
-        what: the long-trips question
+      - visible: "@hero-q-use"
+        what: the what-is-this-car-for question
         why: the change button doesn't lead to the answer it names
       - text: "@hero-stepline"
         match: "\\d"

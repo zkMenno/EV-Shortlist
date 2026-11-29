@@ -142,9 +142,12 @@ profiles:
         evidence: "Same pairs as newest-version."
 
     filter_presets:   # preselected in Explore, shown as removable chips "Set by your profile"
-      - {field: dc_km_per_20min, min: 200, why: {en: "Adds 200+ km in 20 minutes of fast charging"}}
-      - {field: real_range_km, min: 350, why: {en: "350+ km real range (about 280+ in winter)"}}
-      - {field: boot_l, min: 380, why: {en: "Room for holiday luggage"}}
+      # T-183 (Menno 2026-11-29): the presets are the floor for "can do road trips", not the ideal.
+      # At 200 km / 350 km / 380 l they left out Kia Niro EV, MG4 and ID.3 (all fine road-trippers)
+      # and the €20k NL shortlist was empty. Faster charging and more range still rank higher (factors).
+      - {field: dc_km_per_20min, min: 90, why: {en: "Adds 90+ km in 20 minutes of fast charging"}}
+      - {field: real_range_km, min: 300, why: {en: "300+ km real range (about 240+ in winter)"}}
+      - {field: boot_l, min: 350, why: {en: "Room for holiday luggage"}}
 
     not_rules:
       - "Looks ('Ugly' on iX3) and small annoyances (rear-only parking sensors on the G6): personal, shown as owner notes, never scored."
