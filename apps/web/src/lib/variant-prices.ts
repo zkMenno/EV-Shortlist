@@ -29,6 +29,28 @@ export interface VariantBand {
   list_price: number | null;
   list_source_ids: string[];
   kept_share: number | null;
+  /** How the list price was got (`year`, `nearest_year`, `from_<cc>_vat_adjusted`, `from_<cc>_vat_fx_adjusted`). */
+  list_basis: string | null;
+  /**
+   * T-182 (Decision 093): set when the list price is another country's € list price converted at the
+   * ECB annual rate (UK bands, T-172): units of the band's currency per €, the rate's year and its source.
+   * A cited list price in the band's own currency has none, so it never shows the estimate label.
+   */
+  list_fx: ListFx | null;
+}
+
+export interface ListFx {
+  rate: number;
+  year: number;
+  source: { name: string; url: string | null; date: string | null } | null;
+}
+
+function listFx(v: unknown): ListFx | null {
+  if (!v || typeof v !== "object") return null;
+  const f = v as Record<string, unknown>;
+  if (!num(f.rate) || f.rate <= 0 || !Number.isInteger(f.year) || (f.per !== undefined && f.per !== "EUR")) return null;
+  const s = f.source && typeof f.source === "object" ? (f.source as Record<string, unknown>) : null;
+  return { rate: f.rate, year: f.year as number, source: s && str(s.name) ? { name: str(s.name)!, url: str(s.url), date: str(s.date) } : null };
 }
 
 /** variant id → country code → bands (oldest build year first). */
@@ -51,11 +73,14 @@ export interface PriceHow {
   list?: number;
   ls?: string[];
   kept?: number;
+  /** T-182: converted from another country's € list price: the ECB rate (per €), its year, source name, retrieval date, and that country (`from_<cc>_vat_fx_adjusted`). The link stays server-side (not used in the browser; review S4). */
+  fx?: { r: number; y: number; s?: string; d?: string; cc?: string };
 }
 
 /**
  * Compact per-row form for the client catalogue: country → [year, p25, median, p75, flags, how?].
- * flags (BAND_* in explore-data.ts): 1 = estimate (basis), 2 = low confidence, 4 = generation-scope band.
+ * flags (BAND_* in explore-data.ts): 1 = estimate (basis), 2 = low confidence, 4 = generation-scope band,
+ * 8 = list price converted from another country's € list price (T-182).
  */
 export type CompactBand = [number, number | null, number, number | null, number, PriceHow?];
 export type CompactBands = Record<string, CompactBand[]>;
@@ -96,6 +121,8 @@ function band(v: unknown): VariantBand | null {
     list_price: num(b.list_price) && b.list_price > 0 ? b.list_price : null,
     list_source_ids: strs(b.list_source_ids),
     kept_share: num(b.kept_share) && b.kept_share > 0 && b.kept_share <= 1.5 ? b.kept_share : null,
+    list_basis: str(b.list_basis),
+    list_fx: listFx(b.list_fx),
   };
 }
 

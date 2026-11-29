@@ -12,7 +12,7 @@ import { CarFigure, photoText, type PhotoRef } from "./CarPhoto";
 import { generationTitle } from "@/lib/generation-title";
 import { Missing, Num } from "./Num";
 import type { NumLabels } from "./num-labels";
-import { TermInfo, type TermText } from "./Term";
+import { InfoTip, TermInfo, type TermText } from "./Term";
 import type { UiTerm } from "@/lib/taxonomy";
 
 function moneyShort(v: number, currency: Currency, locale: string): string {
@@ -123,7 +123,17 @@ export function PopularUsed({
                   )}
                   <p className="text-xs text-slate-700">
                     {t("card.used.where", { country: countryName })}
-                    {used?.estimate ? <span className="block">{t(used.lowConfidence ? "card.used.estimateLow" : "card.used.estimate")}</span> : null}
+                    {used?.converted ? (
+                      // T-182 (Decision 093): same label and tooltip as the hero and Explore cards.
+                      <span className="flex items-center gap-1" data-testid="popular-used-converted">
+                        {t("price.converted")}
+                        <InfoTip label={t("price.converted")} text={termText}>
+                          {t("price.converted.tip")}
+                        </InfoTip>
+                      </span>
+                    ) : used?.estimate ? (
+                      <span className="block">{t(used.lowConfidence ? "card.used.estimateLow" : "card.used.estimate")}</span>
+                    ) : null}
                   </p>
                 </div>
                 <div className="text-right" data-testid="popular-winter">

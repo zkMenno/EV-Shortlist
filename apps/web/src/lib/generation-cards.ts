@@ -2,7 +2,7 @@
 // grouped by generation in order of first appearance, so the sort order carries over (a generation
 // sits where its best-placed variant sits). Pure: shared by the server render and the client.
 import type { Country } from "@ev/schema";
-import { BAND_ESTIMATE, BAND_LOW, type ExploreRow } from "./explore-data";
+import { BAND_ESTIMATE, BAND_FX, BAND_LOW, type ExploreRow } from "./explore-data";
 import type { PriceHow } from "./variant-prices";
 
 /** Lowest and highest value over a generation's matching variants; `row` holds the highest (its provenance). */
@@ -20,6 +20,8 @@ export interface UsedSpan {
   estimate: boolean;
   /** Any band leans on a list price from a nearby year or another country. */
   lowConfidence: boolean;
+  /** T-182: any band's list price is another country's € list price converted at the ECB rate. */
+  converted?: true;
   /** How the first band with notes was made (Nerd line). */
   how?: PriceHow;
 }
@@ -86,12 +88,14 @@ export function usedSpan(rows: ExploreRow[], country: Country, scope: BandScope 
     const hi = p75 ?? median;
     const est = (flags & BAND_ESTIMATE) !== 0;
     const low = (flags & BAND_LOW) !== 0;
-    if (!out) out = { low: lo, high: hi, estimate: est, lowConfidence: low, ...(how ? { how } : {}) };
+    const fx = (flags & BAND_FX) !== 0;
+    if (!out) out = { low: lo, high: hi, estimate: est, lowConfidence: low, ...(fx ? { converted: true as const } : {}), ...(how ? { how } : {}) };
     else {
       out.low = Math.min(out.low, lo);
       out.high = Math.max(out.high, hi);
       out.estimate ||= est;
       out.lowConfidence ||= low;
+      if (fx) out.converted = true;
       if (!out.how && how) out.how = how;
     }
   }
