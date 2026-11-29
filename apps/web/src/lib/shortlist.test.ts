@@ -472,9 +472,10 @@ describe("budget rule (Decision 064)", async () => {
         const res = rankHero([noData, good(0), good(1), good(2)], roadTripper, q(budget), on);
         expect(res.picks.map((p) => p.row.variant_id)).toEqual(["good2", "good1", "good0"]);
         expect(res.picks.map((p) => p.rank)).toEqual([1, 2, 3]);
-        // T-180: it may follow them as a closest car (never ranked); with no budget it has no fit.
-        expect(res.closest.every((c) => c.rank === null)).toBe(true);
-        expect(res.unknownMustHave + res.closest.length).toBe(1);
+        // T-180: fewer than 5 pass, so it follows them as a closest car (never ranked, never a pick);
+        // shown there, it is not counted as left out. Any price fits when there is no budget.
+        expect(res.closest.map((c) => [c.row.variant_id, c.rank])).toEqual([["spring-facelift", null]]);
+        expect(res.unknownMustHave).toBe(0);
       }
     });
     it("one unknown must-have is enough to leave a car out (boot unknown, range and DC known)", () => {

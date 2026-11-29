@@ -535,6 +535,10 @@ test("hero: road-tripper and kerbside at 15k and 35k show at least 5 cards, pass
         for (const m of await closest.getByTestId("hero-closest-misses").allInnerTexts()) {
           expect(m, where).toMatch(/^Misses: .*(you asked|not known yet)/);
         }
+        // A car the profile's own rules rule out says so and why (T-180 review S1).
+        const gated = closest.and(page.locator("[data-ruled-out]"));
+        for (const g of await gated.getByTestId("hero-closest-gate").allInnerTexts()) expect(g, where).toMatch(/^Ruled out by our rules for this profile: \S/);
+        expect(await gated.getByTestId("hero-closest-gate").count(), where).toBe(await gated.count());
         for (const p of await closest.evaluateAll((els) => els.map((e) => Number(e.getAttribute("data-price"))))) {
           expect(p, `${where}: a closest car fits the budget`).toBeLessThanOrEqual(budget);
         }
