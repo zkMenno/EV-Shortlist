@@ -2,18 +2,29 @@
 // ECB annual rate, say "Estimate from EU list price" (label + tooltip); Nerd mode names the rate, its
 // year, its source and date, and the € list price's source. Bands on a cited GBP list price say nothing.
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test } from "@playwright/test";
+import { expect, test, type Locator, type Page } from "@playwright/test";
 import { HAS_SCORES, HAS_USED_PRICES } from "./release";
 
 const HERO = "/uk/en?role=main&trips=never&charge=home&budget=35000";
+const TIP = "We have no cited UK list price for this car yet";
+
+/** Open an ⓘ and see its tooltip. The ⓘ only works once React has hydrated, so retry the click
+ *  until the tooltip shows (review rounds 2–3: one-shot clicks failed locally 3 of 5 and on CI). */
+async function openTip(page: Page, button: Locator) {
+  const tip = page.getByText(TIP).locator("visible=true");
+  await expect(async () => {
+    // Click only while closed: the ⓘ toggles, so a second click would close a tooltip that opened late.
+    if (!(await tip.count())) await button.click();
+    await expect(tip).toHaveCount(1, { timeout: 1000 });
+  }).toPass({ timeout: 15_000 });
+}
 
 test("UK hero: converted bands carry the estimate label with a tooltip; Nerd shows the ECB rate and sources", async ({ page }) => {
   test.skip(!HAS_SCORES || !HAS_USED_PRICES, "needs a release with shortlist_scores.json and used_prices.json (release 5+)");
   await page.goto(HERO);
   const label = page.getByTestId("hero-price-converted").first();
   await expect(label).toContainText("Estimate from EU list price");
-  await label.getByRole("button").click();
-  await expect(page.getByText("We have no cited UK list price for this car yet").locator("visible=true")).toHaveCount(1);
+  await openTip(page, label.getByRole("button"));
   await page.goto(`${HERO}&level=nerd`);
   const how = page.locator('[data-testid="hero-card"]').filter({ has: page.getByTestId("hero-price-converted") }).first().getByTestId("hero-price-how");
   await expect(how).toContainText(/new list price £[\d,]+ \(converted from euros, see below\)/);
@@ -30,13 +41,8 @@ test("UK variant pages: converted build years say so with the rate; a cited GBP 
   await expect(page.getByTestId("used-by-year-converted").first()).toContainText(/Estimate from EU list price: .+, £0\.\d{4} per € \(\d{4}\)/);
   const src = page.getByTestId("used-by-year-fx-source");
   await expect(src).toContainText(/European Central Bank.+Source: ECB .+, retrieved \d{4}-\d{2}-\d{2}/);
-  // A static page: the ⓘ only opens once React has hydrated, so retry the click until it does
-  // (review round 2: a click before hydration failed 3 of 5 runs).
-  await expect(async () => {
-    await src.getByRole("button").click();
-    await expect(page.getByText("We have no cited UK list price for this car yet").locator("visible=true")).toHaveCount(1, { timeout: 1000 });
-  }).toPass({ timeout: 15_000 });
-  // Release 5: the Enyaq 85's UK bands rest on cited GBP list prices (list_basis year / nearest_year).
+  await openTip(page, src.getByRole("button"));
+  // Releases 5–6: the Enyaq 85's UK bands rest on cited GBP list prices (list_basis year / nearest_year).
   await page.goto("/uk/en/ev/skoda/enyaq/gen1/85");
   await expect(page.getByTestId("used-by-year")).toBeVisible();
   await expect(page.getByTestId("used-by-year-converted")).toHaveCount(0);
@@ -48,8 +54,7 @@ test("UK Explore cards: converted bands say 'Estimate from EU list price'", asyn
   await page.goto("/uk/en/cars");
   const card = page.locator('[data-testid="explore-card"]').filter({ has: page.getByTestId("card-used-converted") }).first();
   await expect(card.getByTestId("card-used-converted")).toContainText("Estimate from EU list price");
-  await card.getByTestId("card-used-converted").getByRole("button").click();
-  await expect(page.getByText("We have no cited UK list price for this car yet").locator("visible=true")).toHaveCount(1);
+  await openTip(page, card.getByTestId("card-used-converted").getByRole("button"));
   // Nerd mode: the ECB rate, its year, source and date next to the curve's source (review S1).
   await page.goto("/uk/en/cars?level=nerd");
   await expect(page.locator('[data-testid="explore-card"]').filter({ has: page.getByTestId("card-used-converted") }).first().getByTestId("card-used-how")).toContainText(
