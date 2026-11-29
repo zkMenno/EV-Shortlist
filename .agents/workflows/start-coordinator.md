@@ -8,5 +8,5 @@ description: Start or resume the WS0 coordinator conversation for EV Shortlist
 4. Add or update the coordinator row in `CHATS.md` (`Antigravity: WS0 coordinator <date>`), mark the previous coordinator row as history.
 5. Process the INBOX: decide, log in DECISIONS.md (next free number is in HANDOFF), append `→ done` to handled lines.
 6. Refresh BOARD.md "Now" if stale.
-7. Write briefs for the next batches. For each: give Menno a code block he pastes into a new conversation, starting with `/start-batch` and listing task ids, lanes, done criteria and whether the batch may merge.
+7. Before any brief: `python3 scripts/claim_check.py <task ids>` (G-75); never brief a task that is RUNNING. Every brief starts with the claim step. Write briefs for the next batches. For each: give Menno a code block he pastes into a new conversation, starting with `/start-batch` and listing task ids, lanes, done criteria and whether the batch may merge.
 8. Reply to Menno in one screen: what he must do, then one next step.
