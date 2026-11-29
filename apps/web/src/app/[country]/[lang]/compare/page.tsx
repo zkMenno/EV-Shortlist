@@ -109,6 +109,7 @@ export default async function ComparePage({ params, searchParams }: Props) {
         dict={getClientDict(ctx.lang)}
         base={base}
         terms={financeTerms(ctx.tax.terms)}
+        leaseEnabled={parkedEnabled("lease")}
         />
       ) : null}
 

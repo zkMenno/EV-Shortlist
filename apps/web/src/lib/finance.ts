@@ -12,6 +12,16 @@ export function isPayMode(v: unknown): v is PayMode {
   return typeof v === "string" && (PAY_MODES as readonly string[]).includes(v);
 }
 
+/** Price modes shown in the UI: lease is parked until after launch (Decision 051, T-174). */
+export function visiblePayModes(leaseEnabled: boolean): readonly PayMode[] {
+  return leaseEnabled ? PAY_MODES : ["buy", "loan"];
+}
+
+/** Falls back to buy when lease is parked so ?pay=lease or stored lease never shows the placeholder. */
+export function normalizePayMode(mode: PayMode, leaseEnabled: boolean): PayMode {
+  return !leaseEnabled && mode === "lease" ? "buy" : mode;
+}
+
 /** One row of data/taxonomy/finance_profiles.yaml as the web app uses it (schema FinanceProfile). */
 export interface FinanceProfileView {
   id: string;
