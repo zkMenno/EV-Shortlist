@@ -59,7 +59,9 @@ def mentions(text: str, key: str) -> bool:
 
 
 def explicit_release(line: str, key: str) -> bool:
-    return re.search(rf"\b(RELEASE|DONE)\b[^·]*?(?<![\w-]){re.escape(key)}(?![\w-])", line) is not None
+    # Only ids may sit between the keyword and the id: `RELEASE T-178`, `DONE T-180 T-182`.
+    ids = r"(?:[A-Z]+-\d+[,\s]+)*"
+    return re.search(rf"\b(?:RELEASE|DONE)\s+{ids}{re.escape(key)}(?![\w-])", line) is not None
 
 
 def line_day(line: str) -> str:

@@ -39,6 +39,16 @@ class InboxClaims(unittest.TestCase):
         lines = [line("00:10", A, "CLAIM T-178"), line("00:50", B, "RELEASE T-178 (chat died)")]
         self.assertFalse(self.claims(lines))
 
+    def test_release_word_before_other_text_does_not_release(self):
+        lines = [line("00:10", A, "CLAIM T-178"),
+                 line("00:20", B, "DONE T-181; T-178 starts next"),
+                 line("00:30", B, "Data RELEASE 6 published; T-178 still open")]
+        self.assertTrue(self.claims(lines))
+
+    def test_release_list_of_ids(self):
+        lines = [line("00:10", A, "CLAIM T-180 T-182"), line("00:50", B, "DONE T-180 T-182")]
+        self.assertFalse(self.claims(lines, keys=("T-182",)))
+
     def test_release_claim_wording_is_not_a_claim(self):
         self.assertFalse(self.claims([line("00:10", B, "RELEASE CLAIM T-178")]))
 
