@@ -16,10 +16,12 @@ Staging (`staging.evshortlist.com`) runs data release 6 in all 7 launch countrie
 - [x] Hero never shows fewer than 5 cars: closest cars with what they miss (T-180, Decision 094)
 - [x] Popular cars' figures filled from cited maker sources (T-178, release 6)
 - [x] Parked features off (T-174), /learn launch guides only (T-176), NL monthly estimate (T-177)
-- [ ] Hero wizard 2+2+1 (T-183, #270)
+- [x] Hero wizard 2+2+1 (T-183, #270)
+- [x] Data release 7: Phase A data cleanliness (#275)
+- [ ] Hero distance question (T-185, #280, running)
 - [ ] Menno approves the 3 launch guides (banners stay until then)
 - [ ] QA re-check of A-37 M1–M4 → go/no-go (next)
-- [ ] Before public launch: T-175 car-page provenance, T-179, T-181 data follow-ups, #275 data cleanliness → data release 7
+- [ ] Before public launch: T-175 car-page provenance, T-179, T-181 data follow-ups
 - [ ] Production cut-over (domain, prod route, robots open) — Menno's step, after the go
 
 ## Phase 0 — Foundations `status: active` (code done; backups, permissions and business items open; checked 2026-11-29)
