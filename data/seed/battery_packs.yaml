@@ -17,6 +17,7 @@ packs:
   - {id: tesla-s-90, name: "Tesla Model S 90 kWh (18650)", supplier: Panasonic, chemistry_id: nca, cell_format: cylindrical, cell_to_pack: false, gross_kwh: 90, usable_kwh: not-disclosed, nominal_v: not-disclosed, cooling_id: liquid}
   - {id: tesla-s-75, name: "Tesla Model S 75 kWh (18650)", supplier: Panasonic, chemistry_id: nca, cell_format: cylindrical, cell_to_pack: false, gross_kwh: 75, usable_kwh: not-disclosed, nominal_v: not-disclosed, cooling_id: liquid}
   - {id: tesla-s-100, name: "Tesla Model S 100 kWh (18650)", supplier: Panasonic, chemistry_id: nca, cell_format: cylindrical, cell_to_pack: false, gross_kwh: 100, usable_kwh: not-disclosed, nominal_v: not-disclosed, cooling_id: liquid}
+  - {id: tesla-s-100-raven, name: "Tesla Model S/X 100 kWh Raven (18650, 2019-2021)", supplier: Panasonic, chemistry_id: nca, cell_format: cylindrical, cell_to_pack: false, gross_kwh: 100, usable_kwh: not-disclosed, nominal_v: not-disclosed, cooling_id: liquid}
   - {id: tesla-s-palladium, name: "Tesla Model S Palladium (about 95 kWh usable)", supplier: Panasonic, chemistry_id: nca, cell_format: cylindrical, gross_kwh: not-disclosed, usable_kwh: 95, nominal_v: not-disclosed, cooling_id: liquid}
   # --- Renault / Dacia / Nissan ---
   - {id: renault-zoe-22, name: "Renault Zoe 22 kWh", supplier: LG Chem, cell_format: pouch, cell_to_pack: false, gross_kwh: not-disclosed, usable_kwh: 22, nominal_v: not-disclosed, cooling_id: air}
@@ -102,6 +103,7 @@ packs:
   - {id: cma-82, name: "CMA 82 kWh (2023+ long range)", chemistry_id: nmc, gross_kwh: 82, usable_kwh: 79, nominal_v: not-disclosed, cooling_id: liquid}
   # --- Mercedes / Jaguar / Ford / BYD / small cars ---
   - {id: mercedes-eqa-66-5, name: "Mercedes EQA 66.5 kWh", chemistry_id: nmc, gross_kwh: not-disclosed, usable_kwh: 66.5, nominal_v: not-disclosed, cooling_id: liquid}
+  - {id: mercedes-eqb-70-5, name: "Mercedes EQA/EQB 250+ 70.5 kWh", chemistry_id: nmc, gross_kwh: not-disclosed, usable_kwh: 70.5, nominal_v: not-disclosed, cooling_id: liquid}
   - {id: mercedes-eqc-80, name: "Mercedes EQC 80 kWh", supplier: LG Chem, chemistry_id: nmc, cell_format: pouch, cell_to_pack: false, gross_kwh: not-disclosed, usable_kwh: 80, nominal_v: not-disclosed, cooling_id: liquid}
   - {id: jaguar-ipace-90, name: "Jaguar I-Pace 90 kWh", supplier: LG Chem, chemistry_id: nmc, cell_format: pouch, cell_to_pack: false, gross_kwh: 90, usable_kwh: 84.7, nominal_v: not-disclosed, cooling_id: liquid}
   - {id: ford-mach-e-75, name: "Ford Mustang Mach-E Standard Range (about 75 kWh)", supplier: LG Energy Solution, chemistry_id: nmc, cell_format: pouch, cell_to_pack: false, gross_kwh: 75, usable_kwh: 70, nominal_v: not-disclosed, cooling_id: liquid}

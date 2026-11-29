@@ -53,6 +53,8 @@ sources:
        # T-164 (WS3, cross-lane WS1 edit): official Tesla WLTP support, Audi AG (already in manual.cited_hosts),
        # Tesla maker certification filings hosted on dis.epa.gov, and US EPA Public Domain (17 U.S.C. 105) Test Car List on www.epa.gov
        www.tesla.com, www.audi.com, dis.epa.gov, www.epa.gov,
+       # Phase A data cleanliness: CUPRA official global brochure PDF
+       www.cupra.com,
        # maker documents on a hosting service: path prefix only, never the whole host (PR #80 review).
        # SEAT Import Belgium (CUPRA) Born press pack CU21/34N on Prezly
        cdn.uc.assets.prezly.com/34359316-f25e-44da-a593-c7ea94745496/]}
@@ -81,6 +83,8 @@ sources:
        newsroom.bmwgroup.com, media.mercedes-benz.be, press.kia.com, www.kia.com, org-prod2-press.kia.com,
        volkswagen-newsroom.com, www.skoda-storyboard.com, seat-mediacenter.es, www.tesla.com,
        www.polestar.com, www.volvocars.com, www.zeekr.eu,
+       # Phase A data cleanliness: official OEM spec pages & brochures (BMW UK, BYD EU, CUPRA)
+       www.bmw.co.uk, www.byd.com, www.cupra.com,
        # Volkswagen AG ID.3 (2023) press pack on Prezly: path prefix only
        cdn.uc.assets.prezly.com/73786b5b-a631-4f04-8ec4-08f1a076fafb/]}
   - {id: cited-third-party, name: "Facts cited from press, dealer and review pages", owner: various, licence: none (individual facts cited by URL and date), access: manual, cadence: ad hoc, status: blocked,

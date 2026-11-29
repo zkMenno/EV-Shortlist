@@ -2052,6 +2052,7 @@ makes:
 
   - id: smart
     name: Smart
+    make_aliases_by_source: {eea: ["MCC SMART"]}
     models:
       - id: smart-eq-fortwo
         name: EQ fortwo
@@ -3222,7 +3223,7 @@ makes:
 
   - id: ds
     name: DS
-    make_aliases_by_source: {openev: ["DS Automobiles"], eea: ["DS AUTOMOBILES"]}  # eea: T-136d
+    make_aliases_by_source: {openev: ["DS Automobiles"], 'eea,rdw,rdw-tgk': ["DS AUTOMOBILES"]}  # eea: T-136d; rdw: Phase A
     models:
       # T-068: see the rule comment above xpeng. DS 3 also came as combustion; only BEV
       # rows (RDW fuel 'Elektriciteit') belong here.
@@ -3601,7 +3602,7 @@ makes:
 
   - id: ssangyong
     name: "SsangYong"
-    make_aliases_by_source: {eea: ["KGM", "KG MOBILITY"]}  # EEA make spellings (T-136; KG Mobility: T-136d)
+    make_aliases_by_source: {'eea,rdw,rdw-tgk': ["KGM", "KG MOBILITY"]}  # EEA + RDW make spellings (T-136; KG Mobility: T-136d; Phase A)
     models:
       # T-136 (R-41 missing model): EEA registrations 2010-2025: 1745.
       - id: ssangyong-korando-e-motion
@@ -3623,7 +3624,7 @@ makes:
         name: "Torres EVX"
         segment: J-medium
         body: suv
-        name_aliases: ["KGM/Torres EVX"]
+        name_aliases: ["KGM/Torres EVX", "KG MOBILITY TORRES EVX"]
         generations:
           - id: ssangyong-torres-evx-gen1
             name: "Torres EVX"
@@ -3633,7 +3634,7 @@ makes:
 
   - id: hongqi
     name: "Hongqi"
-    make_aliases_by_source: {eea: ["FAW"]}  # EEA make spellings (T-136)
+    make_aliases_by_source: {'eea,rdw,rdw-tgk': ["FAW"]}  # EEA + RDW make spellings (T-136; Phase A)
     models:
       # T-136 (R-41 missing model): EEA registrations 2010-2025: 3316.
       - id: hongqi-e-hs9
@@ -3898,7 +3899,7 @@ makes:
 
   - id: lucid
     name: "Lucid"
-    make_aliases_by_source: {eea: ["LUCID MOTORS", "LUCID USA INC"]}
+    make_aliases_by_source: {'eea,rdw,rdw-tgk': ["LUCID MOTORS", "LUCID USA INC"]}
     models:
       # T-136d (coverage gems, WS1): EEA registrations 2010-2025: 848.
       - id: lucid-air

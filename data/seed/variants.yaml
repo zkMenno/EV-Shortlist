@@ -867,6 +867,62 @@ variants:
         locator: "Page 4, footnotes (also p. 1: 'Die AWD-Version ist mit 195 kW (265 PS) die neue Topmotorisierung')"
         confidence: medium
         notes: "Regular AWD is 195 kW; the 215 kW GT is also covered by this row until split (215 kW is within 15% of 195 kW)."
+      dc_peak_kw:
+        value: 128
+        source_url: https://www.kia.com/uk/new-cars/ev3/specification/
+        source_name: "Kia UK, 'The Kia EV3 Specifications'"
+        retrieved: 2026-11-28
+        quote: "DC Charge Time (10-80%)- 128kWh | 31m"
+        locator: "Charging table, column 'AWD (81.4kWh)' (Kia UK labels the 128 kW peak charge row '128kWh')"
+        confidence: high
+      ac_kw:
+        value: 11
+        source_url: https://www.kia.com/uk/new-cars/ev3/specification/
+        source_name: "Kia UK, 'The Kia EV3 Specifications'"
+        retrieved: 2026-11-28
+        quote: "AC Charge Time 230V 16A(10-100%) -11 kW | 7h 15m"
+        locator: "Charging table, column 'AWD (81.4kWh)' (confirmed in Kia DE EV3 MJ27 Pressemappe 09/2026, p. 5: '3-Phasen-On-Board Charger (11 kW)', optional 22 kW)"
+        confidence: high
+      boot_l:
+        value: 413
+        source_url: https://press.kia.com/content/dam/kiapress/DE/Germany/pressemappen/ev3/26_09/Kia_EV3_MJ27_Pressemappe_09-26.pdf
+        source_name: "Kia Deutschland, 'Kia EV3 (Modelljahr 2027) Pressemappe' (Stand 09/2026, PDF)"
+        retrieved: 2026-11-28
+        quote: "Gepäckraumvolumen von 460 Litern (AWD 413 Liter)"
+        locator: "Page 2 & Page 10 (confirmed on Kia UK spec page: 'Luggage compartment capacity, seats upright, litres | 413l')"
+        confidence: high
+      towing_kg:
+        value: 1500
+        source_url: https://press.kia.com/content/dam/kiapress/DE/Germany/pressemappen/ev3/26_09/Kia_EV3_MJ27_Pressemappe_09-26.pdf
+        source_name: "Kia Deutschland, 'Kia EV3 (Modelljahr 2027) Pressemappe' (Stand 09/2026, PDF)"
+        retrieved: 2026-11-28
+        quote: "bis zu 1,5 Tonnen schwere Anhänger zu ziehen (Wert für AWD, gebremst)"
+        locator: "Page 3 & Page 17 (confirmed on Kia UK spec page: 'Maximum braked trailer weight (kg) | 1500')"
+        confidence: high
+      accel_0_100_s:
+        value: 6.6
+        source_url: https://press.kia.com/content/dam/kiapress/DE/Germany/pressemappen/ev3/26_09/Kia_EV3_MJ27_Pressemappe_09-26.pdf
+        source_name: "Kia Deutschland, 'Kia EV3 (Modelljahr 2027) Pressemappe' (Stand 09/2026, PDF)"
+        retrieved: 2026-11-28
+        quote: "Neue Allradversion mit 195 kW (265 PS), hoher Beschleunigung (6,6 Sekunden bis Tempo 100)"
+        locator: "Page 5 & Page 17 (GT 215 kW is 5.7 s)"
+        confidence: medium
+      length_mm:
+        value: 4300
+        source_url: https://press.kia.com/content/dam/kiapress/DE/Germany/pressemappen/ev3/26_09/Kia_EV3_MJ27_Pressemappe_09-26.pdf
+        source_name: "Kia Deutschland, 'Kia EV3 (Modelljahr 2027) Pressemappe' (Stand 09/2026, PDF)"
+        retrieved: 2026-11-28
+        quote: "Länge 4.300 mm, Höhe 1.560 mm (GT-Line 4.310 bzw. 1.570 mm)"
+        locator: "Page 6, 'Der Kia EV3 auf einen Blick'"
+        confidence: high
+      weight_kg:
+        value: 2010
+        source_url: https://www.kia.com/uk/new-cars/ev3/specification/
+        source_name: "Kia UK, 'The Kia EV3 Specifications'"
+        retrieved: 2026-11-28
+        quote: "Kerb weight (kg) | 2010"
+        locator: "Vehicle Weight and Capacity Information table, column 'AWD (81.4kWh)'"
+        confidence: medium
     notes: "Two motors, all-wheel drive, 81.4 kWh: covers both EU two-motor versions until power evidence can split them (T-153): the 195 kW AWD (150 + 45 kW, MY2027, from Apr 2026, cited) and the 215 kW GT (Kia UK's 'AWD' column: 215 kW, 468 Nm; Kia Germany: 'Kia EV3 GT-Allradantrieb, 81,4-kWh-Batterie ... 215 kW'). Years: RDW TGK two-motor variants F5E34 / F5E44 from 2026."
     confidence: medium
   # --- T-154 (catalogue batch, 2026-11-19): no-variant list, biggest EU groups first ---
@@ -1217,6 +1273,239 @@ variants:
       seats: 5
     notes: "11 kW 3-phase AC on Czech-built cars from 2020. WLTP roughly 450-485 km. Check 2021 battery recall work."
     confidence: low
+  # Phase A data cleanliness: OpenEV's MY2023-2025 Kona Electric "Standard Range" / "Long Range"
+  # files repeat the outgoing OS generation (36 / 58 kWh net, 305 / 484 km WLTP). Those files are
+  # held (source_holds, bottom of file) and the two SX2 variants become cited seed rows under the
+  # same stable ids so no URL changes.
+  - generation_id: hyundai-kona-electric-sx2
+    id: hyundai-kona-electric-sx2-standard-range
+    name: "Standard Range"
+    years: [2023, null]
+    drivetrain: fwd
+    specs:
+      seats: 5
+    cited:
+      battery_kwh_net:
+        value: 48.4
+        source_url: https://www.hyundai.news/newsroom/dam/eu/models/20230907_kona_electric_driving_experience/hyundai-kona-electric-technical-data-0923.pdf
+        source_name: "Hyundai Motor Europe, KONA Electric Technical Data (09/2023)"
+        retrieved: 2026-11-28
+        quote: "Battery capacity (kWh): 48.4"
+        locator: "Technical Data table, Standard-range column, row 'Battery capacity (kWh)'"
+        confidence: high
+      power_kw:
+        value: 114.6
+        source_url: https://www.hyundai.news/newsroom/dam/eu/models/20230907_kona_electric_driving_experience/hyundai-kona-electric-technical-data-0923.pdf
+        source_name: "Hyundai Motor Europe, KONA Electric Technical Data (09/2023)"
+        retrieved: 2026-11-28
+        quote: "Max. power (PS / kW): 156 / 114.6"
+        locator: "Technical Data table, Standard-range column, row 'Max. power (PS / kW)'"
+        confidence: high
+      wltp_range_km:
+        value: 377
+        source_url: https://www.hyundai.news/newsroom/dam/eu/models/20230907_kona_electric_driving_experience/hyundai-kona-electric-technical-data-0923.pdf
+        source_name: "Hyundai Motor Europe, KONA Electric Technical Data (09/2023)"
+        retrieved: 2026-11-28
+        quote: "All-electric range (WLTP, km): 377"
+        locator: "Technical Data table, Standard-range column, row 'All-electric range (WLTP, km)'"
+        confidence: high
+      consumption_kwh_100km:
+        value: 14.6
+        source_url: https://www.hyundai.news/newsroom/dam/eu/models/20230907_kona_electric_driving_experience/hyundai-kona-electric-technical-data-0923.pdf
+        source_name: "Hyundai Motor Europe, KONA Electric Technical Data (09/2023)"
+        retrieved: 2026-11-28
+        quote: "Power consumption (WLTP combined, kWh/100 km): 14.6"
+        locator: "Technical Data table, Standard-range column, row 'Power consumption'"
+        confidence: high
+      ac_kw:
+        value: 10.4
+        source_url: https://www.hyundai.news/newsroom/dam/eu/models/20230907_kona_electric_driving_experience/hyundai-kona-electric-technical-data-0923.pdf
+        source_name: "Hyundai Motor Europe, KONA Electric Technical Data (09/2023)"
+        retrieved: 2026-11-28
+        quote: "On-board charger (kW): 10.4 (3-phase)"
+        locator: "Technical Data table, Standard-range column, row 'On-board charger (kW)'"
+        confidence: high
+      dc_peak_kw:
+        value: 102.3
+        source_url: https://www.hyundai.news/cz/modely/elektricke/kona-electric/press-kit/prostornejsi-kona-electric-prijizdi-s-vetsim-vnitrnim-prostorem-a-inteligentnimi-funkcemi.html
+        source_name: "Hyundai Motor Czech, KONA Electric Press Kit"
+        retrieved: 2026-11-28
+        quote: "rychlým stejnosměrným nabíjením s výkonem 102,3 kW nabít z 10 % na 80 % za 41 minut"
+        locator: "Charging section, DC fast charging peak power figure"
+        confidence: medium
+        notes: "Medium: Hyundai Czech press kit states 102.3 kW DC peak and 41 min 10-80% across KONA Electric SX2; Standard-range pack may taper lower than Long-range."
+      accel_0_100_s:
+        value: 8.8
+        source_url: https://www.hyundai.news/newsroom/dam/eu/models/20230907_kona_electric_driving_experience/hyundai-kona-electric-technical-data-0923.pdf
+        source_name: "Hyundai Motor Europe, KONA Electric Technical Data (09/2023)"
+        retrieved: 2026-11-28
+        quote: "0-100 km/h (s): 8.8"
+        locator: "Technical Data table, Standard-range column, row '0-100 km/h (s)'"
+        confidence: high
+      top_speed_kmh:
+        value: 162
+        source_url: https://www.hyundai.news/newsroom/dam/eu/models/20230907_kona_electric_driving_experience/hyundai-kona-electric-technical-data-0923.pdf
+        source_name: "Hyundai Motor Europe, KONA Electric Technical Data (09/2023)"
+        retrieved: 2026-11-28
+        quote: "Top speed (km/h): 162"
+        locator: "Technical Data table, Standard-range column, row 'Top speed (km/h)'"
+        confidence: high
+      boot_l:
+        value: 466
+        source_url: https://www.hyundai.news/newsroom/dam/eu/models/20230907_kona_electric_driving_experience/hyundai-kona-electric-technical-data-0923.pdf
+        source_name: "Hyundai Motor Europe, KONA Electric Technical Data (09/2023)"
+        retrieved: 2026-11-28
+        quote: "Luggage capacity (VDA, litres): 466"
+        locator: "Technical Data table, Dimensions section, row 'Luggage capacity (VDA, litres)'"
+        confidence: high
+      length_mm:
+        value: 4355
+        source_url: https://www.hyundai.news/newsroom/dam/eu/models/20230907_kona_electric_driving_experience/hyundai-kona-electric-technical-data-0923.pdf
+        source_name: "Hyundai Motor Europe, KONA Electric Technical Data (09/2023)"
+        retrieved: 2026-11-28
+        quote: "Length (mm): 4,355"
+        locator: "Technical Data table, Dimensions section, row 'Length (mm)'"
+        confidence: high
+      width_mm:
+        value: 1825
+        source_url: https://www.hyundai.news/newsroom/dam/eu/models/20230907_kona_electric_driving_experience/hyundai-kona-electric-technical-data-0923.pdf
+        source_name: "Hyundai Motor Europe, KONA Electric Technical Data (09/2023)"
+        retrieved: 2026-11-28
+        quote: "Width (mm): 1,825"
+        locator: "Technical Data table, Dimensions section, row 'Width (mm)'"
+        confidence: high
+      wheelbase_mm:
+        value: 2660
+        source_url: https://www.hyundai.news/newsroom/dam/eu/models/20230907_kona_electric_driving_experience/hyundai-kona-electric-technical-data-0923.pdf
+        source_name: "Hyundai Motor Europe, KONA Electric Technical Data (09/2023)"
+        retrieved: 2026-11-28
+        quote: "Wheelbase (mm): 2,660"
+        locator: "Technical Data table, Dimensions section, row 'Wheelbase (mm)'"
+        confidence: high
+      towing_kg:
+        value: 750
+        source_url: https://www.hyundai.news/eu/models/suv/kona/press-kit/all-new-kona-roomier-smart-space-and-high-tech-convenience-features-july25.html
+        source_name: "Hyundai Motor Europe, All-new KONA Press Kit (July 2025)"
+        retrieved: 2026-11-28
+        quote: "the EV variant offers a maximum towing capacity of 750 kg"
+        locator: "Practicality / towing capacity paragraph"
+        confidence: medium
+    notes: "Second-generation Kona Electric (SX2), 48.4 kWh usable, 114.6 kW (156 PS), 377 km WLTP (Hyundai Motor Europe technical data 09/2023, cited). RDW registrations agree on 380 km / 14.6 kWh/100 km."
+    confidence: high
+  - generation_id: hyundai-kona-electric-sx2
+    id: hyundai-kona-electric-sx2-long-range
+    name: "Long Range"
+    years: [2023, null]
+    drivetrain: fwd
+    specs:
+      seats: 5
+    cited:
+      battery_kwh_net:
+        value: 65.4
+        source_url: https://www.hyundai.news/newsroom/dam/eu/models/20230907_kona_electric_driving_experience/hyundai-kona-electric-technical-data-0923.pdf
+        source_name: "Hyundai Motor Europe, KONA Electric Technical Data (09/2023)"
+        retrieved: 2026-11-28
+        quote: "Battery capacity (kWh): 65.4"
+        locator: "Technical Data table, Long-range column, row 'Battery capacity (kWh)'"
+        confidence: high
+      power_kw:
+        value: 160
+        source_url: https://www.hyundai.news/newsroom/dam/eu/models/20230907_kona_electric_driving_experience/hyundai-kona-electric-technical-data-0923.pdf
+        source_name: "Hyundai Motor Europe, KONA Electric Technical Data (09/2023)"
+        retrieved: 2026-11-28
+        quote: "Max. power (PS / kW): 218 / 160"
+        locator: "Technical Data table, Long-range column, row 'Max. power (PS / kW)'"
+        confidence: high
+      wltp_range_km:
+        value: 514
+        source_url: https://www.hyundai.news/newsroom/dam/eu/models/20230907_kona_electric_driving_experience/hyundai-kona-electric-technical-data-0923.pdf
+        source_name: "Hyundai Motor Europe, KONA Electric Technical Data (09/2023)"
+        retrieved: 2026-11-28
+        quote: "All-electric range (WLTP, km): 514"
+        locator: "Technical Data table, Long-range column, row 'All-electric range (WLTP, km)'"
+        confidence: high
+      consumption_kwh_100km:
+        value: 14.7
+        source_url: https://www.hyundai.news/newsroom/dam/eu/models/20230907_kona_electric_driving_experience/hyundai-kona-electric-technical-data-0923.pdf
+        source_name: "Hyundai Motor Europe, KONA Electric Technical Data (09/2023)"
+        retrieved: 2026-11-28
+        quote: "Power consumption (WLTP combined, kWh/100 km): 16.6 - 14.7"
+        locator: "Technical Data table, Long-range column, row 'Power consumption' (17-inch wheel figure: 14.7)"
+        confidence: high
+      ac_kw:
+        value: 10.4
+        source_url: https://www.hyundai.news/newsroom/dam/eu/models/20230907_kona_electric_driving_experience/hyundai-kona-electric-technical-data-0923.pdf
+        source_name: "Hyundai Motor Europe, KONA Electric Technical Data (09/2023)"
+        retrieved: 2026-11-28
+        quote: "On-board charger (kW): 10.4 (3-phase)"
+        locator: "Technical Data table, Long-range column, row 'On-board charger (kW)'"
+        confidence: high
+      dc_peak_kw:
+        value: 102.3
+        source_url: https://www.hyundai.news/cz/modely/elektricke/kona-electric/press-kit/prostornejsi-kona-electric-prijizdi-s-vetsim-vnitrnim-prostorem-a-inteligentnimi-funkcemi.html
+        source_name: "Hyundai Motor Czech, KONA Electric Press Kit"
+        retrieved: 2026-11-28
+        quote: "rychlým stejnosměrným nabíjením s výkonem 102,3 kW nabít z 10 % na 80 % za 41 minut"
+        locator: "Charging section, DC fast charging peak power figure"
+        confidence: high
+      accel_0_100_s:
+        value: 7.8
+        source_url: https://www.hyundai.news/newsroom/dam/eu/models/20230907_kona_electric_driving_experience/hyundai-kona-electric-technical-data-0923.pdf
+        source_name: "Hyundai Motor Europe, KONA Electric Technical Data (09/2023)"
+        retrieved: 2026-11-28
+        quote: "0-100 km/h (s): 7.8"
+        locator: "Technical Data table, Long-range column, row '0-100 km/h (s)'"
+        confidence: high
+      top_speed_kmh:
+        value: 172
+        source_url: https://www.hyundai.news/newsroom/dam/eu/models/20230907_kona_electric_driving_experience/hyundai-kona-electric-technical-data-0923.pdf
+        source_name: "Hyundai Motor Europe, KONA Electric Technical Data (09/2023)"
+        retrieved: 2026-11-28
+        quote: "Top speed (km/h): 172"
+        locator: "Technical Data table, Long-range column, row 'Top speed (km/h)'"
+        confidence: high
+      boot_l:
+        value: 466
+        source_url: https://www.hyundai.news/newsroom/dam/eu/models/20230907_kona_electric_driving_experience/hyundai-kona-electric-technical-data-0923.pdf
+        source_name: "Hyundai Motor Europe, KONA Electric Technical Data (09/2023)"
+        retrieved: 2026-11-28
+        quote: "Luggage capacity (VDA, litres): 466"
+        locator: "Technical Data table, Dimensions section, row 'Luggage capacity (VDA, litres)'"
+        confidence: high
+      length_mm:
+        value: 4355
+        source_url: https://www.hyundai.news/newsroom/dam/eu/models/20230907_kona_electric_driving_experience/hyundai-kona-electric-technical-data-0923.pdf
+        source_name: "Hyundai Motor Europe, KONA Electric Technical Data (09/2023)"
+        retrieved: 2026-11-28
+        quote: "Length (mm): 4,355"
+        locator: "Technical Data table, Dimensions section, row 'Length (mm)'"
+        confidence: high
+      width_mm:
+        value: 1825
+        source_url: https://www.hyundai.news/newsroom/dam/eu/models/20230907_kona_electric_driving_experience/hyundai-kona-electric-technical-data-0923.pdf
+        source_name: "Hyundai Motor Europe, KONA Electric Technical Data (09/2023)"
+        retrieved: 2026-11-28
+        quote: "Width (mm): 1,825"
+        locator: "Technical Data table, Dimensions section, row 'Width (mm)'"
+        confidence: high
+      wheelbase_mm:
+        value: 2660
+        source_url: https://www.hyundai.news/newsroom/dam/eu/models/20230907_kona_electric_driving_experience/hyundai-kona-electric-technical-data-0923.pdf
+        source_name: "Hyundai Motor Europe, KONA Electric Technical Data (09/2023)"
+        retrieved: 2026-11-28
+        quote: "Wheelbase (mm): 2,660"
+        locator: "Technical Data table, Dimensions section, row 'Wheelbase (mm)'"
+        confidence: high
+      towing_kg:
+        value: 750
+        source_url: https://www.hyundai.news/eu/models/suv/kona/press-kit/all-new-kona-roomier-smart-space-and-high-tech-convenience-features-july25.html
+        source_name: "Hyundai Motor Europe, All-new KONA Press Kit (July 2025)"
+        retrieved: 2026-11-28
+        quote: "the EV variant offers a maximum towing capacity of 750 kg"
+        locator: "Practicality / towing capacity paragraph"
+        confidence: medium
+    notes: "Second-generation Kona Electric (SX2), 65.4 kWh usable, 160 kW (218 PS), 514 km WLTP (Hyundai Motor Europe technical data 09/2023, cited). KilowattApp agrees on 65.4 kWh / 105 kW DC; RDW and RDW TGK agree on 509-514 km / 14.7 kWh/100 km."
+    confidence: high
   - generation_id: hyundai-ioniq-5-gen1
     id: hyundai-ioniq-5-gen1-58kwh-rwd
     name: "58 kWh RWD"
@@ -2162,7 +2451,62 @@ variants:
       boot_l: 385
       length_mm: 4322
       seats: 5
-    notes: "About 110 kW. WLTP roughly 340 km. Not offered in every market."
+    cited:
+      wltp_range_km:
+        value: 349
+        source_url: https://www.cupra.com/content/dam/public/cupra-website/myco/2225/generic/pdf/cupra-born-launch-catalogue-2021.pdf
+        source_name: "CUPRA (SEAT S.A.), CUPRA Born Launch Catalogue 2021"
+        retrieved: 2026-11-28
+        quote: "Combined range WLTP max-min (km): 349"
+        locator: "Page 32, Technical Specifications table, column 'CUPRA Born 45*'"
+        confidence: low
+        notes: "Low: catalogue footnote '* The CUPRA Born 45 engine has not yet been approved and the data may change'; provisional pre-homologation launch figure."
+      consumption_kwh_100km:
+        value: 15.0
+        source_url: https://www.cupra.com/content/dam/public/cupra-website/myco/2225/generic/pdf/cupra-born-launch-catalogue-2021.pdf
+        source_name: "CUPRA (SEAT S.A.), CUPRA Born Launch Catalogue 2021"
+        retrieved: 2026-11-28
+        quote: "Combined consumption WLTP (kWh/100km): 15.0"
+        locator: "Page 32, Technical Specifications table, column 'CUPRA Born 45*'"
+        confidence: low
+        notes: "Low: pre-homologation launch catalogue footnote '* data may change'."
+      dc_peak_kw:
+        value: 110
+        source_url: https://www.cupra.com/content/dam/public/cupra-website/myco/2225/generic/pdf/cupra-born-launch-catalogue-2021.pdf
+        source_name: "CUPRA (SEAT S.A.), CUPRA Born Launch Catalogue 2021"
+        retrieved: 2026-11-28
+        quote: "Charging time (DC 110 kW): 30min"
+        locator: "Page 32, Technical Specifications table, column 'CUPRA Born 45*'"
+        confidence: low
+        notes: "Low: pre-homologation launch catalogue footnote '* data may change'; KilowattApp lists 100 kW."
+      ac_kw:
+        value: 7.2
+        source_url: https://www.cupra.com/content/dam/public/cupra-website/myco/2225/generic/pdf/cupra-born-launch-catalogue-2021.pdf
+        source_name: "CUPRA (SEAT S.A.), CUPRA Born Launch Catalogue 2021"
+        retrieved: 2026-11-28
+        quote: "Charging time (AC 7,2 kW): 6h 45min"
+        locator: "Page 32, Technical Specifications table, column 'CUPRA Born 45*'"
+        confidence: low
+        notes: "Low: pre-homologation launch catalogue footnote '* data may change'."
+      accel_0_100_s:
+        value: 8.9
+        source_url: https://www.cupra.com/content/dam/public/cupra-website/myco/2225/generic/pdf/cupra-born-launch-catalogue-2021.pdf
+        source_name: "CUPRA (SEAT S.A.), CUPRA Born Launch Catalogue 2021"
+        retrieved: 2026-11-28
+        quote: "0-100 km/h (s): 8.9"
+        locator: "Page 32, Technical Specifications table, column 'CUPRA Born 45*'"
+        confidence: low
+        notes: "Low: pre-homologation launch catalogue footnote '* data may change'."
+      weight_kg:
+        value: 1708
+        source_url: https://www.cupra.com/content/dam/public/cupra-website/myco/2225/generic/pdf/cupra-born-launch-catalogue-2021.pdf
+        source_name: "CUPRA (SEAT S.A.), CUPRA Born Launch Catalogue 2021"
+        retrieved: 2026-11-28
+        quote: "Weight (Kg): 1,708"
+        locator: "Page 32, Technical Specifications table, column 'CUPRA Born 45*'"
+        confidence: low
+        notes: "Low: pre-homologation launch catalogue footnote '* data may change'."
+    notes: "45 kWh net, 110 kW RWD, provisional WLTP 349 km and DC 110 kW (CUPRA 2021 launch catalogue, cited at low confidence due to pre-homologation footnote). Not offered in every market."
     confidence: low
   - generation_id: cupra-born-gen1
     id: cupra-born-gen1-58kwh
@@ -2764,8 +3108,33 @@ variants:
       boot_l: 440
       length_mm: 4455
       seats: 5
-    notes: "LFP Blade battery, about 150 kW. WLTP roughly 420 km."
-    confidence: low
+    cited:
+      wltp_range_km:
+        value: 420
+        source_url: https://www.byd.com/eu/electric-cars/atto3
+        source_name: "BYD Europe, BYD ATTO 3 official model page"
+        retrieved: 2026-11-28
+        quote: "420km. WLTP combined."
+        locator: "Overview highlights section, '420km WLTP combined'"
+        confidence: high
+      consumption_kwh_100km:
+        value: 16.0
+        source_url: https://www.byd.com/eu/electric-cars/atto3
+        source_name: "BYD Europe, BYD ATTO 3 official model page"
+        retrieved: 2026-11-28
+        quote: "16kWh/100km. Energy consumption (WLTP combined)"
+        locator: "Overview highlights section, '16kWh/100km Energy consumption (WLTP combined)'"
+        confidence: high
+      accel_0_100_s:
+        value: 7.3
+        source_url: https://www.byd.com/eu/electric-cars/atto3
+        source_name: "BYD Europe, BYD ATTO 3 official model page"
+        retrieved: 2026-11-28
+        quote: "accelerates from 0-100km/h in just 7.3 seconds"
+        locator: "Performance section, 0-100 km/h figure"
+        confidence: high
+    notes: "LFP Blade battery, 60.48 kWh usable, 150 kW, 420 km WLTP (BYD Europe, cited). 2026 RDW TGK records (510 / 470 km) belong to the larger-pack Atto 3 EVO; maker-docs + OpenEV agree on 420 km."
+    confidence: medium
   - generation_id: dacia-spring-gen1
     id: dacia-spring-gen1-electric-45
     name: "Electric 45 (pre-facelift)"
@@ -3988,3 +4357,15 @@ source_holds:
       (RWD 168 kW 570 km, AWD 239 kW 546 km; Hyundai Motor Deutschland 08.08.2024, Hyundai Motor
       Czech 15.08.2024). Joined to the facelift rows they outvoted the cited WLTP and made QA flag
       usable 84 > gross 77.4; review instead. The two rows are seed rows now (same ids).
+  - generation_id: hyundai-kona-electric-sx2
+    source: openev
+    names: ["Standard Range", "Long Range"]
+    reason: >-
+      Phase A data cleanliness: OpenEV's Kona Electric MY2023-2025 "Standard Range" / "Long Range"
+      files repeat the outgoing OS generation (36 / 58 kWh usable, 39.2 / 64 kWh gross, 305 / 484
+      km WLTP). Second-generation SX2 carries 48.4 kWh (114.6 kW, 377 km WLTP) and 65.4 kWh (160
+      kW, 514 km WLTP) usable packs (Hyundai Motor Europe technical data 09/2023, hyundai.news).
+      Joined to SX2 they poisoned battery_kwh_net and tripped the range-per-kWh plausibility gate
+      against RDW/TGK's 380 / 514 km WLTP; review instead. The two rows are cited seed rows now
+      under the same stable ids.
+
