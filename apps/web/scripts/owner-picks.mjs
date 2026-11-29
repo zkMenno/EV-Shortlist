@@ -34,9 +34,20 @@ export function ownerNotes(doc) {
     });
   }
   for (const list of Object.values(out)) list.sort((a, b) => (b.model_year ?? 0) - (a.model_year ?? 0));
+  // T-183: Menno's per-generation verdicts (the sheet's eras tab). The hero leaves out what he ruled out
+  // and doesn't drop a generation he listed just because one of our figures is missing.
+  const eras = {};
+  const rank = { ruled_out: 4, shortlist: 3, consider: 2, fallback: 1, unrated: 0 };
+  for (const e of [...(doc?.eras ?? []), ...(doc?.primary_car_picks ?? [])]) {
+    const gen = e?.seed_generation_id;
+    if (typeof gen !== "string" || !ID_RE.test(gen) || !(e.verdict in rank)) continue;
+    // ruled_out wins; otherwise the strongest verdict for that generation.
+    if (eras[gen] === undefined || rank[e.verdict] > rank[eras[gen]]) eras[gen] = e.verdict;
+  }
   return {
     imported: typeof doc?.source?.imported === "string" ? doc.source.imported : null,
     generations: Object.fromEntries(Object.keys(out).sort().map((k) => [k, out[k]])),
+    eras: Object.fromEntries(Object.keys(eras).sort().map((k) => [k, eras[k]])),
   };
 }
 

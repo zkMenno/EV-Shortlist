@@ -1,6 +1,6 @@
 # T-180 Hero: show the closest cars when fewer than 5 pass (Decision 094)
 Role: builder   Lane: WS2 (apps/web/src/lib/shortlist.ts, hero results components, i18n)   Wave: launch (must-fix before the QA re-check)
-Status: review (batch T-180 + T-182, Claude https://claude.ai/code/session_01JuyZETTiFt4BpPyWwHkRg3, 2026-11-29; Menno chose this chat over the Antigravity row)
+Status: done (2026-11-29; #266 `8bb4eeb`; merged + staging walk PASS on release 6 by Antigravity 03:48 UTC, INBOX)
 
 ## Goal
 A road-tripper at €15k sees honest near-misses instead of an empty list.
