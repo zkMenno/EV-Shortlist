@@ -27,9 +27,34 @@ export const PARKED_FLAGS = {
   lease: "LEASE",
   /** Local favourites heart buttons on catalogue and variant pages (Decision 051, T-174). */
   favourites: "FAVOURITES",
+  /** Non-launch /learn guides and parked-feature glossary entries (Decision 051, T-176). */
+  extraLearn: "EXTRA_LEARN",
 } as const;
 export type ParkedFeature = keyof typeof PARKED_FLAGS;
 
 export function parkedEnabled(feature: ParkedFeature, env: Env = process.env): boolean {
   return env.PARKED === "1" || env[PARKED_FLAGS[feature]] === "1";
+}
+
+/**
+ * Glossary entries for parked features (Decision 051, A-37 S3, T-176): kept in
+ * data/taxonomy/glossary_terms.yaml but hidden from /learn, tooltips, related links and sitemap
+ * unless their feature flag (or EXTRA_LEARN=1 / PARKED=1) is enabled.
+ */
+export const PARKED_GLOSSARY_TERM_FLAGS: Readonly<Record<string, ParkedFeature>> = {
+  v2g: "extraLearn",
+  v2h: "extraLearn",
+  v2b: "extraLearn",
+  v2l: "extraLearn",
+  lease: "lease",
+  "private-lease": "lease",
+  "trip-fit": "extraLearn",
+  "known-issues": "knownIssues",
+  "registrations-nl": "registrations",
+};
+
+export function isGlossaryTermHidden(id: string, env: Env = process.env): boolean {
+  const flag = PARKED_GLOSSARY_TERM_FLAGS[id];
+  if (!flag) return false;
+  return !parkedEnabled(flag, env) && !parkedEnabled("extraLearn", env);
 }
