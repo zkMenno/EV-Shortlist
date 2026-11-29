@@ -9,7 +9,7 @@
 import type { Country, ShortlistBand, UsedPriceBand } from "@ev/schema";
 import generated from "@/config/shortlist-rules.generated.json";
 import ownerNotes from "@/config/owner-notes.generated.json";
-import { BAND_ESTIMATE, BAND_GENERATION, BAND_LOW, type ExploreRow } from "./explore-data";
+import { BAND_ESTIMATE, BAND_FX, BAND_GENERATION, BAND_LOW, type ExploreRow } from "./explore-data";
 import type { PriceHow } from "./variant-prices";
 import { comboFrom } from "./release-scores";
 import { applyFilters, priceFor } from "./filters";
@@ -344,6 +344,8 @@ export interface PriceFit {
   estimate?: boolean;
   /** Built on a list price from a nearby year or another country. */
   lowConfidence?: boolean;
+  /** T-182 (Decision 093): the list price is another country's € list price converted at the ECB rate. */
+  converted?: boolean;
   /** Band rows: "generation" = the generation's samples standing in, "typical for this generation" (Decision 069). */
   scope?: "variant" | "generation";
   /** How the figure was made, from the release row's own fields (Nerd mode, Decision 064). */
@@ -434,6 +436,7 @@ export function variantFit(
     yearTo: year,
     estimate: est,
     lowConfidence: (flags & BAND_LOW) === BAND_LOW,
+    ...((flags & BAND_FX) === BAND_FX ? { converted: true } : {}),
     ...(est ? {} : { scope: (flags & BAND_GENERATION) === BAND_GENERATION ? ("generation" as const) : ("variant" as const) }),
     ...(how ? { how } : {}),
   };
