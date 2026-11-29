@@ -214,6 +214,30 @@ features:
         match: "/nl/en/cars\\?.*role=second.*sort=-suggested"
         what: the Show all cars link under the results
         why: the full list loses the answers or the suggested order
+  - id: hero-closest
+    title: "Hero: fewer than 5 cars pass, so the closest cars follow, each saying what it misses (T-180)"
+    triggers: [src/components/Hero.tsx, src/lib/shortlist.ts, src/i18n/*.json]
+    steps:
+      # Release 5: the NL road-tripper at €15k has fewer than 5 cars meeting DC, range and boot.
+      - goto: /nl/en?role=only&trips=monthly&charge=home&budget=15000
+      - wait: "@hero-results"
+    expect:
+      - text: "@hero-closest"
+        contains: Closest at your budget
+        on: release
+        what: a separate "Closest at your budget" group below the passing cars
+        why: a thin result looks empty instead of showing honest near-misses
+      - count: "@hero-closest-card"
+        min: 1
+        max: 5
+        on: release
+        what: the closest cars, up to five cards in all
+        why: the near-misses are missing or overfill the list
+      - text: "@hero-closest-misses >> nth=0"
+        match: "^Misses: .*(you asked|not known yet)"
+        on: release
+        what: what the closest car misses and by how much
+        why: the visitor can't tell why this car is only "closest"
   - id: hero-results-edit
     title: "Hero results: a change button in the answers sidebar opens that question"
     triggers: [src/components/Hero.tsx, src/components/HeroSteps.tsx, src/lib/hero-state.ts]

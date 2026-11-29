@@ -1,0 +1,35 @@
+{
+  "build_year": 2022,
+  "currency": "GBP",
+  "p25": 22000,
+  "median": 24000,
+  "p75": 26500,
+  "samples": 0,
+  "method": "model",
+  "basis": "estimate",
+  "estimate": true,
+  "confidence": "low",
+  "date": "2026-11-28",
+  "source": {
+    "name": "DAT residual values (via autohaus.de)",
+    "url": "https://www.autohaus.de/",
+    "ref": "research/R-40-used-ev-price-anchors.md"
+  },
+  "curve": "bev-default",
+  "age_years": 4.0,
+  "kept_share": 0.48,
+  "list_price": 49500,
+  "list_basis": "from_nl_vat_fx_adjusted",
+  "list_fx": {
+    "rate": 0.8526,
+    "year": 2022,
+    "per": "EUR",
+    "source": {
+      "name": "ECB euro foreign exchange reference rates, annual average, pound sterling (EXR.A.GBP.EUR.SP00.A)",
+      "url": "https://data.ecb.europa.eu/data/datasets/EXR/EXR.A.GBP.EUR.SP00.A",
+      "date": "2026-11-28",
+      "terms": "ECB statistics: reuse permitted with the source acknowledged"
+    }
+  },
+  "list_source_ids": ["src-nl-list-prices"]
+}

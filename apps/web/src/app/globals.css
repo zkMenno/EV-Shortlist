@@ -238,6 +238,12 @@ body {
 /* "Also worth a look": one line per car. */
 .evs-lrow { display: grid; grid-template-columns: 1.75rem minmax(0, 1fr) auto auto 2.75rem; gap: 4px 12px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 15px; }
 .evs-lrow__rank { font-weight: 700; color: var(--ink-2); }
+/* T-180: closest cars carry no place number, so no rank column. Phones: name and compare on top,
+   price and winter range on their own line, what it misses below (the name keeps the full width). */
+.evs-lrow--closest { grid-template-columns: auto minmax(0, 1fr) 2.75rem; grid-template-areas: "car car act" "price winter winter" "miss miss miss" "gate gate gate"; }
+@media (min-width: 640px) {
+  .evs-lrow--closest { grid-template-columns: minmax(0, 1fr) auto auto 2.75rem; grid-template-areas: "car price winter act" "miss miss miss miss" "gate gate gate gate"; }
+}
 .evs-lrow .evs-rank { background: none; color: var(--ink-2); padding: 0; min-width: 0; height: auto; }
 .evs-btn-out { display: inline-flex; min-height: 44px; align-items: center; gap: 6px; border: 2px solid var(--ink); border-radius: 10px; padding: 8px 16px; font-weight: 700; color: var(--ink); background: var(--surface); text-decoration: none; }
 .evs-btn-out:hover { background: var(--paper-sea); }
