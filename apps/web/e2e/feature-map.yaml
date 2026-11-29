@@ -128,7 +128,8 @@ features:
       - goto: /nl/en
       - click: "label:has(@hero-country-nl)"
       - click: "label:has(@hero-area-town)"
-      - click: "label:has(@hero-use-second)"
+      - click: "@hero-second"
+      - click: "@hero-trip-next"
       - click: "label:has(@hero-charge-home)"
       - click: "@hero-show"
       - wait: "@hero-card"

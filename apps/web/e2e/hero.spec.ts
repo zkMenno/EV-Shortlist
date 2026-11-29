@@ -71,10 +71,19 @@ test("hero: one question at a time, from country to the top 10", async ({ page }
   await expect(page.getByRole("radio", { name: "Town or suburb" })).toBeChecked();
   await page.goForward();
   await expect(hero).toHaveAttribute("data-step", "use");
-  await page.getByText("Everything, road trips too").click();
+  // T-185: the furthest place without charging; there and back doubles it (300 km → road trips).
+  await expect(page.getByTestId("hero-trip-next")).toBeDisabled();
+  await page.getByTestId("hero-trip-150").click();
+  await page.getByTestId("hero-q-back").getByText("There and back", { exact: true }).click();
+  await expect(page.getByTestId("hero-trip-need")).toContainText("300 km on one charge");
+  await expect(page.getByTestId("hero-trip-need")).toContainText("420 km of real range");
+  await page.getByTestId("hero-trip-next").click();
   await expect(hero).toHaveAttribute("data-step", "charge");
   await expect(page).toHaveURL(/role=main/);
   await expect(page).toHaveURL(/trips=few_a_year/);
+  await expect(page).toHaveURL(/km=150/);
+  await expect(page).toHaveURL(/back=1/);
+  await expect(page.getByTestId("hero-trail-use")).toContainText("150 km there and back");
   await page.getByText("At home", { exact: true }).click();
   await expect(hero).toHaveAttribute("data-step", "budget");
   // After the driving questions the trail shows the profile name, not the single answers.
@@ -100,10 +109,17 @@ test("hero: one question at a time, from country to the top 10", async ({ page }
   await expect(hero).toHaveAttribute("data-step", "country");
 });
 
-test("hero: a second car is one tap; old q=role links open the use question", async ({ page }) => {
+test("hero: a second car is one tick; a short trip is daily driving; old q=role links open the use question", async ({ page }) => {
   await page.goto("/nl/en?q=role");
   await expect(page.getByTestId("hero")).toHaveAttribute("data-step", "use");
-  await page.getByText("A second car").click();
+  await page.getByTestId("hero-trip-km").fill("60");
+  await page.getByTestId("hero-trip-next").click();
+  await expect(page.getByTestId("hero")).toHaveAttribute("data-step", "charge");
+  await expect(page).toHaveURL(/trips=never/);
+  await page.getByTestId("hero-back").click();
+  await expect(page.getByTestId("hero")).toHaveAttribute("data-step", "use");
+  await page.getByTestId("hero-second").check();
+  await page.getByTestId("hero-trip-next").click();
   await expect(page.getByTestId("hero")).toHaveAttribute("data-step", "charge");
   await expect(page).toHaveURL(/role=second/);
   await expect(page.getByTestId("hero-stepline")).toHaveText("Step 2 of 3 · question 2 of 2");

@@ -22,7 +22,7 @@ import { formatList, formatMoney, formatNumber, formatYears, localeFor } from "@
 import { nerdValue, numberParts } from "@/lib/nerd-value";
 import { priceHowText } from "@/lib/price-how";
 import {
-  answersForCarUse,
+  answersForTrip,
   DRIVING_STEPS,
   heroFromSearchParams,
   heroStep,
@@ -33,10 +33,8 @@ import {
   roadStop,
   stopQuestion,
   carUseOf,
-  CAR_USES,
   type HeroState,
   type HeroStep,
-  type CarUse,
 } from "@/lib/hero-state";
 import { AnswerTiles, AnswerTrail, BackChevron, Pencil, ProgressRoad, type TrailItem } from "./HeroSteps";
 import { buildListingUrl, type ListingSite } from "@/lib/listing-url";
@@ -59,6 +57,8 @@ import {
   type PresetField,
   type ResolvedProfile,
   type UsedBands,
+  tripNeedKm,
+  tripRangeMin,
 } from "@/lib/shortlist";
 import { BODIES, defaultFilters, type ExploreFilters } from "@/lib/state";
 import type { UiTerm } from "@/lib/taxonomy";
@@ -145,6 +145,8 @@ function cap(s: string): string {
 }
 
 function presetLabel(p: ActivePreset, t: T, locale: string): string {
+  // T-185: the trip the visitor named, in their words; the km of real range it takes is in the hint.
+  if (p.from === "trip" && p.tripKm !== undefined) return t("hero.preset.trip", { km: formatNumber(p.tripKm, locale, 0) });
   if (p.field === "length_mm" && p.max !== undefined) {
     return t("hero.preset.length_mm.max", { n: formatNumber(p.max / 1000, locale, 1) });
   }
@@ -423,7 +425,11 @@ export function Hero(props: HeroProps) {
   const use = carUseOf(a);
   /** Short text of an answered question (trail pill, sidebar value). */
   const answerText = (st: "area" | "use" | "charge"): string | null => {
-    if (st === "use") return use ? t(`hero.a.use.${use}` as MsgKey) : null;
+    if (st === "use") {
+      // T-185: the distance the visitor named, else what the car is for.
+      if (a.km !== null && use !== "second") return t(a.back ? "hero.a.trip.back" : "hero.a.trip.oneWay", { km: formatNumber(a.km, locale, 0) });
+      return use ? t(`hero.a.use.${use}` as MsgKey) : null;
+    }
     const v = a[st];
     return v === null ? null : t(`hero.a.${st}.${v}` as MsgKey);
   };
@@ -511,14 +517,59 @@ export function Hero(props: HeroProps) {
             <p className="mt-4 text-[15px] text-[var(--ink-2)]">{t("hero.ask.country.foot")}</p>
           </>
         );
-      case "use":
+      case "use": {
+        // T-185 (Menno 2026-11-29): the furthest place you want to reach without charging.
+        const second = a.role === "second";
+        const trip = (patch: Partial<{ km: number | null; back: boolean; second: boolean }>) => answersForTrip({ km: a.km, back: a.back, second, ...patch }, a);
+        const need = tripNeedKm(a);
+        return (
+          <div data-testid="hero-q-use">
+            <h2 id={titleId} tabIndex={-1} className="evs-q__title outline-none">
+              {t("hero.ask.trip.title")}
+            </h2>
+            <p id={`${titleId}-help`} className="evs-q__help">
+              {t("hero.ask.trip.help")}
+            </p>
+            <TripField km={a.km} t={t} labelId={titleId} locale={locale} onChange={(km) => setAnswers(trip({ km }))} />
+            <fieldset className="mt-4" data-testid="hero-q-back">
+              <legend className="sr-only">{t("hero.trip.dir")}</legend>
+              <div className="evs-seg evs-seg--two">
+                {([false, true] as const).map((b) => (
+                  <label key={String(b)}>
+                    <input type="radio" name="hero-back" checked={a.back === b} onChange={() => setAnswers(trip({ back: b }))} className="sr-only" data-testid={`hero-back-${b ? "yes" : "no"}`} />
+                    {t(b ? "hero.trip.back" : "hero.trip.oneWay")}
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+            <p className="mt-3 text-[15px] text-[var(--ink-2)]" aria-live="polite" data-testid="hero-trip-need">
+              {need !== null ? t("hero.trip.need", { km: formatNumber(need, locale, 0), real: formatNumber(tripRangeMin(need), locale, 0) }) : t("hero.trip.hint")}
+            </p>
+            <label className="mt-3 inline-flex min-h-11 items-center gap-2 text-[15px]">
+              <input type="checkbox" checked={second} onChange={(e) => setAnswers(trip({ second: e.target.checked }))} className="h-5 w-5" data-testid="hero-second" />
+              {t("hero.trip.second")}
+            </label>
+            {/* Not the sticky dock: a docked button would sit over the one way / there and back switch on a phone. */}
+            <div>
+              <button type="button" className="evs-cta" disabled={need === null && !second} aria-disabled={need === null && !second} onClick={() => answer(trip({}))} data-testid="hero-trip-next">
+                {t("hero.trip.next")}
+              </button>
+            </div>
+            <div className="evs-qnav mt-2">
+              {back}
+              <button type="button" className="evs-lnk" onClick={() => answer(trip({ km: null, back: false }))} data-testid="hero-trip-skip">
+                {t("hero.trip.skip")}
+              </button>
+            </div>
+          </div>
+        );
+      }
       case "charge":
       case "area": {
         const kind = step;
-        const values = { use: CAR_USES, charge: CHARGES, area: AREAS }[kind] as readonly string[];
-        const hints = { use: CAR_USES, charge: CHARGES, area: [] }[kind] as readonly string[];
-        // "use" stores car role + long trips (T-183): same answers, same profiles, one tap.
-        const patch = (v: string): Partial<Answers> => (kind === "use" ? answersForCarUse(v as CarUse, a) : ({ [kind]: v } as Partial<Answers>));
+        const values = { charge: CHARGES, area: AREAS }[kind] as readonly string[];
+        const hints = { charge: CHARGES, area: [] }[kind] as readonly string[];
+        const patch = (v: string): Partial<Answers> => ({ [kind]: v }) as Partial<Answers>;
         return (
           <>
             <AnswerTiles
@@ -528,7 +579,7 @@ export function Hero(props: HeroProps) {
               help={t(`hero.ask.${kind}.help` as MsgKey)}
               info={kind === "area" ? tip("home-area") : undefined}
               tiles={tiles(kind, values, hints)}
-              value={kind === "use" ? use : a[kind]}
+              value={a[kind]}
               onPick={(v) => setAnswers(patch(v))}
               onAnswer={(v) => answer(patch(v))}
             />
@@ -907,6 +958,46 @@ function BudgetField({
         <button type="button" aria-pressed={value === null} onClick={() => onChange(null)} className="evs-qb" data-testid="hero-budget-none">
           {t("hero.budget.clear")}
         </button>
+      </div>
+    </div>
+  );
+}
+
+// T-185: km to the furthest place without charging. Free typing (digits count) + quick picks.
+const QUICK_TRIP_KM = [50, 100, 150, 200, 300, 400] as const;
+
+function TripField({ km, t, labelId, locale, onChange }: { km: number | null; t: T; labelId: string; locale: string; onChange: (v: number | null) => void }) {
+  const [text, setText] = useState(km === null ? "" : String(km));
+  useEffect(() => {
+    // Keep the field in step when a quick pick or the URL changes the distance.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setText((cur) => (Number(cur.replace(/[^\d]/g, "")) === km || (cur === "" && km === null) ? cur : km === null ? "" : String(km)));
+  }, [km]);
+  return (
+    <div>
+      <div className="evs-money">
+        <input
+          inputMode="numeric"
+          autoComplete="off"
+          aria-labelledby={labelId}
+          aria-describedby={`${labelId}-help`}
+          placeholder="150"
+          value={text}
+          onChange={(e) => {
+            setText(e.target.value);
+            const n = Number(e.target.value.replace(/[^\d]/g, ""));
+            onChange(e.target.value.trim() === "" || !Number.isFinite(n) || n <= 0 ? null : n);
+          }}
+          data-testid="hero-trip-km"
+        />
+        <span aria-hidden="true">km</span>
+      </div>
+      <div className="evs-quick" role="group" aria-label={t("hero.trip.quick")}>
+        {QUICK_TRIP_KM.map((k) => (
+          <button key={k} type="button" aria-pressed={km === k} onClick={() => onChange(k)} className="evs-qb" data-testid={`hero-trip-${k}`}>
+            {`${formatNumber(k, locale, 0)} km`}
+          </button>
+        ))}
       </div>
     </div>
   );

@@ -107,9 +107,12 @@ const answersArb: fc.Arbitrary<Answers> = fc
     charge: fc.option(fc.constantFrom(...CHARGES), { nil: null }),
     area: fc.option(fc.constantFrom(...AREAS), { nil: null }),
     keep8: fc.boolean(),
+    km: fc.option(fc.integer({ min: 1, max: 1000 }), { nil: null }),
+    back: fc.boolean(),
   })
-  // A second car never asks about long trips, so the URL never carries them.
-  .map((a) => (a.role === "second" ? { ...a, trips: null } : a));
+  // A second car never asks about long trips, so the URL never carries them; "back" needs a distance.
+  .map((a) => (a.role === "second" ? { ...a, trips: null } : a))
+  .map((a) => (a.km === null ? { ...a, back: false } : a));
 
 const heroArb: fc.Arbitrary<HeroState> = fc.record({
   // T-132: "results" is never written (it is the default screen for a full profile).
@@ -128,7 +131,7 @@ for (const role of ROLES)
     for (const charge of CHARGES)
       for (const area of [null, ...AREAS])
         for (const keep8 of [false, true]) {
-          const a: Answers = { role, trips, charge, area, keep8 };
+          const a: Answers = { role, trips, charge, area, keep8, km: null, back: false };
           if (isComplete(a)) PROFILES.push(resolveProfile(a)!);
         }
 

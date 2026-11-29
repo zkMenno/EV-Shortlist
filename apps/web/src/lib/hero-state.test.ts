@@ -1,6 +1,6 @@
 // T-132: one question per screen; the step lives in the URL (`q`).
 import { describe, expect, it } from "vitest";
-import { answersForCarUse, defaultHeroState, heroFromSearchParams, heroOwnParams, heroStep, nextStep, prevStep, roadStop, stopQuestion, CAR_USES, carUseOf, type HeroState } from "./hero-state";
+import { answersForCarUse, answersForTrip, defaultHeroState, heroFromSearchParams, heroOwnParams, heroStep, nextStep, prevStep, roadStop, stopQuestion, CAR_USES, carUseOf, type HeroState } from "./hero-state";
 import { EMPTY_ANSWERS, resolveProfile, type Answers } from "./shortlist";
 
 const st = (answers: Partial<Answers>, extra: Partial<HeroState> = {}): HeroState => ({
@@ -76,5 +76,36 @@ describe("hero steps (T-132, T-183: two questions per stop)", () => {
     expect(heroOwnParams(st({ role: "main", trips: "never" }, { step: "results" })).has("q")).toBe(false);
     expect(heroFromSearchParams(new URLSearchParams("q=budget")).step).toBe("budget");
     expect(heroFromSearchParams(new URLSearchParams("q=nonsense")).step).toBeNull();
+  });
+});
+
+// T-185 (Menno 2026-11-29): "how far is the furthest place you want to reach without charging?"
+describe("trip distance question (T-185)", () => {
+  it("a short trip picks the daily driver, a long one the road tripper", () => {
+    expect(answersForTrip({ km: 60, back: false, second: false }, EMPTY_ANSWERS)).toEqual({ role: "main", trips: "never", km: 60, back: false });
+    expect(answersForTrip({ km: 90, back: true, second: false }, EMPTY_ANSWERS).trips).toBe("never"); // 180 km: daily still covers it
+    expect(answersForTrip({ km: 100, back: true, second: false }, EMPTY_ANSWERS).trips).toBe("few_a_year"); // 200 km
+    expect(answersForTrip({ km: 250, back: false, second: false }, { ...EMPTY_ANSWERS, trips: "often" }).trips).toBe("often");
+  });
+
+  it("a second car keeps the distance but not the trips answer; skip means daily", () => {
+    expect(answersForTrip({ km: 80, back: true, second: true }, EMPTY_ANSWERS)).toEqual({ role: "second", trips: null, km: 80, back: true });
+    expect(answersForTrip({ km: null, back: false, second: false }, EMPTY_ANSWERS)).toEqual({ role: "main", trips: "never", km: null, back: false });
+  });
+
+  it("km and back round-trip through the URL; junk is dropped and clamped", () => {
+    const s = st({ role: "main", trips: "few_a_year", km: 150, back: true });
+    const back = heroFromSearchParams(heroOwnParams(s));
+    expect(back.answers.km).toBe(150);
+    expect(back.answers.back).toBe(true);
+    expect(heroFromSearchParams(new URLSearchParams("km=abc&back=1")).answers).toMatchObject({ km: null, back: false });
+    expect(heroFromSearchParams(new URLSearchParams("km=99999")).answers.km).toBe(1000);
+    expect(heroFromSearchParams(new URLSearchParams("km=-5")).answers.km).toBe(null);
+  });
+
+  it("the answers still resolve to a profile that carries the trip", () => {
+    const rp = resolveProfile({ ...EMPTY_ANSWERS, ...answersForTrip({ km: 150, back: true, second: false }, EMPTY_ANSWERS), charge: "home" })!;
+    expect(rp.base.id).toBe("road-tripper");
+    expect(rp.tripKm).toBe(300);
   });
 });
