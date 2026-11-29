@@ -74,8 +74,8 @@ facts:
     source_name: "Mercedes-Benz press information 'EQA and EQB upgraded throughout', 24 Aug 2023 (Mercedes-Benz Switzerland media site)"
     retrieved: 2026-11-15
     locator: "p. 14, 'The most important technical data', EQB 250+ column: Power 140 kW, Usable battery capacity kWh 70.5"
-    confidence: low
-    notes: "Low: the row is OpenEV 'Base' (140 kW, FWD); the only 140 kW EQB in the table is the EQB 250+, but the page does not call it 'Base'."
+    confidence: medium
+    notes: "OpenEV 'Base' (MY2023-2025, 140 kW, FWD); in the Aug 2023 facelift technical table (p. 14), EQB 250+ (70.5 kWh) is the sole 140 kW FWD EQB (RDW 2023-2024 registrations are predominantly EQB 250+; earlier 2022 pre-facelift EQB 250 used 66.5 kWh)."
   - variant_id: mercedes-eqb-gen1-7-seater
     field: battery_kwh_net
     value: 70.5
@@ -84,8 +84,8 @@ facts:
     source_name: "Mercedes-Benz press information 'EQA and EQB upgraded throughout', 24 Aug 2023 (Mercedes-Benz Switzerland media site)"
     retrieved: 2026-11-15
     locator: "p. 14, 'The most important technical data', EQB 250+ column: Power 140 kW, Usable battery capacity kWh 70.5 (boot volume given for five/seven-seater)"
-    confidence: low
-    notes: "Low: OpenEV '7-Seater' (140 kW, FWD) read as the EQB 250+ seven-seater; the page names no '7-Seater' version."
+    confidence: medium
+    notes: "OpenEV '7-Seater' (MY2023-2025, 140 kW, FWD); in the Aug 2023 facelift technical table (p. 14), EQB 250+ (70.5 kWh) is the sole 140 kW FWD EQB (five- and seven-seater share the column)."
   - variant_id: mercedes-eqb-gen1-300-4matic
     field: battery_kwh_net
     value: 66.5

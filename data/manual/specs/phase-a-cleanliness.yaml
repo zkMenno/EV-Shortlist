@@ -1,0 +1,119 @@
+# Phase A data cleanliness (2026-11-28): official maker facts closing Release 6 top-30 hero gaps
+# (BMW iX1 xDrive30 boot_l, Audi e-tron S boot_l, Kia EV3 AWD dc_minutes_10_80, Hyundai Kona SX2
+# dc_minutes_10_80) and corroborating key specs.
+# Source `manual` (Decisions 068, 087): single facts per car from official maker documents only.
+schema: manual-facts/v1
+entered_by: ws3 (agent, Phase A data cleanliness)
+facts:
+  # --- BMW iX1 xDrive30 (top-30 hero gap: boot_l) ------------------------------------------
+  - variant_id: bmw-ix1-gen1-xdrive30
+    field: boot_l
+    value: 490
+    unit: l
+    source_url: https://www.bmw.co.uk/en/all-models/bmw-i/ix1/bmw-ix1-technical-data.html
+    source_name: "BMW UK, 'BMW iX1 SUV (U11): Technical data & engines of all models'"
+    retrieved: 2026-11-28
+    quote: "Luggage capacity in l | 490–1,495"
+    locator: "Dimensions/weights table, BMW iX1 xDrive30 xLine"
+    confidence: high
+    notes: "Seats up (490 L) to seats folded (1,495 L)."
+  - variant_id: bmw-ix1-gen1-xdrive30
+    field: towing_kg
+    value: 1200
+    unit: kg
+    source_url: https://www.bmw.co.uk/en/all-models/bmw-i/ix1/bmw-ix1-technical-data.html
+    source_name: "BMW UK, 'BMW iX1 SUV (U11): Technical data & engines of all models'"
+    retrieved: 2026-11-28
+    quote: "Optionally delivered with support for trailer load, braked, up to 12% / towbar download in kg 8 | 1,200 / 75"
+    locator: "Dimensions/weights table, BMW iX1 xDrive30 xLine"
+    confidence: high
+  - variant_id: bmw-ix1-gen1-xdrive30
+    field: dc_minutes_10_80
+    value: 29
+    unit: min
+    source_url: https://www.bmw.co.uk/en/all-models/bmw-i/ix1/bmw-ix1-technical-data.html
+    source_name: "BMW UK, 'BMW iX1 SUV (U11): Technical data & engines of all models'"
+    retrieved: 2026-11-28
+    quote: "Minimum charging time DC 10 – 80 % state of charge in h | 0:29"
+    locator: "Battery / charging table, BMW iX1 xDrive30 xLine"
+    confidence: medium
+
+  # --- Audi e-tron S (top-30 hero gap: boot_l) ---------------------------------------------
+  - variant_id: audi-e-tron-ge-s
+    field: boot_l
+    value: 615
+    unit: l
+    source_url: https://emea-dam.audi.com/adobe/assets/urn%3Aaaid%3Aaem%3A8ef403e6-7aa1-4525-a129-dc7500e6a3e3/original/as/Audi-e-tron-Sportback-July-2022.pdf
+    source_name: "Audi, 'Audi e-tron Sportback' brochure & pricelist (July 2022, PDF)"
+    retrieved: 2026-11-28
+    quote: "Audi e-tron S Sportback luggage compartment capacity – 615/1665 l"
+    locator: "Page 17, 'Audi e-tron S Sportback Dimensions'"
+    confidence: low
+    notes: "Low: audi-e-tron-ge-s spans both SUV (660 L incl. 60 L front compartment / 600 L rear) and Sportback (615 L incl. 60 L front compartment); 615 L is the directly cited e-tron S Sportback brochure figure."
+  - variant_id: audi-e-tron-ge-s
+    field: accel_0_100_s
+    value: 4.5
+    unit: s
+    source_url: https://emea-dam.audi.com/adobe/assets/urn%3Aaaid%3Aaem%3A8ef403e6-7aa1-4525-a129-dc7500e6a3e3/original/as/Audi-e-tron-Sportback-July-2022.pdf
+    source_name: "Audi, 'Audi e-tron Sportback' brochure & pricelist (July 2022, PDF)"
+    retrieved: 2026-11-28
+    quote: "S quattro | 0 – 100 km/h (sec): 4.5"
+    locator: "Page 3, Models table, row 'S quattro'"
+    confidence: high
+
+  # --- Kia EV3 AWD (top-30 hero gap: dc_minutes_10_80) -------------------------------------
+  - variant_id: kia-ev3-gen1-awd
+    field: dc_minutes_10_80
+    value: 31
+    unit: min
+    source_url: https://www.kia.com/uk/new-cars/ev3/specification/
+    source_name: "Kia UK, 'The Kia EV3 Specifications'"
+    retrieved: 2026-11-28
+    quote: "DC Charge Time (10-80%)- 128kWh | 31m"
+    locator: "Charging table, column 'AWD (81.4kWh)' (confirmed in Kia DE EV3 MJ27 Pressemappe 09/2026, p. 3: '31 Minuten')"
+    confidence: high
+
+  # --- Hyundai Kona Electric SX2 (DC 10-80% time) ------------------------------------------
+  - variant_id: hyundai-kona-electric-sx2-standard-range
+    field: dc_minutes_10_80
+    value: 41
+    unit: min
+    source_url: https://www.hyundai.news/newsroom/dam/eu/models/20230907_kona_electric_driving_experience/hyundai-kona-electric-technical-data-0923.pdf
+    source_name: "Hyundai Motor Europe, 'Hyundai Kona Electric | Technical data | September 2023' (PDF)"
+    retrieved: 2026-11-28
+    quote: "Charge time / quick charge (DC) 10-80% - 100 kW (connected to a 100 kW DC fast charger) | 41 minutes"
+    locator: "Page 1, Charging time table, column 'Standard-range Battery / Motor'"
+    confidence: high
+  - variant_id: hyundai-kona-electric-sx2-long-range
+    field: dc_minutes_10_80
+    value: 41
+    unit: min
+    source_url: https://www.hyundai.news/newsroom/dam/eu/models/20230907_kona_electric_driving_experience/hyundai-kona-electric-technical-data-0923.pdf
+    source_name: "Hyundai Motor Europe, 'Hyundai Kona Electric | Technical data | September 2023' (PDF)"
+    retrieved: 2026-11-28
+    quote: "Charge time / quick charge (DC) 10-80% - 100 kW (connected to a 100 kW DC fast charger) | 41 min"
+    locator: "Page 1, Charging time table, column 'Long-range Battery / Motor'"
+    confidence: high
+
+  # --- Mercedes EQB 250+ (DC 10-80% charging time) -----------------------------------------
+  - variant_id: mercedes-eqb-gen1-base
+    field: dc_minutes_10_80
+    value: 32
+    unit: min
+    source_url: https://mercedes-benz-media.co.uk/assets/applications/original/46868-eqb-update-10-2411-28-v1-28-11-24-online.pdf
+    source_name: "Mercedes-Benz UK, 'The new EQB' brochure (effective from Sep 2024 production, PDF)"
+    retrieved: 2026-11-29
+    quote: "Public Rapid charging (100 kW DC) 10–80% | 32 min"
+    locator: "Page 9, Technical details / Charging time table"
+    confidence: high
+  - variant_id: mercedes-eqb-gen1-7-seater
+    field: dc_minutes_10_80
+    value: 32
+    unit: min
+    source_url: https://mercedes-benz-media.co.uk/assets/applications/original/46868-eqb-update-10-2411-28-v1-28-11-24-online.pdf
+    source_name: "Mercedes-Benz UK, 'The new EQB' brochure (effective from Sep 2024 production, PDF)"
+    retrieved: 2026-11-29
+    quote: "Public Rapid charging (100 kW DC) 10–80% | 32 min"
+    locator: "Page 9, Technical details / Charging time table"
+    confidence: high
+
