@@ -500,3 +500,76 @@ test("hero: every numbered road-tripper and kerbside card has its must-have figu
   }
   expect(checked, "not an empty pass: some numbered cards were checked").toBeGreaterThan(0);
 });
+
+// T-180 (Decision 094, A-37 target): when fewer than 5 cars pass the must-haves, the nearest misses
+// fill up to 5 cards in their own "Closest at your budget" group, after the passing cars, each
+// saying what it misses. Road-tripper and kerbside at €/£15k and 35k, in all 7 launch countries.
+const CLOSEST_RUNS: [string, string][] = [
+  ["road-tripper", "role=only&trips=monthly&charge=home"],
+  ["kerbside", "role=only&trips=often&charge=public_only&area=city"],
+];
+test("hero: road-tripper and kerbside at 15k and 35k show at least 5 cards, passing or marked closest, in every country (T-180)", async ({ page }) => {
+  test.skip(!HAS_SCORES || !HAS_USED_PRICES, "needs a release with shortlist_scores.json and used_prices.json (Decisions 064/065)");
+  test.setTimeout(240_000);
+  for (const cc of ["nl", "be", "de", "fr", "es", "it", "uk"]) {
+    for (const [name, qs] of CLOSEST_RUNS) {
+      for (const budget of [15000, 35000]) {
+        const where = `${cc} ${name} ${budget}`;
+        await page.goto(`/${cc}/en?${qs}&budget=${budget}`);
+        await expect(page.getByTestId("hero-results")).toBeVisible();
+        const passing = await page.getByTestId("hero-card").count();
+        const closest = page.getByTestId("hero-closest-card");
+        const n = await closest.count();
+        expect(passing + n, `${where}: ${passing} passing + ${n} closest`).toBeGreaterThanOrEqual(5);
+        if (passing >= 5) expect(n, where).toBe(0);
+        if (!n) continue;
+        // Its own group, after every passing card, with a heading; each card says what it misses.
+        const group = page.getByTestId("hero-closest");
+        await expect(group.getByRole("heading", { name: "Closest at your budget" })).toBeVisible();
+        expect(n, where).toBe(Math.max(0, 5 - passing));
+        const after = await page.evaluate(() => {
+          const g = document.querySelector('[data-testid="hero-closest"]')!;
+          return [...document.querySelectorAll('[data-testid="hero-card"]')].every((c) => c.compareDocumentPosition(g) & Node.DOCUMENT_POSITION_FOLLOWING);
+        });
+        expect(after, `${where}: closest group follows the passing cards`).toBe(true);
+        for (const m of await closest.getByTestId("hero-closest-misses").allInnerTexts()) {
+          expect(m, where).toMatch(/^Misses: .*(you asked|not known yet)/);
+        }
+        // A car the profile's own rules rule out says so and why (T-180 review S1).
+        const gated = closest.and(page.locator("[data-ruled-out]"));
+        for (const g of await gated.getByTestId("hero-closest-gate").allInnerTexts()) {
+          expect(g, where).toMatch(/^Ruled out by our rules for this profile: \S/);
+          // The road-trip floor is checked on the winter range (shortlist_params field_overrides), so it
+          // must never claim "real range" next to a real range above 250 km (#266 review round 2, M1).
+          expect(g, where).not.toMatch(/250 km real range/);
+        }
+        expect(await gated.getByTestId("hero-closest-gate").count(), where).toBe(await gated.count());
+        for (const p of await closest.evaluateAll((els) => els.map((e) => Number(e.getAttribute("data-price"))))) {
+          expect(p, `${where}: a closest car fits the budget`).toBeLessThanOrEqual(budget);
+        }
+      }
+    }
+  }
+});
+
+test("hero: the closest group fits a 360 px phone with ~6 % wider letters, in Nerd mode too, and is reachable by keyboard (T-180, G-44)", async ({ page }) => {
+  test.skip(!HAS_SCORES || !HAS_USED_PRICES, "needs a release with shortlist_scores.json and used_prices.json (Decisions 064/065)");
+  await page.setViewportSize({ width: 360, height: 800 });
+  for (const level of ["", "&level=nerd"]) {
+    await page.goto(`/nl/en?role=only&trips=monthly&charge=home&budget=15000${level}`);
+    await expect(page.getByTestId("hero-closest")).toBeVisible();
+    await page.addStyleTag({ content: "* { letter-spacing: 0.06em !important; }" });
+    const over = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+    expect(over, `no sideways scroll${level}`).toBeLessThanOrEqual(0);
+    for (const card of await page.getByTestId("hero-closest-card").all()) {
+      const box = (await card.boundingBox())!;
+      expect(box.x + box.width).toBeLessThanOrEqual(360);
+    }
+  }
+  // Each closest card's name link and compare button are Tab stops, like the other rows.
+  const link = page.getByTestId("hero-closest-card").first().getByRole("link").first();
+  await link.focus();
+  await expect(link).toBeFocused();
+  await page.keyboard.press("Tab");
+  await expect(page.getByTestId("hero-closest-card").first().getByTestId("hero-compare")).toBeFocused();
+});

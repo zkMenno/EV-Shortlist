@@ -50,7 +50,10 @@ import {
   type ActivePreset,
   type Answers,
   type Condition,
+  RULES,
+  type ClosestPick,
   type HeroPick,
+  type Miss,
   type HeroResult,
   type PresetField,
   type ResolvedProfile,
@@ -1072,6 +1075,8 @@ function Results(r: ResultsProps) {
             <h2 id={id} className="font-[family-name:var(--font-display)] text-2xl font-bold">
               {result && result.priced === 0 && result.picks.length > 0
                 ? t("hero.results.titleUnpriced")
+                : result && result.picks.length === 0 && result.closest.length > 0
+                  ? t("hero.closest.titleNone")
                 : t("hero.results.title", { n: result ? Math.min(10, result.priced) : 10 })}
             </h2>
             <button type="button" onClick={r.share} className="min-h-11 text-sm text-blue-800 underline underline-offset-2">
@@ -1147,6 +1152,21 @@ function Results(r: ResultsProps) {
             ))}
           </ul>
         </div>
+      ) : null}
+      {result?.status === "ranked" && result.closest.length ? (
+        // T-180 (Decision 094): fewer than 5 cars pass, so the nearest misses follow in their own group,
+        // never ranked, each saying which must-have it misses and by how much (or that we don't know).
+        <section className="mt-6 rounded-xl border-[1.5px] border-dashed border-[var(--line)] p-3 sm:p-4" aria-labelledby={`${id}-closest`} data-testid="hero-closest">
+          <h3 id={`${id}-closest`} className="font-[family-name:var(--font-display)] text-xl font-bold">
+            {t("hero.closest.title")}
+          </h3>
+          <p className="mt-1 text-sm text-[var(--ink-2)]">{t("hero.closest.intro")}</p>
+          <ul className="mt-2 grid">
+            {result.closest.map((c) => (
+              <ClosestCard key={c.row.model_id} pick={c} r={r} />
+            ))}
+          </ul>
+        </section>
       ) : null}
       {result?.status === "ranked" && result.unknownMustHave > 0 ? (
         // T-138: an unknown must-have counts as not met, so say how many cars that left out and which figures we lack.
@@ -1477,6 +1497,80 @@ function LineCard({ pick, r }: { pick: HeroPick; r: ResultsProps }) {
         <span className="sr-only"> {t("hero.card.winterShort")}</span>
       </span>
       {compare}
+      {level === "nerd" ? (
+        <div className="col-span-full min-w-0">
+          <NerdScore pick={pick} r={r} />
+        </div>
+      ) : null}
+    </li>
+  );
+}
+
+/** Gate ids with their own sentence in the dictionary (`hero.gate.<id>`, also used by Suggested sort). */
+const gateIds = new Set(RULES.profiles.flatMap((p) => p.gates.map((g) => g.id)));
+
+/** "boot 330 l, you asked 380 l" or "boot space not known yet" (T-180). */
+function missText(m: Miss, t: T, locale: string): string {
+  if (m.have === null) {
+    // The street-post AC preset (kerbside) keeps its own words, not the "home charging speed" factor label.
+    if (m.field === "ac_kw") return t("hero.closest.unknown.ac_kw");
+    const f = PRESET_FACTOR[m.field];
+    return t("hero.closest.unknown", { what: f ? t(`hero.factor.${f}` as MsgKey) : m.field });
+  }
+  const metres = m.field === "length_mm";
+  const n = (v: number) => (metres ? formatNumber(v / 1000, locale, 2) : formatNumber(v, locale, m.field === "ac_kw" ? 1 : 0));
+  return t(`hero.closest.miss.${m.field}` as MsgKey, { have: n(m.have), need: n(m.need) });
+}
+
+/** A closest car: one line like "Also worth a look", no place number, plus what it misses. */
+function ClosestCard({ pick, r }: { pick: ClosestPick; r: ResultsProps }) {
+  const { t, locale, level } = r;
+  const { row, price, short, winter, compare, link } = useCardData(pick, r);
+  const gates =
+    pick.result.band === "ruled-out"
+      ? pick.result.reasons
+          .filter((x) => x.startsWith("gate:"))
+          .map((x) => x.slice(5))
+          .map((id) => (gateIds.has(id) ? t(`hero.gate.${id}` as MsgKey).replace(/[;.]\s*$/, ".") : t("hero.closest.ruledOutAny")))
+      : [];
+  if (pick.result.band === "ruled-out" && !gates.length) gates.push(t("hero.closest.ruledOutAny"));
+  return (
+    <li
+      className="evs-lrow evs-lrow--closest"
+      data-testid="hero-closest-card"
+      data-variant={row.variant_id}
+      data-price={pick.price.amount}
+      data-misses={pick.misses.map((m) => m.field).join(" ")}
+      data-ruled-out={pick.result.band === "ruled-out" || undefined}
+    >
+      {/* No place number: a closest car is never ranked, so no rank column either (more room for the name at 360 px). */}
+      <span className="min-w-0" style={{ gridArea: "car" }}>
+        <span className="block font-semibold leading-snug">{link}</span>
+        <span className="block text-[13px] text-[var(--ink-2)]">
+          {row.variant_name} · {formatYears(row.year_start, row.year_end, t("years.now"))}
+        </span>
+      </span>
+      <span className="font-bold tabular-nums sm:text-right" style={{ gridArea: "price" }} title={price}>
+        <span className="sr-only" data-testid="hero-price">
+          {price}
+        </span>
+        <span aria-hidden="true">{short}</span>
+      </span>
+      <span className="whitespace-nowrap tabular-nums sm:text-right" style={{ gridArea: "winter" }} data-testid="hero-winter">
+        <span aria-hidden="true">❄ </span>
+        {winter !== undefined ? `${formatNumber(winter, locale, 0)} km` : <Unknown t={t} />}
+        <span className="sr-only"> {t("hero.card.winterShort")}</span>
+      </span>
+      <span style={{ gridArea: "act" }}>{compare}</span>
+      <p className="text-sm [overflow-wrap:anywhere]" style={{ gridArea: "miss" }} data-testid="hero-closest-misses">
+        <strong>{t("hero.closest.missesLabel")}</strong> {pick.misses.map((m) => missText(m, t, locale)).join("; ")}
+      </p>
+      {gates.length ? (
+        // A car the profile's own rules rule out says so and why (T-180 review S1), not only its misses.
+        <p className="text-sm [overflow-wrap:anywhere]" style={{ gridArea: "gate" }} data-testid="hero-closest-gate">
+          <strong>{t("hero.closest.ruledOut")}</strong> {gates.join(" ")}
+        </p>
+      ) : null}
       {level === "nerd" ? (
         <div className="col-span-full min-w-0">
           <NerdScore pick={pick} r={r} />
