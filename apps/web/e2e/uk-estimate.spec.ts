@@ -30,8 +30,12 @@ test("UK variant pages: converted build years say so with the rate; a cited GBP 
   await expect(page.getByTestId("used-by-year-converted").first()).toContainText(/Estimate from EU list price: .+, £0\.\d{4} per € \(\d{4}\)/);
   const src = page.getByTestId("used-by-year-fx-source");
   await expect(src).toContainText(/European Central Bank.+Source: ECB .+, retrieved \d{4}-\d{2}-\d{2}/);
-  await src.getByRole("button").click();
-  await expect(page.getByText("We have no cited UK list price for this car yet").locator("visible=true")).toHaveCount(1);
+  // A static page: the ⓘ only opens once React has hydrated, so retry the click until it does
+  // (review round 2: a click before hydration failed 3 of 5 runs).
+  await expect(async () => {
+    await src.getByRole("button").click();
+    await expect(page.getByText("We have no cited UK list price for this car yet").locator("visible=true")).toHaveCount(1, { timeout: 1000 });
+  }).toPass({ timeout: 15_000 });
   // Release 5: the Enyaq 85's UK bands rest on cited GBP list prices (list_basis year / nearest_year).
   await page.goto("/uk/en/ev/skoda/enyaq/gen1/85");
   await expect(page.getByTestId("used-by-year")).toBeVisible();
@@ -49,7 +53,7 @@ test("UK Explore cards: converted bands say 'Estimate from EU list price'", asyn
   // Nerd mode: the ECB rate, its year, source and date next to the curve's source (review S1).
   await page.goto("/uk/en/cars?level=nerd");
   await expect(page.locator('[data-testid="explore-card"]').filter({ has: page.getByTestId("card-used-converted") }).first().getByTestId("card-used-how")).toContainText(
-    /converted from euros at the ECB \d{4} rate of £0\.\d{4} per € \(ECB .+, retrieved \d{4}-\d{2}-\d{2}\)/,
+    /converted from euros at the ECB \d{4} rate of £0\.\d{4} per €; rate source: ECB .+, retrieved \d{4}-\d{2}-\d{2}/,
   );
   // Landing "Popular used EVs": same label.
   await page.goto("/uk/en");

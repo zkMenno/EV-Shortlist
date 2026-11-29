@@ -934,7 +934,7 @@
   "card.used.none": "Prix d'occasion pas encore connu",
   "card.used.estimate": "Estimation : prix catalogue × valeur conservée à cet âge",
   "card.used.estimateLow": "Estimation grossière : prix catalogue d'une année proche ou d'un autre pays",
-  "card.used.fx": "converti depuis l'euro au taux BCE {year} de {rate} par € ({source}, consulté le {date})",
+  "card.used.fx": "converti depuis l'euro au taux BCE {year} de {rate} par € ; source du taux : {source}, consulté le {date}",
   "card.used.how": "Source : {how}",
   "card.fact.winter": "km hiver",
   "card.fact.summer": "km été",

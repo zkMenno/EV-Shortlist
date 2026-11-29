@@ -933,7 +933,7 @@
   "card.used.none": "Occasionprijs nog niet bekend",
   "card.used.estimate": "Schatting: catalogusprijs × restwaarde op die leeftijd",
   "card.used.estimateLow": "Ruwe schatting: catalogusprijs van een ander jaar of land",
-  "card.used.fx": "omgerekend uit euro tegen de ECB-koers {year} van {rate} per € ({source}, opgehaald {date})",
+  "card.used.fx": "omgerekend uit euro tegen de ECB-koers {year} van {rate} per €; bron van de koers: {source}, opgehaald {date}",
   "card.used.how": "Bron: {how}",
   "card.fact.winter": "km winter",
   "card.fact.summer": "km zomer",

@@ -934,7 +934,7 @@
   "card.used.none": "Gebrauchtpreis noch unbekannt",
   "card.used.estimate": "Schätzung: Listenpreis × Restwert in dem Alter",
   "card.used.estimateLow": "Grobe Schätzung: Listenpreis aus einem Nachbarjahr oder anderen Land",
-  "card.used.fx": "aus Euro umgerechnet zum EZB-Kurs {year} von {rate} pro € ({source}, abgerufen {date})",
+  "card.used.fx": "aus Euro umgerechnet zum EZB-Kurs {year} von {rate} pro €; Quelle des Kurses: {source}, abgerufen {date}",
   "card.used.how": "Quelle: {how}",
   "card.fact.winter": "km Winter",
   "card.fact.summer": "km Sommer",

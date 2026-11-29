@@ -945,7 +945,7 @@
   "card.used.none": "Used price not known yet",
   "card.used.estimate": "Estimate: list price × value kept at that age",
   "card.used.estimateLow": "Rough estimate: list price from a nearby year or another country",
-  "card.used.fx": "converted from euros at the ECB {year} rate of {rate} per € ({source}, retrieved {date})",
+  "card.used.fx": "converted from euros at the ECB {year} rate of {rate} per €; rate source: {source}, retrieved {date}",
   "card.used.how": "Source: {how}",
   "card.fact.winter": "km winter",
   "card.fact.summer": "km summer",

@@ -934,7 +934,7 @@
   "card.used.none": "Prezzo dell'usato non ancora noto",
   "card.used.estimate": "Stima: prezzo di listino × valore residuo a quell'età",
   "card.used.estimateLow": "Stima approssimativa: listino di un anno vicino o di un altro paese",
-  "card.used.fx": "convertito dall'euro al cambio BCE {year} di {rate} per € ({source}, consultato il {date})",
+  "card.used.fx": "convertito dall'euro al cambio BCE {year} di {rate} per €; fonte del cambio: {source}, consultato il {date}",
   "card.used.how": "Fonte: {how}",
   "card.fact.winter": "km inverno",
   "card.fact.summer": "km estate",
