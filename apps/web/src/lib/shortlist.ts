@@ -526,10 +526,66 @@ export interface HeroResult {
   unknownMustHave: number;
   /** T-138: the must-have fields that are unknown on those left-out models (PRESET_FIELDS order). */
   unknownFields: PresetField[];
+  /** T-180 (Decision 094): when fewer than SHORTLIST_N cars pass, the nearest misses fill the list up
+   *  to SHORTLIST_N, shown apart under "Closest at your budget"; never ranked, never mixed with picks. */
+  closest: ClosestPick[];
   ruledOutByGate: number;
   overBudget: number;
   /** Variants that passed the filters but have no release score for this profile. */
   unscored: number;
+}
+
+/** One must-have a closest car misses: the bound the visitor asked for and the car's figure (null = not known yet). */
+export interface Miss {
+  field: PresetField;
+  dir: "min" | "max";
+  need: number;
+  have: number | null;
+}
+
+export interface ClosestPick {
+  row: ExploreRow;
+  result: PickScore;
+  /** Always a price that fits the budget: a closest car is never unpriced. */
+  price: PriceFit;
+  misses: Miss[];
+  /** Sum of the relative shortfalls (see `shortfall`); smaller is nearer. */
+  shortfall: number;
+  rank: null;
+  alternatives: number;
+}
+
+/**
+ * How far one miss is from the bound, relative to it (T-180, Decision 094):
+ * min preset: (need − have) / need; max preset: (have − need) / need; an unknown figure counts as
+ * 1 (as if the figure were 0 on a min preset: the worst case, since we can't say it is close).
+ * Nearest car = not ruled out by a gate first (a gated car only follows every other near miss), then
+ * fewest misses, then the smallest sum of these, then the higher release score.
+ */
+export function shortfall(m: Miss): number {
+  if (m.have === null || m.need <= 0) return 1;
+  return Math.max(0, m.dir === "min" ? (m.need - m.have) / m.need : (m.have - m.need) / m.need);
+}
+
+function missesOf(row: ExploreRow, presets: readonly RulePreset[]): Miss[] {
+  const out: Miss[] = [];
+  for (const p of presets) {
+    if (presetCheck(row, p) === "pass") continue;
+    const dir = p.min !== undefined ? "min" : "max";
+    out.push({ field: p.field as PresetField, dir, need: (dir === "min" ? p.min : p.max) ?? 0, have: fieldValue(row, p.field) });
+  }
+  return out;
+}
+
+/** Nearer first: not gated, fewer misses, smaller total shortfall, higher score, then name (stable). */
+function closerThan(a: Omit<ClosestPick, "rank" | "alternatives">, b: Omit<ClosestPick, "rank" | "alternatives">): number {
+  return (
+    Number(a.result.band === "ruled-out") - Number(b.result.band === "ruled-out") ||
+    a.misses.length - b.misses.length ||
+    a.shortfall - b.shortfall ||
+    b.result.score - a.result.score ||
+    `${a.row.make_name} ${a.row.model_name} ${a.row.variant_id}`.localeCompare(`${b.row.make_name} ${b.row.model_name} ${b.row.variant_id}`)
+  );
 }
 
 /**
@@ -617,7 +673,7 @@ export function rankHero(
   opts: { hasScores: boolean },
   rules: ShortlistRules = RULES,
 ): HeroResult {
-  const empty: HeroResult = { status: "no-scores", picks: [], shortlistN: 0, priced: 0, qualifying: 0, unpriced: 0, unpricedFar: 0, unpricedCapped: 0, unknownMustHave: 0, unknownFields: [], ruledOutByGate: 0, overBudget: 0, unscored: 0 };
+  const empty: HeroResult = { status: "no-scores", picks: [], shortlistN: 0, priced: 0, qualifying: 0, unpriced: 0, unpricedFar: 0, unpricedCapped: 0, unknownMustHave: 0, unknownFields: [], closest: [], ruledOutByGate: 0, overBudget: 0, unscored: 0 };
   if (!opts.hasScores) return empty;
   const presets = presetsFor(rp).filter((p) => !q.presetsOff.includes(p.field));
   let ruledOutByGate = 0;
@@ -635,10 +691,32 @@ export function rankHero(
   const far = farOverBudget(rows, q);
   const farModels = new Set<string>();
   const unknownModels = new Map<string, Set<PresetField>>();
+  // T-180 (Decision 094): the nearest miss per model, kept aside in case fewer than SHORTLIST_N pass.
+  // Only cars with a price that fits and a release score. The road-tripper's gates (DC, range) sit on
+  // the same fields as its must-haves, so a gated car may still be closest, after every ungated one
+  // (release 5, NL €15k: 20 of the 27 priced near misses are gated; without them only 3 models).
+  const near = new Map<string, Omit<ClosestPick, "rank" | "alternatives"> & { count: number }>();
+  const keepNear = (row: ExploreRow, fit: PriceFit | null, result: PickScore) => {
+    if (!fit) return;
+    const misses = missesOf(row, presets);
+    const cand = { row, result, price: fit, misses, shortfall: misses.reduce((s, m) => s + shortfall(m), 0) };
+    const cur = near.get(row.model_id);
+    if (!cur) near.set(row.model_id, { ...cand, count: 1 });
+    else if (closerThan(cand, cur) < 0) near.set(row.model_id, { ...cand, count: cur.count + 1 });
+    else cur.count++;
+  };
   for (const row of applyFilters([...rows], q.filters, q.country)) {
     if (q.cond === "new" && row.on_sale_new !== true) continue;
     const checks = presets.map((p) => [p.field, presetCheck(row, p)] as const);
-    if (checks.some(([, c]) => c === "fail")) continue;
+    if (checks.some(([, c]) => c === "fail")) {
+      // Not a pick; a closest candidate if it fits the budget, scores and passes the gate. The
+      // left-out counters below stay as before (they count only cars that met the must-haves).
+      const { fit, status } = pf(row);
+      if (status !== "fits") continue;
+      const result = scoreFor(row, rp, rules);
+      if (result) keepNear(row, fit, result);
+      continue;
+    }
     // Budget is a hard filter on the price (Decision 064); a car with no price at all stays, last.
     // An unpriced version whose siblings are all over budget doesn't carry its model in either.
     const { fit, status } = pf(row);
@@ -653,6 +731,7 @@ export function rankHero(
     }
     if (result.band === "ruled-out") {
       ruledOutByGate++;
+      if (checks.some(([, c]) => c !== "pass")) keepNear(row, fit, result);
       continue;
     }
     // T-152: nor does an unpriced car whose prices elsewhere (else its segment's) are far over budget.
@@ -670,6 +749,7 @@ export function rankHero(
       const seen = unknownModels.get(row.model_id) ?? new Set<PresetField>();
       for (const f of unknown) seen.add(f);
       unknownModels.set(row.model_id, seen);
+      keepNear(row, fit, result);
       continue;
     }
     const pick = {
@@ -715,7 +795,15 @@ export function rankHero(
   for (const m of best.keys()) {
     farModels.delete(m);
     unknownModels.delete(m);
+    near.delete(m);
   }
+  // T-180: fill up to SHORTLIST_N cards with the nearest misses; passing cars always come first.
+  const closest = [...near.values()]
+    .sort(closerThan)
+    .slice(0, Math.max(0, SHORTLIST_N - picks.length))
+    .map(({ count, ...c }) => ({ ...c, rank: null, alternatives: count - 1 }));
+  // The T-138 note still counts the rest: a car shown as closest is no longer "left out".
+  for (const c of closest) unknownModels.delete(c.row.model_id);
   return {
     status: "ranked",
     picks,
@@ -727,6 +815,7 @@ export function rankHero(
     unpricedCapped: Math.min(unpricedAll.length, room) - fill.length,
     unknownMustHave: unknownModels.size,
     unknownFields: PRESET_FIELDS.filter((f) => [...unknownModels.values()].some((s) => s.has(f))),
+    closest,
     ruledOutByGate,
     overBudget,
     unscored,
