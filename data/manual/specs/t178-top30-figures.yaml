@@ -779,78 +779,82 @@ facts:
     as unconfirmed for XPOWER.'
 - variant_id: polestar-2-gen1-lr-dual-2020
   field: wltp_range_km
-  value: 487
+  value: 482
   unit: km
-  source_url: https://www.polestar.com/uk/manual/polestar-2/2023/article/b38b8b9623f83e5fc0a80151014ce73b/
-  source_name: Polestar, Polestar 2 (2023) owner's manual, 'The car's certified values for range and electricity consumption' (web page)
+  source_url: https://www.polestar.com/uk/manual/polestar-2/2022/article/b38b8b9623f83e5fc0a80151014ce73b/
+  source_name: Polestar, Polestar 2 (2022) owner's manual, 'The car's certified values for range and electricity consumption' (web page)
   retrieved: 2026-11-28
-  quote: Long range Dual motor 582 487 19,3 546 455 20,2
-  locator: 'WLTP table, row ''Long range Dual motor'', ''Low value'' group, 2nd column (combined: average over all four drive cycle phases)'
+  quote: Long range Dual motor Low value 579 | 482 | 19.4
+  locator: 'WLTP table, row ''Long range Dual motor'', ''Low value'' group: urban/suburban km | combined km | combined kWh/100 km'
   confidence: medium
   claim: true
-  notes: 'MY23 combined WLTP 487 (low value) to 455 (high value). Columns: range up to (urban/suburban), combined range, combined kWh/100 km. MY22 manual (polestar.com/uk/manual/polestar-2/2022/...same
-    article id) gives 482 / 455. MY21 (2020-21) not checked; may be lower. Pick per model year if possible.'
+  notes: 'T-178 review: the variant spans earlier model years, so the MY22 figure (the earliest official manual reached) is filed rather than MY23 (487 km / 19.3, polestar.com 2023 manual). MY20/MY21 certified
+    values not found on an official page; they may be lower. Low value = best-case wheels/options; the high value is in the same table.'
 - variant_id: polestar-2-gen1-lr-dual-2020
   field: consumption_kwh_100km
-  value: 19.3
+  value: 19.4
   unit: kWh/100km
-  source_url: https://www.polestar.com/uk/manual/polestar-2/2023/article/b38b8b9623f83e5fc0a80151014ce73b/
-  source_name: Polestar, Polestar 2 (2023) owner's manual, 'The car's certified values for range and electricity consumption' (web page)
+  source_url: https://www.polestar.com/uk/manual/polestar-2/2022/article/b38b8b9623f83e5fc0a80151014ce73b/
+  source_name: Polestar, Polestar 2 (2022) owner's manual, 'The car's certified values for range and electricity consumption' (web page)
   retrieved: 2026-11-28
-  quote: Long range Dual motor 582 487 19,3 546 455 20,2
-  locator: WLTP table, row 'Long range Dual motor', 'Low value', 3rd column (certified combined consumption kWh/100 km)
+  quote: Long range Dual motor Low value 579 | 482 | 19.4
+  locator: 'WLTP table, row ''Long range Dual motor'', ''Low value'' group: urban/suburban km | combined km | combined kWh/100 km'
   confidence: medium
   claim: true
-  notes: 'MY23 19.3 (low) to 20.2 (high). MY22 manual: 19.4 / 20.2.'
+  notes: 'T-178 review: the variant spans earlier model years, so the MY22 figure (the earliest official manual reached) is filed rather than MY23 (487 km / 19.3, polestar.com 2023 manual). MY20/MY21 certified
+    values not found on an official page; they may be lower. Low value = best-case wheels/options; the high value is in the same table.'
 - variant_id: polestar-2-gen1-lr-single-fwd
   field: wltp_range_km
-  value: 551
+  value: 542
   unit: km
-  source_url: https://www.polestar.com/uk/manual/polestar-2/2023/article/b38b8b9623f83e5fc0a80151014ce73b/
-  source_name: Polestar, Polestar 2 (2023) owner's manual, 'The car's certified values for range and electricity consumption' (web page)
+  source_url: https://www.polestar.com/uk/manual/polestar-2/2022/article/b38b8b9623f83e5fc0a80151014ce73b/
+  source_name: Polestar, Polestar 2 (2022) owner's manual, 'The car's certified values for range and electricity consumption' (web page)
   retrieved: 2026-11-28
-  quote: Long range Single motor 680 551 17,0 643 515 18,4
-  locator: WLTP table, row 'Long range Single motor', 'Low value', 2nd column (combined)
+  quote: Long range Single motor Low value 693 | 542 | 17.1
+  locator: 'WLTP table, row ''Long range Single motor'', ''Low value'' group: urban/suburban km | combined km | combined kWh/100 km'
   confidence: medium
   claim: true
-  notes: 'MY23 551 (low) to 515 (high). Polestar AU model page (polestar.com/au/polestar-2-2023/long-range-single-motor) also says ''Range: 551 kilometres (WLTP)'', 78 kWh. MY22 manual: 542 / 510.'
+  notes: 'T-178 review: the variant spans earlier model years, so the MY22 figure (the earliest official manual reached) is filed rather than MY23 (551 km / 17.0, polestar.com 2023 manual). MY20/MY21 certified
+    values not found on an official page; they may be lower. Low value = best-case wheels/options; the high value is in the same table.'
 - variant_id: polestar-2-gen1-lr-single-fwd
   field: consumption_kwh_100km
-  value: 17.0
+  value: 17.1
   unit: kWh/100km
-  source_url: https://www.polestar.com/uk/manual/polestar-2/2023/article/b38b8b9623f83e5fc0a80151014ce73b/
-  source_name: Polestar, Polestar 2 (2023) owner's manual, 'The car's certified values for range and electricity consumption' (web page)
+  source_url: https://www.polestar.com/uk/manual/polestar-2/2022/article/b38b8b9623f83e5fc0a80151014ce73b/
+  source_name: Polestar, Polestar 2 (2022) owner's manual, 'The car's certified values for range and electricity consumption' (web page)
   retrieved: 2026-11-28
-  quote: Long range Single motor 680 551 17,0 643 515 18,4
-  locator: WLTP table, row 'Long range Single motor', 'Low value', 3rd column (combined kWh/100 km)
+  quote: Long range Single motor Low value 693 | 542 | 17.1
+  locator: 'WLTP table, row ''Long range Single motor'', ''Low value'' group: urban/suburban km | combined km | combined kWh/100 km'
   confidence: medium
   claim: true
-  notes: 'MY23 17.0 (low) to 18.4 (high). MY22 manual: 17.1 / 18.6.'
+  notes: 'T-178 review: the variant spans earlier model years, so the MY22 figure (the earliest official manual reached) is filed rather than MY23 (551 km / 17.0, polestar.com 2023 manual). MY20/MY21 certified
+    values not found on an official page; they may be lower. Low value = best-case wheels/options; the high value is in the same table.'
 - variant_id: polestar-2-gen1-sr-single-fwd
   field: wltp_range_km
-  value: 478
+  value: 474
   unit: km
-  source_url: https://www.polestar.com/uk/manual/polestar-2/2023/article/b38b8b9623f83e5fc0a80151014ce73b/
-  source_name: Polestar, Polestar 2 (2023) owner's manual, 'The car's certified values for range and electricity consumption' (web page)
+  source_url: https://www.polestar.com/uk/manual/polestar-2/2022/article/b38b8b9623f83e5fc0a80151014ce73b/
+  source_name: Polestar, Polestar 2 (2022) owner's manual, 'The car's certified values for range and electricity consumption' (web page)
   retrieved: 2026-11-28
-  quote: Standard range Single motor 612 478 16,5 572 445 17,8
-  locator: WLTP table, row 'Standard range Single motor', 'Low value', 2nd column (combined)
+  quote: Standard range Single motor Low value 610 | 474 | 16.7
+  locator: 'WLTP table, row ''Standard range Single motor'', ''Low value'' group: urban/suburban km | combined km | combined kWh/100 km'
   confidence: medium
   claim: true
-  notes: 'MY23 478 (low) to 445 (high). Polestar AU page (polestar.com/au/polestar-2-2023/standard-range-single-motor) also: ''478 kilometres (WLTP)'', ''69 kWh''. MY22 manual: 474 / 440. 2021 cars had
-    a smaller pack - not covered.'
+  notes: 'T-178 review: the variant spans earlier model years, so the MY22 figure (the earliest official manual reached) is filed rather than MY23 (478 km / 16.5, polestar.com 2023 manual). MY20/MY21 certified
+    values not found on an official page; they may be lower. Low value = best-case wheels/options; the high value is in the same table.'
 - variant_id: polestar-2-gen1-sr-single-fwd
   field: consumption_kwh_100km
-  value: 16.5
+  value: 16.7
   unit: kWh/100km
-  source_url: https://www.polestar.com/uk/manual/polestar-2/2023/article/b38b8b9623f83e5fc0a80151014ce73b/
-  source_name: Polestar, Polestar 2 (2023) owner's manual, 'The car's certified values for range and electricity consumption' (web page)
+  source_url: https://www.polestar.com/uk/manual/polestar-2/2022/article/b38b8b9623f83e5fc0a80151014ce73b/
+  source_name: Polestar, Polestar 2 (2022) owner's manual, 'The car's certified values for range and electricity consumption' (web page)
   retrieved: 2026-11-28
-  quote: Standard range Single motor 612 478 16,5 572 445 17,8
-  locator: WLTP table, row 'Standard range Single motor', 'Low value', 3rd column (combined kWh/100 km)
+  quote: Standard range Single motor Low value 610 | 474 | 16.7
+  locator: 'WLTP table, row ''Standard range Single motor'', ''Low value'' group: urban/suburban km | combined km | combined kWh/100 km'
   confidence: medium
   claim: true
-  notes: 'MY23 16.5 (low) to 17.8 (high). MY22 manual: 16.7 / 17.9.'
+  notes: 'T-178 review: the variant spans earlier model years, so the MY22 figure (the earliest official manual reached) is filed rather than MY23 (478 km / 16.5, polestar.com 2023 manual). MY20/MY21 certified
+    values not found on an official page; they may be lower. Low value = best-case wheels/options; the high value is in the same table.'
 - variant_id: volvo-ex30-gen1-base
   field: boot_l
   value: 318
