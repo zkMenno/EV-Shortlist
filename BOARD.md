@@ -2,7 +2,7 @@
 
 One screen: what's happening. Coordinator only. Task details live in `tasks/`.
 
-_Last updated: 2026-11-28 23:10 UTC by COORDINATOR (release 5 live; T-138/T-139/T-172/T-173 done; Now: T-178 boot fill + T-180 closest cars, then QA re-check; Decisions 092–094)._
+_Last updated: 2026-11-29 03:00 UTC (COORDINATOR, after T-178 / release 6)_
 
 ## Launch scope (Decision 051, docs/spec/launch-scope.md)
 
@@ -26,16 +26,16 @@ Builders take only tasks in **Launch**. Everything else needs Menno's yes. Built
 Done: T-149–T-156, T-158–T-167 (data release 4 `data-v4` live on `staging.evshortlist.com`). Done also: **T-157** (#232), **T-146** (#234/#235), **T-135** (#236), **T-131** (#237). **T-168** (#240/#241/#243) and **T-169** (#242) done: staging hero ranks cars and shows photos. **T-171** done (#247). **A-37 launch review 3 (#246): not ready, 4 must-fix** → Now. Open after launch: **T-170** web image size + pack-release nits (WS2 + WS4, after launch).
 
 ## Now
-**Open PRs:** this BOARD/tasks/decisions PR (#250–#258 merged).
-**Live:** `staging.evshortlist.com` runs **data release 5**: top-30 popular generations priced 30/30 in NL BE DE FR ES IT UK; every cited fact on its own citation; coverage gate blocking (#254). Hero walk: daily/runabout fine; road-tripper/kerbside 0 at €/£15k, 3–4 at 35k.
+**Live:** `staging.evshortlist.com` runs **data release 6** (#267): top-30 variants missing boot 56 → 3, DC 16 → 2, real range 5 → 1. Hero walk: road-tripper + kerbside 35k 7–10 cards; 15k still 1 (T-180 fixes).
 
-**Done from A-37 must-fixes:** T-173 (#252/#253/#254), T-172 (UK, Decision 091 + 093), T-139 (#255/#257), T-138 (#250/#251, Decision 092), release 5 (#256).
+**Running (claim check G-75, `scripts/claim_check.py`):**
+- **T-180** #266 + **T-182** #268 + schema #260 (WS2, Claude batch).
+- **T-183** #270 hero wizard 2+2+1 (Menno's chat; fresh review CHANGES REQUESTED: feature-map M1).
+- **T-174 / T-176 / T-177** (Antigravity batch; #272 T-176, #274 T-177).
 
-**Before the QA re-check (one batch, two lanes in parallel):**
-1. **T-178** (WS3 + WS1) cited `boot_l` for top-30 variants + the Dacia Spring facelift row + range/DC gaps → data release 6.
-2. **T-180** (WS2) hero shows the closest cars when fewer than 5 pass (Decision 094).
-3. **T-182** (WS2) UK converted prices labelled as estimates (Decision 093).
-Then **QA re-check of A-37 M1–M4** on staging (release 6) → public launch go/no-go.
+**Then:** QA re-check of A-37 M1–M4 on staging (after T-180, T-182, T-183 merge) → public launch go/no-go.
+
+**Done:** T-178 (#264/#265/#267, release 6), G-75 claim check (#262/#263).
 
 ## Next (launch scope only)
 - **T-181** data follow-ups from release 5 + real-release test check (before public launch).

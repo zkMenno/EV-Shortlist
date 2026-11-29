@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { isCountrySlug, isServed } from "@/config/countries";
+import { isGlossaryTermHidden } from "@/config/features";
 import { getT } from "@/i18n";
 import { getCatalogue } from "@/lib/catalogue";
 import { articleFile, articles, articleTitle } from "@/lib/learn";
@@ -22,7 +23,11 @@ export default async function LearnIndex({ params }: Props) {
   if (!isCountrySlug(country) || !isServed(country, lang)) notFound();
   const t = getT(lang);
   const base = siteBase(country, lang);
-  const terms = [...getCatalogue().taxonomy().glossary_terms].map((g) => ({ id: g.id, label: loc(g.label, lang) })).sort((a, b) => a.label.localeCompare(b.label, lang));
+  const terms = getCatalogue()
+    .taxonomy()
+    .glossary_terms.filter((g) => !isGlossaryTermHidden(g.id))
+    .map((g) => ({ id: g.id, label: loc(g.label, lang) }))
+    .sort((a, b) => a.label.localeCompare(b.label, lang));
   const linkCls = "text-blue-800 underline underline-offset-2 hover:text-blue-950";
   return (
     <div className="max-w-3xl">

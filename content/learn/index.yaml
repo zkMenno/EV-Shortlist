@@ -15,6 +15,7 @@ articles:
       it: "La ricarica nel 2026: cosa è cambiato"
   - slug: plugs-and-bidirectional
     order: 2
+    parked: true
     langs: [en, nl]
     title:
       en: "Plugs and two-way charging"
@@ -31,12 +32,14 @@ articles:
       it: "L'autonomia in inverno spiegata"
   - slug: chemistries
     order: 4
+    parked: true
     langs: [en, nl]
     title:
       en: "Battery types (chemistries) explained"
       nl: "Accusoorten uitgelegd"
   - slug: voltage-classes
     order: 5
+    parked: true
     langs: [en, nl]
     title:
       en: "400 V, 800 V and more: battery voltage explained"
