@@ -2819,6 +2819,24 @@ variants:
         locator: "Page 7, Technische gegevens, column 'electric 65' (2024 facelift, 308 L boot, 225 km WLTP)"
         confidence: medium
         notes: "Row spans both 33 kW (electric 45) and 48 kW (electric 65); 48 kW is filed for this -65 row."
+      wltp_range_km:
+        value: 225
+        source_url: https://cdn.group.renault.com/dac/nl/brochures-en-prijslijsten/prijslijst/archief/spring-prijslijst-08-2025.pdf
+        source_name: "Dacia Nederland, Spring prijslijst (August 2025, PDF)"
+        retrieved: 2026-11-28
+        quote: "actieradius gecombineerde cyclus (WLTP) 1,2  225  225"
+        locator: "Page 7, technische gegevens Spring, 'actieradius en verbruik', columns electric 45 / electric 65 (same value)"
+        confidence: medium
+        notes: "T-178. Footnote 2 says the value is for the version with the best figures. City WLTP 305 km. Consumption differs per motor (14.1 / 13.2 kWh/100 km as printed), so it is not filed for this shared 45 / 65 row."
+      boot_l:
+        value: 308
+        source_url: https://cdn.group.renault.com/dac/nl/brochures-en-prijslijsten/prijslijst/archief/spring-prijslijst-08-2025.pdf
+        source_name: "Dacia Nederland, Spring prijslijst (August 2025, PDF)"
+        retrieved: 2026-11-28
+        quote: "volume bagageruimte min /max (liters) volgens ISO norm  308 / 1.004"
+        locator: "Page 8, technische gegevens Spring, 'inhoud', columns electric 45 / electric 65 (same value)"
+        confidence: medium
+        notes: "T-178. ISO norm (not VDA), rear seats up; 1,004 l is seats folded."
     notes: "New body and interior; 33 or 48 kW. WLTP roughly 225 km."
     confidence: low
   - generation_id: smart-eq-fortwo-451

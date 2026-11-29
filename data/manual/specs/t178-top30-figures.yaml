@@ -1,0 +1,958 @@
+# T-178 (batch: T-178, 2026-11-29): cited figures for the top-30 popular generations' variants that
+# release 5 showed as unknown (A-37 S5, Decision 092: an unknown must-have now costs ranking).
+#  - boot_l (rear seats up) for 53 variants, WLTP + consumption for Enyaq 85, Polestar 2 (3 rows) and
+#    Kia EV6 GT gen1, DC peak / 10-80 % claims for Elroq 50/60, ID.7 GTX, ID.3 / ID.4 Pure, EV3, EV6
+#    facelift and Ioniq 5 facelift 63 kWh.
+#  - Values were read on the maker page named in each fact on the date given; research by four
+#    parallel helper agents, checked by the batch chat (see the PR for the facts it re-fetched and
+#    the ones it dropped).
+#  - Boot norms differ by maker: VDA (VW group, Hyundai/Kia, Mercedes, BMW), ISO (Dacia), unstated
+#    (Tesla, MG, Volvo, Zeekr). Tesla's "behind 2nd row" figures likely include the under-floor well,
+#    so they are filed with low confidence.
+#  - kia.com/uk URLs are cited as www.kia.com (same page; the bare host redirects).
+# Source `manual` (Decisions 068, 087): single facts per car, never a whole spec table.
+schema: manual-facts/v1
+entered_by: ws3 (agent, batch T-178)
+facts:
+- variant_id: tesla-model-3-gen1-long-range
+  field: boot_l
+  value: 561
+  unit: l
+  source_url: https://www.tesla.com/OWNERSMANUAL/2017_2023_model3/en_cn/GUID-56562137-FC31-4110-A13C-9A9FC6657BF0.html
+  source_name: Tesla, 'Model 3 Owner's Manual' (2017-2023 Model 3, en_cn edition), Dimensions and Weights page
+  retrieved: 2026-11-28
+  quote: Behind 2nd row | 19.8 cu ft (561 L)
+  locator: Dimensions and Weights > Cargo Volume table, row 'Behind 2nd row'
+  confidence: low
+  notes: 'Rear trunk behind 2nd row, seats up, excl. frunk (frunk 88 L listed separately; total with 5 passengers 649 L). No measurement norm named; Tesla figure likely includes the under-floor well (not
+    VDA-confirmed). No trim split, so same figure for all gen1 trims. China-market edition of the legacy (2017-2023) manual on www.tesla.com (same page also served on tesla.cn); EU edition not reached.
+    Confidence low (T-178 batch): Tesla''s ''behind 2nd row'' figure is not stated as VDA and likely includes the under-floor well, so it reads higher than VDA figures of other makes.'
+- variant_id: tesla-model-3-gen1-long-range-2021
+  field: boot_l
+  value: 561
+  unit: l
+  source_url: https://www.tesla.com/OWNERSMANUAL/2017_2023_model3/en_cn/GUID-56562137-FC31-4110-A13C-9A9FC6657BF0.html
+  source_name: Tesla, 'Model 3 Owner's Manual' (2017-2023 Model 3, en_cn edition), Dimensions and Weights page
+  retrieved: 2026-11-28
+  quote: Behind 2nd row | 19.8 cu ft (561 L)
+  locator: Dimensions and Weights > Cargo Volume table, row 'Behind 2nd row'
+  confidence: low
+  notes: 'Rear trunk behind 2nd row, seats up, excl. frunk (frunk 88 L listed separately; total with 5 passengers 649 L). No measurement norm named; Tesla figure likely includes the under-floor well (not
+    VDA-confirmed). No trim split, so same figure for all gen1 trims. China-market edition of the legacy (2017-2023) manual on www.tesla.com (same page also served on tesla.cn); EU edition not reached.
+    Confidence low (T-178 batch): Tesla''s ''behind 2nd row'' figure is not stated as VDA and likely includes the under-floor well, so it reads higher than VDA figures of other makes.'
+- variant_id: tesla-model-3-gen1-performance
+  field: boot_l
+  value: 561
+  unit: l
+  source_url: https://www.tesla.com/OWNERSMANUAL/2017_2023_model3/en_cn/GUID-56562137-FC31-4110-A13C-9A9FC6657BF0.html
+  source_name: Tesla, 'Model 3 Owner's Manual' (2017-2023 Model 3, en_cn edition), Dimensions and Weights page
+  retrieved: 2026-11-28
+  quote: Behind 2nd row | 19.8 cu ft (561 L)
+  locator: Dimensions and Weights > Cargo Volume table, row 'Behind 2nd row'
+  confidence: low
+  notes: 'Rear trunk behind 2nd row, seats up, excl. frunk (frunk 88 L listed separately; total with 5 passengers 649 L). No measurement norm named; Tesla figure likely includes the under-floor well (not
+    VDA-confirmed). No trim split, so same figure for all gen1 trims. China-market edition of the legacy (2017-2023) manual on www.tesla.com (same page also served on tesla.cn); EU edition not reached.
+    Confidence low (T-178 batch): Tesla''s ''behind 2nd row'' figure is not stated as VDA and likely includes the under-floor well, so it reads higher than VDA figures of other makes.'
+- variant_id: tesla-model-3-gen1-performance-2021
+  field: boot_l
+  value: 561
+  unit: l
+  source_url: https://www.tesla.com/OWNERSMANUAL/2017_2023_model3/en_cn/GUID-56562137-FC31-4110-A13C-9A9FC6657BF0.html
+  source_name: Tesla, 'Model 3 Owner's Manual' (2017-2023 Model 3, en_cn edition), Dimensions and Weights page
+  retrieved: 2026-11-28
+  quote: Behind 2nd row | 19.8 cu ft (561 L)
+  locator: Dimensions and Weights > Cargo Volume table, row 'Behind 2nd row'
+  confidence: low
+  notes: 'Rear trunk behind 2nd row, seats up, excl. frunk (frunk 88 L listed separately; total with 5 passengers 649 L). No measurement norm named; Tesla figure likely includes the under-floor well (not
+    VDA-confirmed). No trim split, so same figure for all gen1 trims. China-market edition of the legacy (2017-2023) manual on www.tesla.com (same page also served on tesla.cn); EU edition not reached.
+    Confidence low (T-178 batch): Tesla''s ''behind 2nd row'' figure is not stated as VDA and likely includes the under-floor well, so it reads higher than VDA figures of other makes.'
+- variant_id: tesla-model-3-gen1-sr-plus
+  field: boot_l
+  value: 561
+  unit: l
+  source_url: https://www.tesla.com/OWNERSMANUAL/2017_2023_model3/en_cn/GUID-56562137-FC31-4110-A13C-9A9FC6657BF0.html
+  source_name: Tesla, 'Model 3 Owner's Manual' (2017-2023 Model 3, en_cn edition), Dimensions and Weights page
+  retrieved: 2026-11-28
+  quote: Behind 2nd row | 19.8 cu ft (561 L)
+  locator: Dimensions and Weights > Cargo Volume table, row 'Behind 2nd row'
+  confidence: low
+  notes: 'Rear trunk behind 2nd row, seats up, excl. frunk (frunk 88 L listed separately; total with 5 passengers 649 L). No measurement norm named; Tesla figure likely includes the under-floor well (not
+    VDA-confirmed). No trim split, so same figure for all gen1 trims. China-market edition of the legacy (2017-2023) manual on www.tesla.com (same page also served on tesla.cn); EU edition not reached.
+    Confidence low (T-178 batch): Tesla''s ''behind 2nd row'' figure is not stated as VDA and likely includes the under-floor well, so it reads higher than VDA figures of other makes.'
+- variant_id: tesla-model-3-gen1-sr-plus-lfp
+  field: boot_l
+  value: 561
+  unit: l
+  source_url: https://www.tesla.com/OWNERSMANUAL/2017_2023_model3/en_cn/GUID-56562137-FC31-4110-A13C-9A9FC6657BF0.html
+  source_name: Tesla, 'Model 3 Owner's Manual' (2017-2023 Model 3, en_cn edition), Dimensions and Weights page
+  retrieved: 2026-11-28
+  quote: Behind 2nd row | 19.8 cu ft (561 L)
+  locator: Dimensions and Weights > Cargo Volume table, row 'Behind 2nd row'
+  confidence: low
+  notes: 'Rear trunk behind 2nd row, seats up, excl. frunk (frunk 88 L listed separately; total with 5 passengers 649 L). No measurement norm named; Tesla figure likely includes the under-floor well (not
+    VDA-confirmed). No trim split, so same figure for all gen1 trims. China-market edition of the legacy (2017-2023) manual on www.tesla.com (same page also served on tesla.cn); EU edition not reached.
+    Confidence low (T-178 batch): Tesla''s ''behind 2nd row'' figure is not stated as VDA and likely includes the under-floor well, so it reads higher than VDA figures of other makes.'
+- variant_id: tesla-model-3-highland-long-range
+  field: boot_l
+  value: 594
+  unit: l
+  source_url: https://www.tesla.com/ownersmanual/model3/en_th/Owners_Manual.pdf
+  source_name: Tesla, 'Model 3 Owner's Manual' (2024+ Model 3, Thailand edition, PDF, software 2026.38.3)
+  retrieved: 2026-11-28
+  quote: Behind 2nd row 21 cu ft (594 L)
+  locator: PDF p.199, Interior Dimensions > Cargo Volume table, row 'Behind 2nd row'
+  confidence: low
+  notes: 'Rear trunk behind 2nd row, seats up, excl. frunk (frunk 88 L separate; total with 5 passengers 682 L). No norm named; likely includes under-floor well. Table not split by trim, so applies to RWD/LR/Performance.
+    Thai edition, not the EU edition (EU pages blocked). Confidence low (T-178 batch): Tesla''s ''behind 2nd row'' figure is not stated as VDA and likely includes the under-floor well, so it reads higher
+    than VDA figures of other makes.'
+- variant_id: tesla-model-3-highland-performance
+  field: boot_l
+  value: 594
+  unit: l
+  source_url: https://www.tesla.com/ownersmanual/model3/en_th/Owners_Manual.pdf
+  source_name: Tesla, 'Model 3 Owner's Manual' (2024+ Model 3, Thailand edition, PDF, software 2026.38.3)
+  retrieved: 2026-11-28
+  quote: Behind 2nd row 21 cu ft (594 L)
+  locator: PDF p.199, Interior Dimensions > Cargo Volume table, row 'Behind 2nd row'
+  confidence: low
+  notes: 'Rear trunk behind 2nd row, seats up, excl. frunk (frunk 88 L separate; total with 5 passengers 682 L). No norm named; likely includes under-floor well. Table not split by trim, so applies to RWD/LR/Performance.
+    Thai edition, not the EU edition (EU pages blocked). Confidence low (T-178 batch): Tesla''s ''behind 2nd row'' figure is not stated as VDA and likely includes the under-floor well, so it reads higher
+    than VDA figures of other makes.'
+- variant_id: tesla-model-3-highland-rear-wheel-drive
+  field: boot_l
+  value: 594
+  unit: l
+  source_url: https://www.tesla.com/ownersmanual/model3/en_th/Owners_Manual.pdf
+  source_name: Tesla, 'Model 3 Owner's Manual' (2024+ Model 3, Thailand edition, PDF, software 2026.38.3)
+  retrieved: 2026-11-28
+  quote: Behind 2nd row 21 cu ft (594 L)
+  locator: PDF p.199, Interior Dimensions > Cargo Volume table, row 'Behind 2nd row'
+  confidence: low
+  notes: 'Rear trunk behind 2nd row, seats up, excl. frunk (frunk 88 L separate; total with 5 passengers 682 L). No norm named; likely includes under-floor well. Table not split by trim, so applies to RWD/LR/Performance.
+    Thai edition, not the EU edition (EU pages blocked). Confidence low (T-178 batch): Tesla''s ''behind 2nd row'' figure is not stated as VDA and likely includes the under-floor well, so it reads higher
+    than VDA figures of other makes.'
+- variant_id: tesla-model-y-gen1-long-range
+  field: boot_l
+  value: 854
+  unit: l
+  source_url: https://www.tesla.com/ownersmanual/2020_2024_modely/en_my/GUID-E47C4A6D-528E-419C-8C57-FD3864644C34.html
+  source_name: Tesla, 'Model Y Owner's Manual' (2020-2024 Model Y, en_my edition), Dimensions page
+  retrieved: 2026-11-28
+  quote: Behind second row, seats not folded | 30.2 cu ft (854 L)
+  locator: Specifications > Dimensions > Cargo Volume (Model Y with 5 Seats), row 'Behind second row, seats not folded'
+  confidence: low
+  notes: 'Rear trunk behind 2nd row, seats up, excl. frunk (frunk 117 L separate; max total with 5 passengers 971 L). Very likely measured to the roof incl. under-floor well, not VDA; no norm named. Table
+    is for the 5-seat configuration, not split by trim. Malaysia edition (EU pages blocked). Confidence low (T-178 batch): Tesla''s ''behind 2nd row'' figure is not stated as VDA and likely includes the
+    under-floor well, so it reads higher than VDA figures of other makes.'
+- variant_id: tesla-model-y-gen1-long-range-rwd
+  field: boot_l
+  value: 854
+  unit: l
+  source_url: https://www.tesla.com/ownersmanual/2020_2024_modely/en_my/GUID-E47C4A6D-528E-419C-8C57-FD3864644C34.html
+  source_name: Tesla, 'Model Y Owner's Manual' (2020-2024 Model Y, en_my edition), Dimensions page
+  retrieved: 2026-11-28
+  quote: Behind second row, seats not folded | 30.2 cu ft (854 L)
+  locator: Specifications > Dimensions > Cargo Volume (Model Y with 5 Seats), row 'Behind second row, seats not folded'
+  confidence: low
+  notes: 'Rear trunk behind 2nd row, seats up, excl. frunk (frunk 117 L separate; max total with 5 passengers 971 L). Very likely measured to the roof incl. under-floor well, not VDA; no norm named. Table
+    is for the 5-seat configuration, not split by trim. Malaysia edition (EU pages blocked). Confidence low (T-178 batch): Tesla''s ''behind 2nd row'' figure is not stated as VDA and likely includes the
+    under-floor well, so it reads higher than VDA figures of other makes.'
+- variant_id: tesla-model-y-gen1-performance
+  field: boot_l
+  value: 854
+  unit: l
+  source_url: https://www.tesla.com/ownersmanual/2020_2024_modely/en_my/GUID-E47C4A6D-528E-419C-8C57-FD3864644C34.html
+  source_name: Tesla, 'Model Y Owner's Manual' (2020-2024 Model Y, en_my edition), Dimensions page
+  retrieved: 2026-11-28
+  quote: Behind second row, seats not folded | 30.2 cu ft (854 L)
+  locator: Specifications > Dimensions > Cargo Volume (Model Y with 5 Seats), row 'Behind second row, seats not folded'
+  confidence: low
+  notes: 'Rear trunk behind 2nd row, seats up, excl. frunk (frunk 117 L separate; max total with 5 passengers 971 L). Very likely measured to the roof incl. under-floor well, not VDA; no norm named. Table
+    is for the 5-seat configuration, not split by trim. Malaysia edition (EU pages blocked). Confidence low (T-178 batch): Tesla''s ''behind 2nd row'' figure is not stated as VDA and likely includes the
+    under-floor well, so it reads higher than VDA figures of other makes.'
+- variant_id: tesla-model-y-gen1-rwd
+  field: boot_l
+  value: 854
+  unit: l
+  source_url: https://www.tesla.com/ownersmanual/2020_2024_modely/en_my/GUID-E47C4A6D-528E-419C-8C57-FD3864644C34.html
+  source_name: Tesla, 'Model Y Owner's Manual' (2020-2024 Model Y, en_my edition), Dimensions page
+  retrieved: 2026-11-28
+  quote: Behind second row, seats not folded | 30.2 cu ft (854 L)
+  locator: Specifications > Dimensions > Cargo Volume (Model Y with 5 Seats), row 'Behind second row, seats not folded'
+  confidence: low
+  notes: 'Rear trunk behind 2nd row, seats up, excl. frunk (frunk 117 L separate; max total with 5 passengers 971 L). Very likely measured to the roof incl. under-floor well, not VDA; no norm named. Table
+    is for the 5-seat configuration, not split by trim. Malaysia edition (EU pages blocked). Confidence low (T-178 batch): Tesla''s ''behind 2nd row'' figure is not stated as VDA and likely includes the
+    under-floor well, so it reads higher than VDA figures of other makes.'
+- variant_id: tesla-model-y-juniper-long-range-awd
+  field: boot_l
+  value: 822
+  unit: l
+  source_url: https://www.tesla.com/ownersmanual/modely/en_gb/GUID-1E76B638-7B12-4D9A-8767-94B7F1E92A0E.html
+  source_name: Tesla, 'Model Y Owner's Manual' (current/2025+ Model Y, en_gb edition), Dimensions page
+  retrieved: 2026-11-28
+  quote: Model Y Premium (5-Seater) and Performance ... Behind second row, seats not folded 29.0 cu ft 822 L
+  locator: Dimensions > Cargo Volume, table 'Model Y Premium (5-Seater) and Performance', row 'Behind second row, seats not folded'
+  confidence: low
+  notes: 'Matched to the ''Premium (5-Seater)'' table (UK ''Premium'' = Long Range). Base Model Y (Standard) table shows 835 L. Frunk 116 L separate; max total with 5 passengers 938 L. No norm named; likely
+    to roof incl. under-floor well, not VDA. Assumes Long Range RWD/AWD are covered by ''Premium''. Confidence low (T-178 batch): Tesla''s ''behind 2nd row'' figure is not stated as VDA and likely includes
+    the under-floor well, so it reads higher than VDA figures of other makes.'
+- variant_id: tesla-model-y-juniper-long-range-rwd
+  field: boot_l
+  value: 822
+  unit: l
+  source_url: https://www.tesla.com/ownersmanual/modely/en_gb/GUID-1E76B638-7B12-4D9A-8767-94B7F1E92A0E.html
+  source_name: Tesla, 'Model Y Owner's Manual' (current/2025+ Model Y, en_gb edition), Dimensions page
+  retrieved: 2026-11-28
+  quote: Model Y Premium (5-Seater) and Performance ... Behind second row, seats not folded 29.0 cu ft 822 L
+  locator: Dimensions > Cargo Volume, table 'Model Y Premium (5-Seater) and Performance', row 'Behind second row, seats not folded'
+  confidence: low
+  notes: 'Matched to the ''Premium (5-Seater)'' table (UK ''Premium'' = Long Range). Base Model Y (Standard) table shows 835 L. Frunk 116 L separate; max total with 5 passengers 938 L. No norm named; likely
+    to roof incl. under-floor well, not VDA. Assumes Long Range RWD/AWD are covered by ''Premium''. Confidence low (T-178 batch): Tesla''s ''behind 2nd row'' figure is not stated as VDA and likely includes
+    the under-floor well, so it reads higher than VDA figures of other makes.'
+- variant_id: tesla-model-y-juniper-performance
+  field: boot_l
+  value: 822
+  unit: l
+  source_url: https://www.tesla.com/ownersmanual/modely/en_gb/GUID-1E76B638-7B12-4D9A-8767-94B7F1E92A0E.html
+  source_name: Tesla, 'Model Y Owner's Manual' (current/2025+ Model Y, en_gb edition), Dimensions page
+  retrieved: 2026-11-28
+  quote: Model Y Premium (5-Seater) and Performance ... Behind second row, seats not folded 29.0 cu ft 822 L
+  locator: Dimensions > Cargo Volume, table 'Model Y Premium (5-Seater) and Performance', row 'Behind second row, seats not folded'
+  confidence: low
+  notes: 'Matched to the ''Performance'' table (UK ''Premium'' = Long Range). Base Model Y (Standard) table shows 835 L. Frunk 116 L separate; max total with 5 passengers 938 L. No norm named; likely to
+    roof incl. under-floor well, not VDA. Assumes Long Range RWD/AWD are covered by ''Premium''. Confidence low (T-178 batch): Tesla''s ''behind 2nd row'' figure is not stated as VDA and likely includes
+    the under-floor well, so it reads higher than VDA figures of other makes.'
+- variant_id: skoda-elroq-gen1-50
+  field: boot_l
+  value: 470
+  unit: l
+  source_url: https://cdn.skoda-storyboard.com/2025/06/Skoda_Elroq_Technical_data_d5686460.pdf
+  source_name: Škoda Storyboard, 'Elroq Technical specifications' (PDF, dated 5. 5. 2025)
+  retrieved: 2026-11-28
+  quote: Storage capacity [l] 470
+  locator: PDF p.2, Inside dimensions, row 'Storage capacity [l]' (single value spanning Elroq 50/60/85/RS)
+  confidence: high
+  notes: Seats up; folded 1580 l. Norm not stated in document. Same value shown for all four trims.
+- variant_id: skoda-elroq-gen1-50
+  field: dc_peak_kw
+  value: 145
+  unit: kW
+  source_url: https://cdn.skoda-storyboard.com/2025/06/Skoda_Elroq_Technical_data_d5686460.pdf
+  source_name: Škoda Storyboard, 'Elroq Technical specifications' (PDF, dated 5. 5. 2025)
+  retrieved: 2026-11-28
+  quote: DC charging (10–80 %) – power/time 145 kW/25 min
+  locator: PDF p.2, Performance/consumption, row 'DC charging (10–80 %) – power/time', column Elroq 50
+  confidence: high
+  claim: true
+- variant_id: skoda-elroq-gen1-50
+  field: dc_minutes_10_80
+  value: 25
+  unit: min
+  source_url: https://cdn.skoda-storyboard.com/2025/06/Skoda_Elroq_Technical_data_d5686460.pdf
+  source_name: Škoda Storyboard, 'Elroq Technical specifications' (PDF, dated 5. 5. 2025)
+  retrieved: 2026-11-28
+  quote: DC charging (10–80 %) – power/time 145 kW/25 min
+  locator: PDF p.2, Performance/consumption, row 'DC charging (10–80 %) – power/time', column Elroq 50
+  confidence: high
+  claim: true
+- variant_id: skoda-elroq-gen1-60
+  field: boot_l
+  value: 470
+  unit: l
+  source_url: https://cdn.skoda-storyboard.com/2025/06/Skoda_Elroq_Technical_data_d5686460.pdf
+  source_name: Škoda Storyboard, 'Elroq Technical specifications' (PDF, dated 5. 5. 2025)
+  retrieved: 2026-11-28
+  quote: Storage capacity [l] 470
+  locator: PDF p.2, Inside dimensions, row 'Storage capacity [l]' (single value spanning all trims)
+  confidence: high
+  notes: Seats up; folded 1580 l. Norm not stated.
+- variant_id: skoda-elroq-gen1-60
+  field: dc_peak_kw
+  value: 165
+  unit: kW
+  source_url: https://cdn.skoda-storyboard.com/2025/06/Skoda_Elroq_Technical_data_d5686460.pdf
+  source_name: Škoda Storyboard, 'Elroq Technical specifications' (PDF, dated 5. 5. 2025)
+  retrieved: 2026-11-28
+  quote: DC charging (10–80 %) – power/time ... 165 kW/24 min
+  locator: PDF p.2, row 'DC charging (10–80 %) – power/time', column Elroq 60
+  confidence: high
+  claim: true
+  notes: A later Storyboard sheet dated 23.4.2026 (TD-Elroq-en_new_7a3c9a44.pdf) lists a revised Elroq 60 (140 kW) at 105 kW/26 min — likely a newer model-year spec; not used here.
+- variant_id: skoda-elroq-gen1-60
+  field: dc_minutes_10_80
+  value: 24
+  unit: min
+  source_url: https://cdn.skoda-storyboard.com/2025/06/Skoda_Elroq_Technical_data_d5686460.pdf
+  source_name: Škoda Storyboard, 'Elroq Technical specifications' (PDF, dated 5. 5. 2025)
+  retrieved: 2026-11-28
+  quote: DC charging (10–80 %) – power/time ... 165 kW/24 min
+  locator: PDF p.2, row 'DC charging (10–80 %) – power/time', column Elroq 60
+  confidence: high
+  claim: true
+- variant_id: skoda-elroq-gen1-85
+  field: boot_l
+  value: 470
+  unit: l
+  source_url: https://cdn.skoda-storyboard.com/2025/06/Skoda_Elroq_Technical_data_d5686460.pdf
+  source_name: Škoda Storyboard, 'Elroq Technical specifications' (PDF, dated 5. 5. 2025)
+  retrieved: 2026-11-28
+  quote: Storage capacity [l] 470
+  locator: PDF p.2, Inside dimensions, row 'Storage capacity [l]' (single value spanning all trims)
+  confidence: high
+  notes: Seats up; folded 1580 l. Norm not stated.
+- variant_id: skoda-elroq-gen1-rs
+  field: boot_l
+  value: 470
+  unit: l
+  source_url: https://cdn.skoda-storyboard.com/2025/06/Skoda_Elroq_Technical_data_d5686460.pdf
+  source_name: Škoda Storyboard, 'Elroq Technical specifications' (PDF, dated 5. 5. 2025)
+  retrieved: 2026-11-28
+  quote: Storage capacity [l] 470
+  locator: PDF p.2, Inside dimensions, row 'Storage capacity [l]' (single value spanning Elroq 50/60/85/RS)
+  confidence: high
+  notes: Seats up; folded 1580 l. Norm not stated. RS (AWD) shares the same figure per the sheet.
+- variant_id: skoda-enyaq-gen1-60-2024
+  field: boot_l
+  value: 585
+  unit: l
+  source_url: https://cdn.skoda-storyboard.com/2025/06/Enyaq_rs_technical_data_EN_d0e03b1f.pdf
+  source_name: Škoda Storyboard, 'Škoda Enyaq Technical specifications' (PDF, dated 9. 5. 2025)
+  retrieved: 2026-11-28
+  quote: Storage capacity [l] 585
+  locator: PDF p.2 (Škoda Enyaq SUV section, not Coupé), Inside dimensions, row 'Storage capacity [l]'
+  confidence: high
+  notes: Seats up; folded 1710 l. Norm not stated. Sheet lists Enyaq 60 as 150 kW, 63 (59) kWh; same boot for all SUV trims. Coupé is 570 l.
+- variant_id: skoda-enyaq-gen1-80x
+  field: boot_l
+  value: 585
+  unit: l
+  source_url: https://www.skoda-storyboard.com/direct-download/2022/03/TD-ENYAQ-iV-de.pdf
+  source_name: Škoda Storyboard, 'Enyaq iV Technische Daten' (PDF, German, dated 13. 2. 2023)
+  retrieved: 2026-11-28
+  quote: Gepäckraumvolumen [l] 585
+  locator: PDF p.2, Enyaq iV (SUV) section, columns ENYAQ iV 50/60/80/80x, row 'Gepäckraumvolumen [l]'
+  confidence: high
+  notes: Seats up; folded 1710 l. ENYAQ iV 80x listed at 195 kW. Norm not stated.
+- variant_id: skoda-enyaq-gen1-85
+  field: wltp_range_km
+  value: 581
+  unit: km
+  source_url: https://cdn.skoda-storyboard.com/2025/06/Enyaq_rs_technical_data_EN_d0e03b1f.pdf
+  source_name: Škoda Storyboard, 'Škoda Enyaq Technical specifications' (PDF, dated 9. 5. 2025)
+  retrieved: 2026-11-28
+  quote: Range (WLTP) [km] 434 581 544 562
+  locator: PDF p.2 (Enyaq SUV), row 'Range (WLTP) [km]', column Enyaq 85 (2nd value)
+  confidence: high
+  claim: true
+  notes: 'Single figure. A 23.4.2026 Storyboard sheet (TD-Enyaq-en_new_db50ac09.pdf) gives 547–584 km for Enyaq 85 (likely newer MY). Coupé 85: 591 km.'
+- variant_id: skoda-enyaq-gen1-85
+  field: consumption_kwh_100km
+  value: 14.9
+  unit: kWh/100km
+  source_url: https://cdn.skoda-storyboard.com/2025/06/Enyaq_rs_technical_data_EN_d0e03b1f.pdf
+  source_name: Škoda Storyboard, 'Škoda Enyaq Technical specifications' (PDF, dated 9. 5. 2025)
+  retrieved: 2026-11-28
+  quote: Fuel consumption – combined (WLTP) [kWh/100 km] 15.5 14.9 15.7 15.8
+  locator: PDF p.2 (Enyaq SUV), row 'Fuel consumption – combined (WLTP)', column Enyaq 85 (2nd value)
+  confidence: high
+  claim: true
+- variant_id: skoda-enyaq-gen1-rs
+  field: boot_l
+  value: 585
+  unit: l
+  source_url: https://cdn.skoda-storyboard.com/2022/12/Technical_data_ENYAQ_RS_iV_ec471ef5.pdf
+  source_name: Škoda Storyboard, 'ŠKODA ENYAQ RS iV Technical specifications' (PDF, dated 5. 12. 2022)
+  retrieved: 2026-11-28
+  quote: Storage capacity [l] 585
+  locator: PDF p.2, column '80x RS iV', row 'Storage capacity [l]'
+  confidence: medium
+  notes: Sheet lists RS iV at 220 kW (our variant record says 225 kW); the 2025 sheet also gives 585 l for the later 250 kW RS, so boot is the same either way. Folded 1710 l.
+- variant_id: volkswagen-id3-gen1-gtx
+  field: boot_l
+  value: 385
+  unit: l
+  source_url: https://volkswagen-newsroom.com/en/id3-gtx-and-id3-gtx-performance-18675/download
+  source_name: Volkswagen Newsroom, press kit 'ID.3 GTX and ID.3 GTX Performance' (PDF, September 2024)
+  retrieved: 2026-11-28
+  quote: Luggage compartment 385 l to 1,267 l
+  locator: PDF p.11, technical data table (columns ID.3 GTX / ID.3 GTX Performance), row 'Luggage compartment'
+  confidence: high
+  notes: Same row spans GTX (210 kW) and GTX Performance (240 kW); kit gives 79 kWh net, our record says 77 kWh — check variant data. Norm not stated.
+- variant_id: volkswagen-id3-gen1-pro-2023
+  field: boot_l
+  value: 385
+  unit: l
+  source_url: https://cdn.uc.assets.prezly.com/73786b5b-a631-4f04-8ec4-08f1a076fafb/-/inline/no/EN%20ID3%20-%20press%20kit.pdf
+  source_name: Volkswagen, 'Press Pack – The new ID.3' (PDF, created Feb 2023; links vw.to/ID3_2023)
+  retrieved: 2026-11-28
+  quote: Luggage compartment capacity l 385 385
+  locator: PDF p.19, technical data table, columns ID.3 Pro / ID.3 Pro S, row 'Luggage compartment capacity'
+  confidence: high
+  notes: 'Also p.11 text: ''offer a capacity of 385 litres; this increases up to 1,267 litres''. Norm not stated. Hosted on a prezly path not in the allowlist.'
+- variant_id: volkswagen-id3-gen1-pure
+  field: dc_peak_kw
+  value: 50
+  unit: kW
+  source_url: https://www.volkswagen-newsroom.com/en/the-id3-a-new-era-begins-5327/three-battery-sizes-at-series-production-launch-5334
+  source_name: Volkswagen Newsroom, press kit 'The ID.3 – a new era begins', chapter 'Three battery sizes at series production launch' (web page, 2019, no date shown)
+  retrieved: 2026-11-28
+  quote: The battery can be recharged with a maximum charging output of 7.2 kW (AC) and 50 kW (DC).
+  locator: Section on the 45 kWh entry battery
+  confidence: low
+  claim: true
+  notes: 2019 launch statement for the 45 kWh battery; page adds '100 kW DC charging is optionally also available.' So 50 kW standard, 100 kW optional. No charge time given.
+- variant_id: volkswagen-id4-gen1-pure
+  field: dc_peak_kw
+  value: 110
+  unit: kW
+  source_url: https://www.volkswagen-newsroom.com/en/the-new-id4-and-id5-17756/download
+  source_name: Volkswagen Newsroom, press kit 'The new ID.4 and ID.5 – All the details at the start of presales' (PDF, 10 October 2023)
+  retrieved: 2026-11-28
+  quote: The base version ID.4 Pure with a 52 kWh battery is now offered with a charging capacity of up to 115 kW instead of 110 kW.
+  locator: PDF p.3, section 'Energy for another 178 kilometres in ten minutes'
+  confidence: medium
+  claim: true
+  notes: 110 kW = 2021–2023 cars; 115 kW = from the late-2023 update. Variant spans 2021-now; consider splitting by model year. No 10–80 % time in this document.
+- variant_id: volkswagen-id7-gen1-pro-77kwh
+  field: boot_l
+  value: 532
+  unit: l
+  source_url: https://www.volkswagen-newsroom.com/en/press-releases/the-new-all-electric-id7-is-now-available-to-order-17554
+  source_name: Volkswagen Newsroom, press release 'The new all-electric ID.7 is now available to order' (No. 125/2023, 24 August 2023)
+  retrieved: 2026-11-28
+  quote: The large luggage compartment is able to hold luggage with a total volume of up to 532 litres.
+  locator: Release p.1, paragraph 'ID.7 with generous space concept and long ranges'
+  confidence: medium
+  notes: Launch release; pre-sales were only for the ID.7 Pro (77 kWh, 210 kW). Sentence is about the ID.7 saloon in general. 2024 kits say 532 l is with five on board, loaded to rear seat backrest height;
+    1,586 l roof-high to front seats.
+- variant_id: volkswagen-id7-gen1-pro-s
+  field: boot_l
+  value: 532
+  unit: l
+  source_url: https://volkswagen-newsroom.com/en/publications/more/press-kit-the-new-id-7-pro-s-and-id-7-tourer-pro-s-2765/download
+  source_name: Volkswagen Newsroom, press kit 'The new ID.7 Pro S and ID.7 Tourer Pro S' (PDF, International Media Drive, August 2024)
+  retrieved: 2026-11-28
+  quote: in the saloon, the capacity is 532 litres with five people on board
+  locator: PDF p.8, section 'Space for five and plenty of luggage'
+  confidence: high
+  notes: 'Saloon (fastback). Tourer Pro S: 605 l. Norm not stated.'
+- variant_id: volkswagen-id7-gen1-gtx
+  field: boot_l
+  value: 532
+  unit: l
+  source_url: https://volkswagen-newsroom.com/en/publications/more/press-kit-the-new-id-7-gtx-and-id-7-gtx-tourer-2764/download
+  source_name: Volkswagen Newsroom, press kit 'The new ID.7 GTX and ID.7 GTX Tourer' (PDF, International Media Drive, August 2024)
+  retrieved: 2026-11-28
+  quote: With five people on board, the capacity is 532 litres in the saloon when loaded up to the height of the rear seat backrest.
+  locator: PDF p.16, interior/space section
+  confidence: high
+  notes: 'Saloon GTX. GTX Tourer: 605 l. p.6 also: ''GTX can carry up to 532 litres of luggage''.'
+- variant_id: volkswagen-id7-gen1-gtx
+  field: dc_peak_kw
+  value: 200
+  unit: kW
+  source_url: https://volkswagen-newsroom.com/en/publications/more/press-kit-the-new-id-7-gtx-and-id-7-gtx-tourer-2764/download
+  source_name: Volkswagen Newsroom, press kit 'The new ID.7 GTX and ID.7 GTX Tourer' (PDF, International Media Drive, August 2024)
+  retrieved: 2026-11-28
+  quote: The new battery can be charged with up to 200 kW at DC quick-charging stations
+  locator: PDF p.10, battery/charging section (86 kWh battery)
+  confidence: high
+  claim: true
+- variant_id: volkswagen-id7-gen1-gtx
+  field: dc_minutes_10_80
+  value: 26
+  unit: min
+  source_url: https://volkswagen-newsroom.com/en/publications/more/press-kit-the-new-id-7-gtx-and-id-7-gtx-tourer-2764/download
+  source_name: Volkswagen Newsroom, press kit 'The new ID.7 GTX and ID.7 GTX Tourer' (PDF, International Media Drive, August 2024)
+  retrieved: 2026-11-28
+  quote: Under ideal conditions, battery charging from 10 to 80 per cent is possible in just 26 minutes when charged with 200 kW.
+  locator: PDF p.10, battery/charging section
+  confidence: high
+  claim: true
+- variant_id: cupra-born-gen1-77kwh-2023
+  field: boot_l
+  value: 385
+  unit: l
+  source_url: https://seat-mediacenter.es/content/dam/seat-media-center/models-all-brands/cupra-models/cupra-born/technical-data/Ficha%20t%C3%A9cnica%20CUPRA%20Born.pdf
+  source_name: SEAT/CUPRA Media Center Spain, 'Ficha técnica CUPRA Born' (PDF, created 17 June 2024)
+  retrieved: 2026-11-28
+  quote: Capacitad maletero (l) 385
+  locator: PDF p.1, row 'Capacitad maletero (l)', single value spanning 58 kWh / 77 kWh e-Boost / VZ 79 kWh columns
+  confidence: medium
+  notes: 'Column header ''Versión e-Boost y Battery Pack: 170 kW (231 CV) // Batería: 77 kWh''. MY24 sheet; 2026 facelift sheet (V211-2 norm) also says 385 l. Norm not stated in this sheet.'
+- variant_id: hyundai-ioniq-5-facelift-63kwh-rwd
+  field: boot_l
+  value: 520
+  unit: l
+  source_url: https://www.hyundai.news/newsroom/dam/de/Pressemappen/hyundai-ioniq-5-technische-daten-1124.pdf
+  source_name: Hyundai Motor Deutschland, 'Hyundai IONIQ 5 Technische Daten' (PDF, Stand November 2024)
+  retrieved: 2026-11-28
+  quote: Gepäckraumvolumen [l, VDA] 520-1.580
+  locator: Maße section, row 'Gepäckraumvolumen [l, VDA]' (single value for all columns)
+  confidence: high
+  notes: 'VDA. 520 = seats up, 1,580 = seats folded; one value for all three columns (125/168/239 kW). Frunk separate: 57 l (125/168 kW), 24 l (239 kW).'
+- variant_id: hyundai-ioniq-5-facelift-base
+  field: boot_l
+  value: 520
+  unit: l
+  source_url: https://www.hyundai.news/newsroom/dam/de/Pressemappen/hyundai-ioniq-5-technische-daten-1124.pdf
+  source_name: Hyundai Motor Deutschland, 'Hyundai IONIQ 5 Technische Daten' (PDF, Stand November 2024)
+  retrieved: 2026-11-28
+  quote: Gepäckraumvolumen [l, VDA] 520-1.580
+  locator: Maße section, row 'Gepäckraumvolumen [l, VDA]' (single value for all columns)
+  confidence: high
+  notes: VDA, seats up. Applies to all columns incl. 'IONIQ 5 168 kW' (84 kWh). Frunk 57 l separate.
+- variant_id: hyundai-ioniq-5-facelift-awd
+  field: boot_l
+  value: 520
+  unit: l
+  source_url: https://www.hyundai.news/newsroom/dam/de/Pressemappen/hyundai-ioniq-5-technische-daten-1124.pdf
+  source_name: Hyundai Motor Deutschland, 'Hyundai IONIQ 5 Technische Daten' (PDF, Stand November 2024)
+  retrieved: 2026-11-28
+  quote: Gepäckraumvolumen [l, VDA] 520-1.580
+  locator: Maße section, row 'Gepäckraumvolumen [l, VDA]' (single value for all columns)
+  confidence: high
+  notes: VDA, seats up. Applies to 'IONIQ 5 239 kW' column too. Frunk only 24 l on AWD (separate row).
+- variant_id: hyundai-ioniq-5-facelift-63kwh-rwd
+  field: dc_peak_kw
+  value: 195
+  unit: kW
+  source_url: https://www.hyundai.news/newsroom/dam/de/Pressemappen/hyundai-ioniq-5-technische-daten-1124.pdf
+  source_name: Hyundai Motor Deutschland, 'Hyundai IONIQ 5 Technische Daten' (PDF, Stand November 2024)
+  retrieved: 2026-11-28
+  quote: Maximale DC-Ladeleistung [kW] 195 260 260
+  locator: Batterie section, row 'Maximale DC-Ladeleistung [kW]', column 'IONIQ 5 125 kW' (63.0 kWh)
+  confidence: high
+  claim: true
+  notes: 84 kWh columns show 260 kW.
+- variant_id: hyundai-ioniq-5-facelift-n
+  field: boot_l
+  value: 480
+  unit: l
+  source_url: https://www.hyundai.news/newsroom/dam/eu/models/20231122_ioniq_5_n_sets_benchmark_for_sporty_evs/hyundai-ioniq-5-n-technical-data-1223-v4.pdf
+  source_name: Hyundai Motor Europe, 'IONIQ 5 N technical data' (PDF, 12/2023 v4)
+  retrieved: 2026-11-28
+  quote: Trunk volume (VDA standard 211) (l) 480
+  locator: Page 2, Dimensions section, row 'Trunk volume (VDA standard 211) (l)'
+  confidence: high
+  notes: 'VDA 211, seats up. Same document: WLTP 448 km, max DC 239 kW, 10-80% 18 min at 350 kW.'
+- variant_id: kia-ev3-gen1-standard-range
+  field: boot_l
+  value: 460
+  unit: l
+  source_url: https://www.kia.com/uk/new-cars/ev3/specification
+  source_name: Kia UK, 'EV3 Specification' (web page)
+  retrieved: 2026-11-28
+  quote: Luggage capacity, seats upright ... 460l
+  locator: Dimensions/capacities table, 58.3 kWh Standard Range column
+  confidence: medium
+  notes: 'Norm not stated. Kia Austria press release (23.05.2024) also: ''460 Liter fassenden Gepäckabteil und einem 25-Liter-Frunk''; floor height-adjustable (2 levels, 140 mm), not stated whether 460
+    includes the lower floor position.'
+- variant_id: kia-ev3-gen1-long-range
+  field: boot_l
+  value: 460
+  unit: l
+  source_url: https://org-prod2-press.kia.com/content/dam/kiapress/AT/PDF2024/Kia-Presseinformation_Kia-EV3-Vorstellung_20240523.pdf
+  source_name: Kia Austria, Presseinformation 'Kia EV3 Vorstellung' (PDF, 23.05.2024)
+  retrieved: 2026-11-28
+  quote: mit seinem 460 Liter fassenden Gepäckabteil und einem 25-Liter-Frunk
+  locator: Page 3
+  confidence: medium
+  notes: Model-wide figure, not per battery; norm not stated. Kia UK spec table leaves the Long Range FWD boot cell blank. Same 460 l also on kia.com/ie and kia.com/at EV3 pages. Host is a mirror of press.kia.com
+    (same path /content/dam/kiapress/...).
+- variant_id: kia-ev3-gen1-standard-range
+  field: dc_minutes_10_80
+  value: 29
+  unit: min
+  source_url: https://www.kia.com/uk/new-cars/ev3/specification
+  source_name: Kia UK, 'EV3 Specification' (web page)
+  retrieved: 2026-11-28
+  quote: DC Charge Time (10-80%) - 101 kW ... 29m
+  locator: Charging table, 58.3 kWh Standard Range column
+  confidence: medium
+  claim: true
+- variant_id: kia-ev3-gen1-long-range
+  field: dc_minutes_10_80
+  value: 31
+  unit: min
+  source_url: https://org-prod2-press.kia.com/content/dam/kiapress/AT/PDF2024/Kia-Presseinformation_Kia-EV3-Vorstellung_20240523.pdf
+  source_name: Kia Austria, Presseinformation 'Kia EV3 Vorstellung' (PDF, 23.05.2024)
+  retrieved: 2026-11-28
+  quote: die Batterie in rund 31 Minuten von 10 auf 80 Prozent aufzuladen (Wert für die Langstreckenversion)
+  locator: Page 4
+  confidence: high
+  claim: true
+  notes: 'Kia UK spec page agrees: 31m for 81.4 kWh.'
+- variant_id: kia-ev6-facelift-63kwh-rwd
+  field: boot_l
+  value: 490
+  unit: l
+  source_url: https://press.kia.com/content/dam/kiapress/DE/Germany/pressemappen/ev6/24_11/Kia_EV6_MJ25_Pressemappe_11-24.pdf
+  source_name: Kia Deutschland, 'Kia EV6 MJ25 Pressemappe' (PDF, 11/2024)
+  retrieved: 2026-11-28
+  quote: Der Gepäckraum hat ein Fassungsvermögen von 490 Litern
+  locator: Page 12
+  confidence: medium
+  notes: 'Model-wide, norm not stated. Frunk separate: 52 l RWD, 20 l AWD. Kia UK: 490 l without / 480 l with premium sound.'
+- variant_id: kia-ev6-facelift-84kwh-rwd
+  field: boot_l
+  value: 490
+  unit: l
+  source_url: https://www.kia.com/uk/new-cars/ev6/specification
+  source_name: Kia UK, 'EV6 Specification' (web page)
+  retrieved: 2026-11-28
+  quote: Luggage compartment capacity, rear seats upright, litres (W/O premium Sound/W Premium sound)
+  locator: 'Capacities table, 84.0kWh RWD 225 BHP column: 490 / 480'
+  confidence: medium
+  notes: 490 l without premium (Meridian) sound, 480 l with it (subwoofer). Norm not stated.
+- variant_id: kia-ev6-facelift-84kwh-awd
+  field: boot_l
+  value: 490
+  unit: l
+  source_url: https://www.kia.com/uk/new-cars/ev6/specification
+  source_name: Kia UK, 'EV6 Specification' (web page)
+  retrieved: 2026-11-28
+  quote: Luggage compartment capacity, rear seats upright, litres (W/O premium Sound/W Premium sound)
+  locator: 'Capacities table, 84.0kWh AWD Dual Motor 320 BHP column: 490 / 480'
+  confidence: medium
+  notes: 490 without / 480 with premium sound. Frunk on AWD only 20 l (DE Pressemappe p.12).
+- variant_id: kia-ev6-facelift-63kwh-rwd
+  field: dc_peak_kw
+  value: 195
+  unit: kW
+  source_url: https://press.kia.com/content/dam/kiapress/DE/Germany/pressemappen/ev6/24_11/Kia_EV6_MJ25_Pressemappe_11-24.pdf
+  source_name: Kia Deutschland, 'Kia EV6 MJ25 Pressemappe' (PDF, 11/2024)
+  retrieved: 2026-11-28
+  quote: bei der großen Batterie auf 258 kW (bisher 240 kW), beim Standardakku auf 195 kW (bisher 180 kW)
+  locator: Page 18, charging section
+  confidence: high
+  claim: true
+- variant_id: kia-ev6-facelift-84kwh-rwd
+  field: dc_peak_kw
+  value: 258
+  unit: kW
+  source_url: https://press.kia.com/content/dam/kiapress/DE/Germany/pressemappen/ev6/24_11/Kia_EV6_MJ25_Pressemappe_11-24.pdf
+  source_name: Kia Deutschland, 'Kia EV6 MJ25 Pressemappe' (PDF, 11/2024)
+  retrieved: 2026-11-28
+  quote: bei der großen Batterie auf 258 kW (bisher 240 kW), beim Standardakku auf 195 kW (bisher 180 kW)
+  locator: Page 18, charging section
+  confidence: high
+  claim: true
+- variant_id: kia-ev6-facelift-84kwh-awd
+  field: dc_peak_kw
+  value: 258
+  unit: kW
+  source_url: https://press.kia.com/content/dam/kiapress/DE/Germany/pressemappen/ev6/24_11/Kia_EV6_MJ25_Pressemappe_11-24.pdf
+  source_name: Kia Deutschland, 'Kia EV6 MJ25 Pressemappe' (PDF, 11/2024)
+  retrieved: 2026-11-28
+  quote: bei der großen Batterie auf 258 kW (bisher 240 kW), beim Standardakku auf 195 kW (bisher 180 kW)
+  locator: Page 18, charging section
+  confidence: high
+  claim: true
+- variant_id: kia-ev6-facelift-63kwh-rwd
+  field: dc_minutes_10_80
+  value: 18
+  unit: min
+  source_url: https://press.kia.com/content/dam/kiapress/DE/Germany/pressemappen/ev6/24_11/Kia_EV6_MJ25_Pressemappe_11-24.pdf
+  source_name: Kia Deutschland, 'Kia EV6 MJ25 Pressemappe' (PDF, 11/2024)
+  retrieved: 2026-11-28
+  quote: unter optimalen Bedingungen in rund 18 Minuten von 10 auf 80 Prozent aufladen
+  locator: Page 18 (also page 4)
+  confidence: medium
+  claim: true
+  notes: Document gives one 18-min figure for both batteries, no separate value for 63 kWh.
+- variant_id: kia-ev6-facelift-84kwh-rwd
+  field: dc_minutes_10_80
+  value: 18
+  unit: min
+  source_url: https://www.kia.com/uk/new-cars/ev6/specification
+  source_name: Kia UK, 'EV6 Specification' (web page)
+  retrieved: 2026-11-28
+  quote: DC Charge Time (10-80%) - 350kw (max 200A) ... 18
+  locator: Charging table, 84.0kWh RWD 225 BHP column
+  confidence: high
+  claim: true
+  notes: 'Needs a charger of at least 260 kW (page footnote). DE Pressemappe also: ''rund 18 Minuten''.'
+- variant_id: kia-ev6-facelift-84kwh-awd
+  field: dc_minutes_10_80
+  value: 18
+  unit: min
+  source_url: https://www.kia.com/uk/new-cars/ev6/specification
+  source_name: Kia UK, 'EV6 Specification' (web page)
+  retrieved: 2026-11-28
+  quote: DC Charge Time (10-80%) - 350kw (max 200A) ... 18
+  locator: Charging table, 84.0kWh AWD Dual Motor 320 BHP column
+  confidence: high
+  claim: true
+- variant_id: kia-ev6-gen1-gt
+  field: boot_l
+  value: 480
+  unit: l
+  source_url: https://press.kia.com/content/dam/kiapress/AT/PDF2022/2822%20Kia%20EV6%20GT%20Marktstart.pdf
+  source_name: Kia Austria, press release 'Kia EV6 GT Marktstart' (PDF, 02.08.2022)
+  retrieved: 2026-11-28
+  quote: Der 480 Liter fassende Gepäckraum
+  locator: Page 3
+  confidence: medium
+  notes: 'Norm not stated; folded 1,260 l. Kia Spain EV6 GT ficha técnica: ''Maletero (+ 20 l delante) 480 1.260'' (frunk 20 l separate).'
+- variant_id: kia-ev6-gen1-gt
+  field: wltp_range_km
+  value: 424
+  unit: km
+  source_url: https://press.kia.com/content/dam/kiapress/AT/PDF2022/2822%20Kia%20EV6%20GT%20Marktstart.pdf
+  source_name: Kia Austria, press release 'Kia EV6 GT Marktstart' (PDF, 02.08.2022)
+  retrieved: 2026-11-28
+  quote: Mit einer Akkuladung kann er bis zu 424 Kilometer zurücklegen
+  locator: Page 1, with note '(kombinierter Zyklus, nach WLTP)'
+  confidence: high
+  claim: true
+  notes: 77.4 kWh battery (page 7). Same 424 km in Kia Spain ficha técnica.
+- variant_id: kia-ev6-gen1-gt
+  field: consumption_kwh_100km
+  value: 20.6
+  unit: kWh/100km
+  source_url: https://press.kia.com/content/dam/kiapress/ES/Kia%20EV6%20GT%20-%20Ficha%20técnica.pdf
+  source_name: Kia Spain, 'Kia EV6 GT - Ficha técnica' (PDF, undated, 2022)
+  retrieved: 2026-11-28
+  quote: Consumo 20,6 (combinado kWh/100 km)*
+  locator: Consumption row
+  confidence: medium
+  claim: true
+  notes: Sheet says figures were provisional, pending homologation. Kia Austria current EV6 page also shows 20,6 kWh/100 km for GT, but that is the facelift GT (84 kWh), so not used.
+- variant_id: mercedes-eqa-h243-base
+  field: boot_l
+  value: 340
+  unit: l
+  source_url: https://media.mercedes-benz.be/download/d6ba2296-fc1a-4107-8e50-c3b08bbc55b8/eqaampeqbcommuniqueacutepressecomplet.pdf
+  source_name: 'Mercedes-Benz Belgium media, ''Nouveau look et encore plus intelligents : EQA et EQB entièrement actualisés'' (press kit PDF, 24 Aug 2023)'
+  retrieved: 2026-11-28
+  quote: Volume de coffre VDA  L  340-1 320
+  locator: PDF page 12, 'Données techniques les plus importantes' (EQA), row 'Volume de coffre VDA' (one value spanning EQA 250 / 250+ / 300 4MATIC / 350 4MATIC columns)
+  confidence: medium
+  notes: VDA. Seats up 340, folded 1320. Same figure for all EQA facelift variants. Text also says 'Le coffre à bagages a une contenance de 340 à 1 320 litres.' Launch press kit (some other values still
+    'xx' placeholders). 'Base' assumed = EQA 250.
+- variant_id: mercedes-eqa-h243-300-4matic
+  field: boot_l
+  value: 340
+  unit: l
+  source_url: https://media.mercedes-benz.be/download/d6ba2296-fc1a-4107-8e50-c3b08bbc55b8/eqaampeqbcommuniqueacutepressecomplet.pdf
+  source_name: 'Mercedes-Benz Belgium media, ''Nouveau look et encore plus intelligents : EQA et EQB entièrement actualisés'' (press kit PDF, 24 Aug 2023)'
+  retrieved: 2026-11-28
+  quote: Volume de coffre VDA  L  340-1 320
+  locator: PDF page 12, 'Données techniques les plus importantes' (EQA), row 'Volume de coffre VDA', spans all columns incl. EQA 300 4MATIC
+  confidence: medium
+  notes: VDA. Single figure for all EQA variants (no separate 4MATIC value given).
+- variant_id: mercedes-eqa-h243-350-4matic
+  field: boot_l
+  value: 340
+  unit: l
+  source_url: https://media.mercedes-benz.be/download/d6ba2296-fc1a-4107-8e50-c3b08bbc55b8/eqaampeqbcommuniqueacutepressecomplet.pdf
+  source_name: 'Mercedes-Benz Belgium media, ''Nouveau look et encore plus intelligents : EQA et EQB entièrement actualisés'' (press kit PDF, 24 Aug 2023)'
+  retrieved: 2026-11-28
+  quote: Volume de coffre VDA  L  340-1 320
+  locator: PDF page 12, 'Données techniques les plus importantes' (EQA), row 'Volume de coffre VDA', spans all columns incl. EQA 350 4MATIC
+  confidence: medium
+  notes: VDA. Single figure for all EQA variants.
+- variant_id: mg-mg4-gen1-standard-long-range
+  field: boot_l
+  value: 388
+  unit: l
+  source_url: https://www.mg.co.uk/new-cars/mg4-ev
+  source_name: MG Motor UK, 'MG4 EV' model page (current range, retrieved Nov 2026)
+  retrieved: 2026-11-28
+  quote: 388L Boot volume (seats up) 1,164L Boot volume (seats folded)
+  locator: '''Space in the MG4 EV'' section'
+  confidence: low
+  notes: One figure for whole MG4 range; norm not stated. Page shows the CURRENT UK range (Premium Long Range / Extended Range / XPOWER), not a 2023 spec sheet. Could not find an official 2023-era boot
+    figure to confirm it matches older cars - verify before publishing.
+- variant_id: mg-mg4-gen1-xpower
+  field: boot_l
+  value: 388
+  unit: l
+  source_url: https://www.mg.co.uk/new-cars/mg4-ev-xpower
+  source_name: MG Motor UK, MG4 EV model page (the XPOWER URL lands on the shared MG4 EV page that lists the XPOWER trim; retrieved Nov 2026)
+  retrieved: 2026-11-28
+  quote: a rear boot that features 388 litres of storage
+  locator: '''Thoughtful Space'' section; trim selector lists ''XPOWER'''
+  confidence: low
+  notes: 'Not XPOWER-specific: generic MG4 figure. AWD XPOWER boot may differ; the XPOWER launch release (mg.co.uk/media-centre/mg-confirms-thrilling-mg4-ev-xpower, 04/07/2023) gives no boot figure. Treat
+    as unconfirmed for XPOWER.'
+- variant_id: polestar-2-gen1-lr-dual-2020
+  field: wltp_range_km
+  value: 482
+  unit: km
+  source_url: https://www.polestar.com/uk/manual/polestar-2/2022/article/b38b8b9623f83e5fc0a80151014ce73b/
+  source_name: Polestar, Polestar 2 (2022) owner's manual, 'The car's certified values for range and electricity consumption' (web page)
+  retrieved: 2026-11-28
+  quote: Long range Dual motor Low value 579 | 482 | 19.4
+  locator: 'WLTP table, row ''Long range Dual motor'', ''Low value'' group: urban/suburban km | combined km | combined kWh/100 km'
+  confidence: medium
+  claim: true
+  notes: 'T-178 review: the variant spans earlier model years, so the MY22 figure (the earliest official manual reached) is filed rather than MY23 (487 km / 19.3, polestar.com 2023 manual). MY20/MY21 certified
+    values not found on an official page; they may be lower. Low value = best-case wheels/options; the high value is in the same table.'
+- variant_id: polestar-2-gen1-lr-dual-2020
+  field: consumption_kwh_100km
+  value: 19.4
+  unit: kWh/100km
+  source_url: https://www.polestar.com/uk/manual/polestar-2/2022/article/b38b8b9623f83e5fc0a80151014ce73b/
+  source_name: Polestar, Polestar 2 (2022) owner's manual, 'The car's certified values for range and electricity consumption' (web page)
+  retrieved: 2026-11-28
+  quote: Long range Dual motor Low value 579 | 482 | 19.4
+  locator: 'WLTP table, row ''Long range Dual motor'', ''Low value'' group: urban/suburban km | combined km | combined kWh/100 km'
+  confidence: medium
+  claim: true
+  notes: 'T-178 review: the variant spans earlier model years, so the MY22 figure (the earliest official manual reached) is filed rather than MY23 (487 km / 19.3, polestar.com 2023 manual). MY20/MY21 certified
+    values not found on an official page; they may be lower. Low value = best-case wheels/options; the high value is in the same table.'
+- variant_id: polestar-2-gen1-lr-single-fwd
+  field: wltp_range_km
+  value: 542
+  unit: km
+  source_url: https://www.polestar.com/uk/manual/polestar-2/2022/article/b38b8b9623f83e5fc0a80151014ce73b/
+  source_name: Polestar, Polestar 2 (2022) owner's manual, 'The car's certified values for range and electricity consumption' (web page)
+  retrieved: 2026-11-28
+  quote: Long range Single motor Low value 693 | 542 | 17.1
+  locator: 'WLTP table, row ''Long range Single motor'', ''Low value'' group: urban/suburban km | combined km | combined kWh/100 km'
+  confidence: medium
+  claim: true
+  notes: 'T-178 review: the variant spans earlier model years, so the MY22 figure (the earliest official manual reached) is filed rather than MY23 (551 km / 17.0, polestar.com 2023 manual). MY20/MY21 certified
+    values not found on an official page; they may be lower. Low value = best-case wheels/options; the high value is in the same table.'
+- variant_id: polestar-2-gen1-lr-single-fwd
+  field: consumption_kwh_100km
+  value: 17.1
+  unit: kWh/100km
+  source_url: https://www.polestar.com/uk/manual/polestar-2/2022/article/b38b8b9623f83e5fc0a80151014ce73b/
+  source_name: Polestar, Polestar 2 (2022) owner's manual, 'The car's certified values for range and electricity consumption' (web page)
+  retrieved: 2026-11-28
+  quote: Long range Single motor Low value 693 | 542 | 17.1
+  locator: 'WLTP table, row ''Long range Single motor'', ''Low value'' group: urban/suburban km | combined km | combined kWh/100 km'
+  confidence: medium
+  claim: true
+  notes: 'T-178 review: the variant spans earlier model years, so the MY22 figure (the earliest official manual reached) is filed rather than MY23 (551 km / 17.0, polestar.com 2023 manual). MY20/MY21 certified
+    values not found on an official page; they may be lower. Low value = best-case wheels/options; the high value is in the same table.'
+- variant_id: polestar-2-gen1-sr-single-fwd
+  field: wltp_range_km
+  value: 474
+  unit: km
+  source_url: https://www.polestar.com/uk/manual/polestar-2/2022/article/b38b8b9623f83e5fc0a80151014ce73b/
+  source_name: Polestar, Polestar 2 (2022) owner's manual, 'The car's certified values for range and electricity consumption' (web page)
+  retrieved: 2026-11-28
+  quote: Standard range Single motor Low value 610 | 474 | 16.7
+  locator: 'WLTP table, row ''Standard range Single motor'', ''Low value'' group: urban/suburban km | combined km | combined kWh/100 km'
+  confidence: medium
+  claim: true
+  notes: 'T-178 review: the variant spans earlier model years, so the MY22 figure (the earliest official manual reached) is filed rather than MY23 (478 km / 16.5, polestar.com 2023 manual). MY20/MY21 certified
+    values not found on an official page; they may be lower. Low value = best-case wheels/options; the high value is in the same table.'
+- variant_id: polestar-2-gen1-sr-single-fwd
+  field: consumption_kwh_100km
+  value: 16.7
+  unit: kWh/100km
+  source_url: https://www.polestar.com/uk/manual/polestar-2/2022/article/b38b8b9623f83e5fc0a80151014ce73b/
+  source_name: Polestar, Polestar 2 (2022) owner's manual, 'The car's certified values for range and electricity consumption' (web page)
+  retrieved: 2026-11-28
+  quote: Standard range Single motor Low value 610 | 474 | 16.7
+  locator: 'WLTP table, row ''Standard range Single motor'', ''Low value'' group: urban/suburban km | combined km | combined kWh/100 km'
+  confidence: medium
+  claim: true
+  notes: 'T-178 review: the variant spans earlier model years, so the MY22 figure (the earliest official manual reached) is filed rather than MY23 (478 km / 16.5, polestar.com 2023 manual). MY20/MY21 certified
+    values not found on an official page; they may be lower. Low value = best-case wheels/options; the high value is in the same table.'
+- variant_id: volvo-ex30-gen1-base
+  field: boot_l
+  value: 318
+  unit: l
+  source_url: https://www.volvocars.com/en-sa/cars/ex30-electric/specifications/
+  source_name: Volvo Cars Saudi Arabia, 'Explore EX30 specifications' (web page)
+  retrieved: 2026-11-28
+  quote: 'Luggage capacity (open) - second row up: 318 l'
+  locator: Specifications, dimensions/capacity block (shown after the Twin Motor Performance specs)
+  confidence: low
+  notes: 'Norm not stated. Same page also lists ''Luggage capacity (max) - second row up: 400 l'' and front 7 l. Shown only in the Twin Motor Performance block; assumed same body for all EX30. Non-EU national
+    site; Volvo media spec pages (volvocars.com/.../media/models/ex30/.../specifications) were blocked or empty, and the Volvo Belux Cision releases have no litre figure.'
+- variant_id: volvo-ex30-gen1-69-kwh
+  field: boot_l
+  value: 318
+  unit: l
+  source_url: https://www.volvocars.com/en-sa/cars/ex30-electric/specifications/
+  source_name: Volvo Cars Saudi Arabia, 'Explore EX30 specifications' (web page)
+  retrieved: 2026-11-28
+  quote: 'Luggage capacity (open) - second row up: 318 l'
+  locator: Specifications, dimensions/capacity block
+  confidence: low
+  notes: See base variant note; same body assumed.
+- variant_id: volvo-ex30-gen1-twin-motor
+  field: boot_l
+  value: 318
+  unit: l
+  source_url: https://www.volvocars.com/en-sa/cars/ex30-electric/specifications/
+  source_name: Volvo Cars Saudi Arabia, 'Explore EX30 specifications' (web page)
+  retrieved: 2026-11-28
+  quote: 'Luggage capacity (open) - second row up: 318 l'
+  locator: Specifications, Twin Motor Performance block, dimensions/capacity
+  confidence: low
+  notes: See base variant note.
+- variant_id: volvo-ex30-gen1-twin-motor-performance
+  field: boot_l
+  value: 318
+  unit: l
+  source_url: https://www.volvocars.com/en-sa/cars/ex30-electric/specifications/
+  source_name: Volvo Cars Saudi Arabia, 'Explore EX30 specifications' (web page)
+  retrieved: 2026-11-28
+  quote: 'Luggage capacity (open) - second row up: 318 l'
+  locator: Specifications, Twin Motor Performance block, dimensions/capacity
+  confidence: medium
+  notes: Listed directly under the Twin Motor Performance specs. Norm not stated; 'max' figure 400 l.
+- variant_id: zeekr-001-gen1-base
+  field: boot_l
+  value: 539
+  unit: l
+  source_url: https://www.zeekr.eu/en-se/models/001
+  source_name: Zeekr Europe, '001' model page (Sweden, English; retrieved Nov 2026)
+  retrieved: 2026-11-28
+  quote: Storage Capacity ... LuggageCapacity 539 Litres
+  locator: '''Storage Capacity'' section'
+  confidence: low
+  notes: One figure, no variant split, no norm, not stated as seats-up (seats-up assumed). Page shows the current EU 001 (likely the updated model), not a 2023/2024 spec sheet. NL page (zeekr.eu/en-nl/models/001)
+    shows the same 539. Leaflet PDFs linked from search now 404.
+- variant_id: zeekr-001-gen1-base-2024
+  field: boot_l
+  value: 539
+  unit: l
+  source_url: https://www.zeekr.eu/en-se/models/001
+  source_name: Zeekr Europe, '001' model page (Sweden, English; retrieved Nov 2026)
+  retrieved: 2026-11-28
+  quote: Storage Capacity ... LuggageCapacity 539 Litres
+  locator: '''Storage Capacity'' section'
+  confidence: low
+  notes: See zeekr-001-gen1-base note.
+- variant_id: zeekr-001-gen1-140-kwh-extended-range
+  field: boot_l
+  value: 539
+  unit: l
+  source_url: https://www.zeekr.eu/en-se/models/001
+  source_name: Zeekr Europe, '001' model page (Sweden, English; retrieved Nov 2026)
+  retrieved: 2026-11-28
+  quote: Storage Capacity ... LuggageCapacity 539 Litres
+  locator: '''Storage Capacity'' section'
+  confidence: low
+  notes: Generic 001 figure; the EU page does not list a 140 kWh version. Same body assumed.
+- variant_id: zeekr-001-gen1-140-kwh-extended-range-2024
+  field: boot_l
+  value: 539
+  unit: l
+  source_url: https://www.zeekr.eu/en-se/models/001
+  source_name: Zeekr Europe, '001' model page (Sweden, English; retrieved Nov 2026)
+  retrieved: 2026-11-28
+  quote: Storage Capacity ... LuggageCapacity 539 Litres
+  locator: '''Storage Capacity'' section'
+  confidence: low
+  notes: Generic 001 figure; the EU page does not list a 140 kWh version. Same body assumed.
+- variant_id: bmw-i4-g26-xdrive40
+  field: boot_l
+  value: 470
+  unit: l
+  source_url: https://newsroom.bmwgroup.com/emea/fr-lu/la-nouvelle-bmw-i4-et-la-nouvelle-bmw-serie-4-gran-coupe
+  source_name: BMW Group PressClub BeLux, 'The new BMW i4 and the new BMW 4 Series Gran Coupé' (24 April 2024)
+  retrieved: 2026-11-28
+  quote: boot capacity of all variants of the BMW i4 and BMW 4 Series Gran Coupé can be expanded from 470 litres
+  locator: Highlights list, boot capacity bullet (model update from July 2024 production)
+  confidence: medium
+  notes: Applies to all i4 variants of the July 2024 update, so to xDrive40; seats-up figure (470 l, up to 1,290 l folded).

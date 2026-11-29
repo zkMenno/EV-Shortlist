@@ -76,7 +76,13 @@ sources:
        # XPENG's own static spec sheets (T-140)
        a-cdn.xpeng.com/www/public/static/pdf/,
        # official register (CC0), cited where a maker figure was checked against it
-       opendata.rdw.nl]}
+       opendata.rdw.nl,
+       # T-178 (batch T-178): maker / importer press rooms, owner's manuals and own spec pages
+       newsroom.bmwgroup.com, media.mercedes-benz.be, press.kia.com, www.kia.com, org-prod2-press.kia.com,
+       volkswagen-newsroom.com, www.skoda-storyboard.com, seat-mediacenter.es, www.tesla.com,
+       www.polestar.com, www.volvocars.com, www.zeekr.eu,
+       # Volkswagen AG ID.3 (2023) press pack on Prezly: path prefix only
+       cdn.uc.assets.prezly.com/73786b5b-a631-4f04-8ec4-08f1a076fafb/]}
   - {id: cited-third-party, name: "Facts cited from press, dealer and review pages", owner: various, licence: none (individual facts cited by URL and date), access: manual, cadence: ad hoc, status: blocked,
      terms: "Decision 068 clears maker documents only. Facts in data/manual/ that cite a press, dealer or review page (fact-level `source: cited-third-party`) stay internal evidence and never reach a release."}
   - {id: autotijd, name: "Autotijd.be Belgian price lists (third-party copies of importer lists)", owner: Autotijd.be, licence: none (all rights reserved; no reuse terms), access: manual, cadence: ad hoc, status: blocked,
