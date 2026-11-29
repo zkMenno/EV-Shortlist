@@ -2,7 +2,7 @@
 
 One screen: what's happening. Coordinator only. Task details live in `tasks/`.
 
-_Last updated: 2026-11-28 23:10 UTC by COORDINATOR (release 5 live; T-138/T-139/T-172/T-173 done; Now: T-178 boot fill + T-180 closest cars, then QA re-check; Decisions 092–094)._
+_Last updated: 2026-11-29 03:00 UTC (COORDINATOR, after T-178 / release 6)_
 
 ## Launch scope (Decision 051, docs/spec/launch-scope.md)
 
@@ -31,7 +31,7 @@ Done: T-149–T-156, T-158–T-167 (data release 4 `data-v4` live on `staging.ev
 **Running (claim check G-75, `scripts/claim_check.py`):**
 - **T-180** #266 + **T-182** #268 + schema #260 (WS2, Claude batch).
 - **T-183** #270 hero wizard 2+2+1 (Menno's chat; fresh review CHANGES REQUESTED: feature-map M1).
-- **T-174 / T-176 / T-177** (Antigravity batch; #272).
+- **T-174 / T-176 / T-177** (Antigravity batch; #272 T-176, #274 T-177).
 
 **Then:** QA re-check of A-37 M1–M4 on staging (after T-180, T-182, T-183 merge) → public launch go/no-go.
 
