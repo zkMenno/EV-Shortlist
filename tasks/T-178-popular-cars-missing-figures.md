@@ -28,5 +28,5 @@ Citation display (T-139); hero ranking code (T-180).
 - Seen, not fixed (for WS1/WS3): Zeekr 001 140 kWh WLTP 850 km looks like a CLTC figure; ID.3 GTX battery 79 vs seed 77 kWh; Enyaq RS 220 vs 225 kW; ID.4 Pure DC 110 → 115 kW from late 2023 (variant split by year?).
 
 ## Review
-- 2026-11-29 fresh subagent, #264 head 8734fc5 and #265 head 2324847: R0–R3, D2, D4, manual check, 8 maker-page spot checks: pass; should-fix Polestar 2 model-year match → fixed in 29108f1 (MY22 values). Round 2 on #265 e84a8ca: pass (Polestar values re-fetched). Merged #264 (be60cdc), #265 (a0986bc).
-- 2026-11-29 fresh subagent, #267 head 2f17df9: R0–R4, D1 (8 target values in the release catalogue with manual-cite provenance; no row value 5 → null): pass; should-fix: PR body note on the EEA cache fallback → added. Merged at 78e05c0 after main was merged in.
+- 2026-11-29 fresh subagent, #264 head 8734fc5 and #265 head 2324847: R0–R3, D2, D4, manual check, 8 maker-page spot checks: pass; should-fix Polestar 2 model-year match → fixed in 29108f1 (MY22 values). Round 2 on #265 e84a8ca: pass (Polestar values re-fetched). Merged #264 (main 99ca7ad), #265 (main 387a217).
+- 2026-11-29 fresh subagent, #267 head 2f17df9: R0–R4, D1 (8 target values in the release catalogue with manual-cite provenance; no row value 5 → null): pass; should-fix: PR body note on the EEA cache fallback → added. Merged as main e5306cf (PR head 78e05c0, after main was merged in).
