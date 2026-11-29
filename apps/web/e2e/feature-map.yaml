@@ -124,18 +124,18 @@ features:
     title: "Hero: tapping through the questions as a second car builds the runabout profile"
     triggers: [src/components/Hero.tsx, src/components/HeroSteps.tsx, src/lib/shortlist.ts, src/lib/hero-state.ts]
     steps:
-      # T-132: one question per screen; a second car skips the long-trips question.
+      # T-132 + T-183: one question per screen, 2 + 2 + 1 (where you live, what the car is for, charging, budget).
       - goto: /nl/en
       - click: "label:has(@hero-country-nl)"
-      - click: "label:has(@hero-role-second)"
-      - click: "label:has(@hero-charge-home)"
       - click: "label:has(@hero-area-town)"
+      - click: "label:has(@hero-use-second)"
+      - click: "label:has(@hero-charge-home)"
       - click: "@hero-show"
       - wait: "@hero-card"
     expect:
       - text: "@hero-profile"
         contains: Runabout
-        what: the profile name after the four profile questions
+        what: the profile name after the profile questions
         why: tapping an answer doesn't update the profile
       - url: "role=second"
         what: the answer in the address bar
@@ -206,7 +206,7 @@ features:
         contains: A second car
         what: every answer listed in the sidebar
         why: the sidebar doesn't say what the visitor picked
-      - visible: "@hero-answer-role"
+      - visible: "@hero-answer-use"
         what: a change button next to each answer
         why: changing one answer means starting over
       - attr: "@hero-all-cars-link"
@@ -243,15 +243,15 @@ features:
     triggers: [src/components/Hero.tsx, src/components/HeroSteps.tsx, src/lib/hero-state.ts]
     steps:
       - goto: /nl/en?role=main&trips=monthly&charge=home&budget=25000
-      - wait: "@hero-answer-trips"
-      - click: "@hero-answer-trips"
-      - wait: "@hero-q-trips"
+      - wait: "@hero-answer-use"
+      - click: "@hero-answer-use"
+      - wait: "@hero-q-use"
     expect:
-      - url: "q=trips"
-        what: the trips question in the address bar
+      - url: "q=use"
+        what: the use question in the address bar
         why: Back won't return to the results (every question is a history entry, T-132)
-      - visible: "@hero-q-trips"
-        what: the long-trips question
+      - visible: "@hero-q-use"
+        what: the what-is-this-car-for question
         why: the change button doesn't lead to the answer it names
       - text: "@hero-stepline"
         match: "\\d"

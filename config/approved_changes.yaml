@@ -661,3 +661,66 @@ approved:
   - {<<: *t178scores, id: zeekr-001-gen1-base}
   - {<<: *t178scores, id: zeekr-001-gen1-base-2024}
   - {<<: *t178scores, file: catalogue.json, id: kia-ev6-gen1-gt, field: "*", reason: "T-178: Kia EV6 GT (gen1) gets its cited Kia Austria WLTP 424 km and Kia Spain 20.6 kWh/100 km (provisional sheet); real range, consumption and DC km derive from those instead of the EPA-based estimate (297 -> 339 km real range, 24.2 -> 20.6 kWh/100 km)."}
+
+  # Phase A data cleanliness (PR #275, 2026-11-29): resolves all 4 Release 6 plausibility withholds,
+  # replaces mis-spec'd OpenEV Kona SX2 & Mercedes EQB 250+ records with cited OEM seed rows, and
+  # closes all 6 top-30 hero figure gaps (Decisions 068, 087, 092). Scoped to release 7 only.
+  - &phasea_kona
+    release: 7
+    file: catalogue.json
+    approved_by: "PR #275 (Phase A data cleanliness; Decisions 068 / 087)"
+    reason: "PR #275: OpenEV's MY2023-2025 Kona Electric files repeated outgoing OS-gen figures (36/58 kWh, 7.2 kW AC, 100/150 kW, 1,685/1,820 kg) and tripped the WLTP plausibility withhold. Held in source_holds and replaced under the same stable IDs with cited Hyundai Motor Europe 09/2023 SX2 figures (48.4/65.4 kWh, 10.4 kW AC, 114.6/160 kW, 14.7 kWh/100 km LR, 41 min 10-80% DC replacing default curve, open-ended year_end)."
+    id: hyundai-kona-electric-sx2-long-range
+    field: battery_kwh_net
+    change: changed
+  - {<<: *phasea_kona, id: hyundai-kona-electric-sx2-long-range, field: ac_kw, change: changed}
+  - {<<: *phasea_kona, id: hyundai-kona-electric-sx2-long-range, field: power_kw, change: changed}
+  - {<<: *phasea_kona, id: hyundai-kona-electric-sx2-long-range, field: consumption_kwh_100km, change: changed}
+  - {<<: *phasea_kona, id: hyundai-kona-electric-sx2-long-range, field: "dc_*", change: any}
+  - {<<: *phasea_kona, id: hyundai-kona-electric-sx2-long-range, field: weight_kg, change: cleared}
+  - {<<: *phasea_kona, id: hyundai-kona-electric-sx2-long-range, field: year_end, change: cleared}
+  - {<<: *phasea_kona, id: hyundai-kona-electric-sx2-standard-range, field: battery_kwh_net, change: changed}
+  - {<<: *phasea_kona, id: hyundai-kona-electric-sx2-standard-range, field: ac_kw, change: changed}
+  - {<<: *phasea_kona, id: hyundai-kona-electric-sx2-standard-range, field: power_kw, change: changed}
+  - {<<: *phasea_kona, id: hyundai-kona-electric-sx2-standard-range, field: "dc_*", change: any}
+  - {<<: *phasea_kona, id: hyundai-kona-electric-sx2-standard-range, field: weight_kg, change: cleared}
+  - {<<: *phasea_kona, id: hyundai-kona-electric-sx2-standard-range, field: year_end, change: cleared}
+  - &phasea_eqb
+    release: 7
+    file: catalogue.json
+    approved_by: "PR #275 (Phase A data cleanliness; Decisions 068 / 087)"
+    reason: "PR #275: OpenEV's MY2023-2025 EQB Base/7-Seater files repeated pre-facelift 66.5 kWh gross / 419-410 km WLTP / 2,120-2,180 kg figures. Held in source_holds and replaced under the same stable IDs with cited Mercedes-Benz AG 24 Aug 2023 EQB 250+ specs (70.5 kWh, 536 km WLTP, 439.5 km real range) and Mercedes-Benz UK Sep 2024 32 min 10-80% DC (replacing default curve, dc_avg_10_80_kw 67.4 -> 92.5 kW)."
+    id: mercedes-eqb-gen1-base
+    field: wltp_range_km
+    change: changed
+  - {<<: *phasea_eqb, id: mercedes-eqb-gen1-base, field: real_range_km, change: changed}
+  - {<<: *phasea_eqb, id: mercedes-eqb-gen1-base, field: "dc_*", change: any}
+  - {<<: *phasea_eqb, id: mercedes-eqb-gen1-base, field: weight_kg, change: cleared}
+  - {<<: *phasea_eqb, id: mercedes-eqb-gen1-7-seater, field: wltp_range_km, change: changed}
+  - {<<: *phasea_eqb, id: mercedes-eqb-gen1-7-seater, field: real_range_km, change: changed}
+  - {<<: *phasea_eqb, id: mercedes-eqb-gen1-7-seater, field: "dc_*", change: any}
+  - {<<: *phasea_eqb, id: mercedes-eqb-gen1-7-seater, field: weight_kg, change: cleared}
+  - release: 7
+    file: catalogue.json
+    approved_by: "PR #275 (Phase A data cleanliness; Decisions 068 / 087)"
+    reason: "PR #275: BMW iX1 xDrive30 cited 29 min 10-80% DC time (BMW UK technical data) replaces the generic default DC curve, clearing dc_curve_status (default -> None) and dc_peak_held_min (7.2 -> None)."
+    id: bmw-ix1-gen1-xdrive30
+    field: "dc_*"
+    change: cleared
+  - &phasea_scores
+    release: 7
+    file: shortlist_scores.json
+    approved_by: "PR #275 (Phase A data cleanliness; Decision 092)"
+    reason: "PR #275: previously withheld or unknown hero figures (WLTP/real range, DC km/20 min, boot_l, battery_kwh_net) now resolve from official OEM citations and pack split, moving shortlist scores and bands across these 10 updated variants under Decision 092."
+    id: audi-e-tron-ge-s
+    field: "scores.*"
+    change: changed
+  - {<<: *phasea_scores, id: bmw-ix1-gen1-xdrive30}
+  - {<<: *phasea_scores, id: byd-atto-3-gen1-60kwh}
+  - {<<: *phasea_scores, id: cupra-born-gen1-45kwh}
+  - {<<: *phasea_scores, id: hyundai-kona-electric-sx2-long-range}
+  - {<<: *phasea_scores, id: hyundai-kona-electric-sx2-standard-range}
+  - {<<: *phasea_scores, id: kia-ev3-gen1-awd}
+  - {<<: *phasea_scores, id: mercedes-eqb-gen1-7-seater}
+  - {<<: *phasea_scores, id: mercedes-eqb-gen1-base}
+  - {<<: *phasea_scores, id: tesla-model-s-facelift-raven-long-range}

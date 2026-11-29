@@ -10,6 +10,22 @@ export function usePopover() {
   const pop = useRef<HTMLSpanElement>(null);
   const [open, setOpen] = useState(false);
   const pinned = useRef(false);
+  // T-183 (Menno): hover-open tips closed the moment the mouse left the ⓘ, so "Learn more" could only be
+  // reached by clicking. Leaving starts a short grace period; entering the tip (or the ⓘ again) cancels it.
+  const leaveTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const cancelLeave = () => {
+    if (leaveTimer.current) clearTimeout(leaveTimer.current);
+    leaveTimer.current = null;
+  };
+  const leaveSoon = () => {
+    if (pinned.current) return;
+    cancelLeave();
+    leaveTimer.current = setTimeout(() => {
+      leaveTimer.current = null;
+      if (!pinned.current) setOpen(false);
+    }, 250);
+  };
+  useEffect(() => cancelLeave, []);
 
   const place = useCallback(() => {
     const b = btn.current;
@@ -48,10 +64,11 @@ export function usePopover() {
     type: "button" as const,
     "aria-describedby": id,
     "aria-expanded": open,
-    onMouseEnter: () => setOpen(true),
-    onMouseLeave: () => {
-      if (!pinned.current) setOpen(false);
+    onMouseEnter: () => {
+      cancelLeave();
+      setOpen(true);
     },
+    onMouseLeave: leaveSoon,
     onFocus: () => setOpen(true),
     onBlur: (e: React.FocusEvent) => {
       // Keep it open while focus moves into the popover (e.g. its "Learn more" link).
@@ -77,9 +94,8 @@ export function usePopover() {
     id,
     role: "tooltip" as const,
     hidden: !open,
-    onMouseLeave: () => {
-      if (!pinned.current) setOpen(false);
-    },
+    onMouseEnter: cancelLeave,
+    onMouseLeave: leaveSoon,
     className:
       "fixed z-50 rounded-md border border-slate-300 bg-white p-3 text-left text-sm font-normal normal-case text-slate-900 shadow-lg",
   };

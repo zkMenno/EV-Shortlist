@@ -4,6 +4,15 @@ What shipped, per wave. Written at the end of each wave, not per commit. Focuses
 
 ---
 
+## 2026-11-27 → 29 — Launch must-fixes, data releases 4–6
+
+Staging now shows what a buyer needs in all 7 launch countries; the public launch waits on a QA re-check.
+
+- **Data:** releases 4, 5 and 6. Every top-30 popular generation priced in NL BE DE FR ES IT UK; UK prices converted from € list prices at the ECB rate are labelled as estimates (Decisions 091, 093). Popular cars' boot, WLTP and fast-charge figures filled from cited maker sources: missing boot 56 → 3, DC 16 → 2 of 107 top-30 variants. Every cited fact keeps its own citation.
+- **Hero:** ranks only on known must-haves (Decision 092); when fewer than 5 cars pass it shows the closest ones and what they miss (Decision 094); NL gets the "≈ €X a month" estimate from DNB's rate.
+- **Scope:** lease mode and favourites hearts off; /learn shows the 3 launch guides only, waiting for Menno's review.
+- **Process:** one claim check before any chat starts (G-75, `scripts/claim_check.py`), so two chats never build the same task.
+
 ## 2026-11-15 — Overnight prototype 1 (waves 1–4, addenda 4–7, backlog)
 
 A working prototype on `proto/overnight-1` (PR #1). Summary for humans in _archive/workstreams/OVERNIGHT/MORNING.md.

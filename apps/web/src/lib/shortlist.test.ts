@@ -82,7 +82,8 @@ describe("picker → profile (Decision 050)", () => {
     const kerb = resolveProfile(A({ role: "only", trips: "often", charge: "work" }))!;
     const dc = presetsFor(kerb).filter((p) => p.field === "dc_km_per_20min");
     expect(dc).toHaveLength(1);
-    expect(dc[0]!.min).toBe(200);
+    // Road-tripper 90 (T-183 floor), kerbside charger 120: the stricter wins.
+    expect(dc[0]!.min).toBe(120);
     expect(presetsFor(kerb).some((p) => p.field === "ac_kw")).toBe(true);
   });
   it("an unknown value passes a preset as 'unknown', never 'fail'", () => {
@@ -512,50 +513,50 @@ describe("budget rule (Decision 064)", async () => {
   describe("closest cars when fewer than 5 pass (T-180, Decision 094)", () => {
     const q = (budget: number | null) => ({ country: "NL" as const, cond: "any" as const, budget, filters: defaultFilters(), presetsOff: [] as PresetField[], nowYear: 2026 });
     const on = { hasScores: true };
-    // Road-tripper must-haves: DC ≥ 200 km/20 min, real range ≥ 350 km, boot ≥ 380 l (data/editorial/shortlist_rules.yaml).
+    // Road-tripper must-haves (T-183): DC ≥ 90 km/20 min, real range ≥ 300 km, boot ≥ 350 l (data/editorial/shortlist_rules.yaml).
     const car = (id: string, o: Partial<ExploreRow> = {}, score = 50, price = 13000) =>
       scored(withBands(id, [model(2021, price)], { model_id: id, generation_id: `${id}-g`, dc_km_per_20min: 250, real_range_km: 400, boot_l: 450, ...o }), "road-tripper", score);
     const pass = (n: number) => Array.from({ length: n }, (_, i) => car(`pass${i}`, {}, 40 + i));
     const misses = [
-      car("boot330", { boot_l: 330 }, 30), // 1 miss, 13 % short
-      car("boot370", { boot_l: 370 }, 20), // 1 miss, 2.6 % short: nearer than boot330 despite the lower score
+      car("boot310", { boot_l: 310 }, 30), // 1 miss, 11.4 % short
+      car("boot340", { boot_l: 340 }, 20), // 1 miss, 2.9 % short: nearer than boot310 despite the lower score
       car("noboot", { boot_l: undefined }, 90), // 1 miss, unknown = 100 %
-      car("two", { boot_l: 375, real_range_km: 345 }, 95), // 2 misses: after every 1-miss car
-      car("range300", { real_range_km: 300 }, 10), // 1 miss, 14 %
-      car("dear", { boot_l: 379 }, 99, 40000), // over budget: never closest
+      car("two", { boot_l: 345, real_range_km: 295 }, 95), // 2 misses: after every 1-miss car
+      car("range250", { real_range_km: 250 }, 10), // 1 miss, 16.7 %
+      car("dear", { boot_l: 345 }, 99, 40000), // over budget: never closest
     ];
 
     it("documents the nearest formula: relative shortfall, unknown = 1", () => {
-      expect(shortfall({ field: "boot_l", dir: "min", need: 380, have: 330 })).toBeCloseTo(50 / 380);
+      expect(shortfall({ field: "boot_l", dir: "min", need: 350, have: 310 })).toBeCloseTo(40 / 350);
       expect(shortfall({ field: "length_mm", dir: "max", need: 4300, have: 4515 })).toBeCloseTo(215 / 4300);
-      expect(shortfall({ field: "boot_l", dir: "min", need: 380, have: null })).toBe(1);
+      expect(shortfall({ field: "boot_l", dir: "min", need: 350, have: null })).toBe(1);
     });
     it("0 passing: 5 closest cars, nearest first (fewest misses, then smallest shortfall), none ranked", () => {
       const res = rankHero(misses, roadTripper, q(15000), on);
       expect(res.picks).toEqual([]);
-      expect(res.closest.map((c) => c.row.variant_id)).toEqual(["boot370", "boot330", "range300", "noboot", "two"]);
+      expect(res.closest.map((c) => c.row.variant_id)).toEqual(["boot340", "boot310", "range250", "noboot", "two"]);
       expect(res.closest.every((c) => c.rank === null && c.price !== null && c.price.amount <= 15000)).toBe(true);
-      expect(res.closest[1]!.misses).toEqual([{ field: "boot_l", dir: "min", need: 380, have: 330 }]);
-      expect(res.closest[3]!.misses).toEqual([{ field: "boot_l", dir: "min", need: 380, have: null }]);
+      expect(res.closest[1]!.misses).toEqual([{ field: "boot_l", dir: "min", need: 350, have: 310 }]);
+      expect(res.closest[3]!.misses).toEqual([{ field: "boot_l", dir: "min", need: 350, have: null }]);
     });
     it("3 passing: passing cars first, then 2 closest", () => {
       const res = rankHero([...misses, ...pass(3)], roadTripper, q(15000), on);
       expect(res.picks.map((p) => p.row.variant_id)).toEqual(["pass2", "pass1", "pass0"]);
-      expect(res.closest.map((c) => c.row.variant_id)).toEqual(["boot370", "boot330"]);
+      expect(res.closest.map((c) => c.row.variant_id)).toEqual(["boot340", "boot310"]);
     });
     it("5 or more passing: no closest group", () => {
       for (const n of [5, 7]) expect(rankHero([...misses, ...pass(n)], roadTripper, q(15000), on).closest).toEqual([]);
     });
     it("a known near miss comes before an unknown figure; the unknown one still counts in the left-out note when it doesn't fit", () => {
       const res = rankHero([...misses, ...pass(4)], roadTripper, q(15000), on);
-      expect(res.closest.map((c) => c.row.variant_id)).toEqual(["boot370"]);
+      expect(res.closest.map((c) => c.row.variant_id)).toEqual(["boot340"]);
       // noboot (unknown boot, otherwise a pick) is not shown, so the T-138 note counts it.
       expect(res.unknownMustHave).toBe(1);
       expect(res.unknownFields).toEqual(["boot_l"]);
     });
     it("one card per model: the model's nearest version; a model with a passing version is never closest", () => {
-      const nearV = car("m-near", { model_id: "m", boot_l: 375 }, 10);
-      const farV = car("m-far", { model_id: "m", boot_l: 300 }, 90);
+      const nearV = car("m-near", { model_id: "m", boot_l: 345 }, 10);
+      const farV = car("m-far", { model_id: "m", boot_l: 280 }, 90);
       const res = rankHero([farV, nearV], roadTripper, q(15000), on);
       expect(res.closest.map((c) => [c.row.variant_id, c.alternatives])).toEqual([["m-near", 1]]);
       const passV = car("m-pass", { model_id: "m" }, 5);
@@ -566,11 +567,15 @@ describe("budget rule (Decision 064)", async () => {
     it("a car ruled out by a gate may be closest, but only after every ungated near miss", () => {
       const gated = scored(withBands("slowdc", [model(2021, 12000)], { model_id: "slowdc", generation_id: "slowdc-g", dc_km_per_20min: 60, real_range_km: 400, boot_l: 450 }), "road-tripper", 99, "ruled-out");
       const res = rankHero([gated, ...misses], roadTripper, q(15000), on);
-      expect(res.closest.map((c) => c.row.variant_id)).toEqual(["boot370", "boot330", "range300", "noboot", "two"]);
+      expect(res.closest.map((c) => c.row.variant_id)).toEqual(["boot340", "boot310", "range250", "noboot", "two"]);
       const res2 = rankHero([gated, misses[0]!], roadTripper, q(15000), on);
-      expect(res2.closest.map((c) => c.row.variant_id)).toEqual(["boot330", "slowdc"]);
-      expect(res2.closest[1]!.misses).toEqual([{ field: "dc_km_per_20min", dir: "min", need: 200, have: 60 }]);
+      expect(res2.closest.map((c) => c.row.variant_id)).toEqual(["boot310", "slowdc"]);
+      expect(res2.closest[1]!.misses).toEqual([{ field: "dc_km_per_20min", dir: "min", need: 90, have: 60 }]);
       expect(res2.ruledOutByGate).toBe(0);
+    });
+    it("an owner-ruled-out generation stays out of closest too (T-183 + T-180)", () => {
+      const res = rankHero([misses[0]!, misses[1]!], roadTripper, q(15000), { ...on, ownerEras: { "boot340-g": "ruled_out" } });
+      expect(res.closest.map((c) => c.row.variant_id)).toEqual(["boot310"]);
     });
     it("left-out counters are unchanged: a car failing a must-have is not counted over budget", () => {
       const res = rankHero(misses, roadTripper, q(15000), on);
@@ -683,7 +688,7 @@ describe("budget rule (Decision 064)", async () => {
         const gbp = unp("gbp", 90, { price_new: { UK: { amount: 90000, currency: "GBP" } } });
         expect(rankHero([gbp, spring], roadTripper, q(15000), on).picks.map((p) => p.row.variant_id)).toEqual(["spring", "gbp"]);
       });
-      it("no price for the car: its generation's prices elsewhere, else its segment's cheapest car", () => {
+      it("no price for the car: its generation's prices elsewhere, else its segment's median list price", () => {
         const sib = scored(row("sib", { model_id: "g", generation_id: "g-g", price_new: { DE: { amount: 50000, currency: "EUR" } } }), "road-tripper", 10);
         const noPriceSameGen = scored(row("same-gen", { model_id: "g2", generation_id: "g-g" }), "road-tripper", 90);
         const lux = scored(row("lux-priced", { model_id: "lux", generation_id: "lux-g", segment: "F", price_new: { DE: { amount: 132000, currency: "EUR" } } }), "road-tripper", 10);
@@ -695,6 +700,31 @@ describe("budget rule (Decision 064)", async () => {
         expect(res.picks.map((p) => p.row.variant_id)).toEqual(["spring", "small-free", "no-seg"]);
         // sib and lux-priced (only priced abroad, far over), same-gen (via sib), lux-free (via segment F).
         expect(res.unpricedFar).toBe(4);
+      });
+      it("no price anywhere: a cheap used car of another model doesn't vouch for its segment (T-183, Lotus Eletre at €25k)", () => {
+        // Segment J-large: one old model cheap used, typical new list prices far over a €25k budget.
+        const oldUsed = scored(row("old-used", { model_id: "old", generation_id: "old-g", segment: "J-large", used_bands: { FR: [[2019, null, 24000, null, 0]] } as never }), "road-tripper", 5);
+        const listA = scored(row("list-a", { model_id: "a", generation_id: "a-g", segment: "J-large", price_new: { DE: { amount: 52000, currency: "EUR" } } }), "road-tripper", 5);
+        const listB = scored(row("list-b", { model_id: "b", generation_id: "b-g", segment: "J-large", price_new: { DE: { amount: 82000, currency: "EUR" } } }), "road-tripper", 5);
+        const listC = scored(row("list-c", { model_id: "c", generation_id: "c-g", segment: "J-large", price_new: { DE: { amount: 110000, currency: "EUR" } } }), "road-tripper", 5);
+        const eletre = unp("eletre", 99, { segment: "J-large" });
+        const res = rankHero([oldUsed, listA, listB, listC, eletre, spring], roadTripper, q(25000), on);
+        expect(res.picks.map((p) => p.row.variant_id)).not.toContain("eletre");
+        // Median list price €82k ≤ 2 × €45k: at that budget it may fill in again.
+        expect(rankHero([oldUsed, listA, listB, listC, eletre, spring], roadTripper, q(45000), on).picks.map((p) => p.row.variant_id)).toContain("eletre");
+      });
+      it("owner verdicts (T-183): a ruled-out generation never shows; a vetted one isn't dropped for a missing figure", () => {
+        // Every road-tripper floor met except the boot, which we don't know for m3.
+        const ok = { dc_km_per_20min: 150, real_range_km: 400, boot_l: 450 };
+        const leaf = scored(withBands("leaf", [model(2020, 14000)], { model_id: "leaf", generation_id: "leaf-ze1", ...ok }), "road-tripper", 80);
+        const m3 = scored(withBands("m3", [model(2019, 14500)], { model_id: "m3", generation_id: "m3-gen1", ...ok, boot_l: undefined }), "road-tripper", 70);
+        const eras = { "leaf-ze1": "ruled_out", "m3-gen1": "unrated" } as const;
+        const withPresets = { ...q(15000), presetsOff: [] };
+        const ids = (o?: typeof eras) => rankHero([leaf, m3], roadTripper, withPresets, { ...on, ownerEras: o ?? {} }).picks.map((p) => p.row.variant_id);
+        expect(ids()).toContain("leaf");
+        expect(ids(eras)).not.toContain("leaf");
+        expect(ids(eras)).toContain("m3");
+        expect(ids()).not.toContain("m3");
       });
       it("at most 3 unpriced fill-ins with a budget, after every priced car; none dropped without a budget", () => {
         const many = Array.from({ length: 8 }, (_, i) => unp(`free-${i}`, 90 - i));

@@ -26,7 +26,7 @@ test.describe("hero results on a phone (360 px)", () => {
     const dialog = await openSheet(page);
     // The same controls as the desktop sidebar: every answer with its change button, presets, refine.
     await expect(dialog.getByTestId("hero-answers")).toBeVisible();
-    await expect(dialog.getByTestId("hero-answer-trips")).toBeVisible();
+    await expect(dialog.getByTestId("hero-answer-use")).toBeVisible();
     await expect(dialog.getByTestId("hero-refine")).toBeVisible();
     await expect(page.getByTestId("hero-sheet-close")).toBeFocused();
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
@@ -144,9 +144,9 @@ test.describe("hero results on a phone (360 px)", () => {
 
   test("a change button in the sheet opens that question; Back returns to the results", async ({ page }) => {
     const dialog = await openSheet(page);
-    await dialog.getByTestId("hero-answer-trips").click();
-    await expect(page).toHaveURL(/q=trips/);
-    await expect(page.getByTestId("hero-q-trips")).toBeVisible();
+    await dialog.getByTestId("hero-answer-use").click();
+    await expect(page).toHaveURL(/q=use/);
+    await expect(page.getByTestId("hero-q-use")).toBeVisible();
     await expect(page.getByRole("dialog")).toHaveCount(0);
     await page.goBack();
     await expect(page.getByTestId("hero-shortlist").getByTestId("hero-card").first()).toBeVisible();
