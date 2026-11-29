@@ -20,6 +20,13 @@ T-178 data fills (they ship in release 6); web display of citations (T-139 done)
 ## Inputs
 INBOX 2026-11-28 22:10 UTC follow-ups + retro; T-139, T-173 notes.
 
+## Added from T-178 (2026-11-29)
+- [ ] Zeekr 001 140 kWh WLTP 850 km looks like CLTC: re-source or drop.
+- [ ] ID.3 GTX battery 79 vs seed 77 kWh; Enyaq RS 220 vs 225 kW: settle with a cited source.
+- [ ] ID.4 Pure DC 110 → 115 kW from late 2023: split by model year if cited.
+- [ ] Tesla boot figures are low confidence (not VDA): find VDA figures or keep the flag.
+- [ ] EEA fetch timed out again (release 6 used the release-5 cache).
+
 ## Handoff notes
 
 ## Review

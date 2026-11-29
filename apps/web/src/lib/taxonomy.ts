@@ -2,6 +2,7 @@
 // adding a voltage class, chemistry, cooling type or glossary term needs no code change.
 import type { Taxonomy } from "@ev/schema";
 import type { Lang } from "@/config/countries";
+import { isGlossaryTermHidden } from "@/config/features";
 
 /** Generated types key these by string; the schema requires `en`. */
 type LangMap = { [k: string]: string | undefined };
@@ -40,7 +41,7 @@ export interface UiTaxonomy {
   terms: Record<string, UiTerm>;
 }
 
-export function localizeTaxonomy(t: Taxonomy, lang: Lang): UiTaxonomy {
+export function localizeTaxonomy(t: Taxonomy, lang: Lang, env?: Record<string, string | undefined>): UiTaxonomy {
   const opt = (x: { id: string; label: LangMap; explainer?: LangMap }): UiOption => ({
     id: x.id,
     label: loc(x.label, lang),
@@ -57,15 +58,17 @@ export function localizeTaxonomy(t: Taxonomy, lang: Lang): UiTaxonomy {
     })),
     coolings: t.cooling_types.map(opt),
     terms: Object.fromEntries(
-      t.glossary_terms.map((g) => [
-        g.id,
-        {
-          id: g.id,
-          label: loc(g.label, lang),
-          ...(g.technical ? { technical: loc(g.technical, lang) } : {}),
-          short: loc(g.short, lang),
-        },
-      ]),
+      t.glossary_terms
+        .filter((g) => !isGlossaryTermHidden(g.id, env))
+        .map((g) => [
+          g.id,
+          {
+            id: g.id,
+            label: loc(g.label, lang),
+            ...(g.technical ? { technical: loc(g.technical, lang) } : {}),
+            short: loc(g.short, lang),
+          },
+        ]),
     ),
   };
 }
