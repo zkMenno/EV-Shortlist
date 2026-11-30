@@ -146,6 +146,24 @@ def test_kilowatt_openev_blocks_symlink_escape(tmp_path: Path) -> None:
     with pytest.raises(ValueError, match="escapes"):
         kw.load_vehicles(raw)
 
+    # Symlinked brands.json escaping raw/data/v2 must also be refused
+    outside_brands = tmp_path / "outside_brands.json"
+    outside_brands.write_text('{"brands": []}', encoding="utf-8")
+    (v2 / "brands.json").unlink()
+    (v2 / "brands.json").symlink_to(outside_brands)
+    with pytest.raises(ValueError, match="escapes"):
+        kw.load_vehicles(raw)
+
+    # Symlinked data/v2 directory escaping raw must also be refused
+    raw2 = tmp_path / "repo2"
+    (raw2 / "data").mkdir(parents=True)
+    outside_v2 = tmp_path / "outside_v2"
+    outside_v2.mkdir()
+    (outside_v2 / "brands.json").write_text('{"brands": []}', encoding="utf-8")
+    (raw2 / "data" / "v2").symlink_to(outside_v2)
+    with pytest.raises(ValueError, match="escapes"):
+        kw.load_vehicles(raw2)
+
 
 # --- 2. Source licence checks (rdw, openev, eafo) ----------------------------------------
 
@@ -418,6 +436,41 @@ def test_runner_recovers_leftover_bak_files_after_crash(tmp_path: Path) -> None:
     assert recovered == ["fake.records.jsonl"]
     assert (staging / "fake.records.jsonl").read_text() == "good\n"
     assert not (staging / "fake.records.jsonl.bak").exists()
+
+
+def test_atomic_copy_leaves_no_truncated_bak_on_failure(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    src = tmp_path / "staging.jsonl"
+    bak = tmp_path / "staging.jsonl.bak"
+    src.write_text("intact\n", encoding="utf-8")
+
+    def boom(fsrc: Any, fdst: Any, *a: Any, **kw: Any) -> None:
+        fdst.write(b"half")
+        raise OSError("simulated mid-copy failure")
+
+    monkeypatch.setattr(runner.shutil, "copyfileobj", boom)
+    with pytest.raises(OSError, match="simulated mid-copy failure"):
+        runner._atomic_copy(src, bak)
+    assert not bak.exists()
+    assert list(tmp_path.glob("*.part")) == []
+    assert src.read_text() == "intact\n"
+
+
+def test_snapshot_scan_tree_ignores_orphaned_hidden_temp_dirs(tmp_path: Path) -> None:
+    from ev_pipeline.snapshot.store import content_hash, scan_tree
+
+    raw = tmp_path / "rdw"
+    raw.mkdir()
+    (raw / "page-000.json").write_text("[]\n", encoding="utf-8")
+    baseline = content_hash(scan_tree(raw))
+    (raw / ".fetch-killed123").mkdir()
+    (raw / ".fetch-killed123" / "page-000.json").write_text("[1]\n", encoding="utf-8")
+    (raw / ".normals.old-999-abcd").mkdir()
+    (raw / ".normals.old-999-abcd" / "06260.csv.gz").write_bytes(b"stale")
+    files = scan_tree(raw)
+    assert [f["path"] for f in files] == ["page-000.json"]
+    assert content_hash(files) == baseline
 
 
 def test_write_release_rolls_back_final_dir_when_write_latest_fails(

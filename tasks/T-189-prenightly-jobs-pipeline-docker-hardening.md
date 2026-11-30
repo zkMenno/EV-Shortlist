@@ -39,3 +39,4 @@ Full-repo Ponytail codebase audit on `main` (`b76bb46`, 2026-11-30); Decisions 0
 - **Gate PR (`t-189-gate-images-drop-duckdb`, strictly gate-only, merges second):** `.github/workflows/images.yml` (`smoke-jobs`), `pipeline/pyproject.toml`, `pipeline/uv.lock`.
 
 ## Review
+- PR #296 round 1 (fresh reviewer, 2026-11-30, `499cc65`, `#issuecomment-7292246771`): `CHANGES` (`R0–R3, D2, D13`: pass; connected-code findings: non-atomic `.bak` copy, temp dirs inside `target` polluting `scan_tree`, symlink escape on `kilowatt_openev` `data/v2` + `brands.json`, local imports, `LOCK_SH` probe). All 5 items fixed in round 2 with regression tests.

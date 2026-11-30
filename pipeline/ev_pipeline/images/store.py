@@ -24,6 +24,7 @@ from ev_pipeline.images.photos import (
     template_licences,
     template_matches,
 )
+from ev_pipeline.sources import _common
 
 CACHE_DIR = Path("cache") / "images"
 WIDTHS = (400, 800, 1600)
@@ -210,9 +211,7 @@ def read_templates(
                 "checked_at": today(),
             }
             path = template_path(cache, ph)
-            from ev_pipeline.sources import _common as _c
-
-            _c.atomic_write_text(path, json.dumps(doc, indent=1, ensure_ascii=False) + "\n")
+            _common.atomic_write_text(path, json.dumps(doc, indent=1, ensure_ascii=False) + "\n")
             rep.fetched.append(ph.generation_id)
             sleep(FETCH_SLEEP_S)
     finally:
@@ -327,10 +326,8 @@ def fetch_originals(
                 rep.failed[ph.generation_id] = type(e).__name__ + ": " + str(e)[:200]
                 sleep(FETCH_SLEEP_S)
                 continue
-            from ev_pipeline.sources import _common as _c
-
             key = cache_key(ph.file_url)
-            _c.atomic_write_bytes(cache / f"{key}.bin", body)
+            _common.atomic_write_bytes(cache / f"{key}.bin", body)
             meta = {
                 "file_url": ph.file_url,
                 "bytes": len(body),
@@ -338,7 +335,7 @@ def fetch_originals(
                 "content_type": ctype,
                 "fetched_at": datetime.now(UTC).isoformat(timespec="seconds"),
             }
-            _c.atomic_write_text(cache / f"{key}.json", json.dumps(meta, indent=1) + "\n")
+            _common.atomic_write_text(cache / f"{key}.json", json.dumps(meta, indent=1) + "\n")
             rep.fetched.append(ph.generation_id)
             sleep(FETCH_SLEEP_S)
     finally:

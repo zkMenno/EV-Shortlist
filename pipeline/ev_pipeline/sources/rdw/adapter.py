@@ -66,6 +66,8 @@ behind its WLTP values.
 from __future__ import annotations
 
 import json
+import os
+import tempfile
 import time
 from collections import Counter, defaultdict
 from collections.abc import Callable, Iterator
@@ -341,15 +343,14 @@ def fetch(client: httpx.Client, target: Path, sleep_s: float = PAGE_SLEEP_S) -> 
 
     Returns the number of count rows (the fleet table), as before.
     """
-    import os
-    import tempfile
-
     main_meta = _view_meta(client, DATASET)
     fuel_meta = _view_meta(client, FUEL_DATASET)
 
     target.mkdir(parents=True, exist_ok=True)
     written: list[str] = []
-    with tempfile.TemporaryDirectory(dir=target, prefix=".fetch-") as tmp_root:
+    with tempfile.TemporaryDirectory(
+        dir=target.parent, prefix=f".{target.name}.fetch-"
+    ) as tmp_root:
         stage = Path(tmp_root)
         rows = pages = 0
         for batch in _paged(client, DATASET, QUERY, sleep_s):

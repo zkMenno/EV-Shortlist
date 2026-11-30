@@ -333,13 +333,13 @@ def _refresh_source(
         )
         return
 
-    # 5. normalise (staging + sidecar meta backed up; atomically restored on error, crash, or drop)
+    # 5. normalise (staging + sidecar meta backed up atomically; restored on error, crash, or drop)
     t = time.monotonic()
     targets = _staging_files(staging, mod)
     backups = [(p, p.with_name(p.name + ".bak")) for p in targets]
     for orig, bak in backups:
         if orig.exists():
-            shutil.copy2(orig, bak)
+            _atomic_copy(orig, bak)
     committed = False
     try:
         rc = mod.normalise_cmd(from_fixtures=False)
@@ -398,6 +398,12 @@ def _refresh_source(
         entry["commit"] = meta["commit"]
     run.status, run.changed = "ok", True
     run.message = f"{rows} records" + (" (accepted)" if accept else "")
+
+
+def _atomic_copy(src: Path, dest: Path) -> None:
+    """Copy `src` to `dest` via sibling `.part` + `os.replace` so SIGKILL never truncates `dest`."""
+    with src.open("rb") as in_fh, c.atomic_open(dest, "wb") as out_fh:
+        shutil.copyfileobj(in_fh, out_fh)
 
 
 def _staging_files(staging: Path, mod: Any = None) -> list[Path]:

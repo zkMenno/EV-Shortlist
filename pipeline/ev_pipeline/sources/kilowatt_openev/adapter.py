@@ -73,8 +73,9 @@ def _num(value: Any) -> float | None:
 def load_vehicles(raw_dir: Path) -> list[tuple[str, dict[str, Any]]]:
     """(models file relative to raw_dir, vehicle) for every vehicle listed in brands.json."""
     root = raw_dir.resolve()
-    v2 = (root / "data" / "v2").resolve()
-    brands = json.loads((v2 / "brands.json").read_text(encoding="utf-8"))
+    v2 = c.safe_child(root, "data", "v2")
+    brands_path = c.safe_child(v2, "brands.json")
+    brands = json.loads(brands_path.read_text(encoding="utf-8"))
     out: list[tuple[str, dict[str, Any]]] = []
     for models_file in sorted({b["models_file"] for b in brands["brands"]}):
         path = c.safe_child(v2, models_file)

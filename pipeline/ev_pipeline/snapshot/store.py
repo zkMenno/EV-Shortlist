@@ -66,7 +66,7 @@ def iter_tree(root: Path) -> Iterable[Path]:
         return
     for path in sorted(root.rglob("*")):
         rel = path.relative_to(root)
-        if any(part in EXCLUDED_DIRS for part in rel.parts):
+        if any(part in EXCLUDED_DIRS or part.startswith(".") for part in rel.parts[:-1]):
             continue
         if not path.is_file() or path.is_symlink():
             continue

@@ -278,7 +278,9 @@ def fetch(client: httpx.Client, target: Path, towns: list[dict[str, Any]]) -> in
     digest = hashlib.sha256()
     quality: dict[str, int] = {}  # station id -> 2 mean+P10, 1 mean only, 0 nothing
 
-    with tempfile.TemporaryDirectory(dir=target, prefix=".fetch-") as tmp_root:
+    with tempfile.TemporaryDirectory(
+        dir=target.parent, prefix=f".{target.name}.fetch-"
+    ) as tmp_root:
         stage = Path(tmp_root)
         for kind in KINDS:
             (stage / kind).mkdir()
