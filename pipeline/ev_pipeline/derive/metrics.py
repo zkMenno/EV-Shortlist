@@ -222,6 +222,8 @@ class LadderInput:
     wltp_km: float | None  # WLTP, or the EPA-derived equivalent
     wltp_source_ids: list[str] = field(default_factory=list)
     wltp_fact_ids: list[str] = field(default_factory=list)
+    battery_source_ids: list[str] = field(default_factory=list)
+    battery_fact_ids: list[str] = field(default_factory=list)
 
 
 @dataclass
@@ -235,6 +237,10 @@ class LadderResult:
 
 
 _RUNG_ORDER = {"owner-data": 0, "exact-test": 1}
+
+
+def _dedup(items: list[str]) -> list[str]:
+    return list(dict.fromkeys(items))
 
 
 def brand_body_drivetrain_ratios(
@@ -286,14 +292,18 @@ def real_range(
             # battery-only scaling gave a same-pack, lower-WLTP sibling more real km than WLTP.
             if li.wltp_km and sib.wltp_km:
                 km, by = obs.km * li.wltp_km / sib.wltp_km, "WLTP ratio"
+                sids = _dedup([*obs.source_ids, *li.wltp_source_ids, *sib.wltp_source_ids])
+                fids = _dedup([*obs.fact_ids, *li.wltp_fact_ids, *sib.wltp_fact_ids])
             else:
                 km, by = obs.km * li.battery_kwh_net / sib.battery_kwh_net, "battery ratio"
+                sids = _dedup([*obs.source_ids, *li.battery_source_ids, *sib.battery_source_ids])
+                fids = _dedup([*obs.fact_ids, *li.battery_fact_ids, *sib.battery_fact_ids])
             return LadderResult(
                 km,
                 "sibling-variant",
                 "low",
-                sorted(set(obs.source_ids)),
-                obs.fact_ids,
+                sids,
+                fids,
                 f"scaled from {sib.variant_id} by {by}",
             )
 
@@ -305,12 +315,22 @@ def real_range(
     k = (li.make_id, li.body, li.drivetrain)
     if k in ratios:
         ratio, from_ids = ratios[k]
+        by_vid = {inp.variant_id: inp for inp in inputs}
+        sids = list(li.wltp_source_ids)
+        fids = list(li.wltp_fact_ids)
+        for fid in from_ids:
+            if (obs := observations.get(fid)) is not None:
+                sids.extend(obs.source_ids)
+                fids.extend(obs.fact_ids)
+            if (other := by_vid.get(fid)) is not None:
+                sids.extend(other.wltp_source_ids)
+                fids.extend(other.wltp_fact_ids)
         return LadderResult(
             li.wltp_km * ratio,
             "brand-body-drivetrain-ratio",
             "low",
-            li.wltp_source_ids,
-            li.wltp_fact_ids,
+            _dedup(sids),
+            _dedup(fids),
             f"ratio {ratio:.3f} from {len(from_ids)} variant(s)",
         )
     if li.body in BODY_RATIOS:

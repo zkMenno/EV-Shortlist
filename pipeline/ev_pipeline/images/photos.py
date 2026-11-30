@@ -133,12 +133,58 @@ TEMPLATE_ALIASES: dict[str, frozenset[str]] = {
 """Commons licence templates whose name is not the licence itself (normalised name -> tokens)."""
 
 
+def split_template_params(body: str) -> list[str]:
+    """Split a Commons template body on top-level `|` (outside nested `{{...}}` and `[[...]]`)."""
+    parts: list[str] = []
+    buf: list[str] = []
+    braces: list[int] = []  # stack of opening widths: 2 for `{{`, 3 for `{{{`
+    brackets = 0
+    i, n = 0, len(body)
+    while i < n:
+        ch = body[i]
+        if ch == "{" and i + 1 < n and body[i + 1] == "{":
+            if i + 2 < n and body[i + 2] == "{" and (i + 3 >= n or body[i + 3] != "{"):
+                braces.append(3)
+                buf.append("{{{")
+                i += 3
+            else:
+                braces.append(2)
+                buf.append("{{")
+                i += 2
+        elif ch == "}" and braces:
+            need = braces[-1]
+            if i + need <= n and body[i : i + need] == "}" * need:
+                braces.pop()
+                buf.append("}" * need)
+                i += need
+            else:
+                buf.append(ch)
+                i += 1
+        elif ch == "[" and i + 1 < n and body[i + 1] == "[":
+            brackets += 1
+            buf.append("[[")
+            i += 2
+        elif ch == "]" and i + 1 < n and body[i + 1] == "]" and brackets > 0:
+            brackets -= 1
+            buf.append("]]")
+            i += 2
+        elif ch == "|" and not braces and brackets == 0:
+            parts.append("".join(buf))
+            buf = []
+            i += 1
+        else:
+            buf.append(ch)
+            i += 1
+    parts.append("".join(buf))
+    return parts
+
+
 def template_licences(template: str) -> set[str]:
     """Licence tokens a Commons template grants, normalised: `self|GFDL|cc-by-sa-4.0` →
     {gfdl, cc-by-sa-4.0}; `cc-by-sa-3.0,2.5,2.0` → one token per version; `self` and
     named parameters (`migration=...`, `author=...`) are dropped."""
     out: set[str] = set()
-    for part in normalise_template(template).split("|"):
+    for part in split_template_params(normalise_template(template)):
         if not part or part == "self" or "=" in part:
             continue
         m = _CC_TEMPLATE.match(part)
