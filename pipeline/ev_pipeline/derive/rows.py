@@ -259,6 +259,8 @@ def _charging(vid, values, pv, mv, drop) -> dict[str, Any]:
         curve = m.default_curve(values["dc_peak_kw"])
         stats = m.integrate_curve(curve, net)
         status = "default"
+        cap_note = ""
+        cap_p = []
         curve_p = derived_prov(
             [pv["dc_peak_kw"]], "PROVISIONAL default curve shape from dc_peak_kw", estimate=True
         )

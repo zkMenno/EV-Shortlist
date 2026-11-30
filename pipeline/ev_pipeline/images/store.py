@@ -58,7 +58,7 @@ _WARNING = re.compile(
 )
 _FAILED_REVIEW = re.compile(r"^(flickr?reviewr?|licen[cs]ereview)$", re.I)
 _FAIL_PARAM = re.compile(r"^(?:(?:\d+|status|result|review)=)?fail(?:ed)?$", re.I)
-_HIDDEN = re.compile(r"<!--.*?-->|<nowiki\b[^>]*>.*?</nowiki>", re.S | re.I)
+_HIDDEN = re.compile(r"<!--.*?-->|<nowiki\b[^>]*/>|<nowiki\b[^>]*>.*?</nowiki>", re.S | re.I)
 
 
 def _template_name(body: str) -> str:

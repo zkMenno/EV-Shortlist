@@ -362,6 +362,10 @@ def test_read_templates_once_and_licence_check(tmp_path: Path) -> None:
         ),
         ("{{Licencereview|status=fail}}{{self|cc-by-sa-4.0}}", "licencereview"),
         ("{{broken |unclosed\n{{delete|reason=x}}{{self|cc-by-sa-4.0}}", "delete"),
+        (
+            "desc<nowiki/> {{delete|reason=copyvio}} and <nowiki>x</nowiki> {{self|cc-by-sa-4.0}}",
+            "delete",
+        ),
         ("<!-- {{self|cc-by-sa-4.0}} -->{{cc-by-4.0}}", "does not grant"),
         ("<nowiki>{{self|cc-by-sa-4.0}}</nowiki>", "no licence template"),
     ],

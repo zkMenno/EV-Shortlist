@@ -31,4 +31,7 @@ Full-repo Ponytail codebase audit on `main` (`b76bb46`, 2026-11-30); Decisions 0
   5. Removed dead `all_rules` loop in `derive/shortlist.py`; scanned all touched pipeline modules with zero other unused symbols/locals. Skipped touching `apps/web/` (T-188) and untouched pipeline modules (T-189).
 
 ## Review
+- **PR #292 (gate 1/2, `7619186`):** PASS — fresh independent reviewer (2026-11-30). `R0–R3, G-06, G-54, G-57: pass (7619186)`. All 9 CI checks (`ci-ok`) green on head; `gate_guard.py` 1 gate / 0 other; `ev release approvals` ok; all 82 entries scoped to `release: 8`, 0 thresholds changed, cross-checked 100 % against release 7 dry-run and `r21-heat-pump.yaml`. Merged first per G-72. Comment: https://github.com/zkMenno/EV-Shortlist/pull/292#issuecomment-7289421799
+- **PR #293 (code 2/2, `8ff6939`, round 1):** CHANGES — fresh independent reviewer (2026-11-30). `R0–R3, D3 (G-10): pass; D2 (G-55): fail (8ff6939)`. 1 must-fix: `images/store.py:61` widened `_HIDDEN` regex (`<nowiki\b[^>]*>.*?</nowiki>`) matched self-closing `<nowiki/>` and swallowed deletion/warning templates up to a later `</nowiki>` (fixed with `<nowiki\b[^>]*/>|` first + regression test; nit #2 `cap_note`/`cap_p` reset on unusable capped curve fallback also fixed). Comment: https://github.com/zkMenno/EV-Shortlist/pull/293#issuecomment-7289422451
+
 
