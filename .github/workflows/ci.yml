@@ -341,7 +341,14 @@ jobs:
           PR_LABELS: ${{ join(github.event.pull_request.labels.*.name, ',') }}
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
           HEAD_SHA: ${{ github.event.pull_request.head.sha }}
-        run: python3 scripts/gate_guard.py "$BASE_SHA" "$HEAD_SHA"
+        run: |
+          set -euo pipefail
+          # Load guard script and config from BASE_SHA (origin/main), never PR head (T-190).
+          guard_dir="$RUNNER_TEMP/gate-guard"
+          mkdir -p "$guard_dir/scripts" "$guard_dir/config"
+          git show "$BASE_SHA:scripts/gate_guard.py" > "$guard_dir/scripts/gate_guard.py"
+          git show "$BASE_SHA:config/gate-files.yaml" > "$guard_dir/config/gate-files.yaml"
+          python3 "$guard_dir/scripts/gate_guard.py" "$BASE_SHA" "$HEAD_SHA"
 
   # One stable check name to require on main, whatever jobs ran.
   ci-ok:

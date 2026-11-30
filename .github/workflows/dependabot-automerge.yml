@@ -62,16 +62,29 @@ jobs:
             fi
             exit 0
           fi
-          # All checks on this commit must be done and green. `audit` is advisory (continue-on-error,
-          # not part of ci-ok), and this workflow's own run is still in progress, so both are ignored.
+          # All checks on this commit must be done and green, including the required `ci-ok` rollup.
+          # `audit` is advisory (continue-on-error, not part of ci-ok), and this workflow's own
+          # `decide` job is still in progress, so both are ignored. Take the newest run per name so
+          # a green re-run supersedes an earlier failure (T-190).
           checks=$(gh api --paginate "repos/$REPO/commits/$SHA/check-runs?per_page=100" \
-            --jq '.check_runs[] | select(.name != "audit" and .name != "decide") | "\(.status) \(.conclusion) \(.name)"')
+            --jq '.check_runs[]' | jq -sr '
+              map(select(.name != "audit" and .name != "decide"))
+              | group_by(.name) | map(max_by(.id))
+              | .[] | "\(.status) \(.conclusion) \(.name)"')
           echo "$checks"
-          if echo "$checks" | grep -qv '^completed '; then echo "Checks still running; a later run decides"; exit 0; fi
-          if echo "$checks" | grep -Ev '^completed (success|skipped|neutral) ' | grep -q .; then
-            echo "A check failed: flagging it for the coordinator"
+          if [ -z "$checks" ] || grep -qv '^completed ' <<< "$checks"; then
+            echo "Checks still running; a later run decides"
+            exit 0
+          fi
+          if ! grep -qxE 'completed [^ ]+ ci-ok' <<< "$checks"; then
+            echo "Required check ci-ok has not completed yet; a later run decides"
+            exit 0
+          fi
+          if grep -qvE '^completed (success|skipped|neutral) ' <<< "$checks" \
+             || ! grep -qx 'completed success ci-ok' <<< "$checks"; then
+            echo "A check failed (or ci-ok was not success): flagging it for the coordinator"
             labels=$(gh api "repos/$REPO/issues/$pr/labels" --jq '.[].name')
-            if ! echo "$labels" | grep -qx dependabot-failing; then
+            if ! grep -qx dependabot-failing <<< "$labels"; then
               gh api -X POST "repos/$REPO/issues/$pr/labels" -f 'labels[]=dependabot-failing' >/dev/null
               gh api -X POST "repos/$REPO/issues/$pr/comments" -f body="A check failed on this patch/minor update: not auto-merged. The coordinator chat fixes it (Decision 053)." >/dev/null
             fi
