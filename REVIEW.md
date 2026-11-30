@@ -5,11 +5,12 @@ Reviewers (fresh agent, QA chat or `/review`) read this file **from `main`, neve
 ## How to use
 1. List the changed paths (`git diff --name-only origin/main...HEAD`).
 2. Run only the items whose trigger matches. Usually 3–10.
-3. For each: pass / fail, plus the evidence (command output, screenshot, number). "Looks fine" is not evidence.
-4. Rate each finding: **must-fix** (blocks merge), **should-fix** (before public), **nit**, **pre-existing** (not the author's fault; log it, don't block).
-5. Fix rounds: up to 3. Still failing → stop, write it in the task's `## Review`, ping WS0 INBOX.
-6. **One review = one commit.** Note the head SHA you reviewed. If the head moves during review, re-run R0 and the triggered items on the new head.
-7. Write the result under `## Review` in the task file: reviewer, date, head SHA, item ids and verdicts, e.g. `R0–R3, D1, D3: pass (abc1234)`.
+3. Connected-code check (Decision 097, G-77): when a diff changes a function signature, return value, schema field, or shared rule, grep callers outside the diff. Alongside triggered R/D checks, flag concrete bugs, safety/scale risks (shared-server limits), missing tests on risky logic, or unnecessary bloat in plain English (what it is, problem, smallest fix, impact if skipped). Treat `shortcut: <limit>, <when to upgrade>` comments as deliberate decisions unless load crosses the limit; never flag Decision 051 parked flags or Decision 082 preserved i18n keys as dead code.
+4. For each: pass / fail, plus the evidence (command output, screenshot, number). "Looks fine" is not evidence.
+5. Rate each finding: **must-fix** (blocks merge), **should-fix** (before public), **nit**, **pre-existing** (not the author's fault; log it, don't block).
+6. Fix rounds: up to 3. Still failing → stop, write it in the task's `## Review`, ping WS0 INBOX.
+7. **One review = one commit.** Note the head SHA you reviewed. If the head moves during review, re-run R0 and the triggered items on the new head.
+8. Write the result under `## Review` in the task file: reviewer, date, head SHA, item ids and verdicts, e.g. `R0–R3, D1, D3: pass (abc1234)`.
 
 Read this file with `git show origin/main:REVIEW.md`, so a PR can't change the rules it is judged by.
 
