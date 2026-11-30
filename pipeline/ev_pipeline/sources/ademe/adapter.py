@@ -202,8 +202,7 @@ def fetch(client: httpx.Client, target: Path) -> int:
         raise LicenceChanged(f"dataset licence is now {licence!r}")
     resp = client.get(RAW_URL)
     resp.raise_for_status()
-    target.mkdir(parents=True, exist_ok=True)
-    (target / FILE).write_bytes(resp.content)
+    c.atomic_write_bytes(target / FILE, resp.content)
     c.write_fetch_meta(
         target,
         {

@@ -238,8 +238,9 @@ def fetch(client: httpx.Client, target: Path, targets: list[dict], sleep_s: floa
         (SEARCH_FILE, search_json),
         (DETAILS_FILE, details_json),
     ):
-        (target / name).write_text(
-            json.dumps(payload, ensure_ascii=False, indent=1) + "\n", encoding="utf-8"
+        c.atomic_write_text(
+            target / name,
+            json.dumps(payload, ensure_ascii=False, indent=1) + "\n",
         )
     rows = len(details_json.get("results", {}).get("bindings", []))
     c.write_fetch_meta(

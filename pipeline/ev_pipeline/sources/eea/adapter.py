@@ -193,8 +193,9 @@ def fetch(
                 raise RuntimeError(f"Discodata error ({t.year}): {body['errors']}")
             batch = [{**r, "table": t.table} for r in body.get("results", [])]
             page_no += 1
-            (target / f"page-{page_no:03d}.json").write_text(
-                json.dumps(batch, ensure_ascii=False, indent=0) + "\n", encoding="utf-8"
+            c.atomic_write_text(
+                target / f"page-{page_no:03d}.json",
+                json.dumps(batch, ensure_ascii=False, indent=0) + "\n",
             )
             t_rows += len(batch)
             if len(batch) < PAGE_SIZE:

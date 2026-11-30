@@ -172,17 +172,21 @@ def fetch(client: httpx.Client, target: Path) -> int:
     target.mkdir(parents=True, exist_ok=True)
     part = target / (ZIP_NAME + ".part")
     size = 0
-    with client.stream("GET", URL) as resp:
-        resp.raise_for_status()
-        last_modified = resp.headers.get("last-modified")
-        with part.open("wb") as fh:
-            for chunk in resp.iter_bytes(1 << 20):
-                fh.write(chunk)
-                size += len(chunk)
-    with zipfile.ZipFile(part) as zf:  # fail early on a broken download
-        if not any(n.lower().endswith(".csv") for n in zf.namelist()):
-            raise zipfile.BadZipFile("no CSV inside vehicles.csv.zip")
-    part.replace(target / ZIP_NAME)
+    try:
+        with client.stream("GET", URL) as resp:
+            resp.raise_for_status()
+            last_modified = resp.headers.get("last-modified")
+            with part.open("wb") as fh:
+                for chunk in resp.iter_bytes(1 << 20):
+                    fh.write(chunk)
+                    size += len(chunk)
+        with zipfile.ZipFile(part) as zf:  # fail early on a broken download
+            if not any(n.lower().endswith(".csv") for n in zf.namelist()):
+                raise zipfile.BadZipFile("no CSV inside vehicles.csv.zip")
+        part.replace(target / ZIP_NAME)
+    except BaseException:
+        part.unlink(missing_ok=True)
+        raise
     c.write_fetch_meta(
         target,
         {
@@ -280,7 +284,7 @@ def normalise_cmd(from_fixtures: bool) -> int:
     rows = c.write_records(records, out)
     tests = consumption_tests(src, c.retrieved_at_for(src))
     tests_out = c.staging_dir() / f"{NAME}{TESTS_SUFFIX}"
-    with tests_out.open("w", encoding="utf-8") as fh:
+    with c.atomic_open(tests_out, "w", encoding="utf-8") as fh:
         for t in tests:
             fh.write(json.dumps(t, ensure_ascii=False, sort_keys=True) + "\n")
     stats["consumption_tests"] = len(tests)

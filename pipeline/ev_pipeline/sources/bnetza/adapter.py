@@ -287,8 +287,7 @@ def fetch(client: httpx.Client, target: Path) -> int:
     url = find_download(page.text)
     resp = client.get(url)
     resp.raise_for_status()
-    target.mkdir(parents=True, exist_ok=True)
-    (target / FILE_NAME).write_bytes(resp.content)
+    c.atomic_write_bytes(target / FILE_NAME, resp.content)
     c.write_fetch_meta(
         target,
         {

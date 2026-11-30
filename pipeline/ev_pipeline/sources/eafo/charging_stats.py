@@ -169,9 +169,8 @@ class StatBuilder:
 
 
 def write_stats(rows: Iterable[dict[str, Any]], out_path: Path) -> int:
-    out_path.parent.mkdir(parents=True, exist_ok=True)
     n = 0
-    with out_path.open("w", encoding="utf-8") as fh:
+    with c.atomic_open(out_path, "w", encoding="utf-8") as fh:
         for row in sorted(rows, key=lambda r: r["id"]):
             fh.write(json.dumps(row, ensure_ascii=False, sort_keys=True) + "\n")
             n += 1
@@ -191,8 +190,7 @@ def source_status(source_id: str, path: Path | None = None) -> str:
 
 
 def write_meta(out_path: Path, meta: dict[str, Any]) -> None:
-    out_path.parent.mkdir(parents=True, exist_ok=True)
-    out_path.write_text(json.dumps(meta, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    c.atomic_write_text(out_path, json.dumps(meta, indent=2, ensure_ascii=False) + "\n")
 
 
 def staging_paths(name: str) -> tuple[Path, Path]:

@@ -39,7 +39,7 @@ from ev_pipeline.sources import _common as c
 CHUNK = 1 << 20
 EXCLUDED_NAMES = {c.FETCH_META}
 EXCLUDED_DIRS = {".git"}
-EXCLUDED_SUFFIXES = (".part",)
+EXCLUDED_SUFFIXES = (".part", ".tmp")
 
 
 class SnapshotError(RuntimeError):
@@ -66,7 +66,7 @@ def iter_tree(root: Path) -> Iterable[Path]:
         return
     for path in sorted(root.rglob("*")):
         rel = path.relative_to(root)
-        if any(part in EXCLUDED_DIRS for part in rel.parts):
+        if any(part in EXCLUDED_DIRS or part.startswith(".") for part in rel.parts[:-1]):
             continue
         if not path.is_file() or path.is_symlink():
             continue
@@ -290,16 +290,18 @@ def restore_snapshot(store: SnapshotStore, manifest: Manifest, target: Path) -> 
     if tmp.exists():
         shutil.rmtree(tmp)
     tmp.mkdir(parents=True)
-    for f in manifest.files:
-        rel = Path(f["path"])
-        if rel.is_absolute() or ".." in rel.parts:
-            shutil.rmtree(tmp, ignore_errors=True)
-            raise SnapshotError(f"unsafe path in manifest {manifest.id}")
-        store.get_blob(f["sha256"], tmp / rel)
-    if manifest.meta:
-        (tmp / c.FETCH_META).write_text(
-            json.dumps(manifest.meta, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
-        )
-    if target.exists():
-        shutil.rmtree(target)
-    tmp.rename(target)
+    try:
+        for f in manifest.files:
+            rel = Path(f["path"])
+            if rel.is_absolute() or ".." in rel.parts:
+                raise SnapshotError(f"unsafe path in manifest {manifest.id}")
+            store.get_blob(f["sha256"], tmp / rel)
+        if manifest.meta:
+            c.atomic_write_text(
+                tmp / c.FETCH_META,
+                json.dumps(manifest.meta, indent=2, ensure_ascii=False) + "\n",
+            )
+        c.atomic_replace_dir(tmp, target)
+    except BaseException:
+        shutil.rmtree(tmp, ignore_errors=True)
+        raise

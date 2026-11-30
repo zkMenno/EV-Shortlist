@@ -244,8 +244,9 @@ def fetch(
     target.mkdir(parents=True, exist_ok=True)
 
     codes = list(_get_all(client, CODES, {"$order": "gebrek_identificatie"}, sleep_s))
-    (target / CODES_FILE).write_text(
-        json.dumps(codes, ensure_ascii=False, indent=0) + "\n", encoding="utf-8"
+    c.atomic_write_text(
+        target / CODES_FILE,
+        json.dumps(codes, ensure_ascii=False, indent=0) + "\n",
     )
 
     max_year = today.year - MIN_AGE_YEARS
@@ -268,8 +269,9 @@ def fetch(
 
     groups, window = aggregate(sample_rows, counted())
     # sample_rows and plates go out of scope here: nothing per plate is written.
-    (target / GROUPS_FILE).write_text(
-        json.dumps(groups, ensure_ascii=False) + "\n", encoding="utf-8"
+    c.atomic_write_text(
+        target / GROUPS_FILE,
+        json.dumps(groups, ensure_ascii=False) + "\n",
     )
     c.write_fetch_meta(
         target,
@@ -384,8 +386,7 @@ def normalise(
 
 
 def write_rows(rows: list[dict[str, Any]], out: Path) -> int:
-    out.parent.mkdir(parents=True, exist_ok=True)
-    with out.open("w", encoding="utf-8") as fh:
+    with c.atomic_open(out, "w", encoding="utf-8") as fh:
         for row in rows:
             fh.write(json.dumps(row, ensure_ascii=False, sort_keys=True) + "\n")
     return len(rows)

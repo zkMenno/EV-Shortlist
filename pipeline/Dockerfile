@@ -12,6 +12,10 @@ ARG UV_VERSION=0.11.32
 FROM ghcr.io/astral-sh/uv:${UV_VERSION} AS uv
 
 FROM python:${PYTHON_VERSION}-slim AS runtime
+# git is needed at runtime by the openev and kilowatt-openev clone adapters (T-189).
+RUN apt-get update \
+ && apt-get install -y --no-install-recommends git \
+ && rm -rf /var/lib/apt/lists/*
 COPY --from=uv /uv /usr/local/bin/uv
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
@@ -35,6 +39,7 @@ RUN --mount=type=cache,target=/root/.cache/uv \
     uv sync --frozen --no-dev --no-install-project
 
 COPY packages/schema/schemas /app/packages/schema/schemas
+COPY config/ /app/config/
 COPY pipeline/ ./
 # Same optional `extra_ca` secret as above: this step fetches the build backend (hatchling).
 RUN --mount=type=cache,target=/root/.cache/uv \

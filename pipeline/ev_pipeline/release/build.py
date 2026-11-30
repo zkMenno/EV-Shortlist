@@ -808,19 +808,16 @@ def conflict_rows(merged: dict[str, dict[str, Merged]]) -> list[dict[str, Any]]:
 
 
 def write_csv(path: Path, columns: list[str], rows: list[dict[str, Any]]) -> None:
-    path.parent.mkdir(parents=True, exist_ok=True)
-    with path.open("w", newline="", encoding="utf-8") as fh:
+    from ev_pipeline.sources import _common as _c
+
+    with _c.atomic_open(path, "w", encoding="utf-8", newline="") as fh:
         w = csv.DictWriter(fh, fieldnames=columns)
         w.writeheader()
         w.writerows(rows)
 
 
 def write_conflicts(path: Path, rows: list[dict[str, Any]]) -> None:
-    path.parent.mkdir(parents=True, exist_ok=True)
-    with path.open("w", newline="", encoding="utf-8") as fh:
-        w = csv.DictWriter(fh, fieldnames=CONFLICT_COLUMNS)
-        w.writeheader()
-        w.writerows(rows)
+    write_csv(path, CONFLICT_COLUMNS, rows)
 
 
 COVERAGE_BUCKETS = ("2+ agreeing sources", "1 source", "estimate only", "missing")
@@ -1128,86 +1125,95 @@ def write_release(res: ReleaseResult, data_dir: Path, extras: dict[str, Any] | N
     if tmp.exists():
         shutil.rmtree(tmp)
     tmp.mkdir()
-    (tmp / "catalogue.json").write_bytes(catalogue_bytes(res.catalogue))
-    _write_parquet(tmp / "catalogue.parquet", _flat_rows(res.catalogue["rows"]))
-    _write_parquet(tmp / "facts.parquet", _flat_facts(res.facts, res.fact_years))
-    (tmp / "diff.json").write_text(
-        json.dumps(res.diff, indent=1, ensure_ascii=False) + "\n", encoding="utf-8"
-    )
-    (tmp / "README.md").write_text(release_readme(res), encoding="utf-8")
-    (tmp / "coverage.md").write_text(coverage_md(res), encoding="utf-8")
-    (tmp / "run_log.json").write_text(
-        json.dumps(run_log(res, "published"), indent=1) + "\n", encoding="utf-8"
-    )
-    if res.charging_stats is not None:  # T-059, Decision 012: aggregates only
-        (tmp / CHARGING_STATS_FILE).write_text(
-            json.dumps(res.charging_stats, separators=(",", ":"), ensure_ascii=False) + "\n",
-            encoding="utf-8",
+    try:
+        (tmp / "catalogue.json").write_bytes(catalogue_bytes(res.catalogue))
+        _write_parquet(tmp / "catalogue.parquet", _flat_rows(res.catalogue["rows"]))
+        _write_parquet(tmp / "facts.parquet", _flat_facts(res.facts, res.fact_years))
+        (tmp / "diff.json").write_text(
+            json.dumps(res.diff, indent=1, ensure_ascii=False) + "\n", encoding="utf-8"
         )
-    if res.retired_ids and "retired_ids" not in res.catalogue:  # T-062, until the schema has it
-        from ev_pipeline.release.retired import FILE_NAME as RETIRED_FILE
-
-        (tmp / RETIRED_FILE).write_text(
-            json.dumps(
-                {"release": res.release, "generated_at": res.catalogue["generated_at"],
-                 "retired_ids": dict(sorted(res.retired_ids.items()))},
-                indent=1, ensure_ascii=False,
-            ) + "\n",
-            encoding="utf-8",
-        )  # fmt: skip
-    if res.consumption is not None:  # T-033: static JSON for the Trip fit browser model
-        from ev_pipeline.derive.consumption import FILE_NAME as MATRIX_FILE
-
-        (tmp / MATRIX_FILE).write_text(
-            json.dumps(res.consumption, separators=(",", ":"), ensure_ascii=False) + "\n",
-            encoding="utf-8",
+        (tmp / "README.md").write_text(release_readme(res), encoding="utf-8")
+        (tmp / "coverage.md").write_text(coverage_md(res), encoding="utf-8")
+        (tmp / "run_log.json").write_text(
+            json.dumps(run_log(res, "published"), indent=1) + "\n", encoding="utf-8"
         )
-    if res.shortlist is not None:  # T-069: editorial scores for the hero shortlist
-        from ev_pipeline.derive.shortlist import FILE_NAME as SHORTLIST_FILE
-
-        (tmp / SHORTLIST_FILE).write_text(
-            json.dumps(res.shortlist, separators=(",", ":"), ensure_ascii=False) + "\n",
-            encoding="utf-8",
-        )
-    if res.used_prices is not None:  # T-081: used price bands for the hero budget filter
-        from ev_pipeline.derive.used_price import FILE_NAME as USED_PRICES_FILE
-
-        (tmp / USED_PRICES_FILE).write_text(
-            json.dumps(res.used_prices, separators=(",", ":"), ensure_ascii=False) + "\n",
-            encoding="utf-8",
-        )
-    if res.towns:  # T-034: one file per country, loaded on demand by the trip module
-        (tmp / "towns").mkdir()
-        for cc, doc in sorted(res.towns.items()):
-            (tmp / "towns" / f"{cc}.json").write_text(
-                json.dumps(doc, separators=(",", ":"), ensure_ascii=False) + "\n",
+        if res.charging_stats is not None:  # T-059, Decision 012: aggregates only
+            (tmp / CHARGING_STATS_FILE).write_text(
+                json.dumps(res.charging_stats, separators=(",", ":"), ensure_ascii=False) + "\n",
                 encoding="utf-8",
             )
-    for rel_path, data in sorted(res.image_files.items()):
-        dest = tmp / rel_path
-        dest.parent.mkdir(parents=True, exist_ok=True)
-        dest.write_bytes(data)
-    for name, doc in (_default_extras(res, data_dir) if extras is None else extras).items():
-        if "/" in name or name.startswith("."):
-            raise ReleaseError(f"bad extra file name: {name!r}")
-        (tmp / name).write_text(
-            json.dumps(doc, indent=1, ensure_ascii=False) + "\n", encoding="utf-8"
-        )
-    # Release QA + back-test (qa.json, qa.md) and open data bundle (open/); a blocking QA
-    # failure raises ReleaseError and removes tmp (R-05 §1, T-035, Decision 016).
-    from ev_pipeline.qa.release_step import finish_release
+        if res.retired_ids and "retired_ids" not in res.catalogue:  # T-062, until the schema has it
+            from ev_pipeline.release.retired import FILE_NAME as RETIRED_FILE
 
-    finish_release(res.catalogue, res.facts, tmp, data_dir, res.plausibility_withheld)
-    # T-064: per-generation split + manifest.json (sizes, sha256) before the folder goes live.
-    from ev_pipeline.release.publish import PublishError, load_config, package
+            (tmp / RETIRED_FILE).write_text(
+                json.dumps(
+                    {"release": res.release, "generated_at": res.catalogue["generated_at"],
+                     "retired_ids": dict(sorted(res.retired_ids.items()))},
+                    indent=1, ensure_ascii=False,
+                ) + "\n",
+                encoding="utf-8",
+            )  # fmt: skip
+        if res.consumption is not None:  # T-033: static JSON for the Trip fit browser model
+            from ev_pipeline.derive.consumption import FILE_NAME as MATRIX_FILE
+
+            (tmp / MATRIX_FILE).write_text(
+                json.dumps(res.consumption, separators=(",", ":"), ensure_ascii=False) + "\n",
+                encoding="utf-8",
+            )
+        if res.shortlist is not None:  # T-069: editorial scores for the hero shortlist
+            from ev_pipeline.derive.shortlist import FILE_NAME as SHORTLIST_FILE
+
+            (tmp / SHORTLIST_FILE).write_text(
+                json.dumps(res.shortlist, separators=(",", ":"), ensure_ascii=False) + "\n",
+                encoding="utf-8",
+            )
+        if res.used_prices is not None:  # T-081: used price bands for the hero budget filter
+            from ev_pipeline.derive.used_price import FILE_NAME as USED_PRICES_FILE
+
+            (tmp / USED_PRICES_FILE).write_text(
+                json.dumps(res.used_prices, separators=(",", ":"), ensure_ascii=False) + "\n",
+                encoding="utf-8",
+            )
+        if res.towns:  # T-034: one file per country, loaded on demand by the trip module
+            (tmp / "towns").mkdir()
+            for cc, doc in sorted(res.towns.items()):
+                (tmp / "towns" / f"{cc}.json").write_text(
+                    json.dumps(doc, separators=(",", ":"), ensure_ascii=False) + "\n",
+                    encoding="utf-8",
+                )
+        for rel_path, data in sorted(res.image_files.items()):
+            dest = tmp / rel_path
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            dest.write_bytes(data)
+        for name, doc in (_default_extras(res, data_dir) if extras is None else extras).items():
+            if "/" in name or name.startswith("."):
+                raise ReleaseError(f"bad extra file name: {name!r}")
+            (tmp / name).write_text(
+                json.dumps(doc, indent=1, ensure_ascii=False) + "\n", encoding="utf-8"
+            )
+        # Release QA + back-test (qa.json, qa.md) and open data bundle (open/); a blocking QA
+        # failure raises ReleaseError and removes tmp (R-05 §1, T-035, Decision 016).
+        from ev_pipeline.qa.release_step import finish_release
+
+        finish_release(res.catalogue, res.facts, tmp, data_dir, res.plausibility_withheld)
+        # T-064: per-generation split + manifest.json (sizes, sha256) before the folder goes live.
+        from ev_pipeline.release.publish import PublishError, load_config, package
+
+        try:
+            package(tmp, load_config(data_dir))
+        except PublishError as e:
+            raise ReleaseError(f"packaging failed: {e}") from e
+        tmp.rename(final)
+    except BaseException:
+        shutil.rmtree(tmp, ignore_errors=True)
+        raise
 
     try:
-        package(tmp, load_config(data_dir))
-    except PublishError as e:
-        shutil.rmtree(tmp)
-        raise ReleaseError(f"packaging failed: {e}") from e
-    tmp.rename(final)
-    write_latest(releases, res.release)
+        write_latest(releases, res.release)
+    except BaseException:
+        # Roll back the newly moved release folder so `releases/` stays consistent with `latest`.
+        shutil.rmtree(final, ignore_errors=True)
+        raise
     review = data_dir / "review"
     previous_status = snapshot_statuses(review)  # P7: keep staff decisions
     write_unmatched(review / "unmatched.csv", res.unmatched_rows)

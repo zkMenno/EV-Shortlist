@@ -66,6 +66,8 @@ behind its WLTP values.
 from __future__ import annotations
 
 import json
+import os
+import tempfile
 import time
 from collections import Counter, defaultdict
 from collections.abc import Callable, Iterator
@@ -252,18 +254,31 @@ def sample_histograms(
     return out
 
 
+class LicenceChanged(ValueError):
+    """RDW's view metadata no longer reports CC0 / Public Domain."""
+
+
 def _view_meta(client: httpx.Client, dataset: str) -> dict[str, Any]:
     meta = client.get(f"{BASE_URL}/api/views/{dataset}.json")
     meta.raise_for_status()
     view = meta.json()
     licence_custom = view.get("metadata", {}).get("custom_fields", {}).get("Licentie", {})
+    licence_id = view.get("licenseId")
+    custom_val = licence_custom.get("Licentie")
+    if (licence_id and licence_id != "PUBLIC_DOMAIN") or (
+        licence_id != "PUBLIC_DOMAIN" and "CC0" not in str(custom_val or "")
+    ):
+        raise LicenceChanged(
+            f"{dataset}: licence metadata no longer says CC0 / Public Domain "
+            f"(licenseId={licence_id!r}, Licentie={custom_val!r})"
+        )
     return {
         "dataset_name": view.get("name"),
         "dataset_rows_updated_at": view.get("rowsUpdatedAt"),
         "licence_metadata": {
             "license": view.get("license"),
-            "licenseId": view.get("licenseId"),
-            "custom_fields.Licentie": licence_custom.get("Licentie"),
+            "licenseId": licence_id,
+            "custom_fields.Licentie": custom_val,
         },
     }
 
@@ -311,13 +326,15 @@ def probe_unchanged(client: httpx.Client, previous_fetch_meta: dict[str, Any]) -
                 return False
             if licences[dataset] is not None and now["licence_metadata"] != licences[dataset]:
                 return False
+    except LicenceChanged:
+        return False
     except (httpx.HTTPError, ValueError):
         return None
     return True
 
 
 def _write_json(path: Path, rows: list[dict[str, Any]], indent: int | None = 0) -> None:
-    path.write_text(json.dumps(rows, ensure_ascii=False, indent=indent) + "\n", encoding="utf-8")
+    c.atomic_write_text(path, json.dumps(rows, ensure_ascii=False, indent=indent) + "\n")
 
 
 def fetch(client: httpx.Client, target: Path, sleep_s: float = PAGE_SLEEP_S) -> int:
@@ -330,38 +347,51 @@ def fetch(client: httpx.Client, target: Path, sleep_s: float = PAGE_SLEEP_S) -> 
     fuel_meta = _view_meta(client, FUEL_DATASET)
 
     target.mkdir(parents=True, exist_ok=True)
-    stale = [target / PRICE_FILE, target / SAMPLE_FILE, *(target / f for f in PRICE_FILES.values())]
-    for old in [*target.glob("page-*.json"), *stale]:
-        old.unlink(missing_ok=True)
+    written: list[str] = []
+    with tempfile.TemporaryDirectory(
+        dir=target.parent, prefix=f".{target.name}.fetch-"
+    ) as tmp_root:
+        stage = Path(tmp_root)
+        rows = pages = 0
+        for batch in _paged(client, DATASET, QUERY, sleep_s):
+            name = f"page-{pages:03d}.json"
+            _write_json(stage / name, batch)
+            written.append(name)
+            rows += len(batch)
+            pages += 1
 
-    rows = pages = 0
-    for batch in _paged(client, DATASET, QUERY, sleep_s):
-        _write_json(target / f"page-{pages:03d}.json", batch)
-        rows += len(batch)
-        pages += 1
+        price_counts: dict[str, int] = {}
+        for name, query, path in (
+            ("coarse", PRICE_QUERY, PRICE_FILE),
+            *((lvl, PRICE_FINE_QUERIES[lvl], PRICE_FILES[lvl]) for lvl in LEVELS),
+        ):
+            if sleep_s:
+                time.sleep(sleep_s)  # fair use between queries too
+            price_rows: list[dict[str, Any]] = []
+            for batch in _paged(client, DATASET, query, sleep_s):
+                price_rows.extend(batch)
+            _write_json(stage / path, price_rows)
+            written.append(path)
+            price_counts[name] = len(price_rows)
 
-    price_counts: dict[str, int] = {}
-    for name, query, path in (
-        ("coarse", PRICE_QUERY, PRICE_FILE),
-        *((lvl, PRICE_FINE_QUERIES[lvl], PRICE_FILES[lvl]) for lvl in LEVELS),
-    ):
-        if sleep_s:
-            time.sleep(sleep_s)  # fair use between queries too
-        price_rows: list[dict[str, Any]] = []
-        for batch in _paged(client, DATASET, query, sleep_s):
-            price_rows.extend(batch)
-        _write_json(target / path, price_rows)
-        price_counts[name] = len(price_rows)
+        main_rows: list[dict[str, Any]] = []
+        for batch in _paged(client, DATASET, SAMPLE_MAIN_QUERY, sleep_s):
+            main_rows.extend(batch)
+        fuel_rows: list[dict[str, Any]] = []
+        for batch in _paged(client, FUEL_DATASET, SAMPLE_FUEL_QUERY, sleep_s):
+            fuel_rows.extend(batch)
+        hist = sample_histograms(main_rows, fuel_rows)
+        _write_json(stage / SAMPLE_FILE, hist, indent=None)
+        written.append(SAMPLE_FILE)
+        joined = sum(1 for _ in _joined_plates(main_rows, fuel_rows))
 
-    main_rows: list[dict[str, Any]] = []
-    for batch in _paged(client, DATASET, SAMPLE_MAIN_QUERY, sleep_s):
-        main_rows.extend(batch)
-    fuel_rows: list[dict[str, Any]] = []
-    for batch in _paged(client, FUEL_DATASET, SAMPLE_FUEL_QUERY, sleep_s):
-        fuel_rows.extend(batch)
-    hist = sample_histograms(main_rows, fuel_rows)
-    _write_json(target / SAMPLE_FILE, hist, indent=None)
-    joined = sum(1 for _ in _joined_plates(main_rows, fuel_rows))
+        # All network queries succeeded: atomically swap staged files into target.
+        for name in written:
+            os.replace(stage / name, target / name)
+        kept = set(written)
+        for old in target.glob("page-*.json"):
+            if old.name not in kept:
+                old.unlink(missing_ok=True)
 
     c.write_fetch_meta(
         target,
@@ -774,7 +804,7 @@ def fetch_cmd(client: httpx.Client | None = None) -> int:
     client = client or net.safe_client(NAME, timeout=120)
     try:
         rows = fetch(client, target)
-    except httpx.HTTPError as exc:
+    except (httpx.HTTPError, LicenceChanged) as exc:
         print(f"fetch {NAME}: failed: {exc}")
         return 1
     finally:

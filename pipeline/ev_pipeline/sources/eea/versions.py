@@ -134,8 +134,9 @@ def fetch(
             if len(batch) < PAGE_SIZE:
                 break
         out = [{**r, "Year": t.year, "table": t.table, "status": t.status} for r in rows]
-        (target / f"{FILE_PREFIX}{t.year}.json").write_text(
-            json.dumps(out, ensure_ascii=False, indent=0) + "\n", encoding="utf-8"
+        c.atomic_write_text(
+            target / f"{FILE_PREFIX}{t.year}.json",
+            json.dumps(out, ensure_ascii=False, indent=0) + "\n",
         )
         total += len(out)
         per_year.append(
