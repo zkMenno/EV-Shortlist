@@ -1,4 +1,5 @@
 """Tests for scripts/gate_guard.py (T-121). Run: python3 -m unittest discover -s scripts/tests"""
+import os
 import shutil
 import subprocess
 import sys
@@ -104,9 +105,11 @@ class NoRenames(unittest.TestCase):
             git("mv", src, dst)
             git("commit", "-q", "-m", "rename")
             head = git("rev-parse", "HEAD")
+            clean_env = {k: v for k, v in os.environ.items() if k not in {"GITHUB_STEP_SUMMARY", "PR_BODY", "PR_LABELS"}}
             return subprocess.run(
                 [sys.executable, str(td / "scripts/gate_guard.py"), base, head],
                 cwd=td,
+                env=clean_env,
                 capture_output=True,
                 text=True,
             )
