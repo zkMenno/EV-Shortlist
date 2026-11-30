@@ -11,7 +11,8 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import merge_ready as mr  # noqa: E402
 
-GREEN = [{"id": 1, "name": "pipeline", "status": "completed", "conclusion": "success"}]
+CI_OK = {"id": 2, "name": "ci-ok", "status": "completed", "conclusion": "success"}
+GREEN = [{"id": 1, "name": "pipeline", "status": "completed", "conclusion": "success"}, CI_OK]
 
 
 def facts(**kw):
@@ -63,13 +64,38 @@ class Behind(unittest.TestCase):
 class Checks(unittest.TestCase):
     def test_no_ci_on_head(self):
         p, _ = mr.evaluate(facts(check_runs=[]), never)
+        self.assertEqual(len(p), 1)
         self.assertIn("workflow_dispatch", p[0])
+
+    def test_missing_ci_ok_blocks_even_when_other_checks_green(self):
+        runs = [{"id": 1, "name": "detect", "status": "completed", "conclusion": "success"}]
+        p, _ = mr.evaluate(facts(check_runs=runs), never)
+        self.assertEqual(len(p), 1)
+        self.assertIn("'ci-ok' has not run", p[0])
+
+    def test_ci_ok_skipped_or_neutral_blocks(self):
+        for bad in ("skipped", "neutral", "failure"):
+            runs = [
+                {"id": 1, "name": "detect", "status": "completed", "conclusion": "success"},
+                {"id": 2, "name": "ci-ok", "status": "completed", "conclusion": bad},
+            ]
+            p, _ = mr.evaluate(facts(check_runs=runs), never)
+            self.assertEqual(len(p), 1, f"expected 1 problem for ci-ok={bad}, got {p}")
+            self.assertIn(f"'ci-ok' ended {bad}", p[0])
+
+    def test_ci_ok_newest_run_wins(self):
+        runs = [
+            {"id": 5, "name": "ci-ok", "status": "completed", "conclusion": "failure"},
+            {"id": 9, "name": "ci-ok", "status": "completed", "conclusion": "success"},
+        ]
+        self.assertEqual(mr.evaluate(facts(check_runs=runs), never), ([], []))
 
     def test_failed_and_pending_runs(self):
         runs = [
             {"id": 1, "name": "web", "status": "completed", "conclusion": "failure"},
             {"id": 2, "name": "pipeline", "status": "in_progress", "conclusion": None},
             {"id": 3, "name": "lint", "status": "completed", "conclusion": "skipped"},
+            CI_OK,
         ]
         p, _ = mr.evaluate(facts(check_runs=runs), never)
         self.assertEqual(len(p), 2)
@@ -80,6 +106,7 @@ class Checks(unittest.TestCase):
         runs = [
             {"id": 5, "name": "data-qa", "status": "completed", "conclusion": "failure"},
             {"id": 9, "name": "data-qa", "status": "completed", "conclusion": "success"},
+            CI_OK,
         ]
         self.assertEqual(mr.evaluate(facts(check_runs=runs), never), ([], []))
 
@@ -95,7 +122,8 @@ class Checks(unittest.TestCase):
                 "status": "in_progress",
                 "conclusion": "success",
                 "completed_at": "2026-11-19T15:00:00Z",
-            }
+            },
+            CI_OK,
         ]
         p, n = mr.evaluate(facts(check_runs=runs), never)
         self.assertEqual(p, [])
@@ -113,7 +141,8 @@ class Checks(unittest.TestCase):
                 "status": "in_progress",
                 "conclusion": "failure",
                 "completed_at": "2026-11-19T15:00:00Z",
-            }
+            },
+            CI_OK,
         ]
         p, n = mr.evaluate(facts(check_runs=runs), never)
         self.assertEqual(len(p), 1)
@@ -137,6 +166,7 @@ class Checks(unittest.TestCase):
                 "conclusion": None,
                 "completed_at": "2026-11-19T15:00:00Z",
             },
+            CI_OK,
         ]
         p, n = mr.evaluate(facts(check_runs=runs), never)
         self.assertEqual(n, [])

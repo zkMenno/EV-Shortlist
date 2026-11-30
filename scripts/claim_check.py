@@ -34,8 +34,16 @@ from datetime import UTC, datetime, timedelta
 REPO = "zkMenno/EV-Shortlist"
 INBOX = "workstreams/WS0/INBOX.md"
 HOURS = 12
+INBOX_WARN_BYTES = 750_000  # ~75 % of GitHub Contents API 1 MB limit
+INBOX_MAX_BYTES = 950_000   # fail before GitHub Contents API 1 MB cutoff (1,000,000 bytes)
 RELEASE_WORDS = re.compile(r"\b(done|stop|stopped|blocked|released)\b", re.IGNORECASE)
 CLAIM_TOKEN = re.compile(r"(?<!RELEASE )\bCLAIM\b")
+ID_TOKEN = re.compile(r"(?<![\w-])[A-Z]+-\d+(?![\w-])", re.IGNORECASE)
+WORK_ID_TOKEN = re.compile(r"(?<![\w-])(?:T|A|PR|R)-\d+(?![\w-])", re.IGNORECASE)
+EXPLICIT_RELEASE = re.compile(
+    r"\b(?:RELEASE|DONE)\s+([A-Z]+-\d+(?:(?:\s*[,+/]\s*|\s+)[A-Z]+-\d+)*)(?![\w-])",
+    re.IGNORECASE,
+)
 LINE_TS = re.compile(r"^- (\d{4}-\d{2}-\d{2} \d{2}:\d{2}) UTC")
 LINK = re.compile(r"https://claude\.ai/code/session_\w+|Antigravity: [^·|]+")
 
@@ -51,17 +59,48 @@ def file_on_main(path: str) -> tuple[str, str]:
     d = gh(f"repos/{REPO}/contents/{path}?ref=main")
     if not isinstance(d, dict):
         raise RuntimeError(f"unexpected contents answer for {path}")
-    return base64.b64decode(d["content"]).decode("utf-8"), d["sha"]
+    size = int(d.get("size") or 0)
+    raw = d.get("content") or ""
+    if size > 0 and not raw.strip():
+        raise RuntimeError(
+            f"{path} is {size:,} bytes and GitHub Contents API omitted its content (> 1 MB limit). "
+            "Rotate older handled lines into _archive/ before running claim_check."
+        )
+    return base64.b64decode(raw).decode("utf-8"), d["sha"]
+
+
+def check_inbox_size(text: str) -> str | None:
+    """Warn near and block before GitHub Contents API's 1 MB limit on INBOX.md."""
+    size = len(text.encode("utf-8"))
+    if size >= INBOX_MAX_BYTES:
+        raise RuntimeError(
+            f"{INBOX} is {size:,} bytes (limit {INBOX_MAX_BYTES:,} before GitHub Contents API 1 MB cap). "
+            "Rotate older handled lines into _archive/ (git mv / archive copy) before running claim_check."
+        )
+    if size >= INBOX_WARN_BYTES:
+        return (
+            f"WARNING: {INBOX} is {size:,} bytes ({size * 100 // 1_000_000}% of GitHub Contents API 1 MB limit). "
+            "Rotate older handled lines into _archive/ soon."
+        )
+    return None
+
+
+def _message_part(line: str) -> str:
+    """Message payload after `- <ts> · from <who> · ` so chat names do not match as task IDs."""
+    return line.split("·", 2)[2] if line.count("·") >= 2 else line
 
 
 def mentions(text: str, key: str) -> bool:
     return re.search(rf"(?<![\w-]){re.escape(key)}(?![\w-])", text, re.IGNORECASE) is not None
 
 
-def explicit_release(line: str, key: str) -> bool:
-    # Only ids may sit between the keyword and the id: `RELEASE T-178`, `DONE T-180 T-182`.
-    ids = r"(?:[A-Z]+-\d+[,\s]+)*"
-    return re.search(rf"\b(?:RELEASE|DONE)\s+{ids}{re.escape(key)}(?![\w-])", line) is not None
+def explicit_release_ids(line: str) -> set[str]:
+    """IDs explicitly named after `RELEASE` or `DONE` in the message payload (uppercased)."""
+    msg = _message_part(line)
+    ids: set[str] = set()
+    for m in EXPLICIT_RELEASE.finditer(msg):
+        ids.update(tok.upper() for tok in ID_TOKEN.findall(m.group(1)))
+    return ids
 
 
 def line_day(line: str) -> str:
@@ -75,9 +114,24 @@ def chat_link(text: str) -> str | None:
 
 
 def releases(line: str, key: str, link: str | None) -> bool:
-    if explicit_release(line, key):
-        return True
-    return bool(link) and link in line and bool(RELEASE_WORDS.search(line)) and not CLAIM_TOKEN.search(line)
+    exp = explicit_release_ids(line)
+    if exp:
+        if key.upper() in exp:
+            return True
+        # Explicit `DONE T-180` / `RELEASE T-180` only releases the listed IDs; never leak onto
+        # sibling IDs from the same multi-task claim.
+        if ID_TOKEN.fullmatch(key):
+            return False
+    msg = _message_part(line)
+    if not (bool(link) and link in line and bool(RELEASE_WORDS.search(msg)) and not CLAIM_TOKEN.search(msg)):
+        return False
+    if WORK_ID_TOKEN.fullmatch(key):
+        # Only scope prose releases by claimable work IDs (T/A/PR/R), so rule/question/car IDs
+        # like G-75, Q-090, or MX-30 in `"stopped, blocked on Q-090"` do not keep claims stuck.
+        msg_ids = {tok.upper() for tok in WORK_ID_TOKEN.findall(msg)}
+        if msg_ids:
+            return key.upper() in msg_ids
+    return True
 
 
 def inbox_claims(keys: list[str], since: datetime, lines: list[str]) -> list[str]:
@@ -144,10 +198,7 @@ def chats_rows(keys: list[str], now: datetime, chats: str, lines: list[str]) -> 
         for k in keys:
             if not mentions(" ".join(cells[:2]), k):
                 continue
-            done = bool(link) and any(
-                link in ln and RELEASE_WORDS.search(ln) and not CLAIM_TOKEN.search(ln) and line_day(ln) >= row_day
-                for ln in lines
-            )
+            done = any(line_day(ln) >= row_day and releases(ln, k, link or None) for ln in lines)
             if not done:
                 found.append(f"CHATS row: {cells[0][:70]} ({link[:70]})")
     return found
@@ -159,6 +210,11 @@ def claim(inbox: str, inbox_sha: str, link: str, keys: list[str], now: datetime)
     # larger than one command-line argument may be.
     line = f"- {now:%Y-%m-%d %H:%M} UTC · from {link} · CLAIM {' '.join(keys)}"
     body = inbox.rstrip("\n") + "\n" + line + "\n"
+    try:
+        check_inbox_size(body)
+    except RuntimeError as e:
+        print(f"claim refused: {e}")
+        return 2
     payload = json.dumps({
         "message": f"INBOX: CLAIM {' '.join(keys)} (G-75)\n\nVerified: claim_check FREE",
         "content": base64.b64encode(body.encode()).decode(),
@@ -195,6 +251,9 @@ def main(argv: list[str]) -> int:
     since = now - timedelta(hours=HOURS)
     try:
         inbox, inbox_sha = file_on_main(INBOX)
+        size_warning = check_inbox_size(inbox)
+        if size_warning:
+            print(size_warning, file=sys.stderr)
         chats, _ = file_on_main("CHATS.md")
         lines = [ln for ln in inbox.splitlines() if ln.startswith("- ")]
         found = sorted(

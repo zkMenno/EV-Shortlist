@@ -12,8 +12,9 @@ Checks:
    G-59: behind is still fine when every commit main is ahead by touches only log files
    (workstreams/WS0/INBOX.md, workstreams/WS0/HANDOFF.md, CHATS.md) and GitHub says
    `mergeable_state: clean`.
-2. CI on the PR head is green: every check run (latest per name) completed with success /
-   neutral / skipped, at least one exists, and no commit status is failing or pending.
+2. CI on the PR head is green: the required rollup `ci-ok` completed with `success`, every other
+   check run (latest per name) completed with success / neutral / skipped, and no commit status is
+   failing or pending.
    G-63: a check run with both `conclusion` and `completed_at` counts as completed even if
    GitHub left its `status` at `in_progress` (noted in output).
 3. G-54: when the PR changes config/approved_changes.yaml, no entry it adds is scoped to a
@@ -40,6 +41,7 @@ REPO = os.environ.get("MERGE_READY_REPO", "zkMenno/EV-Shortlist")
 ROOT = Path(__file__).resolve().parent.parent
 LOG_FILES = {"workstreams/WS0/INBOX.md", "workstreams/WS0/HANDOFF.md", "CHATS.md"}
 APPROVALS = "config/approved_changes.yaml"
+REQUIRED_CHECK = "ci-ok"
 OK_CONCLUSIONS = {"success", "neutral", "skipped"}
 
 
@@ -172,6 +174,11 @@ def evaluate(
             f"No CI has run on the head commit {str(f.get('head_sha'))[:10]}. Start it with"
             " workflow_dispatch and wait for it to finish."
         )
+    elif not any(r.get("name") == REQUIRED_CHECK for r in runs):
+        problems.append(
+            f"Required CI rollup '{REQUIRED_CHECK}' has not run on the head commit"
+            f" {str(f.get('head_sha'))[:10]}."
+        )
     for r in runs:
         status = r.get("status")
         conclusion = r.get("conclusion")
@@ -187,6 +194,10 @@ def evaluate(
             )
         if not completed:
             problems.append(f"CI check '{r['name']}' is still {status} on the head.")
+        elif r.get("name") == REQUIRED_CHECK and conclusion != "success":
+            problems.append(
+                f"Required CI rollup '{REQUIRED_CHECK}' ended {conclusion} on the head (must be success)."
+            )
         elif conclusion not in OK_CONCLUSIONS:
             problems.append(f"CI check '{r['name']}' ended {conclusion} on the head.")
     for s in f.get("statuses") or []:
