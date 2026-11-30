@@ -20,7 +20,13 @@ from ev_pipeline.derive.shortlist import PARAMS_FILE, derived_values, load_param
 
 FIELD = "real_range_winter_km"
 # Row fields the matrix reference reads; their sources become this value's sources.
-INPUT_FIELDS = ("battery_kwh_net", "wltp_range_km", "epa_range_km", "consumption_kwh_100km")
+INPUT_FIELDS = (
+    "battery_kwh_net",
+    "wltp_range_km",
+    "epa_range_km",
+    "consumption_kwh_100km",
+    "heat_pump",
+)
 
 
 def band_labels(taxonomy_dir: Path) -> dict[str, str]:

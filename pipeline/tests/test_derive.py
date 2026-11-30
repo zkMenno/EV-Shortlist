@@ -481,3 +481,78 @@ def test_not_disclosed_numbers_stay_empty_and_class_override() -> None:
     row = {"voltage_nominal_v": 400.0, **inh["labels"]}
     finish_voltage(links, row, "tesla-3y")
     assert row["voltage_class_id"] == "800v"  # explicit override beats 400 V derivation
+
+
+# --- T-187: heat_pump in ID_FIELDS + derived provenance propagation -------------------------
+
+
+def test_heat_pump_value_and_provenance_in_rows() -> None:
+    hp = _fact("heat_pump", 0, "enum", source="manual")
+    hp.fact = hp.fact.model_copy(update={"value": "option"})
+    row, problems = _row([_fact("battery_kwh_net", 75, "kWh"), hp])
+    assert problems == []
+    assert row["heat_pump"] == "option"
+    assert row["provenance"]["heat_pump"]["source_ids"] == ["manual"]
+    assert row["provenance"]["heat_pump"]["fact_ids"] == ["manual:k:heat_pump"]
+    assert provenance_errors([row]) == []
+
+
+def test_capped_curve_propagates_dc_peak_provenance() -> None:
+    from ev_pipeline.schema_models import ChargeCurve
+
+    curve = ChargeCurve.model_validate({"points": [[10, 150], [80, 50]], "status": "estimated"})
+    cf = _fact("dc_curve", 0, "kW", source="kilowatt-openev")
+    cf.fact = cf.fact.model_copy(update={"value": curve})
+    row, problems = _row(
+        [
+            _fact("battery_kwh_net", 70, "kWh", source="openev"),
+            _fact("wltp_range_km", 500, "km", source="openev"),
+            _fact("dc_peak_kw", 100, "kW", source="maker-docs"),
+            cf,
+        ]
+    )
+    assert problems == []
+    for fld in (
+        "dc_avg_10_80_kw",
+        "dc_minutes_10_80",
+        "dc_peak_held_min",
+        "dc_km_per_10min",
+        "dc_km_per_20min",
+    ):
+        assert "maker-docs" in row["provenance"][fld]["source_ids"], fld
+        assert "maker-docs:k:dc_peak_kw" in row["provenance"][fld]["fact_ids"], fld
+
+
+def test_real_range_ladder_propagates_all_input_sources() -> None:
+    # Sibling-variant via WLTP ratio: propagates observation + target WLTP + sibling WLTP
+    a = m.LadderInput(
+        "a", "g1", "acme", "suv", "fwd", 60, 420, ["maker-docs"], ["maker-docs:a:wltp"]
+    )
+    b = m.LadderInput("b", "g1", "acme", "suv", "fwd", 80, 500, ["manual"], ["manual:b:wltp"])
+    r_wltp = m.real_range(a, [a, b], {"b": _obs(400)})
+    assert r_wltp and r_wltp.rung == "sibling-variant"
+    assert set(r_wltp.source_ids) == {"test", "maker-docs", "manual"}
+    assert set(r_wltp.fact_ids) == {"test:1:real_range_km", "maker-docs:a:wltp", "manual:b:wltp"}
+
+    # Sibling-variant via battery ratio: propagates observation + target battery + sibling battery
+    a_no_w = m.LadderInput(
+        "a", "g1", "acme", "suv", "fwd", 60, None, [], [], ["maker-docs"], ["maker-docs:a:bat"]
+    )
+    b_no_w = m.LadderInput(
+        "b", "g1", "acme", "suv", "fwd", 80, None, [], [], ["manual"], ["manual:b:bat"]
+    )
+    r_bat = m.real_range(a_no_w, [a_no_w, b_no_w], {"b": _obs(400)})
+    assert r_bat and r_bat.rung == "sibling-variant"
+    assert set(r_bat.source_ids) == {"test", "maker-docs", "manual"}
+    assert set(r_bat.fact_ids) == {"test:1:real_range_km", "maker-docs:a:bat", "manual:b:bat"}
+
+    # Brand-body-drivetrain ratio: propagates target WLTP + ratio obs + ratio variant WLTP
+    t = m.LadderInput("t", "g2", "acme", "suv", "fwd", 60, 500, ["openev"], ["openev:t:wltp"])
+    ref = m.LadderInput(
+        "ref", "g1", "acme", "suv", "fwd", 80, 400, ["maker-docs"], ["maker-docs:ref:wltp"]
+    )
+    ref_obs = m.RealObservation(320, "exact-test", ["manual"], ["manual:ref:real"], "medium")
+    r_bbd = m.real_range(t, [t, ref], {"ref": ref_obs})
+    assert r_bbd and r_bbd.rung == "brand-body-drivetrain-ratio"
+    assert set(r_bbd.source_ids) == {"openev", "manual", "maker-docs"}
+    assert set(r_bbd.fact_ids) == {"openev:t:wltp", "manual:ref:real", "maker-docs:ref:wltp"}

@@ -492,6 +492,23 @@ def test_too_big_does_not_blame_non_exceeding_dropped_field() -> None:
     assert missing_input_flag_changes(new_cat, old_cat, new_sc, old_sc, gap=0.15) == []
 
 
+def test_too_big_tracks_weight_kg_missing_input() -> None:
+    old_cat = _cat(_row("big-w", weight_kg=2400))
+    new_cat = _cat(_row("big-w", weight_kg=None))
+    old_sc = _scores(
+        **{"big-w": {"road-tripper.rural": ("consider", ["penalty:too-big-for-b-roads"])}}
+    )
+    new_sc = _scores(**{"big-w": {"road-tripper.rural": ("shortlist", [])}})
+    assert missing_input_flag_changes(new_cat, old_cat, new_sc, old_sc, gap=0.15) == [
+        {
+            "variant_id": "big-w",
+            "flag": "too-big-for-b-roads",
+            "change": "lost",
+            "missing": ["kerb_mass_kg"],
+        }
+    ]
+
+
 def test_superseded_newest_version_does_not_blame_unrelated_missing_peer() -> None:
     """PR #211 review nit 2: a 2024 row superseded by a 2025 complete peer in the same trim line
     must not blame an older peer missing power_kw."""

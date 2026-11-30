@@ -125,3 +125,17 @@ def test_release_build_ships_winter_range_with_provenance(tmp_path: Path, vid: s
     assert 0 < row[FIELD] < row["real_range_km"]
     assert row["provenance"][FIELD]["estimate"] is True
     assert res.sections["real_range_winter_km"]["filled"] >= 1
+
+
+def test_winter_range_propagates_heat_pump_provenance() -> None:
+    r = _row()
+    r["heat_pump"] = "option"
+    r["provenance"]["heat_pump"] = {
+        "source_ids": ["manual-cite-12345678"],
+        "confidence": "high",
+        "fact_ids": ["manual:hp:heat_pump"],
+    }
+    attach_winter_range([r], MATRIX)
+    p = r["provenance"][FIELD]
+    assert "manual-cite-12345678" in p["source_ids"]
+    assert "manual:hp:heat_pump" in p["fact_ids"]

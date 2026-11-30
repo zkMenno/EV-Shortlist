@@ -386,6 +386,36 @@ def test_bonus_and_rural_penalty(tmp_path: Path) -> None:
     )
 
 
+def test_kerb_mass_reads_weight_kg_and_rural_penalties_align(tmp_path: Path) -> None:
+    """T-187: published rows carry kerb weight in `weight_kg` (not `kerb_mass_kg`); heavy SUVs
+    without MRO (e.g. Zeekr 7X 2350 kg) must trigger `too-big-for-b-roads` on rural combos."""
+    p = sl.load_params()
+    assert (
+        sl.kerb_mass({"kerb_mass_kg": 2400, "weight_kg": 2100, "mass_running_order_kg": 2500}, p)
+        == 2400.0
+    )
+    assert sl.kerb_mass({"weight_kg": 2350, "mass_running_order_kg": 2500}, p) == 2350.0
+    assert sl.kerb_mass({"mass_running_order_kg": 2400}, p) == 2325.0
+    assert sl.kerb_mass({}, p) is None
+
+    suv = row(
+        "zeekr-7x",
+        real_range_km=400.0,
+        consumption_kwh_100km=18.0,
+        cooling_id="liquid",
+        weight_kg=2350.0,
+    )
+    sc = scores(run(tmp_path, [suv]), "zeekr-7x")["scores"]
+    assert "penalty:too-big-for-b-roads" not in sc["road-tripper"]["reasons"]
+    assert "penalty:too-big-for-b-roads" not in sc["road-tripper.urban"]["reasons"]
+    assert "penalty:too-big-for-b-roads" in sc["road-tripper.rural"]["reasons"]
+    assert "penalty:too-big-for-b-roads" in sc["daily-driver.rural"]["reasons"]
+    # daily-driver has no trip-level override so it uses the rural modifier's -8
+    assert sc["daily-driver"]["score"] - sc["daily-driver.rural"]["score"] == pytest.approx(
+        8, abs=3
+    )
+
+
 def test_bands_by_voltage_class(tmp_path: Path) -> None:
     assert sl.band_for(65, RULES["profiles"][0]["bands"], "800v") == "consider"
     assert sl.band_for(65, RULES["profiles"][0]["bands"], "400v") == "shortlist"
