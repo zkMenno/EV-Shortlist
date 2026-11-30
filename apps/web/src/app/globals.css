@@ -183,8 +183,8 @@ body {
 .evs-seg label:has(input:checked) { background: var(--surface); color: var(--ink); box-shadow: inset 0 -3px 0 var(--sunflower), var(--shadow-sticker); }
 .evs-seg label:has(input:focus-visible) { outline: 3px solid var(--focus); outline-offset: 2px; }
 .evs-cta { display: flex; width: 100%; align-items: center; justify-content: center; margin-top: 20px; min-height: 56px; border-radius: 10px; background: var(--action); color: var(--on-action); font-weight: 700; font-size: 18px; border: 0; cursor: pointer; box-shadow: var(--shadow-sticker); }
-.evs-cta:hover { background: var(--action-hover); }
-.evs-cta:disabled { opacity: 0.5; cursor: not-allowed; }
+.evs-cta:hover:not([aria-disabled="true"]) { background: var(--action-hover); }
+.evs-cta[aria-disabled="true"] { opacity: 0.5; cursor: not-allowed; }
 @media (prefers-reduced-motion: no-preference) {
   .evs-cta { transition: transform 160ms cubic-bezier(0.23, 1, 0.32, 1), background-color 150ms ease; }
   .evs-cta:active { transform: scale(0.97); }

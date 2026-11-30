@@ -24,6 +24,7 @@ Trip fit module (Explore), route planning, per-car winter verdicts.
 - Done on branch `t-185-hero-trip-distance`. Local gate: tsc, eslint, vitest 581/581, Playwright hero + hero-sheet 53 passed / 1 skipped, axe hero-q-* 8/8 (release 7 build).
 - The Next button is not in the sticky dock: docked, it covered the One way / There and back switch on a 360 px phone (axe target-size caught it).
 - Open (🟡): the must-have checks `real_range_km` with the 0.8 rule, while the cards show the release's own winter estimate. E.g. MG4 77 kWh: 442 km real passes 300 km there and back, release winter estimate 300 km. Follow-up: check the trip against the release's `winter_range_km` when the row has one.
+- Review 1 (PR comment 7283213618, CHANGES) fixed: M1 skip from a second car = daily driver; S1 field shows the 1000 km cap; S2 km=0.2 → no distance; S3 second car + distance shows both; N1 Next uses aria-disabled + description; N2 the switch alone writes no profile; N3 e2e for skip, trip chip + removal, second car text. Pre-existing winter caveat (Hero closest-only) and the winter-estimate follow-up stay open.
 - Coordinator: log a DECISIONS entry (hero use question → trip distance, Menno 2026-11-29) and BOARD row.
 
 ## Review

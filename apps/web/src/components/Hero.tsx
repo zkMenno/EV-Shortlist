@@ -57,6 +57,7 @@ import {
   type PresetField,
   type ResolvedProfile,
   type UsedBands,
+  MAX_TRIP_KM,
   tripNeedKm,
   tripRangeMin,
 } from "@/lib/shortlist";
@@ -427,8 +428,10 @@ export function Hero(props: HeroProps) {
   const answerText = (st: "area" | "use" | "charge"): string | null => {
     if (st === "use") {
       // T-185: the distance the visitor named, else what the car is for.
-      if (a.km !== null && use !== "second") return t(a.back ? "hero.a.trip.back" : "hero.a.trip.oneWay", { km: formatNumber(a.km, locale, 0) });
-      return use ? t(`hero.a.use.${use}` as MsgKey) : null;
+      const dist = a.km !== null ? t(a.back ? "hero.a.trip.back" : "hero.a.trip.oneWay", { km: formatNumber(a.km, locale, 0) }) : null;
+      // A second car with a distance shows both: the distance still sets a range must-have (review S3).
+      if (use === "second") return dist ? `${t("hero.a.use.second")} · ${dist}` : t("hero.a.use.second");
+      return dist ?? (use ? t(`hero.a.use.${use}` as MsgKey) : null);
     }
     const v = a[st];
     return v === null ? null : t(`hero.a.${st}.${v}` as MsgKey);
@@ -521,7 +524,14 @@ export function Hero(props: HeroProps) {
         // T-185 (Menno 2026-11-29): the furthest place you want to reach without charging.
         const second = a.role === "second";
         const trip = (patch: Partial<{ km: number | null; back: boolean; second: boolean }>) => answersForTrip({ km: a.km, back: a.back, second, ...patch }, a);
+        // Live edits: no profile is written until there is a distance or the second-car tick (review N2).
+        const edit = (patch: Partial<{ km: number | null; back: boolean; second: boolean }>) => {
+          const next = trip(patch);
+          if (next.km === null && next.role !== "second") setAnswers({ km: null, back: next.back, role: a.role === "second" ? null : a.role, trips: a.role === "second" ? null : a.trips });
+          else setAnswers(next);
+        };
         const need = tripNeedKm(a);
+        const blocked = need === null && !second;
         return (
           <div data-testid="hero-q-use">
             <h2 id={titleId} tabIndex={-1} className="evs-q__title outline-none">
@@ -530,34 +540,43 @@ export function Hero(props: HeroProps) {
             <p id={`${titleId}-help`} className="evs-q__help">
               {t("hero.ask.trip.help")}
             </p>
-            <TripField km={a.km} t={t} labelId={titleId} locale={locale} onChange={(km) => setAnswers(trip({ km }))} />
+            <TripField km={a.km} t={t} labelId={titleId} locale={locale} onChange={(km) => edit({ km })} />
             <fieldset className="mt-4" data-testid="hero-q-back">
               <legend className="sr-only">{t("hero.trip.dir")}</legend>
               <div className="evs-seg evs-seg--two">
                 {([false, true] as const).map((b) => (
                   <label key={String(b)}>
-                    <input type="radio" name="hero-back" checked={a.back === b} onChange={() => setAnswers(trip({ back: b }))} className="sr-only" data-testid={`hero-back-${b ? "yes" : "no"}`} />
+                    <input type="radio" name="hero-back" checked={a.back === b} onChange={() => edit({ back: b })} className="sr-only" data-testid={`hero-back-${b ? "yes" : "no"}`} />
                     {t(b ? "hero.trip.back" : "hero.trip.oneWay")}
                   </label>
                 ))}
               </div>
             </fieldset>
-            <p className="mt-3 text-[15px] text-[var(--ink-2)]" aria-live="polite" data-testid="hero-trip-need">
+            <p id={`${titleId}-need`} className="mt-3 text-[15px] text-[var(--ink-2)]" aria-live="polite" data-testid="hero-trip-need">
               {need !== null ? t("hero.trip.need", { km: formatNumber(need, locale, 0), real: formatNumber(tripRangeMin(need), locale, 0) }) : t("hero.trip.hint")}
             </p>
             <label className="mt-3 inline-flex min-h-11 items-center gap-2 text-[15px]">
-              <input type="checkbox" checked={second} onChange={(e) => setAnswers(trip({ second: e.target.checked }))} className="h-5 w-5" data-testid="hero-second" />
+              <input type="checkbox" checked={second} onChange={(e) => edit({ second: e.target.checked })} className="h-5 w-5" data-testid="hero-second" />
               {t("hero.trip.second")}
             </label>
             {/* Not the sticky dock: a docked button would sit over the one way / there and back switch on a phone. */}
             <div>
-              <button type="button" className="evs-cta" disabled={need === null && !second} aria-disabled={need === null && !second} onClick={() => answer(trip({}))} data-testid="hero-trip-next">
+              <button
+                type="button"
+                className="evs-cta"
+                aria-disabled={blocked}
+                aria-describedby={blocked ? `${titleId}-need` : undefined}
+                onClick={() => {
+                  if (!blocked) answer(trip({}));
+                }}
+                data-testid="hero-trip-next"
+              >
                 {t("hero.trip.next")}
               </button>
             </div>
             <div className="evs-qnav mt-2">
               {back}
-              <button type="button" className="evs-lnk" onClick={() => answer(trip({ km: null, back: false }))} data-testid="hero-trip-skip">
+              <button type="button" className="evs-lnk" onClick={() => answer(trip({ km: null, back: false, second: false }))} data-testid="hero-trip-skip">
                 {t("hero.trip.skip")}
               </button>
             </div>
@@ -939,9 +958,10 @@ function BudgetField({
           aria-describedby={`${labelId}-help`}
           value={text}
           onChange={(e) => {
-            setText(e.target.value);
             const n = Number(e.target.value.replace(/[^\d]/g, ""));
-            onChange(e.target.value.trim() === "" || !Number.isFinite(n) || n <= 0 ? null : n);
+            // Show what we use: above MAX_TRIP_KM the field shows the cap (review S1).
+            setText(Number.isFinite(n) && n > MAX_TRIP_KM ? String(MAX_TRIP_KM) : e.target.value);
+            onChange(e.target.value.trim() === "" || !Number.isFinite(n) || n <= 0 ? null : Math.min(n, MAX_TRIP_KM));
           }}
           onBlur={() => {
             if (value !== null) setText(grouped(value));
@@ -984,9 +1004,10 @@ function TripField({ km, t, labelId, locale, onChange }: { km: number | null; t:
           placeholder="150"
           value={text}
           onChange={(e) => {
-            setText(e.target.value);
             const n = Number(e.target.value.replace(/[^\d]/g, ""));
-            onChange(e.target.value.trim() === "" || !Number.isFinite(n) || n <= 0 ? null : n);
+            // Show what we use: above MAX_TRIP_KM the field shows the cap (review S1).
+            setText(Number.isFinite(n) && n > MAX_TRIP_KM ? String(MAX_TRIP_KM) : e.target.value);
+            onChange(e.target.value.trim() === "" || !Number.isFinite(n) || n <= 0 ? null : Math.min(n, MAX_TRIP_KM));
           }}
           data-testid="hero-trip-km"
         />

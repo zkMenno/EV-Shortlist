@@ -91,6 +91,8 @@ describe("trip distance question (T-185)", () => {
   it("a second car keeps the distance but not the trips answer; skip means daily", () => {
     expect(answersForTrip({ km: 80, back: true, second: true }, EMPTY_ANSWERS)).toEqual({ role: "second", trips: null, km: 80, back: true });
     expect(answersForTrip({ km: null, back: false, second: false }, EMPTY_ANSWERS)).toEqual({ role: "main", trips: "never", km: null, back: false });
+    // Review M1: skipping from a second car is daily driving, not the runabout.
+    expect(answersForTrip({ km: null, back: false, second: false }, { ...EMPTY_ANSWERS, role: "second" })).toEqual({ role: "main", trips: "never", km: null, back: false });
   });
 
   it("km and back round-trip through the URL; junk is dropped and clamped", () => {
@@ -101,6 +103,9 @@ describe("trip distance question (T-185)", () => {
     expect(heroFromSearchParams(new URLSearchParams("km=abc&back=1")).answers).toMatchObject({ km: null, back: false });
     expect(heroFromSearchParams(new URLSearchParams("km=99999")).answers.km).toBe(1000);
     expect(heroFromSearchParams(new URLSearchParams("km=-5")).answers.km).toBe(null);
+    // Review S2: under half a km rounds to no distance, and "back" goes with it.
+    expect(heroFromSearchParams(new URLSearchParams("km=0.2&back=1")).answers).toMatchObject({ km: null, back: false });
+    expect(answersForTrip({ km: 0.2, back: true, second: false }, EMPTY_ANSWERS).km).toBe(null);
   });
 
   it("the answers still resolve to a profile that carries the trip", () => {

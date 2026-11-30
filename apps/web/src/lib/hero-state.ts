@@ -64,7 +64,9 @@ export function answersForCarUse(u: CarUse, a: Answers): Pick<Answers, "role" | 
  * daily driver covers = road trips) and sets a real-range must-have; "a second car" stays one tick.
  */
 export function answersForTrip(t: { km: number | null; back: boolean; second: boolean }, a: Answers): Pick<Answers, "role" | "trips" | "km" | "back"> {
-  const km = t.km !== null && t.km > 0 ? Math.min(Math.round(t.km), MAX_TRIP_KM) : null;
+  // Round first: 0.2 km is no distance (review S2).
+  const r = t.km !== null && Number.isFinite(t.km) ? Math.round(t.km) : 0;
+  const km = r > 0 ? Math.min(r, MAX_TRIP_KM) : null;
   if (t.second) return { role: "second", trips: null, km, back: t.back };
   const role = a.role === "only" || a.role === "main" ? a.role : "main";
   const need = tripNeedKm({ km, back: t.back });
@@ -126,7 +128,7 @@ export function heroFromSearchParams(src: ParamSource): HeroState {
     back: get(src, "back") === "1",
   };
   const km = Number(get(src, "km"));
-  if (get(src, "km") && Number.isFinite(km) && km > 0) s.answers.km = Math.min(Math.round(km), MAX_TRIP_KM);
+  if (get(src, "km") && Number.isFinite(km) && Math.round(km) > 0) s.answers.km = Math.min(Math.round(km), MAX_TRIP_KM);
   if (s.answers.km === null) s.answers.back = false;
   const b = Number(get(src, "budget"));
   s.budget = get(src, "budget") && Number.isFinite(b) && b > 0 && b <= BUDGET_MAX ? Math.round(b) : null;
