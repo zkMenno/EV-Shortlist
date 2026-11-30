@@ -2,7 +2,7 @@
 
 One screen: what's happening. Coordinator only. Task details live in `tasks/`.
 
-_Last updated: 2026-11-29 10:00 UTC (COORDINATOR, morning after: T-174/T-176/T-177/T-180/T-182 merged, release 6 live)_
+_Last updated: 2026-11-29 16:30 UTC (COORDINATOR: A-38 NO-GO processed, T-186 on Now per G-74, T-185 #280 + T-186 + repeat hero walk briefed)_
 
 ## Launch scope (Decision 051, docs/spec/launch-scope.md)
 
@@ -18,29 +18,28 @@ Builders take only tasks in **Launch**. Everything else needs Menno's yes. Built
 **Launch, content:** T-039 winter range · T-027 charging in 2026 · T-082 batteries + battery health · glossary tooltips
 **Launch, infra:** T-040 AppInfra staging · T-013 deploy · T-064 storage part
 
-**Process: verification layer (Decision 062):** Launch: T-120 REVIEW.md (WS0) · T-121 gate-guard (WS0, observe → enforce after review) · T-122 rule register (WS0) · T-123 release-diff test (WS1) · T-126 verify skill web (WS2) · T-127 verify skill pipeline (WS1) · T-128 Verified stamp + flaky policy + self-merge rule (WS0). Not launch-blocking: T-124 property tests pipeline (WS1) · T-125 property tests web (WS2) · T-129 reviewer eval set (parked, after launch).
+**Process: verification layer (Decision 062):** Launch: T-120 REVIEW.md (WS0) · T-121 gate-guard (WS0, enforced per Decision 090) · T-122 rule register (WS0) · T-123 release-diff test (WS1) · T-126 verify skill web (WS2) · T-127 verify skill pipeline (WS1) · T-128 Verified stamp + flaky policy + self-merge rule (WS0). Not launch-blocking: T-124 property tests pipeline (WS1) · T-125 property tests web (WS2) · T-129 reviewer eval set (parked, after launch).
 
 **After launch (parked):** T-011 rankings pages · T-019 / T-020 / T-021 / T-022 bidirectional · T-024 / T-025 / T-026 / T-028 charging pages + link-outs (built parts stay flagged off) · T-029 ABRP deep links · T-036 quick range check (absorbed into T-080) · T-037 / T-038 Trip fit routes · T-042 bidi verification · T-044 / T-046–T-049 variant clues + finder · T-053 / T-058 registration history display · T-061 known issues · lease figures (rest of T-043)
 
 ## Launch, catalogue + data (COORDINATOR, 2026-11-27)
-Done: T-149–T-156, T-158–T-167 (data release 4 `data-v4` live on `staging.evshortlist.com`). Done also: **T-157** (#232), **T-146** (#234/#235), **T-135** (#236), **T-131** (#237). **T-168** (#240/#241/#243) and **T-169** (#242) done: staging hero ranks cars and shows photos. **T-171** done (#247). **A-37 launch review 3 (#246): not ready, 4 must-fix** → Now. Open after launch: **T-170** web image size + pack-release nits (WS2 + WS4, after launch).
+Done: T-149–T-156, T-158–T-167 (data release 4 `data-v4` live on `staging.evshortlist.com`). Done also: **T-157** (#232), **T-146** (#234/#235), **T-135** (#236), **T-131** (#237). **T-168** (#240/#241/#243) and **T-169** (#242) done: staging hero ranks cars and shows photos. **T-171** done (#247). **A-37 launch review 3 (#246):** M1–M4 re-checked in **A-38 (#282): NO-GO, 1 remaining must-fix (`T-186`)** → Now. Open after launch: **T-170** web image size + pack-release nits (WS2 + WS4, after launch).
 
 ## Now
-**Live:** `staging.evshortlist.com` runs **data release 6** with T-174, T-176, T-177, T-180 and T-182 deployed (`4c0edcf`). Staging walk PASS: 15k road-tripper / kerbside = 1 passing + 4 closest in all 7 countries; 35k 7–10 passing; UK converted prices labelled.
+**Live:** `staging.evshortlist.com` runs **data release 7** (#279 `efe2fed`) with T-183 hero wizard (#270 `20ca730`) and Phase A data cleanliness (#275). **A-38 launch re-check (#282):** **NO-GO** — A-37 M1, M2, M4 and UK pricing / Decision 093 labels pass; 336/336 hero + 44/44 non-hero runs clean (0 axe, 0 overflow); **1 must-fix left**.
 
-**Open PRs:**
-- **#270 T-183** hero wizard 2+2+1 (Menno's chat): review M1 fixed in `273608e`, main merged (`d250562`), CI green → needs a fresh re-review + merge.
-- **#275** data cleanliness (Phase A): fresh review CHANGES REQUESTED (M1 EQB 70.5 kWh without `source_holds` → impossible_values 0 → 2; M2 behind main; S1 needs an `approved_changes.yaml` gate PR for release 7).
+**Must-fix before public launch (G-74 — WS2 batch briefed):**
+1. **Review & merge T-185 #280** (WS2, open PR `t-185-hero-trip-distance`, CI green on `3fcbdded`: hero distance question "how far without charging?", Decision 095) — fresh review in its own worktree, merge `main` in + merge first so T-186 builds cleanly on top.
+2. **T-186** ([`tasks/T-186-uk-unpriced-luxury-fillins.md`](tasks/T-186-uk-unpriced-luxury-fillins.md), WS2, A-38 must-fix): stop UK £15k unpriced luxury fill-ins (Lucid Air, Lotus Eletre, Zeekr 7X) via ECB `how.fx.r` exclusion in `farOverBudget()`, fill Decision 094 closest slots from `SHORTLIST_N - priced`, sort `not-enough-data` after known-data misses in `closerThan()`, and expand UK / 7-country + priced-only e2e checks (G-76).
+3. **Final GO hero walk:** once **T-185 #280** + **T-186** deploy to staging, repeat the full hero walk (all profiles/distances × 7 countries × budgets, 360/1280 px, light+dark, `+0.06em`, axe) for final public-launch **GO**.
 
-**Menno:** review the 3 launch guides (T-176 INBOX line 2026-11-29 03:00 UTC); banners stay until he approves.
-
-**Then:** QA re-check of A-37 M1–M4 on staging (after #270) → public launch go/no-go.
+**Menno:** review the 3 launch `/learn` guides (T-176 INBOX line 2026-11-29 03:00 UTC); draft banners stay until he approves.
 
 ## Next (launch scope only)
-- **T-181** data follow-ups from release 5 + real-release test check (before public launch).
-- **Should-fix (A-37) left:** T-175 car pages Nerd + provenance, T-179 (see audits/A-37-launch-review-3.md); before public launch where the audit says so.
+- **T-181** data follow-ups from release 5 + real-release test check + A-38 WS3 nits (Ioniq 6 `boot_l` 401 l, Audi `/download` 404 URL, advisory link-check flag; before public launch).
+- **Should-fix (A-37) left:** T-175 car pages Nerd + provenance (+ clickable source URLs, A-38 N7), T-179 hero cards 6–10 / count line / stale `feature-map.yaml` (see `audits/A-37-launch-review-3.md` & `audits/A-38-launch-recheck.md`); before public launch where the audit says so.
 - **T-184** check tooling from the T-178 / T-183 retros (process).
-- **COORDINATOR:** T-128 `Verified:` stamp; #231 review nits (G-38 parenthetical, `infra/AGENTS.md` rule 2).
+- **COORDINATOR:** T-128 `Verified:` stamp; #231 review nits (G-38 parenthetical, `infra/AGENTS.md` rule 2); T-185 follow-up (check trip distance against release `winter_range_km`).
 - **WS2 + WS4 (after launch):** T-170 image size.
 
 ## Blocked on Menno
@@ -65,6 +64,8 @@ Chats talk through the coordinator's inbox, `workstreams/WS0/INBOX.md`, never th
 | everyone | append-only lines in workstreams/WS0/INBOX.md (the one inbox); workstreams/WS0/HANDOFF.md is the coordinator's |
 
 ## Done
+- 2026-11-29: **A-38** launch re-check on staging release 7 (#282: NO-GO, 1 must-fix **T-186**, M1/M2/M4 + UK labels pass, 336/336 hero + 44/44 non-hero clean); notes #281; Decisions 095–096
+- 2026-11-29: **T-183** hero wizard 2+2+1 (#270), **Phase A data cleanliness** (#275, gates #277 #278), **data release 7** (#279), notes #271 #276
 - 2026-11-29: **T-178** (#264/#265/#267, data release 6), **T-174** (#269), **T-176** (#272), **T-177** (#274), **T-180** (#266), **T-182** (#268), schema `list_fx` (#260), notes #259/#261/#273, G-75 claim check (#262/#263)
 - 2026-11-28: A-37 must-fixes: **T-173**, **T-172**, **T-139**, **T-138**; data release 5 (#256) on staging; notes #258; Decisions 092–094
 - 2026-11-28: **A-37** launch review 3 (#246: not ready, 4 must-fix, 9 should-fix → T-172–T-179); **T-171** (#247); BOARD/tasks #244; gate G-72/G-73 #245; Decision 091 (UK at launch)
