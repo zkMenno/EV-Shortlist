@@ -313,15 +313,16 @@ def test_flock_cross_process_exclusivity_and_sigkill_recovery(tmp_path: Path) ->
     """Real subprocess holds fcntl.flock; second process is refused; SIGKILL frees it."""
     pipeline_dir = Path(__file__).resolve().parents[1]
     holder_code = (
-        "import sys, time\n"
+        "import sys\n"
         "from pathlib import Path\n"
         "from ev_pipeline.refresh import lock\n"
         "with lock.hold(Path(sys.argv[1])):\n"
         "    print('LOCKED', flush=True)\n"
-        "    time.sleep(60)\n"
+        "    sys.stdin.read()\n"
     )
     proc = subprocess.Popen(
         [sys.executable, "-c", holder_code, str(tmp_path)],
+        stdin=subprocess.PIPE,
         stdout=subprocess.PIPE,
         stderr=subprocess.PIPE,
         text=True,
