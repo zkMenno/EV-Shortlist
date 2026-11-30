@@ -464,6 +464,10 @@ test("budget field shows thousands separators (T-132 review N3)", async ({ page 
   await page.goto("/nl/en?role=main&trips=monthly&q=budget");
   await page.getByTestId("hero-budget-30000").click();
   await expect(page.getByTestId("hero-budget")).toHaveValue("30,000");
+  // T-185 review M2: a typed budget is not capped at the trip field's 1000.
+  await page.getByTestId("hero-budget").fill("25000");
+  await expect(page.getByTestId("hero-budget")).toHaveValue("25000");
+  await expect(page).toHaveURL(/budget=25000/);
 });
 
 // T-152: at a small budget, unpriced cars whose known prices (else their segment's) are more than

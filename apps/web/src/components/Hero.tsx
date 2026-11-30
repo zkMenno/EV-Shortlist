@@ -958,10 +958,9 @@ function BudgetField({
           aria-describedby={`${labelId}-help`}
           value={text}
           onChange={(e) => {
+            setText(e.target.value);
             const n = Number(e.target.value.replace(/[^\d]/g, ""));
-            // Show what we use: above MAX_TRIP_KM the field shows the cap (review S1).
-            setText(Number.isFinite(n) && n > MAX_TRIP_KM ? String(MAX_TRIP_KM) : e.target.value);
-            onChange(e.target.value.trim() === "" || !Number.isFinite(n) || n <= 0 ? null : Math.min(n, MAX_TRIP_KM));
+            onChange(e.target.value.trim() === "" || !Number.isFinite(n) || n <= 0 ? null : n);
           }}
           onBlur={() => {
             if (value !== null) setText(grouped(value));
