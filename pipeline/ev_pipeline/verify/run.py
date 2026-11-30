@@ -391,7 +391,11 @@ def _positive_num(v: Any) -> float | None:
 
 
 def _has_mass(row: dict[str, Any]) -> bool:
-    return row.get("kerb_mass_kg") is not None or row.get("mass_running_order_kg") is not None
+    return (
+        row.get("kerb_mass_kg") is not None
+        or row.get("weight_kg") is not None
+        or row.get("mass_running_order_kg") is not None
+    )
 
 
 def _shortlist_flags(
@@ -577,8 +581,11 @@ def missing_input_flag_changes(
                 w_new, m_new = new_r.get("width_mm") is not None, _has_mass(new_r)
                 w_old = old_r.get("width_mm")
                 m_old = sl.kerb_mass(old_r, params) if params.get("mro_driver_kg") else None
-                if m_old is None and old_r.get("kerb_mass_kg") is not None:
-                    m_old = float(old_r["kerb_mass_kg"])
+                if m_old is None:
+                    for key in ("kerb_mass_kg", "weight_kg"):
+                        if old_r.get(key) is not None:
+                            m_old = float(old_r[key])
+                            break
                 w_over = w_old is not None and float(w_old) > float(lim["width_mm"])
                 m_over = m_old is not None and m_old > float(lim["kerb_mass_kg"])
                 miss: list[str] = []

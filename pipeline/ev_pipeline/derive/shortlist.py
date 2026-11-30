@@ -265,6 +265,8 @@ def gate_value(
 def kerb_mass(row: dict[str, Any], params: dict[str, Any]) -> float | None:
     if row.get("kerb_mass_kg") is not None:
         return float(row["kerb_mass_kg"])
+    if row.get("weight_kg") is not None:
+        return float(row["weight_kg"])
     mro = row.get("mass_running_order_kg")
     return None if mro is None else float(mro) - float(params["mro_driver_kg"])
 
@@ -387,12 +389,14 @@ def score_combo(
         if hit:
             pts += float(b["points"])
             reasons.append(f"bonus:{b['id']}")
+    area_id = (combo.area or {}).get("id")
     penalties = [
-        p for p in combo.trip.get("penalties", []) if p.get("applies_with") is None or combo.rural
+        p
+        for p in combo.trip.get("penalties", [])
+        if p.get("applies_with") is None or p.get("applies_with") == area_id
     ]
     pen_ids = {p["id"] for p in penalties}
-    if combo.rural:
-        penalties += [p for p in (combo.area or {}).get("penalties", []) if p["id"] not in pen_ids]
+    penalties += [p for p in (combo.area or {}).get("penalties", []) if p["id"] not in pen_ids]
     for p in penalties:
         hit = p["id"] in flags
         if p["id"] == "too-big-for-b-roads":
@@ -463,10 +467,6 @@ def build_shortlist(
     flags = version_flags(rows, float(params.get("trim_line_power_gap", TRIM_LINE_POWER_GAP)))
     step = float(rules.get("weight_step_factor", 1.5))
     cmb = combos(rules, params)
-    all_rules: dict[tuple[str, str], dict[str, Any]] = {}
-    for p in rules["profiles"]:
-        for f in p.get("factors", []) + p.get("extra_factors", []):
-            all_rules[(p["id"], f["id"])] = f
     derived_all: dict[str, dict[str, float]] = {}
     variants = []
     bands: dict[str, Counter[str]] = defaultdict(Counter)

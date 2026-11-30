@@ -332,12 +332,36 @@ def test_read_templates_once_and_licence_check(tmp_path: Path) -> None:
         ("{{cc-by-4.0}}", "does not grant CC-BY-SA-4.0"),
         ("no template here", "no licence template"),
         ("{{self|cc-by-sa-4.0}}{{delete|reason=x}}", "carries delete"),
-        ("{{No permission since|month=May|year=2026}}{{self|cc-by-sa-4.0}}", "nopermission"),
-        ("{{No source since|month=May}}{{self|cc-by-sa-4.0}}", "nosource"),
-        ("{{No license since|month=May}}{{self|cc-by-sa-4.0}}", "nolicense"),
-        ("{{dw no source since|month=May}}{{self|cc-by-sa-4.0}}", "dwnosource"),
-        ("{{Personality rights}}{{self|cc-by-sa-4.0}}", "personalityrights"),
-        ("{{Flickrreview|Someone|2026-01-01|fail}}{{self|cc-by-sa-4.0}}", "flickrreview"),
+        ("{{self|cc-by-sa-4.0}}{{delete|reason=copyvio of {{url|https://example.com}}}}", "delete"),
+        ("{{speedydelete|1=see {{u|Admin}}}}{{self|cc-by-sa-4.0}}", "speedydelete"),
+        ("{{copyvio|1={{url|https://example.com}}}}{{self|cc-by-sa-4.0}}", "copyvio"),
+        (
+            "{{No permission since|month={{subst:CURRENTMONTHNAME}}|year=2026}}"
+            "{{self|cc-by-sa-4.0}}",
+            "nopermission",
+        ),
+        ("{{No source since|month={{subst:CURRENTMONTHNAME}}}}{{self|cc-by-sa-4.0}}", "nosource"),
+        ("{{No license since|month=May|reason={{url|x}}}}{{self|cc-by-sa-4.0}}", "nolicense"),
+        ("{{No licence since|month=May}}{{self|cc-by-sa-4.0}}", "nolicence"),
+        (
+            "{{dw no source since|month={{subst:CURRENTMONTHNAME}}}}{{self|cc-by-sa-4.0}}",
+            "dwnosource",
+        ),
+        (
+            "{{Information|other_fields={{Personality rights}}}}{{self|cc-by-sa-4.0}}",
+            "personalityrights",
+        ),
+        ("{{No FoP|country={{flag|FR}}}}{{self|cc-by-sa-4.0}}", "nofop"),
+        ("{{FoP-France|note={{en|1=building}}}}{{self|cc-by-sa-4.0}}", "fop-france"),
+        ("{{Deletion request|subpage={{PAGENAME}}}}{{self|cc-by-sa-4.0}}", "deletionrequest"),
+        ("{{Flickrreview|{{u|Someone}}|2026-01-01|fail}}{{self|cc-by-sa-4.0}}", "flickrreview"),
+        ("{{FlickreviewR|status=failed|author={{u|Bot}}}}{{self|cc-by-sa-4.0}}", "flickreviewr"),
+        (
+            "{{LicenseReview|[[User:Bot|Bot]]|2026-01-01|fail}}{{self|cc-by-sa-4.0}}",
+            "licensereview",
+        ),
+        ("{{Licencereview|status=fail}}{{self|cc-by-sa-4.0}}", "licencereview"),
+        ("{{broken |unclosed\n{{delete|reason=x}}{{self|cc-by-sa-4.0}}", "delete"),
         ("<!-- {{self|cc-by-sa-4.0}} -->{{cc-by-4.0}}", "does not grant"),
         ("<nowiki>{{self|cc-by-sa-4.0}}</nowiki>", "no licence template"),
     ],
@@ -348,6 +372,55 @@ def test_licence_check_refuses(tmp_path: Path, page: str, reason: str) -> None:
                    sleep=lambda _s: None)  # fmt: skip
     lic, why = licence_check(ph, tmp_path)
     assert lic == {} and reason in why
+
+
+def test_nested_licence_templates_and_edge_cases() -> None:
+    # Nested templates inside {{self|...}} and inside {{Information|Permission=...}}
+    nested = (
+        "{{Information|description={{en|1=Car}}|author=[[User:M 93|M 93]]"
+        "|permission={{self|cc-by-sa-4.0|author={{own}}}}}}"
+    )
+    assert licence_templates(nested) == ["self|cc-by-sa-4.0|author={{own}}"]
+    assert template_matches("CC-BY-SA-4.0", licence_templates(nested)[0])
+
+    # Named param with nested template pipes must NOT leak an unrelated licence token
+    spoof = "{{self|cc-by-sa-4.0|author={{u|cc-by-4.0|x}}}}"
+    assert licence_templates(spoof) == ["self|cc-by-sa-4.0|author={{u|cc-by-4.0|x}}"]
+    assert template_licences(licence_templates(spoof)[0]) == {"cc-by-sa-4.0"}
+    assert not template_matches("CC-BY-4.0", licence_templates(spoof)[0])
+
+    # Wikilink pipe inside author= stays one named parameter (real Commons pattern)
+    de_page = (
+        "{{Information|Permission={{self|cc-by-sa-3.0-de|author=[[:de:Benutzer:M 93|M 93]]}}}}"
+    )
+    de_tpls = licence_templates(de_page)
+    assert de_tpls == ["self|cc-by-sa-3.0-de|author=[[:de:Benutzer:M93|M93]]"]
+    assert template_licences(de_tpls[0]) == {"cc-by-sa-3.0-de"}
+
+    # Triple-brace MediaWiki param refs and stray single braces stay balanced
+    triple = "{{self|cc-by-sa-4.0|author={{{1|Jane}}}|note=a{b}c}}"
+    assert licence_templates(triple) == ["self|cc-by-sa-4.0|author={{{1|Jane}}}|note=a{b}c"]
+    assert template_matches("CC-BY-SA-4.0", licence_templates(triple)[0])
+
+    # Nested YouTube CC-BY with {{url|...}}
+    yt = "{{YouTube CC-BY|1={{url|https://www.youtube.com/watch?v=x}}}}"
+    assert licence_templates(yt) == ["YouTubeCC-BY|1={{url|https://www.youtube.com/watch?v=x}}"]
+    assert template_matches("CC-BY-3.0", licence_templates(yt)[0])
+
+    # Passed FlickreviewR and username containing "fail" inside wikilink must NOT trigger warning
+    ok_review = (
+        "{{FlickreviewR|status=passed|author=bot}}"
+        "{{Flickrreview|[[User:Fail|fail]]|2026-01-01|pass}}"
+        "<!-- {{delete|{{url|https://example.com}}}} -->"
+        "<NOWIKI>{{copyvio|{{url|x}}}}</NOWIKI>"
+        "{{self|cc-by-sa-4.0}}"
+    )
+    assert warning_templates(ok_review) == []
+    assert licence_templates(ok_review) == ["self|cc-by-sa-4.0"]
+
+    # Unclosed earlier template still recovers the valid licence template after it
+    unclosed = "{{Information|desc=broken\n{{self|cc-by-sa-4.0}}"
+    assert licence_templates(unclosed) == ["self|cc-by-sa-4.0"]
 
 
 def test_read_templates_429_stops(tmp_path: Path) -> None:

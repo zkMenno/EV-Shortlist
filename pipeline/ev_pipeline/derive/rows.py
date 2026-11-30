@@ -76,7 +76,7 @@ DIRECT_FIELDS = (
     "wltp_range_km_worst",
     "mass_running_order_kg",
 )
-ID_FIELDS = ("chemistry_id", "cooling_id", "cell_format")
+ID_FIELDS = ("chemistry_id", "cooling_id", "cell_format", "heat_pump")
 ROW_FLOAT_ORDER = (
     "battery_kwh_net",
     "wltp_range_km",
@@ -196,6 +196,7 @@ def _charging(vid, values, pv, mv, drop) -> dict[str, Any]:
 
     curve = None
     curve_p: dict[str, Any] | None = None
+    cap_p: list[dict[str, Any]] = []
     status = None
     cap_note = ""
     if (cmg := mv.get("dc_curve")) is not None and (cp := _curve_points(cmg.value)):
@@ -211,6 +212,7 @@ def _charging(vid, values, pv, mv, drop) -> dict[str, Any]:
                 f" (curve peak {max(p for _, p in curve):g} kW)"
             )
             curve = m.cap_curve(curve, peak_now)
+            cap_p = [pv["dc_peak_kw"]]
     stats = m.integrate_curve(curve, net) if curve else None
     if curve and stats is None:
         drop(vid, "dc_curve", "", "kW", "unusable charge curve (zero or negative kW)")
@@ -264,13 +266,14 @@ def _charging(vid, values, pv, mv, drop) -> dict[str, Any]:
 
     if from_curve and stats is not None and curve_p is not None:
         est = status != "measured"
-        inputs = [curve_p, *net_p]
+        avg_inputs = [curve_p, *cap_p]
+        inputs = [*avg_inputs, *net_p]
         label = "PROVISIONAL default" if status == "default" else status
         if "dc_avg_10_80_kw" not in values or status == "measured":
             if in_range("dc_avg_10_80_kw", stats.avg_kw):
                 values["dc_avg_10_80_kw"] = stats.avg_kw
                 pv["dc_avg_10_80_kw"] = derived_prov(
-                    [curve_p], f"integrated {label} curve, 10-80%{cap_note}", estimate=est
+                    avg_inputs, f"integrated {label} curve, 10-80%{cap_note}", estimate=est
                 )
             else:
                 drop(
@@ -509,6 +512,7 @@ def build_rows(
                 )
 
         drivetrain, _ = merge_drivetrain(info.drivetrains, policies.fields.get("drivetrain"))
+        bat_p = pv.get("battery_kwh_net") or {}
         li = m.LadderInput(
             variant_id=vid,
             generation_id=gen.id,
@@ -519,6 +523,8 @@ def build_rows(
             wltp_km=wltp,
             wltp_source_ids=list((wltp_p or {}).get("source_ids", [])),
             wltp_fact_ids=list((wltp_p or {}).get("fact_ids", [])),
+            battery_source_ids=list(bat_p.get("source_ids", [])),
+            battery_fact_ids=list(bat_p.get("fact_ids", [])),
         )
         if (rr := mv.get("real_range_km")) is not None and _num(rr.value):
             observations[vid] = m.RealObservation(

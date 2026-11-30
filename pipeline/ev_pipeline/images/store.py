@@ -20,6 +20,7 @@ from ev_pipeline.images.photos import (
     SOURCE_ID,
     TEMPLATE_ALIASES,
     Photo,
+    split_template_params,
     template_licences,
     template_matches,
 )
@@ -49,19 +50,19 @@ def cached_original(cache: Path, photo: Photo) -> Path | None:
 COMMONS_PAGE_HOST = "commons.wikimedia.org"
 TEMPLATE_METHOD = "file page wikitext (action=raw)"
 MAX_WIKITEXT = 200_000
-_TEMPLATE = re.compile(r"\{\{\s*([^{}]+?)\s*\}\}")
 _WARNING = re.compile(
     # matched on the template name with all whitespace removed (see _template_name)
     r"^(delete|speedydelete|copyvio|nopermission|nosource|nolicen[cs]e|dwnosource"
     r"|personalityrights|nofop|fop-|deletionrequest)",
     re.I,
 )
-_FAILED_REVIEW = re.compile(r"^(flickrreview|licensereview|licencereview)$", re.I)
-_HIDDEN = re.compile(r"<!--.*?-->|<nowiki>.*?</nowiki>", re.S | re.I)
+_FAILED_REVIEW = re.compile(r"^(flickr?reviewr?|licen[cs]ereview)$", re.I)
+_FAIL_PARAM = re.compile(r"^(?:(?:\d+|status|result|review)=)?fail(?:ed)?$", re.I)
+_HIDDEN = re.compile(r"<!--.*?-->|<nowiki\b[^>]*>.*?</nowiki>", re.S | re.I)
 
 
 def _template_name(body: str) -> str:
-    return re.sub(r"\s+", "", body.split("|", 1)[0]).lower()
+    return re.sub(r"\s+", "", split_template_params(body)[0]).lower()
 
 
 def visible(wikitext: str) -> str:
@@ -70,14 +71,48 @@ def visible(wikitext: str) -> str:
     return _HIDDEN.sub("", wikitext)
 
 
+def iter_templates(wikitext: str) -> list[str]:
+    """Balanced `{{...}}` template bodies (outer and nested) in page order.
+
+    Ignores MediaWiki `{{{param}}}` placeholders while keeping surrounding templates balanced,
+    and recovers cleanly past stray unclosed `{{`.
+    """
+    text = visible(wikitext)
+    stack: list[tuple[int, int]] = []  # (body_start, brace_width: 2=template, 3=param)
+    found: list[tuple[int, str]] = []
+    i, n = 0, len(text)
+    while i < n:
+        if text[i] == "{" and i + 1 < n and text[i + 1] == "{":
+            if i + 2 < n and text[i + 2] == "{" and (i + 3 >= n or text[i + 3] != "{"):
+                stack.append((i + 3, 3))
+                i += 3
+            else:
+                stack.append((i + 2, 2))
+                i += 2
+        elif text[i] == "}" and stack:
+            need = stack[-1][1]
+            if i + need <= n and text[i : i + need] == "}" * need:
+                start, width = stack.pop()
+                if width == 2:
+                    body = text[start:i].strip()
+                    if body:
+                        found.append((start, body))
+                i += need
+            else:
+                i += 1
+        else:
+            i += 1
+    found.sort(key=lambda item: item[0])
+    return [body for _, body in found]
+
+
 def licence_templates(wikitext: str) -> list[str]:
     """Licence templates on a Commons file page, in page order, whitespace removed:
     `{{self|cc-by-sa-4.0}}` → `self|cc-by-sa-4.0`. Only templates named self, cc-*, pd-*
     or GFDL* (and TEMPLATE_ALIASES such as {{YouTube CC-BY}}) count; {{Information}}, review
     and user-page templates are ignored (a photo with only those goes to review)."""
     out: list[str] = []
-    for m in _TEMPLATE.finditer(visible(wikitext)):
-        body = m.group(1)
+    for body in iter_templates(wikitext):
         name = _template_name(body)
         if name == "self" or name in TEMPLATE_ALIASES or name.startswith(("cc-", "pd-", "gfdl")):
             t = re.sub(r"\s+", "", body)
@@ -89,12 +124,15 @@ def licence_templates(wikitext: str) -> list[str]:
 def warning_templates(wikitext: str) -> list[str]:
     """Deletion, copyright and review-failure templates on the page (lower-case names):
     `{{No permission since|...}}` → `nopermissionsince`; a failed Flickr / licence review
-    (`{{Flickrreview|...|fail}}`) counts too."""
+    (`{{Flickrreview|...|fail}}`, `{{FlickreviewR|status=failed}}`) counts too."""
     out = []
-    for m in _TEMPLATE.finditer(visible(wikitext)):
-        name = _template_name(m.group(1))
-        params = [re.sub(r"\s+", "", p).lower() for p in m.group(1).split("|")[1:]]
-        if _WARNING.match(name) or (_FAILED_REVIEW.match(name) and "fail" in params):
+    for body in iter_templates(wikitext):
+        parts = split_template_params(body)
+        name = re.sub(r"\s+", "", parts[0]).lower()
+        params = [re.sub(r"\s+", "", p).lower() for p in parts[1:]]
+        if _WARNING.match(name) or (
+            _FAILED_REVIEW.match(name) and any(_FAIL_PARAM.match(p) for p in params)
+        ):
             out.append(name)
     return out
 
