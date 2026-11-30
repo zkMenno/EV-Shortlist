@@ -23,6 +23,8 @@ import {
   scoreFor,
   shortfall,
   suggestedScore,
+  tripNeedKm,
+  tripRangeMin,
   type PresetField,
   type UsedBands,
   type Answers,
@@ -51,7 +53,7 @@ function row(id: string, o: Partial<ExploreRow> = {}): ExploreRow {
   } as ExploreRow;
 }
 
-const A = (o: Partial<Answers>): Answers => ({ role: null, trips: null, charge: null, area: null, keep8: false, ...o });
+const A = (o: Partial<Answers>): Answers => ({ role: null, trips: null, charge: null, area: null, keep8: false, km: null, back: false, ...o });
 const roadTripper = resolveProfile(A({ role: "only", trips: "monthly", charge: "home", area: "town" }))!;
 
 describe("generated rules", () => {
@@ -765,3 +767,31 @@ describe("budget rule (Decision 064)", async () => {
   });
 });
 
+
+// T-185: the furthest place without charging becomes a real-range must-have.
+describe("trip distance must-have (T-185)", () => {
+  it("needs the trip in winter with a 10 % arrival buffer, rounded up to 10 km", () => {
+    expect(tripNeedKm({ km: 150, back: false })).toBe(150);
+    expect(tripNeedKm({ km: 150, back: true })).toBe(300);
+    expect(tripNeedKm({ km: null, back: true })).toBe(null);
+    expect(tripRangeMin(300)).toBe(420); // 300 / (0.8 × 0.9) = 416.7 → 420
+    expect(tripRangeMin(100)).toBe(140);
+  });
+
+  it("replaces the profile's range floor only when it asks more", () => {
+    const long = resolveProfile(A({ role: "only", trips: "monthly", charge: "home", area: "town", km: 150, back: true }))!;
+    const range = presetsFor(long).filter((p) => p.field === "real_range_km");
+    expect(range).toHaveLength(1);
+    expect(range[0]).toMatchObject({ min: 420, from: "trip", tripKm: 300 });
+    const short = resolveProfile(A({ role: "only", trips: "monthly", charge: "home", area: "town", km: 50 }))!;
+    expect(presetsFor(short).find((p) => p.field === "real_range_km")).toMatchObject({ min: 300, from: "road-tripper" });
+  });
+
+  it("a car short of the trip is not a pick", () => {
+    const rp = resolveProfile(A({ role: "only", trips: "monthly", charge: "home", area: "town", km: 200, back: true }))!;
+    const need = tripRangeMin(400);
+    const p = presetsFor(rp).find((x) => x.from === "trip")!;
+    expect(presetCheck(row("t1", { real_range_km: need - 10 }), p)).toBe("fail");
+    expect(presetCheck(row("t2", { real_range_km: need }), p)).toBe("pass");
+  });
+});

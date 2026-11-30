@@ -114,9 +114,39 @@ export interface Answers {
   area: Area | null;
   /** Add-on "keep it 8+ years" (Decision 050). */
   keep8: boolean;
+  /** T-185 (Menno 2026-11-29): the furthest place the visitor wants to reach without charging, km one way. */
+  km: number | null;
+  /** …and back again without charging there (the need doubles). */
+  back: boolean;
 }
 
-export const EMPTY_ANSWERS: Answers = { role: null, trips: null, charge: null, area: null, keep8: false };
+export const EMPTY_ANSWERS: Answers = { role: null, trips: null, charge: null, area: null, keep8: false, km: null, back: false };
+
+// ── Trip distance (T-185) ───────────────────────────────────────────────────────────────────
+
+/** Longest one-way distance we accept (a URL or the field); more is clamped. */
+export const MAX_TRIP_KM = 1000;
+/**
+ * Winter range as a share of the real (mixed) range: the rules file's own rule of thumb
+ * ("300+ km real range (about 240+ in winter)", shortlist_rules.yaml road-tripper preset).
+ * PROVISIONAL until the T-033 consumption matrix ships; then the release's winter figure decides.
+ */
+export const WINTER_SHARE = 0.8;
+/** Arrive with about 10 % left (the trip-fit arrival buffer, consumption-matrix fixture). */
+export const ARRIVAL_BUFFER = 0.1;
+/** Up to this many km without charging, the daily-driver profile's own range floor (250 km real) already covers it. */
+export const DAILY_TRIP_KM = 180;
+
+/** km the car must do on one charge: one way, or twice that there and back. Null when not asked. */
+export function tripNeedKm(a: Pick<Answers, "km" | "back">): number | null {
+  if (a.km === null || !(a.km > 0)) return null;
+  return Math.min(a.km, MAX_TRIP_KM) * (a.back ? 2 : 1);
+}
+
+/** The real-range floor that does `needKm` in winter with the arrival buffer, rounded up to 10 km. */
+export function tripRangeMin(needKm: number): number {
+  return Math.ceil(needKm / (WINTER_SHARE * (1 - ARRIVAL_BUFFER)) / 10) * 10;
+}
 
 /** Long trips are not asked for a second car (picker skip_if). */
 export function asksTrips(a: Answers): boolean {
@@ -134,6 +164,8 @@ export interface ResolvedProfile {
   layer: RuleProfile | null;
   modifier: RuleModifier | null;
   addons: RuleAddon[];
+  /** T-185: km the visitor wants to do on one charge (null = not asked). Sets a real-range must-have. */
+  tripKm: number | null;
 }
 
 function matches(picker: Record<string, string[]>, a: Answers): boolean {
@@ -156,7 +188,7 @@ export function resolveProfile(a: Answers, rules: ShortlistRules = RULES): Resol
   const layer = rules.profiles.find((p) => p.layer && matches(p.picker, a)) ?? null;
   const modifier = rules.modifiers.find((m) => matches(m.picker, a)) ?? null;
   const addons = a.keep8 ? rules.addons.filter((x) => x.id === "keep-8-years") : [];
-  return { base, layer, modifier, addons };
+  return { base, layer, modifier, addons, tripKm: tripNeedKm(a) };
 }
 
 // ── Filter presets ("Set by your profile") ──────────────────────────────────────────────────
@@ -165,8 +197,10 @@ export const PRESET_FIELDS = ["dc_km_per_20min", "real_range_km", "boot_l", "len
 export type PresetField = (typeof PRESET_FIELDS)[number];
 
 export interface ActivePreset extends RulePreset {
-  /** Which profile set it (base or layer id). */
+  /** Which profile set it (base or layer id), or "trip" (T-185). */
   from: string;
+  /** For the trip preset: the km on one charge it stands for. */
+  tripKm?: number;
 }
 
 /** Base presets, then the layer's; one per field and direction, the stricter wins. */
@@ -180,6 +214,14 @@ export function presetsFor(rp: ResolvedProfile): ActivePreset[] {
       if (i < 0) out.push(next);
       else if (dir === "min" ? (pre.min ?? 0) > (out[i]!.min ?? 0) : (pre.max ?? Infinity) < (out[i]!.max ?? Infinity)) out[i] = next;
     }
+  }
+  // T-185: the trip the visitor named, when it asks more range than the profile does.
+  if (rp.tripKm) {
+    const min = tripRangeMin(rp.tripKm);
+    const i = out.findIndex((o) => o.field === "real_range_km" && o.min !== undefined);
+    const trip: ActivePreset = { field: "real_range_km", min, why: {}, from: "trip", tripKm: rp.tripKm };
+    if (i < 0) out.push(trip);
+    else if (min > (out[i]!.min ?? 0)) out[i] = trip;
   }
   return out;
 }

@@ -71,10 +71,22 @@ test("hero: one question at a time, from country to the top 10", async ({ page }
   await expect(page.getByRole("radio", { name: "Town or suburb" })).toBeChecked();
   await page.goForward();
   await expect(hero).toHaveAttribute("data-step", "use");
-  await page.getByText("Everything, road trips too").click();
+  // T-185: the furthest place without charging; there and back doubles it (300 km → road trips).
+  await expect(page.getByTestId("hero-trip-next")).toHaveAttribute("aria-disabled", "true");
+  // Review N2: the switch alone writes no profile.
+  await page.getByTestId("hero-q-back").getByText("There and back", { exact: true }).click();
+  await expect(page).not.toHaveURL(/trips=/);
+  await page.getByTestId("hero-trip-150").click();
+  await page.getByTestId("hero-q-back").getByText("There and back", { exact: true }).click();
+  await expect(page.getByTestId("hero-trip-need")).toContainText("300 km on one charge");
+  await expect(page.getByTestId("hero-trip-need")).toContainText("420 km of real range");
+  await page.getByTestId("hero-trip-next").click();
   await expect(hero).toHaveAttribute("data-step", "charge");
   await expect(page).toHaveURL(/role=main/);
   await expect(page).toHaveURL(/trips=few_a_year/);
+  await expect(page).toHaveURL(/km=150/);
+  await expect(page).toHaveURL(/back=1/);
+  await expect(page.getByTestId("hero-trail-use")).toContainText("150 km there and back");
   await page.getByText("At home", { exact: true }).click();
   await expect(hero).toHaveAttribute("data-step", "budget");
   // After the driving questions the trail shows the profile name, not the single answers.
@@ -100,10 +112,17 @@ test("hero: one question at a time, from country to the top 10", async ({ page }
   await expect(hero).toHaveAttribute("data-step", "country");
 });
 
-test("hero: a second car is one tap; old q=role links open the use question", async ({ page }) => {
+test("hero: a second car is one tick; a short trip is daily driving; old q=role links open the use question", async ({ page }) => {
   await page.goto("/nl/en?q=role");
   await expect(page.getByTestId("hero")).toHaveAttribute("data-step", "use");
-  await page.getByText("A second car").click();
+  await page.getByTestId("hero-trip-km").fill("60");
+  await page.getByTestId("hero-trip-next").click();
+  await expect(page.getByTestId("hero")).toHaveAttribute("data-step", "charge");
+  await expect(page).toHaveURL(/trips=never/);
+  await page.getByTestId("hero-back").click();
+  await expect(page.getByTestId("hero")).toHaveAttribute("data-step", "use");
+  await page.getByTestId("hero-second").check();
+  await page.getByTestId("hero-trip-next").click();
   await expect(page.getByTestId("hero")).toHaveAttribute("data-step", "charge");
   await expect(page).toHaveURL(/role=second/);
   await expect(page.getByTestId("hero-stepline")).toHaveText("Step 2 of 3 · question 2 of 2");
@@ -445,6 +464,10 @@ test("budget field shows thousands separators (T-132 review N3)", async ({ page 
   await page.goto("/nl/en?role=main&trips=monthly&q=budget");
   await page.getByTestId("hero-budget-30000").click();
   await expect(page.getByTestId("hero-budget")).toHaveValue("30,000");
+  // T-185 review M2: a typed budget is not capped at the trip field's 1000.
+  await page.getByTestId("hero-budget").fill("25000");
+  await expect(page.getByTestId("hero-budget")).toHaveValue("25000");
+  await expect(page).toHaveURL(/budget=25000/);
 });
 
 // T-152: at a small budget, unpriced cars whose known prices (else their segment's) are more than
@@ -582,4 +605,26 @@ test("hero: the closest group fits a 360 px phone with ~6 % wider letters, in Ne
   await expect(link).toBeFocused();
   await page.keyboard.press("Tab");
   await expect(page.getByTestId("hero-closest-card").first().getByTestId("hero-compare")).toBeFocused();
+});
+
+// T-185 review: skip from a second car is daily driving (M1); the trip chip shows and can be removed (N3).
+test("hero: trip skip from a second car, and the trip chip on results", async ({ page }) => {
+  await page.goto("/nl/en?q=use&area=town&role=second");
+  await expect(page.getByTestId("hero-second")).toBeChecked();
+  await page.getByTestId("hero-trip-skip").click();
+  await expect(page.getByTestId("hero")).toHaveAttribute("data-step", "charge");
+  await expect(page).toHaveURL(/role=main/);
+  await expect(page).toHaveURL(/trips=never/);
+  await expect(page).not.toHaveURL(/km=/);
+
+  await page.goto("/nl/en?role=main&trips=few_a_year&km=150&back=1&charge=home&area=town&budget=30000");
+  const chip = page.getByRole("button", { name: /Does 300 km on one charge in winter/ });
+  await expect(chip).toBeVisible();
+  await chip.click();
+  await expect(page).toHaveURL(/pxoff=real_range_km/);
+});
+
+test("hero: a second car with a distance says both (review S3)", async ({ page }) => {
+  await page.goto("/nl/en?role=second&km=150&back=1&charge=home&area=town&budget=30000");
+  await expect(page.getByTestId("hero-trail-use").or(page.getByText("A second car · 150 km there and back")).first()).toContainText("A second car · 150 km there and back");
 });

@@ -6,8 +6,11 @@ import {
   asksTrips,
   CHARGES,
   CONDITIONS,
+  DAILY_TRIP_KM,
   EMPTY_ANSWERS,
+  MAX_TRIP_KM,
   PRESET_FIELDS,
+  tripNeedKm,
   ROLES,
   TRIPS,
   type Answers,
@@ -55,6 +58,23 @@ export function answersForCarUse(u: CarUse, a: Answers): Pick<Answers, "role" | 
   return { role, trips: a.trips && a.trips !== "never" ? a.trips : "few_a_year" };
 }
 
+/**
+ * T-185 (Menno 2026-11-29): the "use" question asks the furthest place the visitor wants to reach
+ * without charging, one way or there and back. That distance picks the profile (beyond what the
+ * daily driver covers = road trips) and sets a real-range must-have; "a second car" stays one tick.
+ */
+export function answersForTrip(t: { km: number | null; back: boolean; second: boolean }, a: Answers): Pick<Answers, "role" | "trips" | "km" | "back"> {
+  // Round first: 0.2 km is no distance (review S2).
+  const r = t.km !== null && Number.isFinite(t.km) ? Math.round(t.km) : 0;
+  const km = r > 0 ? Math.min(r, MAX_TRIP_KM) : null;
+  if (t.second) return { role: "second", trips: null, km, back: t.back };
+  const role = a.role === "only" || a.role === "main" ? a.role : "main";
+  const need = tripNeedKm({ km, back: t.back });
+  if (need === null || need <= DAILY_TRIP_KM) return { role, trips: "never", km, back: t.back };
+  // Keep a more precise old answer (monthly, often) when it already means road trips.
+  return { role, trips: a.trips && a.trips !== "never" ? a.trips : "few_a_year", km, back: t.back };
+}
+
 /** Is this question answered? */
 export function answered(step: HeroStep, a: Answers): boolean {
   if (step === "use") return carUseOf(a) !== null;
@@ -72,7 +92,7 @@ export interface HeroState {
   filters: ExploreFilters;
 }
 
-export const HERO_PARAM_KEYS = ["q", "role", "trips", "charge", "area", "k8", "budget", "cond", "pxoff"] as const;
+export const HERO_PARAM_KEYS = ["q", "role", "trips", "km", "back", "charge", "area", "k8", "budget", "cond", "pxoff"] as const;
 
 type ParamSource = URLSearchParams | Record<string, string | string[] | undefined>;
 
@@ -104,7 +124,12 @@ export function heroFromSearchParams(src: ParamSource): HeroState {
     charge: oneOf(CHARGES, get(src, "charge")),
     area: oneOf(AREAS, get(src, "area")),
     keep8: get(src, "k8") === "1",
+    km: null,
+    back: get(src, "back") === "1",
   };
+  const km = Number(get(src, "km"));
+  if (get(src, "km") && Number.isFinite(km) && Math.round(km) > 0) s.answers.km = Math.min(Math.round(km), MAX_TRIP_KM);
+  if (s.answers.km === null) s.answers.back = false;
   const b = Number(get(src, "budget"));
   s.budget = get(src, "budget") && Number.isFinite(b) && b > 0 && b <= BUDGET_MAX ? Math.round(b) : null;
   s.cond = oneOf(CONDITIONS, get(src, "cond")) ?? "any";
@@ -128,6 +153,8 @@ export function heroOwnParams(s: HeroState): URLSearchParams {
   if (a.trips && a.role !== "second") p.set("trips", a.trips);
   if (a.charge) p.set("charge", a.charge);
   if (a.area) p.set("area", a.area);
+  if (a.km !== null) p.set("km", String(a.km));
+  if (a.km !== null && a.back) p.set("back", "1");
   if (a.keep8) p.set("k8", "1");
   if (s.budget !== null) p.set("budget", String(s.budget));
   if (s.cond !== "any") p.set("cond", s.cond);
