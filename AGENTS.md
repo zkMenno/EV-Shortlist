@@ -158,6 +158,7 @@ Pre-approved by Menno (2026-11-15): read, search and fetch any public website, d
 4. **Boring tech, sharp product.** One person with AI agents must be able to understand, run and fix all of it.
 5. **Progressive disclosure.** Add files, tools and structure only when they're needed.
 6. **Rules live at the narrowest scope.** Lane rules go in that folder's `AGENTS.md`.
+7. **Minimal complete change (Ponytail, Decision 097, rule G-77).** Follow `.agents/rules/ponytail.md`: reuse existing helpers/platform features before adding code, grep all callers before fixing a bug, and mark deliberate deferrals as `shortcut: <limit>, <when to upgrade>` (`/ponytail-debt`). Applies equally when running Claude Code's Ponytail plugin: **never** delete Decision 051 parked feature flags or Decision 082 preserved non-English i18n strings as "dead code", never hard-code what belongs in data/config tables (Decision 010), and never weaken provenance, accessibility, or tests/gates (G-06, G-29).
 
 ## References
 

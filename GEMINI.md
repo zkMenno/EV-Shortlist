@@ -22,6 +22,7 @@ Project: a used-EV finder, a better EV Database. Owner: Menno, not a developer. 
 | claude.ai artifact links (design system, board, architecture) | Not reachable. Use `docs/design/` (tokens.json, components, assets) — it is the source of truth for code. |
 | "Before a chat gets long … successor prompt" | Same idea: before context gets heavy, run `/handoff`. |
 | Claude skills (unslop etc.) | Not available. For anything in Menno's name: plain, human writing, no filler; he approves before it is sent. |
+| Ponytail Claude plugin (`hooks/`, `band`, persistent mode) | Antigravity does not run Claude lifecycle hooks or the prompt band. Use `.agents/rules/ponytail.md` (always-on discipline) and the four Antigravity skills in `.agents/skills/` (`/ponytail`, `/ponytail-review`, `/ponytail-audit`, `/ponytail-debt`; Decision 097). Levels (`lite`/`full`/`ultra`/`off`) apply to the active conversation only. |
 
 ## Always
 - Decide, do, log (DECISIONS.md). Ask Menno only for: money over €50/month or €200 one-off; legal or licence risk; public or irreversible steps; anything sent in his name; scope.
@@ -31,6 +32,13 @@ Project: a used-EV finder, a better EV Database. Owner: Menno, not a developer. 
 - Never read `_archive/` unless Menno asks. Retire files there with `git mv`, never delete.
 - Never invent data. Flag licences and uncertainty.
 - Antigravity "Review" / auto-run settings: terminal and browser actions for code, tests and public reading may run; anything touching accounts, payments, posting, DNS, AppInfra production or deleting data waits for Menno.
+
+## Coding discipline (Ponytail — Decision 097, rule G-77)
+See `.agents/rules/ponytail.md` (full ladder) and `.agents/skills/ponytail*/`.
+- **Smallest complete change:** skip unrequested scope → reuse existing repo helper/component → stdlib/native platform → installed dep → one clear line → minimum code. On bug fixes, grep every caller first and fix the root cause once in shared code.
+- **Shortcuts:** mark deliberate deferrals as `shortcut: <limit>, <when to upgrade>` (collected via `/ponytail-debt`).
+- **Never cut:** provenance/licences, data-driven config/taxonomies (Decision 010), parked feature flags (Decision 051), preserved non-EN i18n keys (Decision 082), tests/gates (G-06/G-29), security/CSP, or WCAG 2.2 AA accessibility.
+- **Single reviewer:** `/fresh-review` pairs `origin/main:REVIEW.md` with connected-code review in one pass; `/ponytail-review` is for pre-PR self-checks only (never self-merge).
 
 ## Talking to Menno
 See `.agents/rules/talking-to-menno.md`.
