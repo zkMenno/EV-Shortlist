@@ -2,7 +2,7 @@
 
 One screen: what's happening. Coordinator only. Task details live in `tasks/`.
 
-_Last updated: 2026-11-30 18:30 UTC (COORDINATOR 2026-11-30: T-185 #280 & T-186 #289 merged & deployed to staging; final GO hero walk + T-187 running)_
+_Last updated: 2026-11-30 20:10 UTC (COORDINATOR 2026-11-30: T-187 #292/#293 & T-190 #291/#294 merged; T-189 unblocked; final GO hero walk still running in batch T-186 PR-280)_
 
 ## Launch scope (Decision 051, docs/spec/launch-scope.md)
 
@@ -32,19 +32,17 @@ Done: T-149–T-156, T-158–T-167 (data release 4 `data-v4` live on `staging.ev
 - Repeat the full hero walk on staging (`b65be0b`, all profiles/distances × 7 countries × budgets, 360/1280 px, light+dark, `+0.06em`, axe) for final public-launch **GO** (`T-185` #280 and `T-186` #289 are both merged & deployed; awaiting `DONE` INBOX line).
 
 **Pre-launch fixes from Ponytail codebase audit (`b76bb46`, 2026-11-30):**
-- **T-187** ([`tasks/T-187-prelaunch-pipeline-provenance-fixes.md`](tasks/T-187-prelaunch-pipeline-provenance-fixes.md), WS1, **RUNNING in `batch T-187 (2026-11-30)`**, claimed 2026-11-30 18:23 UTC): Wikimedia nested-template parser (`images/store.py`), `heat_pump` in `derive/rows.py:ID_FIELDS`, `maker-docs` derived provenance CC BY leak (`derive/metrics.py` + `rows.py`), rural `kerb_mass` alignment (`derive/shortlist.py`).
 - **T-188** ([`tasks/T-188-prelaunch-web-rural-sitemap-a11y.md`](tasks/T-188-prelaunch-web-rural-sitemap-a11y.md), WS2, **ready once `batch T-186 PR-280` posts `DONE`**): rural penalty mismatch (`shortlist.ts:303`), `/cars` in `sitemap.ts` + dead `#explore` link (`Hero.tsx:1021`), 4 keyboard/a11y fixes (`Hero.tsx:507`, `use-popover.ts:92`, `Explore.tsx:1026`, `VariantActions.tsx:37`).
+- **T-189** ([`tasks/T-189-prenightly-jobs-pipeline-docker-hardening.md`](tasks/T-189-prenightly-jobs-pipeline-docker-hardening.md), WS4 + WS1, **unblocked now — zero overlap with `apps/web/`**): `pipeline/Dockerfile` `git` + `config/` + `smoke-jobs`, drop unused 23.2 MiB `duckdb`, path-traversal guards, licence checks, atomic fetch + `flock` + rollback, GeoNames RAM & `net.py` gzip (code PR first, then gate PR).
 
 **Menno:** review the 3 launch `/learn` guides (T-176 INBOX line 2026-11-29 03:00 UTC); draft banners stay until he approves.
 
 ## Next (launch scope only)
-- **Pre-nightly-jobs (WS4 + WS1):** **T-189** ([`tasks/T-189-prenightly-jobs-pipeline-docker-hardening.md`](tasks/T-189-prenightly-jobs-pipeline-docker-hardening.md)) — `pipeline/Dockerfile` `git` + `config/` + `smoke-jobs`, drop unused 23.2 MiB `duckdb`, `meteostat`/`kilowatt_openev` path-traversal guards, `rdw`/`openev`/`eafo` licence checks, atomic raw fetch + `flock` staging lock + crash rollback, GeoNames RAM streaming & `net.py` multi-member gzip.
-- **WS0 gate & CI hardening:** **T-190** ([`tasks/T-190-gate-ci-hardening-claim-merge.md`](tasks/T-190-gate-ci-hardening-claim-merge.md)) — run `gate-guard` from `$BASE_SHA` + `--no-renames`, require `ci-ok` in `dependabot-automerge.yml` & `merge_ready.py`, add `pipeline/uv.lock` + `scripts/{merge_ready.*,claim_check.py}` to `config/gate-files.yaml`, fix `claim_check.py` multi-task release & 1 MB INBOX guard.
-- **Data release 8 (#285):** Monday scheduled refresh PR — triage after `batch T-186 PR-280` and `T-187` finish (re-run after `T-187` if needed).
-- **T-181** data follow-ups from release 5 + real-release test check + A-38 WS3 nits (Ioniq 6 `boot_l` 401 l, Audi `/download` 404 URL, advisory link-check flag; before public launch).
+- **Data release 8 (#285):** Monday scheduled refresh PR — re-run `data-refresh.yml` now that **T-187** (#292/#293) landed, and triage after `batch T-186 PR-280` finishes.
+- **T-181** data follow-ups from release 5 + real-release test check + A-38 WS3 nits (Ioniq 6 `boot_l` 401 l, Audi `/download` 404 URL, advisory link-check flag; plus T-187 WS3 nit: `data/images/tools/check_templates.py` shallow regexes; before public launch).
 - **Should-fix (A-37) left:** T-175 car pages Nerd + provenance (+ clickable source URLs, A-38 N7), T-179 hero cards 6–10 / count line / stale `feature-map.yaml` (see `audits/A-37-launch-review-3.md` & `audits/A-38-launch-recheck.md`); before public launch where the audit says so.
 - **T-184** check tooling from the T-178 / T-183 retros (process).
-- **COORDINATOR:** T-128 `Verified:` stamp; #231 review nits (G-38 parenthetical, `infra/AGENTS.md` rule 2); mark G-76 shipped (#289) on next gate edit; T-185 follow-up (check trip distance against release `winter_range_km`).
+- **COORDINATOR:** T-128 `Verified:` stamp; next gate PR: #231 review nits (G-38 parenthetical, `infra/AGENTS.md` rule 2), mark G-76 shipped (#289), T-187 retros (sharpen G-55 `<nowiki/>` + extend G-66 `N-1` fetch note); T-185 follow-up (check trip distance against release `winter_range_km`).
 - **WS2 + WS4 (after launch):** T-170 image size.
 
 ## Blocked on Menno
@@ -69,7 +67,7 @@ Chats talk through the coordinator's inbox, `workstreams/WS0/INBOX.md`, never th
 | everyone | append-only lines in workstreams/WS0/INBOX.md (the one inbox); workstreams/WS0/HANDOFF.md is the coordinator's |
 
 ## Done
-- 2026-11-30: **T-185** (#280 hero trip distance, Decision 095) and **T-186** (#289 A-38 M1/M3 UK luxury fill-ins, priced-only closest, `not-enough-data` sort, G-76 7-country e2e) merged & deployed on staging (`Images` `46474952499`); **Ponytail workflow upgrade** (gate #286: `.agents/rules/ponytail.md`, 4 Antigravity skills, upgraded `/fresh-review` + `REVIEW.md`, **G-77**; note-only #287: **Decision 097** + `docs/process/README.md §8`; audit triage #288: T-187–T-190); A-38 triage (#283 BOARD/Decisions 095–096, gate #284 **G-76**)
+- 2026-11-30: **T-190** (#291 `merge_ready` `ci-ok` + `claim_check` multi-task release & 1 MB INBOX guard; gate #294 `$BASE_SHA` `gate-guard`, `--no-renames`, `dependabot-automerge` `ci-ok`, `gate-files.yaml` `uv.lock`/scripts); **T-187** (gate #292 release-8 approvals, #293 nested Wikimedia parser, `heat_pump` `ID_FIELDS`, CC BY `maker-docs` provenance propagation, rural `kerb_mass`); **T-185** (#280 hero trip distance, Decision 095) and **T-186** (#289 A-38 M1/M3 UK luxury fill-ins, priced-only closest, `not-enough-data` sort, G-76 7-country e2e) merged & deployed on staging (`Images` `46474952499`); **Ponytail workflow upgrade** (gate #286: `.agents/rules/ponytail.md`, 4 Antigravity skills, upgraded `/fresh-review` + `REVIEW.md`, **G-77**; note-only #287: **Decision 097** + `docs/process/README.md §8`; audit triage #288: T-187–T-190); A-38 triage (#283 BOARD/Decisions 095–096, gate #284 **G-76**)
 - 2026-11-29: **A-38** launch re-check on staging release 7 (#282: NO-GO, 1 must-fix **T-186**, M1/M2/M4 + UK labels pass, 336/336 hero + 44/44 non-hero clean); notes #281; Decisions 095–096
 - 2026-11-29: **T-183** hero wizard 2+2+1 (#270), **Phase A data cleanliness** (#275, gates #277 #278), **data release 7** (#279), notes #271 #276
 - 2026-11-29: **T-178** (#264/#265/#267, data release 6), **T-174** (#269), **T-176** (#272), **T-177** (#274), **T-180** (#266), **T-182** (#268), schema `list_fx` (#260), notes #259/#261/#273, G-75 claim check (#262/#263)

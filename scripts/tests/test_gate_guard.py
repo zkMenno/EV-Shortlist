@@ -1,5 +1,9 @@
 """Tests for scripts/gate_guard.py (T-121). Run: python3 -m unittest discover -s scripts/tests"""
+import os
+import shutil
+import subprocess
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -24,6 +28,8 @@ class Matcher(unittest.TestCase):
         self.assertEqual(CFG["escape_label"], "gate-ok")
         self.assertIn("REVIEW.md", CFG["gate_files"])
         self.assertIn("\\.skip\\(", CFG["weakening_patterns"])
+        for gated in ("pipeline/uv.lock", "scripts/merge_ready.py", "scripts/merge_ready.sh", "scripts/claim_check.py"):
+            self.assertTrue(g.matches(gated, CFG["gate_files"]), f"{gated} must be gated")
 
 
 class Judge(unittest.TestCase):
@@ -59,7 +65,6 @@ class Judge(unittest.TestCase):
         self.assertEqual(self.j(list(added), added=added).problems, [])
 
 
-
 class Marker(unittest.TestCase):
     def test_template_comment_is_not_a_marker(self):
         from gate_guard import has_marker
@@ -67,6 +72,59 @@ class Marker(unittest.TestCase):
         self.assertFalse(has_marker(body, "Test-change:"))
         self.assertFalse(has_marker("Test-change:", "Test-change:"))
         self.assertTrue(has_marker(body + "\nTest-change: flaky fixture replaced", "Test-change:"))
+
+
+class NoRenames(unittest.TestCase):
+    """T-190: git diff --no-renames catches renaming a gate or test file to a non-gate path."""
+
+    def _run_rename_case(self, src: str, dst: str) -> subprocess.CompletedProcess[str]:
+        repo_root = Path(__file__).resolve().parents[2]
+        with tempfile.TemporaryDirectory() as d:
+            td = Path(d)
+            (td / "scripts").mkdir()
+            (td / "config").mkdir()
+            (td / "pipeline/tests").mkdir(parents=True)
+            (td / "docs").mkdir()
+            shutil.copy2(repo_root / "scripts/gate_guard.py", td / "scripts/gate_guard.py")
+            shutil.copy2(repo_root / "config/gate-files.yaml", td / "config/gate-files.yaml")
+            (td / "pipeline/uv.lock").write_text("lock = 1\n" * 50, encoding="utf-8")
+            (td / "pipeline/tests/test_a.py").write_text("def test_ok():\n    assert True\n" * 20, encoding="utf-8")
+            (td / "docs/.keep").write_text("", encoding="utf-8")
+
+            def git(*args: str) -> str:
+                return subprocess.run(["git", *args], cwd=td, check=True, capture_output=True, text=True).stdout.strip()
+
+            git("init", "-q")
+            git("config", "user.email", "test@example.com")
+            git("config", "user.name", "Test")
+            git("add", ".")
+            git("commit", "-q", "-m", "base")
+            base = git("rev-parse", "HEAD")
+
+            git("checkout", "-q", "-b", "rename-branch")
+            git("mv", src, dst)
+            git("commit", "-q", "-m", "rename")
+            head = git("rev-parse", "HEAD")
+            clean_env = {k: v for k, v in os.environ.items() if k not in {"GITHUB_STEP_SUMMARY", "PR_BODY", "PR_LABELS"}}
+            return subprocess.run(
+                [sys.executable, str(td / "scripts/gate_guard.py"), base, head],
+                cwd=td,
+                env=clean_env,
+                capture_output=True,
+                text=True,
+            )
+
+    def test_gate_file_rename_is_blocked(self):
+        r = self._run_rename_case("pipeline/uv.lock", "docs/moved.lock")
+        self.assertEqual(r.returncode, 1, r.stdout + r.stderr)
+        self.assertIn("pipeline/uv.lock", r.stdout)
+        self.assertIn("Split the gate change", r.stdout)
+
+    def test_test_file_rename_out_of_tests_is_blocked(self):
+        r = self._run_rename_case("pipeline/tests/test_a.py", "docs/moved.txt")
+        self.assertEqual(r.returncode, 1, r.stdout + r.stderr)
+        self.assertIn("pipeline/tests/test_a.py", r.stdout)
+        self.assertIn("Test files deleted", r.stdout)
 
 
 if __name__ == "__main__":
