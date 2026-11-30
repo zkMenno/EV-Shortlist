@@ -89,13 +89,13 @@ Verification is what lets many agents work at once without Menno checking every 
 
 **Keep checks out of reach.** Gate files (CI workflows, REVIEW.md, AGENTS.md files, QA thresholds, test config, perf budgets) change only in their own PR, approved by WS0; `gate-guard` enforces it (T-121). Reviewers read REVIEW.md from main. Never delete or skip a test or loosen a check to get green; a test that is really wrong gets a `Test-change:` line in the PR body.
 
-**Review.** No one merges unreviewed work, own PRs included. Reviewer = QA, another chat or a subagent without the build context, running the REVIEW.md items the diff triggers, with evidence per item, rated must-fix / should-fix / nit / pre-existing. Later rounds build on earlier findings. Up to 3 fix rounds, then escalate to WS0. Tune one reviewer; don't stack reviewers.
+**Review.** No one merges unreviewed work, own PRs included. Reviewer = QA, another chat or a subagent without the build context, running the REVIEW.md items the diff triggers **plus** the connected-code check (grep callers outside the diff; Bug → Risk → Scale → Missing test → Speed → Lean in plain English, Decision 097) in one pass, with evidence per item, rated must-fix / should-fix / nit / pre-existing. Later rounds build on earlier findings. Up to 3 fix rounds, then escalate to WS0. Tune one reviewer; don't stack reviewers.
 
 **Tests that teach the right thing.** Cheap checks first, heavy ones before commit and in CI. Prefer checks that are hard to fool: end-to-end flows, property tests (round-trip, invariants, idempotency, equivalence), release-to-release diffs with an approved-changes list. Flaky tests: never skip, sleep or retry until green; find the cause in 30 minutes or delete the test, log why in [rules.md](rules.md) and open a task. Tests never call the network.
 
 **Every miss becomes a check.** A bug found after merge (QA, back-test, Menno, a revert) gets a row in [rules.md](rules.md) and a test, CI job, hook or REVIEW item that would have caught it. Prefer tools over prose.
 
-**Retro** after each phase, overnight run or long session, four questions in your INBOX line or PR body: what slowed us down; what did Menno do by hand; what did a check miss; which rule or check prevents it. Proposals go to WS0's INBOX; WS0 accepts (and enforces) or rejects each within a day in [rules.md](rules.md), and prunes rules that never fire once per phase.
+**Retro** after each phase, overnight run or long session, four questions in your INBOX line or PR body: what slowed us down; what did Menno do by hand; what did a check miss; which rule or check prevents it. Proposals go to WS0's INBOX; WS0 accepts (and enforces) or rejects each within a day in [rules.md](rules.md), and prunes rules that never fire once per phase. Run `/ponytail-debt` at phase retros to review deliberate `shortcut: <limit>, <when to upgrade>` comments.
 
 ## 9. Product bar (every lane)
 - Every number traces to a Fact with source, date, confidence and licence; 2+ sources per headline field where possible; estimates labelled.

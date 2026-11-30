@@ -10,12 +10,12 @@ Engineering decisions for this repo, in a light ADR (Architectural Decision Reco
 
 | Block | Owner |
 |---|---|
-| 001–039, 050–051, 062–069, 080–096 | WS0 / COORDINATOR |
+| 001–039, 050–051, 062–069, 080–097 | WS0 / COORDINATOR |
 | 040–049 | WS1 pipeline |
 | 052–056 | WS2 web (052–054 went to the Dependabot fix chat) |
 | 057–061 | WS3 curation |
 | 070–079 | WS4 infra, WS5 growth, UX (ask WS0 for a sub-range) |
-| 097–099 | spare; ask COORDINATOR |
+| 098–099 | spare; ask COORDINATOR |
 
 
 ---
@@ -1101,5 +1101,20 @@ Engineering decisions for this repo, in a light ADR (Architectural Decision Reco
 **Decision:** Refine Decision 092: a generation present in `menno-picks.yaml` with any verdict other than `ruled_out` (`vetted(row)` in `apps/web/src/lib/shortlist.ts`) may still rank with **at most one** unknown must-have, provided no same-generation sibling with a known value fails that must-have (`!siblingsFail(...)`), and the card displays *"Not known yet: <field>"*. Cars with two or more unknown must-haves, or non-vetted cars with any unknown must-have, stay excluded per Decision 092.
 
 **Consequences:** Prevents a single missing secondary fact on a known good EV from hiding it from the shortlist while still blocking data-poor cars like Dacia Spring facelift (0/84 road-tripper/kerbside runs in A-38). WS3 still fills the remaining missing facts (e.g. Ioniq 6 `boot_l` 401 l queued in T-181). Reversible by removing the `vetted(row)` exemption in `shortlist.ts`.
+
+## Decision 097: Adopt Ponytail minimal-change and connected-code review discipline (adapted for Antigravity and EV Shortlist)
+
+**Status:** Accepted (Menno, 2026-11-30; reversible)
+**Date:** 2026-11-30
+
+**Context:** Menno asked to adopt [`DietrichGebert/ponytail`](https://github.com/DietrichGebert/ponytail) (v5.3.3) in EV Shortlist across Antigravity (Gemini) and Claude Code (where he also activated the native Claude plugin). Verbatim upstream installation has three mismatches with this project: (1) Antigravity does not execute Claude/Codex lifecycle hooks, statuslines, or the prompt band; (2) Ponytail's generic "delete unused code / no unrequested config" rules could mistakenly strip EV Shortlist's parked feature flags (Decision 051), preserved non-English i18n keys (Decision 082), or data-driven config/taxonomies (Decision 010); and (3) adding a separate `/ponytail-review` gate beside `/fresh-review` would violate `docs/process/README.md` §8 ("Tune one reviewer; don't stack reviewers").
+
+**Decision:**
+- **Keep the high-value core:** add `.agents/rules/ponytail.md` (6-rung reuse-first ladder, grep every caller before fixing a bug, `shortcut: <limit>, <when to upgrade>` comments, and EV Shortlist's explicit "Never cut" guardrails) plus compact pointers in `GEMINI.md` (auto-loaded in remote Antigravity VMs) and `AGENTS.md` (so Claude Code's Ponytail plugin obeys the same guardrails).
+- **Add four Antigravity workspace skills** in `.agents/skills/`: `ponytail`, `ponytail-review` (pre-PR self-check, never self-merge), `ponytail-audit` (whole-repo/lane audit tuned to AppInfra shared-server load per Decision 006, skipping `_archive/`), and `ponytail-debt` (`shortcut:` debt ledger for phase retros). Register matching portable global skills in Antigravity so they also work in remote VMs without leaking EV Shortlist specifics into other repos.
+- **Upgrade the single reviewer:** fold connected-code caller tracing and plain-English 4-part findings (*What this is / Problem / Fix / If we skip it*) directly into `REVIEW.md` and `.agents/workflows/fresh-review.md` (reading `REVIEW.md` from `origin/main` per G-07), rather than stacking a second reviewer.
+- **Skip zero-value upstream pieces:** do not commit Claude/Codex/Cursor `hooks/` or `hooks/band/` (Claude Code already gets them from Menno's plugin), 15+ other IDE adapters, `/ponytail-gain` (hardcoded Opus benchmark chart), or `/ponytail-help` (Claude/Codex-specific card).
+
+**Consequences:** Builders produce leaner diffs, check all callers on bug fixes, and track deliberate deferrals via `shortcut:` comments; reviewers catch out-of-diff caller breaks in plain English without running two reviews; gate files stay split from note-only docs per `gate-guard` (Decision 090, rule G-77). Reversible by reverting the gate PR and removing `.agents/rules/ponytail.md` and `.agents/skills/ponytail*/`.
 
 <!-- Agentic Scaffold v0.5.0 | https://github.com/montymerlin/agentic-scaffold-plugin -->
