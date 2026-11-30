@@ -627,10 +627,12 @@ function missesOf(row: ExploreRow, presets: readonly RulePreset[]): Miss[] {
   return out;
 }
 
-/** Nearer first: not gated, fewer misses, smaller total shortfall, higher score, then name (stable). */
+const demotedClosest = (band: Band) => band === "ruled-out" || band === "not-enough-data";
+
+/** Nearer first: known-data ungated first (not ruled-out or not-enough-data), fewer misses, smaller total shortfall, higher score, then name (stable). */
 function closerThan(a: Omit<ClosestPick, "rank" | "alternatives">, b: Omit<ClosestPick, "rank" | "alternatives">): number {
   return (
-    Number(a.result.band === "ruled-out") - Number(b.result.band === "ruled-out") ||
+    Number(demotedClosest(a.result.band)) - Number(demotedClosest(b.result.band)) ||
     a.misses.length - b.misses.length ||
     a.shortfall - b.shortfall ||
     b.result.score - a.result.score ||
@@ -685,40 +687,84 @@ export function heldPrices(row: ExploreRow, currency: string): number[] {
   return out;
 }
 
+/** Latest ECB rate (local currency per €) already carried on this country's used bands (Decision 093, T-186). */
+function latestFxRate(rows: readonly ExploreRow[], country: Country): number | null {
+  let bestYear = -Infinity;
+  let rate: number | null = null;
+  for (const r of rows) {
+    for (const b of r.used_bands?.[country] ?? []) {
+      const fx = b[5]?.fx;
+      if (fx && Number.isFinite(fx.r) && fx.r > 0 && Number.isFinite(fx.y) && fx.y > bestYear) {
+        bestYear = fx.y;
+        rate = fx.r;
+      }
+    }
+  }
+  return rate;
+}
+
 /**
- * T-152: an unpriced car (no price where the visitor lives) is not used as a fill-in when the
- * cheapest price we hold for it elsewhere is more than FAR_OVER_FACTOR × the budget. Evidence, in
- * order: the car's own prices in other countries; else its generation's; else, for a car with no
- * price anywhere, the median new list price of its segment (T-183, Menno 2026-11-29: a Lotus Eletre
- * came up at €25k because the cheapest J-large price we held was a used car of another model; a
- * median of list prices says what a car of that size typically costs). Same currency only. It only
- * ever removes a car; no price is made up or shown for it. No budget: never.
+ * T-152 / T-186: an unpriced car (no price where the visitor lives) is not used as a fill-in when
+ * the cheapest price we hold for it elsewhere is more than FAR_OVER_FACTOR × the budget. Evidence,
+ * in order: the car's own prices in other countries; else its generation's; else, for a car with no
+ * price anywhere, the median new list price of its segment (T-183, Menno 2026-11-29). In non-EUR
+ * countries (UK), held EUR prices and EUR segment median list prices are converted using the latest
+ * ECB rate already carried on `used_bands[country]` (`how.fx.r`, Decision 093) when local-currency
+ * prices are absent. Exclusion only: no price is invented or shown for the car. No budget: never.
  */
 export function farOverBudget(rows: readonly ExploreRow[], q: Pick<HeroQuery, "budget" | "country">): (row: ExploreRow) => boolean {
   if (q.budget === null) return () => false;
   const currency = CURRENCY_OF[q.country];
   if (!currency) return () => false;
+  const fx = currency === "EUR" ? null : latestFxRate(rows, q.country);
   const limit = q.budget * FAR_OVER_FACTOR;
   const own = new Map<ExploreRow, number>();
+  const ownFx = new Map<ExploreRow, number>();
   const gen = new Map<string, number>();
+  const genFx = new Map<string, number>();
   const segNew = new Map<string, number[]>();
+  const segNewEur = new Map<string, number[]>();
   const lower = (m: Map<string, number>, k: string, v: number) => m.set(k, Math.min(m.get(k) ?? Infinity, v));
+  const newPrices = (r: ExploreRow, cur: string) =>
+    Object.values(r.price_new ?? {})
+      .filter((m) => m && m.currency === cur)
+      .map((m) => m!.amount);
   for (const r of rows) {
     const held = heldPrices(r, currency);
-    if (!held.length) continue;
-    const min = Math.min(...held);
-    own.set(r, min);
-    lower(gen, r.generation_id, min);
-    const list = Object.values(r.price_new ?? {}).filter((m) => m && m.currency === currency).map((m) => m!.amount);
-    if (r.segment && list.length) segNew.set(r.segment, [...(segNew.get(r.segment) ?? []), Math.min(...list)]);
+    if (held.length) {
+      const min = Math.min(...held);
+      own.set(r, min);
+      lower(gen, r.generation_id, min);
+      const list = newPrices(r, currency);
+      if (r.segment && list.length) segNew.set(r.segment, [...(segNew.get(r.segment) ?? []), Math.min(...list)]);
+    }
+    if (fx !== null) {
+      const eur = heldPrices(r, "EUR");
+      if (eur.length) {
+        const minFx = Math.min(...eur) * fx;
+        ownFx.set(r, minFx);
+        lower(genFx, r.generation_id, minFx);
+        const listEur = newPrices(r, "EUR");
+        if (r.segment && listEur.length) segNewEur.set(r.segment, [...(segNewEur.get(r.segment) ?? []), Math.min(...listEur)]);
+      }
+    }
   }
-  const seg = new Map<string, number>();
-  for (const [k, v] of segNew) {
+  const median = (v: number[]) => {
     const sorted = [...v].sort((x, y) => x - y);
-    seg.set(k, sorted[Math.floor((sorted.length - 1) / 2)]!);
+    return sorted[Math.floor((sorted.length - 1) / 2)]!;
+  };
+  const seg = new Map<string, number>();
+  for (const [k, v] of segNew) seg.set(k, median(v));
+  if (fx !== null) {
+    for (const [k, v] of segNewEur) if (!seg.has(k)) seg.set(k, median(v) * fx);
   }
   return (row) => {
-    const cheapest = own.get(row) ?? gen.get(row.generation_id) ?? (row.segment ? seg.get(row.segment) : undefined);
+    const cheapest =
+      own.get(row) ??
+      ownFx.get(row) ??
+      gen.get(row.generation_id) ??
+      genFx.get(row.generation_id) ??
+      (row.segment ? seg.get(row.segment) : undefined);
     return cheapest !== undefined && cheapest > limit;
   };
 }
@@ -871,10 +917,11 @@ export function rankHero(
     unknownModels.delete(m);
     near.delete(m);
   }
-  // T-180: fill up to SHORTLIST_N cards with the nearest misses; passing cars always come first.
+  // T-180 / T-186: fill up to SHORTLIST_N priced cards with the nearest misses; unpriced fill-ins
+  // never steal closest slots from real priced cars within budget.
   const closest = [...near.values()]
     .sort(closerThan)
-    .slice(0, Math.max(0, SHORTLIST_N - picks.length))
+    .slice(0, Math.max(0, SHORTLIST_N - priced))
     .map(({ count, ...c }) => ({ ...c, rank: null, alternatives: count - 1 }));
   // The T-138 note still counts the rest: a car shown as closest is no longer "left out".
   for (const c of closest) unknownModels.delete(c.row.model_id);
