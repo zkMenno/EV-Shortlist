@@ -31,8 +31,9 @@ import hashlib
 import io
 import json
 import math
-import shutil
+import re
 import statistics
+import tempfile
 import time
 from collections import Counter
 from pathlib import Path
@@ -58,6 +59,22 @@ MIN_YEARS = 20
 MIN_DAYS = 20
 MAX_TOWN_KM = 60.0  # a town further than this from every usable station gets no climate
 MAX_ELEVATION_GAP_M = 250
+STATION_ID_RE = re.compile(r"^[A-Za-z0-9_-]{1,32}$")
+KINDS = ("normals", "daily")
+
+
+def safe_station_id(sid: Any) -> str:
+    """Validate an upstream Meteostat station id before using it in a URL or filename."""
+    if not isinstance(sid, str) or not STATION_ID_RE.fullmatch(sid):
+        raise ValueError(f"unsafe Meteostat station id: {sid!r}")
+    return sid
+
+
+def _station_path(base: Path, kind: str, sid: Any) -> Path:
+    if kind not in KINDS:
+        raise ValueError(f"unexpected Meteostat kind: {kind!r}")
+    clean = safe_station_id(sid)
+    return c.safe_child(base / kind, f"{clean}.csv.gz")
 
 
 def haversine_km(lat1: float, lon1: float, lat2: float, lon2: float) -> float:
@@ -257,51 +274,58 @@ def fetch(client: httpx.Client, target: Path, towns: list[dict[str, Any]]) -> in
     resp.raise_for_status()
     q = qualifying(json.loads(_gunzip(resp.content)), set(launch_countries()))
     target.mkdir(parents=True, exist_ok=True)
-    for kind in ("normals", "daily"):  # start clean: raw holds exactly this fetch
-        shutil.rmtree(target / kind, ignore_errors=True)
-        (target / kind).mkdir()
     total = len(resp.content)
     digest = hashlib.sha256()
     quality: dict[str, int] = {}  # station id -> 2 mean+P10, 1 mean only, 0 nothing
 
-    def get(s: dict[str, Any]) -> int:
-        nonlocal total
-        sid = s["id"]
-        if sid in quality:
-            return quality[sid]
-        texts: dict[str, str | None] = {}
-        for kind in ("normals", "daily"):
-            r = _get(client, f"{BASE}/{kind}/{sid}.csv.gz")
-            if r.status_code == 404:
-                texts[kind] = None
-                continue
-            r.raise_for_status()
-            (target / kind / f"{sid}.csv.gz").write_bytes(r.content)
-            digest.update(r.content)
-            total += len(r.content)
-            texts[kind] = _gunzip(r.content)
-        clim = station_climate(texts["normals"], texts["daily"])
-        quality[sid] = 2 if clim["jan_p10_c"] is not None else int(clim["jan_mean_c"] is not None)
-        return quality[sid]
+    with tempfile.TemporaryDirectory(dir=target, prefix=".fetch-") as tmp_root:
+        stage = Path(tmp_root)
+        for kind in KINDS:
+            (stage / kind).mkdir()
 
-    chosen: dict[str, dict[str, Any]] = {}
-    for t in towns or []:
-        best = None
-        for s in candidates(t, q):
-            g = get(s)
-            if g == 2:
-                best = s
-                break
-            if g == 1 and best is None:
-                best = s
-        if best is not None:
-            chosen[best["id"]] = best
-    if not towns:
-        for s in q:
-            if get(s):
-                chosen[s["id"]] = s
-    stations = [chosen[k] for k in sorted(chosen)]
-    (target / "stations.json").write_text(json.dumps(stations, ensure_ascii=False), "utf-8")
+        def get(s: dict[str, Any]) -> int:
+            nonlocal total
+            sid = safe_station_id(s.get("id"))
+            if sid in quality:
+                return quality[sid]
+            texts: dict[str, str | None] = {}
+            for kind in KINDS:
+                dest = _station_path(stage, kind, sid)
+                r = _get(client, f"{BASE}/{kind}/{sid}.csv.gz")
+                if r.status_code == 404:
+                    texts[kind] = None
+                    continue
+                r.raise_for_status()
+                c.atomic_write_bytes(dest, r.content)
+                digest.update(r.content)
+                total += len(r.content)
+                texts[kind] = _gunzip(r.content)
+            clim = station_climate(texts["normals"], texts["daily"])
+            quality[sid] = (
+                2 if clim["jan_p10_c"] is not None else int(clim["jan_mean_c"] is not None)
+            )
+            return quality[sid]
+
+        chosen: dict[str, dict[str, Any]] = {}
+        for t in towns or []:
+            best = None
+            for s in candidates(t, q):
+                g = get(s)
+                if g == 2:
+                    best = s
+                    break
+                if g == 1 and best is None:
+                    best = s
+            if best is not None:
+                chosen[best["id"]] = best
+        if not towns:
+            for s in q:
+                if get(s):
+                    chosen[s["id"]] = s
+        stations = [chosen[k] for k in sorted(chosen)]
+        for kind in KINDS:
+            c.atomic_replace_dir(stage / kind, target / kind)
+        c.atomic_write_text(target / "stations.json", json.dumps(stations, ensure_ascii=False))
     c.write_fetch_meta(
         target,
         {
@@ -322,10 +346,10 @@ def normalise(src: Path, retrieved: str, log: Counter[str]) -> list[dict[str, An
     stations = json.loads((src / "stations.json").read_text(encoding="utf-8"))
     out = []
     for s in stations:
-        sid = s["id"]
+        sid = safe_station_id(s.get("id"))
 
         def read(kind: str, sid: str = sid) -> str | None:
-            p = src / kind / f"{sid}.csv.gz"
+            p = _station_path(src, kind, sid)
             return _gunzip(p.read_bytes()) if p.exists() else None
 
         clim = station_climate(read("normals"), read("daily"))
@@ -384,8 +408,7 @@ def normalise_cmd(from_fixtures: bool) -> int:
     log: Counter[str] = Counter()
     rows = normalise(src, c.retrieved_at_for(src).isoformat(), log)
     out = staging_path()
-    out.parent.mkdir(parents=True, exist_ok=True)
-    with out.open("w", encoding="utf-8") as fh:
+    with c.atomic_open(out, "w", encoding="utf-8") as fh:
         for r in rows:
             fh.write(json.dumps(r, ensure_ascii=False, sort_keys=True) + "\n")
     meta = {
@@ -397,8 +420,9 @@ def normalise_cmd(from_fixtures: bool) -> int:
         "from_fixtures": from_fixtures,
         "counts": dict(sorted(log.items())),
     }
-    out.with_name(f"{NAME}.climate.meta.json").write_text(
-        json.dumps(meta, indent=1) + "\n", encoding="utf-8"
+    c.atomic_write_text(
+        out.with_name(f"{NAME}.climate.meta.json"),
+        json.dumps(meta, indent=1) + "\n",
     )
     c.log_step(step="normalise", source=NAME, input_=c.rel(src), output=c.rel(out),
                rows_out=len(rows), counts=dict(sorted(log.items())))  # fmt: skip

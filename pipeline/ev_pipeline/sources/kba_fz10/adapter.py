@@ -279,7 +279,7 @@ def _download(
             continue  # KBA answers missing files with an HTML 404 page
         resp.raise_for_status()
         path = target / f"fz10_{year}_{month:02d}.xlsx"
-        path.write_bytes(resp.content)
+        c.atomic_write_bytes(path, resp.content)
         return path, url
     return None
 

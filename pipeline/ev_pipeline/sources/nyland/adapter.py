@@ -114,7 +114,7 @@ def fetch_cmd(client: httpx.Client | None = None) -> int:
     finally:
         if own:
             client.close()
-    (target / SHEET_FILE).write_bytes(resp.content)
+    c.atomic_write_bytes(target / SHEET_FILE, resp.content)
     # Deliberately no URL in the metadata or run log: it stays in the env only.
     c.write_fetch_meta(target, {"url_env": ENV_URL, "bytes": len(resp.content)})
     c.log_step(

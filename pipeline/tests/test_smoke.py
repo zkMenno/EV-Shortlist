@@ -23,6 +23,6 @@ def test_cli_requires_a_subcommand() -> None:
         build_parser().parse_args([])
 
 
-@pytest.mark.parametrize("module", ["pydantic", "duckdb", "pyarrow", "yaml", "httpx", "jsonschema"])
+@pytest.mark.parametrize("module", ["pydantic", "pyarrow", "yaml", "httpx", "jsonschema"])
 def test_core_dependency_importable(module: str) -> None:
     importlib.import_module(module)

@@ -31,6 +31,7 @@ GitHub Actions) for now; pg-boss takes over when the database exists (Decision 0
 from __future__ import annotations
 
 import json
+import os
 import resource
 import shutil
 import sys
@@ -260,11 +261,16 @@ def _refresh_source(
 
     # 2. fetch
     t = time.monotonic()
-    with recording(ps.id) as rec:
-        rc = mod.fetch_cmd()
+    try:
+        with recording(ps.id) as rec:
+            rc = mod.fetch_cmd()
+    except BaseException:
+        _restore_raw(store, ps.id, entry, raw, run)
+        raise
     responses = [r for r in rec.responses if r.get("method") != "HEAD"]
     run.step("fetch", t, "ok" if rc == 0 else "failed", responses=len(responses))
     if rc != 0:
+        _restore_raw(store, ps.id, entry, raw, run)
         msg = "fetch failed (see the adapter's message above)"
         if not staging.exists():
             restored = _restore_staging_from_release(ps, data_dir, staging, run)
@@ -327,11 +333,14 @@ def _refresh_source(
         )
         return
 
-    # 5. normalise (staging backed up, put back on failure or a big drop)
+    # 5. normalise (staging + sidecar meta backed up; atomically restored on error, crash, or drop)
     t = time.monotonic()
-    backup = staging.with_name(staging.name + ".bak")
-    if staging.exists():
-        shutil.copy2(staging, backup)
+    targets = _staging_files(staging, mod)
+    backups = [(p, p.with_name(p.name + ".bak")) for p in targets]
+    for orig, bak in backups:
+        if orig.exists():
+            shutil.copy2(orig, bak)
+    committed = False
     try:
         rc = mod.normalise_cmd(from_fixtures=False)
         rows = count_lines(staging) if staging.exists() else 0
@@ -351,10 +360,7 @@ def _refresh_source(
             records_previous=prev or None,
         )
         if problem:
-            if backup.exists():
-                shutil.copy2(backup, staging)
-            elif staging.exists():
-                staging.unlink()
+            _rollback_staging(backups)
             if problem[0] == "rows_dropped":
                 entry["review_id"] = add_review_item(
                     data_dir, ps.id, "rows_dropped", problem[1], str(prev), str(rows)
@@ -363,8 +369,15 @@ def _refresh_source(
             _restore_raw(store, ps.id, entry, raw, run)
             run.status, run.message = problem
             return
+        committed = True
+    except BaseException:
+        _rollback_staging(backups)
+        _restore_raw(store, ps.id, entry, raw, run)
+        raise
     finally:
-        backup.unlink(missing_ok=True)
+        if committed:
+            for _, bak in backups:
+                bak.unlink(missing_ok=True)
 
     # 6. accept
     entry.update(
@@ -385,6 +398,41 @@ def _refresh_source(
         entry["commit"] = meta["commit"]
     run.status, run.changed = "ok", True
     run.message = f"{rows} records" + (" (accepted)" if accept else "")
+
+
+def _staging_files(staging: Path, mod: Any = None) -> list[Path]:
+    """The staging file plus any adapter sidecars (`.meta.json` or `TESTS_SUFFIX`)."""
+    files = [staging]
+    if staging.name.endswith(".jsonl"):
+        files.append(staging.with_name(staging.name.removesuffix(".jsonl") + ".meta.json"))
+    tests_suffix = getattr(mod, "TESTS_SUFFIX", None)
+    if tests_suffix and getattr(mod, "NAME", None):
+        files.append(staging.parent / f"{mod.NAME}{tests_suffix}")
+    return files
+
+
+def _rollback_staging(backups: list[tuple[Path, Path]]) -> None:
+    """Atomically put backed-up staging files back, removing any partial new file without backup."""
+    for orig, bak in backups:
+        if bak.exists():
+            os.replace(bak, orig)
+        elif orig.exists():
+            orig.unlink(missing_ok=True)
+
+
+def recover_staging_backups(data_dir: Path) -> list[str]:
+    """Recover leftover `*.bak` staging backups from a SIGKILLed / crashed previous refresh."""
+    staging_dir = data_dir / "staging"
+    if not staging_dir.is_dir():
+        return []
+    recovered: list[str] = []
+    for bak in sorted(staging_dir.glob("*.bak")):
+        if not bak.is_file() or bak.is_symlink():
+            continue
+        target = bak.with_name(bak.name.removesuffix(".bak"))
+        os.replace(bak, target)
+        recovered.append(target.name)
+    return recovered
 
 
 def _restore_raw(
@@ -458,6 +506,10 @@ def refresh(opts: RefreshOptions, deps: Deps | None = None) -> tuple[int, dict[s
 def _refresh(opts: RefreshOptions, deps: Deps | None = None) -> tuple[int, dict[str, Any]]:
     deps = deps or Deps()
     data_dir = c.data_dir()
+    if not opts.dry_run:
+        recovered = recover_staging_backups(data_dir)
+        if recovered:
+            print(f"refresh: recovered staging backup(s) from crashed run: {', '.join(recovered)}")
     started = deps.now()
     t0 = time.monotonic()
     state = load_state(data_dir)

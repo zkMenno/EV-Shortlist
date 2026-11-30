@@ -28,7 +28,6 @@ Dropped on purpose (counted in the run log):
 from __future__ import annotations
 
 import json
-import shutil
 import subprocess
 import tempfile
 from collections import Counter
@@ -73,13 +72,14 @@ def _num(value: Any) -> float | None:
 
 def load_vehicles(raw_dir: Path) -> list[tuple[str, dict[str, Any]]]:
     """(models file relative to raw_dir, vehicle) for every vehicle listed in brands.json."""
-    v2 = raw_dir / "data" / "v2"
+    root = raw_dir.resolve()
+    v2 = (root / "data" / "v2").resolve()
     brands = json.loads((v2 / "brands.json").read_text(encoding="utf-8"))
     out: list[tuple[str, dict[str, Any]]] = []
     for models_file in sorted({b["models_file"] for b in brands["brands"]}):
-        path = v2 / models_file
+        path = c.safe_child(v2, models_file)
         doc = json.loads(path.read_text(encoding="utf-8"))
-        rel = str(path.relative_to(raw_dir))
+        rel = str(path.relative_to(root))
         out.extend((rel, vehicle) for vehicle in doc.get("models", []))
     return out
 
@@ -230,18 +230,24 @@ def fetch_cmd() -> int:
             text=True,
             env=net.git_env(),
         ).stdout.strip()
-        licence = (clone / "LICENSE").read_text(encoding="utf-8")
+        licence_path = clone / "LICENSE"
+        if not licence_path.is_file():
+            print(f"fetch {NAME}: LICENSE missing; not importing")
+            return 1
+        licence = licence_path.read_text(encoding="utf-8")
         if "Attribution Requirement" not in licence or ATTRIBUTION not in " ".join(licence.split()):
             print(f"fetch {NAME}: LICENSE no longer matches the recorded terms; not importing")
             return 1
-        if target.exists():
-            shutil.rmtree(target)
-        clone.rename(target)
+        try:
+            vehicles = len(load_vehicles(clone))
+        except (ValueError, OSError, KeyError) as exc:
+            print(f"fetch {NAME}: refusing invalid clone: {exc}")
+            return 1
+        c.atomic_replace_dir(clone, target)
     c.write_fetch_meta(
         target,
         {"url": REPO_URL, "commit": commit, "licence_file_first_line": licence.splitlines()[0]},
     )
-    vehicles = len(load_vehicles(target))
     c.log_step(
         step="fetch",
         source=NAME,

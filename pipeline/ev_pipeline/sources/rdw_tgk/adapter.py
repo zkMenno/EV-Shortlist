@@ -348,7 +348,7 @@ def fetch(client: httpx.Client, target: Path, sleep_s: float = SLEEP_S) -> int:
 
 
 def _write(path: Path, rows: list[dict[str, Any]]) -> None:
-    path.write_text(json.dumps(rows, ensure_ascii=False, indent=0) + "\n", encoding="utf-8")
+    c.atomic_write_text(path, json.dumps(rows, ensure_ascii=False, indent=0) + "\n")
 
 
 def probe_unchanged(client: httpx.Client, previous_fetch_meta: dict[str, Any]) -> bool | None:

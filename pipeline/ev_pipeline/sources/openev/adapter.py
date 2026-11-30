@@ -14,7 +14,6 @@ price for NL/DE/FR/BE/UK becomes an extra, country-scoped price record.
 from __future__ import annotations
 
 import json
-import shutil
 import subprocess
 import tempfile
 from datetime import date
@@ -28,6 +27,14 @@ from ev_pipeline.sources import _common as c
 
 NAME = "openev"
 REPO_URL = "https://github.com/open-ev-data/open-ev-data-dataset"
+LICENCE_FILE = "LICENCE"
+LICENCE_MARKER = "Community Data License Agreement - Permissive"
+LICENCE_VERSION = "2.0"
+
+
+class LicenceChanged(ValueError):
+    """OpenEV repo LICENCE file is missing or no longer names CDLA-Permissive-2.0."""
+
 
 SOURCE = Source(
     id="openev",
@@ -307,6 +314,19 @@ def normalise(raw_dir: Path, retrieved_at: date) -> list[SourceRecord]:
 # --------------------------------------------------------------------------- commands
 
 
+def verify_licence(repo_dir: Path) -> str:
+    """Confirm `LICENCE` exists and names CDLA-Permissive-2.0; return its first line."""
+    licence_path = repo_dir / LICENCE_FILE
+    if not licence_path.is_file():
+        raise LicenceChanged(f"{LICENCE_FILE} missing from cloned repo")
+    text = licence_path.read_text(encoding="utf-8")
+    normalised = " ".join(text.split())
+    if LICENCE_MARKER not in normalised or LICENCE_VERSION not in normalised:
+        raise LicenceChanged(f"{LICENCE_FILE} no longer matches {LICENCE_MARKER} {LICENCE_VERSION}")
+    lines = [ln.strip() for ln in text.splitlines() if ln.strip()]
+    return lines[0] if lines else ""
+
+
 def fetch_cmd() -> int:
     target = c.raw_dir(NAME)
     target.parent.mkdir(parents=True, exist_ok=True)
@@ -327,10 +347,12 @@ def fetch_cmd() -> int:
             text=True,
             env=net.git_env(),
         ).stdout.strip()
-        if target.exists():
-            shutil.rmtree(target)
-        clone.rename(target)
-    licence_head = (target / "LICENCE").read_text(encoding="utf-8").splitlines()[0]
+        try:
+            licence_head = verify_licence(clone)
+        except LicenceChanged as exc:
+            print(f"fetch {NAME}: {exc}; not importing")
+            return 1
+        c.atomic_replace_dir(clone, target)
     c.write_fetch_meta(
         target, {"url": REPO_URL, "commit": commit, "licence_file_first_line": licence_head}
     )

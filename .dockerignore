@@ -12,8 +12,8 @@
 # Web app and the schema package it imports
 !apps/web/
 !packages/schema/
-# Per-country "See listings" config the web build reads (scripts/listings.mjs)
-!config/countries/
+# Config read by both images (web: config/countries/; jobs: config/ for ev refresh & ev release, T-189)
+!config/
 
 # Pipeline (needs packages/schema/schemas at runtime too). Tests and fixtures stay out of the
 # jobs image (T-013 review): the image ships code, not sample data.

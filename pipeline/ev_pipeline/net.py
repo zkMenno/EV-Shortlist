@@ -258,15 +258,18 @@ class _CappedStream(httpx.SyncByteStream):
                 yield chunk
                 continue
             buf = chunk
-            while buf and not dec.eof:
+            while buf:
+                if dec.eof:
+                    # RFC 1952 allows concatenated gzip members; start a fresh decoder per member.
+                    dec = zlib.decompressobj(16 + zlib.MAX_WBITS)
                 part = dec.decompress(buf, CHUNK)
-                buf = dec.unconsumed_tail
                 out += len(part)
                 if out > cap:
                     raise self._too_large(f"decodes to over {cap} bytes")
                 if part:
                     yield part
-        if dec is not None and (tail := dec.flush()):
+                buf = dec.unused_data if dec.eof else dec.unconsumed_tail
+        if dec is not None and not dec.eof and (tail := dec.flush()):
             out += len(tail)
             if out > cap:
                 raise self._too_large(f"decodes to over {cap} bytes")

@@ -156,19 +156,22 @@ def fetch(client: httpx.Client, target: Path, max_seconds: float = MAX_DOWNLOAD_
     part = target / (name + ".part")
     start = time.monotonic()
     size = 0
-    with client.stream("GET", url) as resp:
-        resp.raise_for_status()
-        with part.open("wb") as fh:
-            for chunk in resp.iter_bytes(1 << 20):
-                fh.write(chunk)
-                size += len(chunk)
-                if time.monotonic() - start > max_seconds:
-                    fh.close()
-                    part.unlink(missing_ok=True)
-                    raise DownloadTooSlow(f"{name}: over {max_seconds:.0f}s, aborted")
+    try:
+        with client.stream("GET", url) as resp:
+            resp.raise_for_status()
+            with part.open("wb") as fh:
+                for chunk in resp.iter_bytes(1 << 20):
+                    fh.write(chunk)
+                    size += len(chunk)
+                    if time.monotonic() - start > max_seconds:
+                        raise DownloadTooSlow(f"{name}: over {max_seconds:.0f}s, aborted")
+        part.replace(target / name)
+    except BaseException:
+        part.unlink(missing_ok=True)
+        raise
     for other in FILE_PREFERENCE:
-        (target / other).unlink(missing_ok=True)
-    part.rename(target / name)
+        if other != name:
+            (target / other).unlink(missing_ok=True)
     c.write_fetch_meta(
         target,
         {

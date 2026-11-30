@@ -233,7 +233,7 @@ def fetch(client: httpx.Client, target: Path) -> int:
     for table, url in sorted(urls.items()):
         resp = client.get(url)
         resp.raise_for_status()
-        (target / TABLES[table]).write_bytes(resp.content)
+        c.atomic_write_bytes(target / TABLES[table], resp.content)
         total += len(resp.content)
         files[table] = {
             "url": url,

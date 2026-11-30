@@ -266,6 +266,10 @@ def legal_notice_check(text: str) -> dict[str, Any]:
     }
 
 
+class LicenceChanged(ValueError):
+    """EC legal notice no longer states CC BY 4.0 for EU-owned content."""
+
+
 def fetch(client: httpx.Client, target: Path) -> int:
     faq = client.get(FAQ_URL)
     faq.raise_for_status()
@@ -274,10 +278,13 @@ def fetch(client: httpx.Client, target: Path) -> int:
     legal = client.get(LEGAL_NOTICE_URL)
     legal.raise_for_status()
     check = legal_notice_check(legal.text)
+    if not check["states_cc_by_4_for_eu_owned_content"]:
+        raise LicenceChanged(
+            "EC legal notice no longer states Creative Commons Attribution 4.0; refusing fetch"
+        )
     resp = client.get(url)
     resp.raise_for_status()
-    target.mkdir(parents=True, exist_ok=True)
-    (target / FILE_NAME).write_bytes(resp.content)
+    c.atomic_write_bytes(target / FILE_NAME, resp.content)
     c.write_fetch_meta(
         target,
         {
