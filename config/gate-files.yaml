@@ -17,12 +17,15 @@ gate_files:
   - docs/process/rules.md
   - .githooks/**
   - scripts/gate_guard.py
+  - scripts/merge_ready.*
+  - scripts/claim_check.py
   - pipeline/**/qa*.yaml
   - pipeline/**/*_params.yaml
   - audits/A-03*
   - "**/playwright.config.*"
   - "**/vitest.config.*"
   - pipeline/pyproject.toml
+  - pipeline/uv.lock
   - pipeline/pytest.ini
   - "**/conftest.py"
   - .github/dependabot.yml

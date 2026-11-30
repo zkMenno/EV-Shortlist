@@ -115,7 +115,7 @@ def _git(*args: str) -> str:
 def added_lines(base: str, head: str) -> dict[str, list[str]]:
     out: dict[str, list[str]] = {}
     cur = None
-    for line in _git("diff", "--unified=0", f"{base}...{head}").splitlines():
+    for line in _git("diff", "--no-renames", "--unified=0", f"{base}...{head}").splitlines():
         if line.startswith("+++ b/"):
             cur = line[6:]
         elif line.startswith("+") and not line.startswith("+++") and cur:
@@ -130,8 +130,8 @@ def main(argv: list[str]) -> int:
         print("gate-guard: off or not a pull request; nothing to check")
         return 0
     base, head = argv[1], argv[2]
-    changed = [p for p in _git("diff", "--name-only", f"{base}...{head}").splitlines() if p]
-    deleted = [p for p in _git("diff", "--name-only", "--diff-filter=D", f"{base}...{head}").splitlines() if p]
+    changed = [p for p in _git("diff", "--no-renames", "--name-only", f"{base}...{head}").splitlines() if p]
+    deleted = [p for p in _git("diff", "--no-renames", "--name-only", "--diff-filter=D", f"{base}...{head}").splitlines() if p]
     labels = [x.strip() for x in os.environ.get("PR_LABELS", "").split(",") if x.strip()]
     v = judge(changed, deleted, added_lines(base, head), cfg, os.environ.get("PR_BODY", ""), labels)
     lines = [f"### gate-guard ({mode})", f"Gate files changed: {len(v.gate)} · other files: {len(v.other)}"]
