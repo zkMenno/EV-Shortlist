@@ -470,34 +470,49 @@ test("budget field shows thousands separators (T-132 review N3)", async ({ page 
   await expect(page).toHaveURL(/budget=25000/);
 });
 
-// T-152: at a small budget, unpriced cars whose known prices (else their segment's) are more than
-// twice the budget are no fill-ins; at most 3 unpriced cars follow the priced ones, and the list
-// says what it left out and offers to raise the budget.
-test("hero: €15k road-tripper and kerbside show at most 3 unpriced fill-ins, none of them E/F luxury cars, and say what was left out", async ({ page }) => {
+// T-152 / T-186 (G-76): at a small budget across all 7 launch countries (including UK), unpriced
+// cars whose known prices (else their segment's, converted via ECB fx in non-EUR countries) are
+// more than twice the budget are no fill-ins; at most 3 unpriced cars follow the priced ones.
+test("hero: €/£15k road-tripper, daily and kerbside show at most 3 unpriced fill-ins, none of them E/F/J-large luxury cars, in all 7 countries (T-152, T-186, G-76)", async ({ page }) => {
   test.skip(!HAS_SCORES || !HAS_USED_PRICES, "needs a release with shortlist_scores.json and used_prices.json (Decisions 064/065)");
-  for (const qs of ["role=only&trips=monthly&charge=home&budget=15000", "role=only&trips=often&charge=public_only&area=city&budget=15000"]) {
-    await page.goto(`/nl/en?${qs}`);
-    await expect(page.getByTestId("hero-results")).toBeVisible();
-    const unpriced = await page.locator('[data-testid="hero-card"][data-price-basis="none"]').evaluateAll((els) => els.map((e) => e.getAttribute("data-variant")));
-    expect(unpriced.length, qs).toBeLessThanOrEqual(3);
-    for (const id of unpriced) expect(id, `${qs}: ${id}`).not.toMatch(/^(lucid-air|zeekr-001|audi-e-tron-gt|audi-a6-e-tron|tesla-model-s|lotus-emeya)-/);
-    const leftOut = page.getByTestId("hero-left-out");
-    await expect(leftOut).toBeVisible();
-    await leftOut.getByTestId("hero-raise-budget").click();
-    await expect(page.getByTestId("hero")).toHaveAttribute("data-step", "budget");
+  test.setTimeout(180_000);
+  const runs = [
+    "role=only&trips=monthly&charge=home&budget=15000",
+    "role=main&trips=never&charge=home&budget=15000",
+    "role=only&trips=often&charge=public_only&area=city&budget=15000",
+  ];
+  for (const cc of ["nl", "be", "de", "fr", "es", "it", "uk"]) {
+    for (const qs of runs) {
+      await page.goto(`/${cc}/en?${qs}`);
+      await expect(page.getByTestId("hero-results")).toBeVisible();
+      const unpriced = await page.locator('[data-testid="hero-card"][data-price-basis="none"]').evaluateAll((els) => els.map((e) => e.getAttribute("data-variant")));
+      expect(unpriced.length, `${cc} ${qs}`).toBeLessThanOrEqual(3);
+      for (const id of unpriced) {
+        expect(id, `${cc} ${qs}: ${id}`).not.toMatch(/^(lucid-air|zeekr-001|zeekr-7x|audi-e-tron-gt|audi-a6-e-tron|tesla-model-s|lotus-emeya|lotus-eletre)-/);
+      }
+      if ((cc === "nl" || cc === "uk") && qs !== runs[1]) {
+        const leftOut = page.getByTestId("hero-left-out");
+        await expect(leftOut, `${cc} ${qs}`).toBeVisible();
+        if (cc === "nl") {
+          await leftOut.getByTestId("hero-raise-budget").click();
+          await expect(page.getByTestId("hero")).toHaveAttribute("data-step", "budget");
+        }
+      }
+    }
   }
 });
 
-// T-138 (A-36 B1, A-37 M1, REVIEW R4 second half): profile fit on the published release. An unknown
-// must-have counts as not met, so every numbered card has a known value on every preset field of its
-// profile; release 4's Dacia Spring facelift (no range, DC or boot figure) is never a pick.
-const FIT_COUNTRIES = ["nl", "be", "de", "fr", "es", "it"] as const;
+// T-138 / T-186 (A-36 B1, A-37 M1, REVIEW R4 second half, G-76): profile fit on the published
+// release across all 7 launch countries including UK. An unknown must-have counts as not met, so
+// every numbered card has a known value on every preset field of its profile; release 4's Dacia
+// Spring facelift (no range, DC or boot figure) is never a pick.
+const FIT_COUNTRIES = ["nl", "be", "de", "fr", "es", "it", "uk"] as const;
 const FIT_RUNS: [string, string, string[]][] = [
   ["road-tripper", "role=only&trips=monthly&charge=home", ["dc_km_per_20min", "real_range_km", "boot_l"]],
   ["road-tripper (main car)", "role=main&trips=monthly&charge=home", ["dc_km_per_20min", "real_range_km", "boot_l"]],
   ["road-tripper + kerbside", "role=only&trips=often&charge=public_only&area=city", ["dc_km_per_20min", "real_range_km", "boot_l", "ac_kw"]],
 ];
-test("hero: every numbered road-tripper and kerbside card has its must-have figures; the no-data Spring facelift is never a pick (T-138)", async ({ page }) => {
+test("hero: every numbered road-tripper and kerbside card has its must-have figures; the no-data Spring facelift is never a pick (T-138, G-76)", async ({ page }) => {
   test.skip(!HAS_SCORES || !HAS_USED_PRICES, "needs a release with shortlist_scores.json and used_prices.json (Decisions 064/065)");
   test.setTimeout(240_000);
   type Row = { variant_id: string } & Record<string, unknown>;
@@ -534,14 +549,14 @@ test("hero: every numbered road-tripper and kerbside card has its must-have figu
   expect(checked, "not an empty pass: some numbered cards were checked").toBeGreaterThan(0);
 });
 
-// T-180 (Decision 094, A-37 target): when fewer than 5 cars pass the must-haves, the nearest misses
-// fill up to 5 cards in their own "Closest at your budget" group, after the passing cars, each
-// saying what it misses. Road-tripper and kerbside at €/£15k and 35k, in all 7 launch countries.
+// T-180 / T-186 (Decision 094, G-76): when fewer than 5 priced cars pass the must-haves, the
+// nearest misses fill up to 5 priced cards in their own "Closest at your budget" group, after the
+// passing cards, each saying what it misses. Unpriced fill-ins never satisfy the >= 5 priced bar.
 const CLOSEST_RUNS: [string, string][] = [
   ["road-tripper", "role=only&trips=monthly&charge=home"],
   ["kerbside", "role=only&trips=often&charge=public_only&area=city"],
 ];
-test("hero: road-tripper and kerbside at 15k and 35k show at least 5 cards, passing or marked closest, in every country (T-180)", async ({ page }) => {
+test("hero: road-tripper and kerbside at 15k and 35k show at least 5 priced cards, passing or marked closest, in every country (T-180, T-186, G-76)", async ({ page }) => {
   test.skip(!HAS_SCORES || !HAS_USED_PRICES, "needs a release with shortlist_scores.json and used_prices.json (Decisions 064/065)");
   test.setTimeout(240_000);
   for (const cc of ["nl", "be", "de", "fr", "es", "it", "uk"]) {
@@ -550,16 +565,18 @@ test("hero: road-tripper and kerbside at 15k and 35k show at least 5 cards, pass
         const where = `${cc} ${name} ${budget}`;
         await page.goto(`/${cc}/en?${qs}&budget=${budget}`);
         await expect(page.getByTestId("hero-results")).toBeVisible();
-        const passing = await page.getByTestId("hero-card").count();
+        const pricedPassing =
+          (await page.locator('[data-testid="hero-shortlist"] [data-testid="hero-card"]:not([data-price-basis="none"])').count()) +
+          (await page.locator('[data-testid="hero-more"] [data-testid="hero-card"]:not([data-price-basis="none"])').count());
         const closest = page.getByTestId("hero-closest-card");
         const n = await closest.count();
-        expect(passing + n, `${where}: ${passing} passing + ${n} closest`).toBeGreaterThanOrEqual(5);
-        if (passing >= 5) expect(n, where).toBe(0);
+        expect(pricedPassing + n, `${where}: ${pricedPassing} priced passing + ${n} closest`).toBeGreaterThanOrEqual(5);
+        if (pricedPassing >= 5) expect(n, where).toBe(0);
         if (!n) continue;
         // Its own group, after every passing card, with a heading; each card says what it misses.
         const group = page.getByTestId("hero-closest");
         await expect(group.getByRole("heading", { name: "Closest at your budget" })).toBeVisible();
-        expect(n, where).toBe(Math.max(0, 5 - passing));
+        expect(n, where).toBe(Math.max(0, 5 - pricedPassing));
         const after = await page.evaluate(() => {
           const g = document.querySelector('[data-testid="hero-closest"]')!;
           return [...document.querySelectorAll('[data-testid="hero-card"]')].every((c) => c.compareDocumentPosition(g) & Node.DOCUMENT_POSITION_FOLLOWING);

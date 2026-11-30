@@ -583,6 +583,29 @@ describe("budget rule (Decision 064)", async () => {
       const res = rankHero(misses, roadTripper, q(15000), on);
       expect(res.overBudget).toBe(0);
     });
+    it("unpriced fill-ins never steal closest slots from real priced cars (T-186)", () => {
+      const unp = (id: string, s: number) =>
+        scored(row(id, { model_id: id, generation_id: `${id}-g`, dc_km_per_20min: 150, real_range_km: 400, boot_l: 450 }), "road-tripper", s);
+      const fillIns = [unp("u1", 95), unp("u2", 94), unp("u3", 93)];
+      // 1 priced passing + 3 unpriced fill-ins → still 4 closest priced cars (1 + 4 = 5 priced).
+      const res1 = rankHero([...pass(1), ...fillIns, ...misses], roadTripper, q(15000), on);
+      expect(res1.priced).toBe(1);
+      expect(res1.unpriced).toBe(3);
+      expect(res1.closest).toHaveLength(4);
+      // 0 priced passing + 3 unpriced fill-ins → still 5 closest priced cars.
+      const res0 = rankHero([...fillIns, ...misses], roadTripper, q(15000), on);
+      expect(res0.priced).toBe(0);
+      expect(res0.unpriced).toBe(3);
+      expect(res0.closest).toHaveLength(5);
+    });
+    it("not-enough-data sorts alongside ruled-out, behind known-data misses (T-186, A-38 M1)", () => {
+      const e208 = scored(withBands("e208", [model(2021, 13000)], { model_id: "e208", generation_id: "e208-g", dc_km_per_20min: 110, real_range_km: 310, boot_l: 309 }), "road-tripper", 40, "ruled-out");
+      const zoe = scored(withBands("zoe", [model(2020, 10000)], { model_id: "zoe", generation_id: "zoe-g", dc_km_per_20min: undefined, real_range_km: undefined, boot_l: 338 }), "road-tripper", 50, "not-enough-data");
+      const knownUngated = car("known", { boot_l: 310 }, 30);
+      const res = rankHero([zoe, e208, knownUngated], roadTripper, q(15000), on);
+      // Known-data ungated first, then e208 (ruled-out, 1 miss) ahead of zoe (not-enough-data, 3 misses).
+      expect(res.closest.map((c) => c.row.variant_id)).toEqual(["known", "e208", "zoe"]);
+    });
     it("no presets active: nothing can miss, so no closest group", () => {
       const res = rankHero(misses, roadTripper, { ...q(15000), presetsOff: [...PRESET_FIELDS] }, on);
       expect(res.closest).toEqual([]);
@@ -702,6 +725,57 @@ describe("budget rule (Decision 064)", async () => {
         expect(res.picks.map((p) => p.row.variant_id)).toEqual(["spring", "small-free", "no-seg"]);
         // sib and lux-priced (only priced abroad, far over), same-gen (via sib), lux-free (via segment F).
         expect(res.unpricedFar).toBe(4);
+      });
+      it("UK GBP farOverBudget converts held EUR prices and EUR segment medians via latest ECB how.fx.r when GBP prices are absent (T-186)", () => {
+        const ukQ = (budget: number | null) => ({ ...q(budget), country: "UK" as const });
+        // Carrier row with two UK bands carrying ECB fx rates (2024: 0.84662, 2025: 0.85679 → latest 2025 wins).
+        const ukCarrier = scored(
+          row("uk-niro", {
+            model_id: "niro",
+            generation_id: "niro-g",
+            segment: "C",
+            used_bands: {
+              UK: [
+                [2021, 12000, 14000, 16000, 9, { fx: { r: 0.84662, y: 2024 } }],
+                [2022, 13000, 14500, 16500, 9, { fx: { r: 0.85679, y: 2025 } }],
+              ],
+            } as never,
+          }),
+          "road-tripper",
+          55,
+        );
+        // Segments F and J-large have EUR price_new only (zero GBP price_new), matching release 7.
+        const eurSegF = scored(row("eur-f", { model_id: "ef", generation_id: "ef-g", segment: "F", price_new: { DE: { amount: 150000, currency: "EUR" } } }), "road-tripper", 10);
+        const eurSegJL = scored(row("eur-jl", { model_id: "ejl", generation_id: "ejl-g", segment: "J-large", price_new: { DE: { amount: 85000, currency: "EUR" } } }), "road-tripper", 10);
+        const eurSegA = scored(row("eur-a", { model_id: "ea", generation_id: "ea-g", segment: "A", price_new: { DE: { amount: 23000, currency: "EUR" } } }), "road-tripper", 10);
+        const lucid = unp("lucid-air", 99, { segment: "F" });
+        const eletre = unp("lotus-eletre", 98, { segment: "J-large" });
+        const eurHeld = unp("eur-held-lux", 97, { price_new: { DE: { amount: 40000, currency: "EUR" } } }); // 40000 * 0.85679 = 34271 > 30000
+        const smallA = unp("small-a", 70, { segment: "A" }); // 23000 * 0.85679 = 19706 <= 30000
+        // Segment D has a local GBP list price (£28k ≤ £30k) alongside an expensive EUR list price (€60k): local GBP wins.
+        const gbpSegD = scored(row("gbp-d", { model_id: "gd", generation_id: "gd-g", segment: "D", price_new: { UK: { amount: 28000, currency: "GBP" }, DE: { amount: 60000, currency: "EUR" } } }), "road-tripper", 10);
+        const segDFree = unp("seg-d-free", 65, { segment: "D" });
+
+        const rows15 = [ukCarrier, eurSegF, eurSegJL, eurSegA, gbpSegD, lucid, eletre, eurHeld, smallA, segDFree];
+        const res15 = rankHero(rows15, roadTripper, ukQ(15000), on);
+        const ids15 = res15.picks.map((p) => p.row.variant_id);
+        expect(ids15).not.toContain("lucid-air");
+        expect(ids15).not.toContain("lotus-eletre");
+        expect(ids15).not.toContain("eur-held-lux");
+        expect(ids15).toContain("uk-niro");
+        expect(ids15).toContain("small-a");
+        expect(ids15).toContain("seg-d-free");
+        // No price is invented or displayed for remaining fill-ins.
+        expect(res15.picks.find((p) => p.row.variant_id === "small-a")?.price).toBeNull();
+
+        // At £40k (limit £80k), J-large (~£72.8k) fits again while F (~£128.5k) stays out.
+        const ids40 = rankHero(rows15, roadTripper, ukQ(40000), on).picks.map((p) => p.row.variant_id);
+        expect(ids40).toContain("lotus-eletre");
+        expect(ids40).not.toContain("lucid-air");
+
+        // Without any ECB fx rate on UK bands, EUR prices are not converted (safe fallback).
+        const resNoFx = rankHero([eurSegF, lucid], roadTripper, ukQ(15000), on);
+        expect(resNoFx.picks.map((p) => p.row.variant_id)).toContain("lucid-air");
       });
       it("no price anywhere: a cheap used car of another model doesn't vouch for its segment (T-183, Lotus Eletre at €25k)", () => {
         // Segment J-large: one old model cheap used, typical new list prices far over a €25k budget.

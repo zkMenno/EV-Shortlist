@@ -1,6 +1,6 @@
 # T-185 Hero asks the furthest place you want to reach without charging
 Role: builder   Lane: apps/web (hero)   Wave: post-release-7
-Status: review (batch T-185, 2026-11-29)
+Status: done (merged #280 at `867b448`, 2026-11-30)
 
 ## Goal
 Menno (chat, 2026-11-29): "the wizard should simply ask the distance of a destination the user wants to go to without charging (or back and forth but that can be calculated automatically)". The hero's "What's this car for?" question (stop 2, question 1) becomes that distance question.
@@ -25,6 +25,10 @@ Trip fit module (Explore), route planning, per-car winter verdicts.
 - The Next button is not in the sticky dock: docked, it covered the One way / There and back switch on a 360 px phone (axe target-size caught it).
 - Open (🟡): the must-have checks `real_range_km` with the 0.8 rule, while the cards show the release's own winter estimate. E.g. MG4 77 kWh: 442 km real passes 300 km there and back, release winter estimate 300 km. Follow-up: check the trip against the release's `winter_range_km` when the row has one.
 - Review 1 (PR comment 7283213618, CHANGES) fixed: M1 skip from a second car = daily driver; S1 field shows the 1000 km cap; S2 km=0.2 → no distance; S3 second car + distance shows both; N1 Next uses aria-disabled + description; N2 the switch alone writes no profile; N3 e2e for skip, trip chip + removal, second car text. Pre-existing winter caveat (Hero closest-only) and the winter-estimate follow-up stay open.
-- Coordinator: log a DECISIONS entry (hero use question → trip distance, Menno 2026-11-29) and BOARD row.
+- Review 2 (PR comment 7284546661, CHANGES) fixed in `226af37`: reverted accidental `MAX_TRIP_KM` clamp in `BudgetField` (M2) + added custom budget typing test in `hero.spec.ts`.
+- Coordinator: log a DECISIONS entry (hero use question → trip distance, Menno 2026-11-29) and BOARD row (done in Decision 095, #283).
 
 ## Review
+- Round 1 — Fresh reviewer (Antigravity), 2026-11-30, head `3fcbdde` — **CHANGES** (`#issuecomment-7283213618`): M1 skip kept `role=second`, S1–S3, N1–N3. Fixed in `e8ff1a8`.
+- Round 2 — Fresh reviewer (Antigravity), 2026-11-30, head `da2f476` — **CHANGES** (`#issuecomment-7284546661`): all 7 round-1 items fixed; 1 new must-fix M2 (`BudgetField` clamped to `MAX_TRIP_KM`). Fixed in `226af37`.
+- Round 3 — Fresh reviewer (Antigravity), 2026-11-30, head `84b5613` — **PASS** (`#issuecomment-7285348472`): `R0–R4, D6–D10, D13, G-77: pass` (M2 fixed: `BudgetField` restored, `TripField` 1000 km clamp intact; CI run `46463917922` & Images run `46463918090` green; vitest 581/581, budget OK, Playwright hero+sheet 55/55 passed, 1 skipped). Merged as `#280` (`867b448`).
