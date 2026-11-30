@@ -767,4 +767,120 @@ approved:
     id: tesla-model-s-facelift-100d
     field: "scores.road-tripper*.rural.band"
     change: changed
+  # T-187 (Ponytail audit, Decision 097): release 8 approvals for heat_pump in ID_FIELDS
+  # (27 rows populated from data/manual/heat-pump/r21-heat-pump.yaml) and rural kerb_mass
+  # alignment (shortlist.kerb_mass reads weight_kg before MRO - 75, Decision 065).
+  # Measured on same-staging rebuild vs origin/main (ev verify --base-release-from origin/main):
+  # 1,072 blocking lines across 4 groups (810 + 18 + 63 + 181), 0 catalogue blocking lines.
+  - &t187_hp_matrix_opt
+    release: 8
+    file: consumption_matrix.json
+    approved_by: "Decision 097 (T-187 heat_pump in ID_FIELDS)"
+    reason: "T-187: adding heat_pump to rows.ID_FIELDS populates heat_pump: option on 18 Audi Q4 / Skoda Enyaq / VW ID.3 & ID.4 variants from data/manual/heat-pump/r21-heat-pump.yaml. consumption.py now emits separate heat-pump and resistive cell sets instead of a single untyped cell set, clearing the old untyped keys (18 variants x 15 cells x 3 wh_km fields = 810 lines)."
+    id: audi-q4-e-tron-gen1-35
+    field: "cells*wh_km"
+    change: cleared
+  - {<<: *t187_hp_matrix_opt, id: audi-q4-e-tron-gen1-40}
+  - {<<: *t187_hp_matrix_opt, id: audi-q4-e-tron-gen1-50-quattro}
+  - {<<: *t187_hp_matrix_opt, id: skoda-enyaq-gen1-60}
+  - {<<: *t187_hp_matrix_opt, id: skoda-enyaq-gen1-60-2024}
+  - {<<: *t187_hp_matrix_opt, id: skoda-enyaq-gen1-80}
+  - {<<: *t187_hp_matrix_opt, id: skoda-enyaq-gen1-80x}
+  - {<<: *t187_hp_matrix_opt, id: skoda-enyaq-gen1-80x-rs}
+  - {<<: *t187_hp_matrix_opt, id: skoda-enyaq-gen1-85}
+  - {<<: *t187_hp_matrix_opt, id: skoda-enyaq-gen1-rs}
+  - {<<: *t187_hp_matrix_opt, id: volkswagen-id3-gen1-gtx}
+  - {<<: *t187_hp_matrix_opt, id: volkswagen-id3-gen1-pro}
+  - {<<: *t187_hp_matrix_opt, id: volkswagen-id3-gen1-pro-2023}
+  - {<<: *t187_hp_matrix_opt, id: volkswagen-id3-gen1-pro-s}
+  - {<<: *t187_hp_matrix_opt, id: volkswagen-id3-gen1-pure}
+  - {<<: *t187_hp_matrix_opt, id: volkswagen-id4-gen1-gtx}
+  - {<<: *t187_hp_matrix_opt, id: volkswagen-id4-gen1-pro}
+  - {<<: *t187_hp_matrix_opt, id: volkswagen-id4-gen1-pure}
+  - &t187_hp_matrix_std
+    release: 8
+    file: consumption_matrix.json
+    approved_by: "Decision 097 (T-187 heat_pump in ID_FIELDS)"
+    reason: "T-187: adding heat_pump to rows.ID_FIELDS populates heat_pump: standard on Hyundai Ioniq 6 and Renault 5 E-Tech variants, switching their consumption matrix from unknown-heater COP to heat-pump COP and lowering cold-weather t1 town Wh/km by > 10 % (6 variants x 3 wh_km fields = 18 lines)."
+    id: hyundai-ioniq-6-gen1-53kwh-rwd
+    field: "cells*wh_km"
+    change: changed
+  - {<<: *t187_hp_matrix_std, id: hyundai-ioniq-6-gen1-long-range}
+  - {<<: *t187_hp_matrix_std, id: hyundai-ioniq-6-gen1-standard-range}
+  - {<<: *t187_hp_matrix_std, id: renault-5-e-tech-gen1-110-kw}
+  - {<<: *t187_hp_matrix_std, id: renault-5-e-tech-gen1-40-kwh}
+  - {<<: *t187_hp_matrix_std, id: renault-5-e-tech-gen1-base}
+  - &t187_hp_scores
+    release: 8
+    file: shortlist_scores.json
+    approved_by: "Decision 097 (T-187 heat_pump in ID_FIELDS)"
+    reason: "T-187: populating heat_pump on 27 variants updates the heat-pump factor, winter_range_km, and real_wh_km derived shortlist inputs, shifting shortlist bands on 18 variants (63 lines)."
+    id: audi-q4-e-tron-gen1-35
+    field: "scores.*.band"
+    change: changed
+  - {<<: *t187_hp_scores, id: audi-q4-e-tron-gen1-40}
+  - {<<: *t187_hp_scores, id: audi-q4-e-tron-gen1-50-quattro}
+  - {<<: *t187_hp_scores, id: hyundai-ioniq-6-gen1-53kwh-rwd}
+  - {<<: *t187_hp_scores, id: hyundai-ioniq-6-gen1-77kwh-awd}
+  - {<<: *t187_hp_scores, id: hyundai-ioniq-6-gen1-77kwh-rwd}
+  - {<<: *t187_hp_scores, id: hyundai-ioniq-6-gen1-awd}
+  - {<<: *t187_hp_scores, id: hyundai-ioniq-6-gen1-long-range}
+  - {<<: *t187_hp_scores, id: hyundai-ioniq-6-gen1-standard-range}
+  - {<<: *t187_hp_scores, id: renault-5-e-tech-gen1-110-kw}
+  - {<<: *t187_hp_scores, id: renault-5-e-tech-gen1-40-kwh}
+  - {<<: *t187_hp_scores, id: renault-5-e-tech-gen1-base}
+  - {<<: *t187_hp_scores, id: skoda-enyaq-gen1-80x}
+  - {<<: *t187_hp_scores, id: skoda-enyaq-gen1-80x-rs}
+  - {<<: *t187_hp_scores, id: skoda-enyaq-gen1-85}
+  - {<<: *t187_hp_scores, id: volkswagen-id3-gen1-gtx}
+  - {<<: *t187_hp_scores, id: volkswagen-id3-gen1-pro-2023}
+  - {<<: *t187_hp_scores, id: volkswagen-id4-gen1-pro}
+  - &t187_rural_mass
+    release: 8
+    file: shortlist_scores.json
+    approved_by: "Decision 097 (T-187 rural kerb_mass alignment; Decision 065)"
+    reason: "T-187: shortlist.kerb_mass now reads weight_kg (kerb weight) before falling back to mass_running_order_kg - 75, applying the too-big-for-b-roads rural penalty (-16 road-tripper / -8 daily-driver & runabout) to 33 heavy > 2,300 kg SUVs/cars without MRO (incl. Zeekr 7X, Audi Q8/Q6 e-tron, Lotus Eletre, Lucid Gravity, Mercedes EQE/EQS SUV, Polestar 3) and removing it from 7 <= 2,300 kg kerb-weight sedans/shooting brakes where MRO - 75 crossed 2,300 kg (40 variants, rural combos only, 181 lines)."
+    id: audi-e-tron-gt-gen1-quattro
+    field: "scores.*.rural.*"
+    change: changed
+  - {<<: *t187_rural_mass, id: audi-e-tron-q8-55}
+  - {<<: *t187_rural_mass, id: audi-e-tron-q8-quattro}
+  - {<<: *t187_rural_mass, id: audi-e-tron-q8-quattro-sportback}
+  - {<<: *t187_rural_mass, id: audi-q6-e-tron-gen1-quattro}
+  - {<<: *t187_rural_mass, id: audi-q6-e-tron-gen1-quattro-sportback}
+  - {<<: *t187_rural_mass, id: bmw-i5-gen1-m60}
+  - {<<: *t187_rural_mass, id: cadillac-lyriq-gen1-all-wheel-drive}
+  - {<<: *t187_rural_mass, id: cadillac-lyriq-gen1-rear-wheel-drive}
+  - {<<: *t187_rural_mass, id: lotus-eletre-gen1-base}
+  - {<<: *t187_rural_mass, id: lotus-eletre-gen1-r}
+  - {<<: *t187_rural_mass, id: lotus-eletre-gen1-s}
+  - {<<: *t187_rural_mass, id: lucid-air-gen1-pure-grand-touring}
+  - {<<: *t187_rural_mass, id: lucid-air-gen1-pure-sapphire}
+  - {<<: *t187_rural_mass, id: lucid-gravity-gen1-grand-touring}
+  - {<<: *t187_rural_mass, id: lucid-gravity-gen1-touring}
+  - {<<: *t187_rural_mass, id: maserati-grecale-folgore-gen1-base}
+  - {<<: *t187_rural_mass, id: mercedes-eqe-suv-gen1-500-4matic}
+  - {<<: *t187_rural_mass, id: mercedes-eqe-suv-gen1-53-amg}
+  - {<<: *t187_rural_mass, id: mercedes-eqe-suv-gen1-base}
+  - {<<: *t187_rural_mass, id: mercedes-eqs-suv-gen1-53-amg}
+  - {<<: *t187_rural_mass, id: mercedes-eqs-suv-gen1-580-4matic}
+  - {<<: *t187_rural_mass, id: mercedes-eqs-suv-gen1-base}
+  - {<<: *t187_rural_mass, id: mg-im6-gen1-base}
+  - {<<: *t187_rural_mass, id: nio-es8-gen1-150-kwh}
+  - {<<: *t187_rural_mass, id: nio-es8-gen1-base}
+  - {<<: *t187_rural_mass, id: nio-et7-gen1-100-kwh}
+  - {<<: *t187_rural_mass, id: nio-et7-gen1-base}
+  - {<<: *t187_rural_mass, id: polestar-3-gen1-long-range-dual-motor}
+  - {<<: *t187_rural_mass, id: polestar-3-gen1-long-range-dual-motor-performance-pack}
+  - {<<: *t187_rural_mass, id: porsche-macan-electric-gen1-turbo}
+  - {<<: *t187_rural_mass, id: rolls-royce-spectre-gen1-black-badge}
+  - {<<: *t187_rural_mass, id: vinfast-vf8-gen1-base}
+  - {<<: *t187_rural_mass, id: vinfast-vf8-gen1-eco-awd}
+  - {<<: *t187_rural_mass, id: vinfast-vf8-gen1-plus-awd}
+  - {<<: *t187_rural_mass, id: zeekr-001-gen1-140-kwh-extended-range}
+  - {<<: *t187_rural_mass, id: zeekr-001-gen1-140-kwh-extended-range-2024}
+  - {<<: *t187_rural_mass, id: zeekr-001-gen1-base}
+  - {<<: *t187_rural_mass, id: zeekr-001-gen1-base-2024}
+  - {<<: *t187_rural_mass, id: zeekr-7x-gen1-all-wheel-drive-extended-range-all-wheel-drive-100-kwh}
+
 
