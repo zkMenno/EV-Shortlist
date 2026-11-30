@@ -39,6 +39,7 @@ INBOX_MAX_BYTES = 950_000   # fail before GitHub Contents API 1 MB cutoff (1,000
 RELEASE_WORDS = re.compile(r"\b(done|stop|stopped|blocked|released)\b", re.IGNORECASE)
 CLAIM_TOKEN = re.compile(r"(?<!RELEASE )\bCLAIM\b")
 ID_TOKEN = re.compile(r"(?<![\w-])[A-Z]+-\d+(?![\w-])", re.IGNORECASE)
+WORK_ID_TOKEN = re.compile(r"(?<![\w-])(?:T|A|PR|R)-\d+(?![\w-])", re.IGNORECASE)
 EXPLICIT_RELEASE = re.compile(
     r"\b(?:RELEASE|DONE)\s+([A-Z]+-\d+(?:(?:\s*[,+/]\s*|\s+)[A-Z]+-\d+)*)(?![\w-])",
     re.IGNORECASE,
@@ -102,10 +103,6 @@ def explicit_release_ids(line: str) -> set[str]:
     return ids
 
 
-def explicit_release(line: str, key: str) -> bool:
-    return key.upper() in explicit_release_ids(line)
-
-
 def line_day(line: str) -> str:
     m = LINE_TS.match(line)
     return m.group(1)[:10] if m else ""
@@ -128,8 +125,10 @@ def releases(line: str, key: str, link: str | None) -> bool:
     msg = _message_part(line)
     if not (bool(link) and link in line and bool(RELEASE_WORDS.search(msg)) and not CLAIM_TOKEN.search(msg)):
         return False
-    if ID_TOKEN.fullmatch(key):
-        msg_ids = {tok.upper() for tok in ID_TOKEN.findall(msg)}
+    if WORK_ID_TOKEN.fullmatch(key):
+        # Only scope prose releases by claimable work IDs (T/A/PR/R), so rule/question/car IDs
+        # like G-75, Q-090, or MX-30 in `"stopped, blocked on Q-090"` do not keep claims stuck.
+        msg_ids = {tok.upper() for tok in WORK_ID_TOKEN.findall(msg)}
         if msg_ids:
             return key.upper() in msg_ids
     return True
@@ -212,8 +211,7 @@ def claim(inbox: str, inbox_sha: str, link: str, keys: list[str], now: datetime)
     line = f"- {now:%Y-%m-%d %H:%M} UTC · from {link} · CLAIM {' '.join(keys)}"
     body = inbox.rstrip("\n") + "\n" + line + "\n"
     try:
-        if len(body.encode("utf-8")) >= INBOX_MAX_BYTES:
-            check_inbox_size(body)
+        check_inbox_size(body)
     except RuntimeError as e:
         print(f"claim refused: {e}")
         return 2

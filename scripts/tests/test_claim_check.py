@@ -102,6 +102,15 @@ class InboxClaims(unittest.TestCase):
         ]
         self.assertTrue(self.claims(lines, keys=("T-190",)))
 
+    def test_same_chat_done_mentioning_rule_question_or_car_id_still_releases(self):
+        for msg in ("stopped, blocked on Q-090", "batch done (per G-75)", "fixed MX-30 and e-208, done"):
+            lines = [line("00:10", A, "CLAIM T-180"), line("00:40", A, msg)]
+            self.assertFalse(self.claims(lines, keys=("T-180",)), f"expected release for {msg!r}")
+
+    def test_non_id_key_released_by_same_chat_explicit_done(self):
+        lines = [line("00:10", A, "CLAIM re-check"), line("00:40", A, "DONE A-38")]
+        self.assertFalse(self.claims(lines, keys=("re-check",)))
+
 
 class ChatsRows(unittest.TestCase):
     def rows(self, chats, lines, keys=("T-180",)):
@@ -157,6 +166,11 @@ class InboxSizeGuard(unittest.TestCase):
             cc.check_inbox_size("x" * cc.INBOX_MAX_BYTES)
         self.assertIn("_archive/", str(ctx.exception))
         self.assertIn("1 MB", str(ctx.exception))
+
+    def test_counts_utf8_bytes_not_characters(self):
+        # "€" is 3 UTF-8 bytes: 320,000 chars < INBOX_WARN_BYTES in len(), but 960,000 bytes >= INBOX_MAX_BYTES.
+        with self.assertRaises(RuntimeError):
+            cc.check_inbox_size("€" * 320_000)
 
     def test_file_on_main_rejects_omitted_content_over_1mb(self):
         orig_gh = cc.gh

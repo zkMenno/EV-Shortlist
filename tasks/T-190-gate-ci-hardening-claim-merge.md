@@ -33,3 +33,4 @@ Full-repo Ponytail codebase audit on `main` (`b76bb46`, 2026-11-30); Decisions 0
   - Skipped T-184 items (`--review <pr>`, structured `· CLAIM` only) to stay strictly within T-190 scope.
 
 ## Review
+- PR #291 Round 1 — Fresh reviewer (Antigravity), 2026-11-30, head `0217944` — **PASS WITH NITS** (`#issuecomment-7289285825`): `R0–R3, D13, G-77: pass` (CI `46492910740` green, 58/58 tests OK). Addressed all 3 items before merge: scoped prose `msg_ids` to `WORK_ID_TOKEN` (`T|A|PR|R`) so `Q-090`/`G-75`/`MX-30` in same-chat prose still release; dropped unused `explicit_release()` wrapper & redundant byte-length pre-check; added non-work-ID, non-ID-key, and UTF-8 byte tests.
