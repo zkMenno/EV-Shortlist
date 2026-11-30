@@ -111,10 +111,42 @@ jobs:
           build-args: |
             APP_URL=${{ vars.APP_URL || 'https://evshortlist.com' }}
           push: false
+          load: ${{ matrix.image == 'jobs' }}
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}
           # Read main's cache, never write it (keeps main's cache clean).
           cache-from: type=gha,scope=${{ matrix.image }}
+
+      # T-189: verify ev-finder-jobs runs read-only under AppInfra server limits (1 GB / 1 CPU)
+      # with `ev --help`, `git --version`, and `/app/config/` readable before merging.
+      - name: smoke-jobs (server runtime limits)
+        if: matrix.image == 'jobs'
+        env:
+          TAGS: ${{ steps.meta.outputs.tags }}
+        run: |
+          set -eu
+          IMAGE=$(printf '%s\n' "$TAGS" | head -n 1)
+          run_jobs() {
+            docker run --rm --read-only \
+              --security-opt no-new-privileges:true --cap-drop ALL \
+              --memory 1g --memory-swap 1g --cpus 1.0 --pids-limit 256 \
+              --network none \
+              --tmpfs /tmp:size=256m,mode=1777 \
+              --tmpfs /data:size=16m,uid=10001,gid=10001 \
+              "$@"
+          }
+          run_jobs "$IMAGE" --help >/dev/null
+          run_jobs --entrypoint git "$IMAGE" --version
+          run_jobs --entrypoint python "$IMAGE" -c '
+          from pathlib import Path
+          from ev_pipeline.sources.geonames.adapter import launch_countries
+          countries = launch_countries()
+          assert len(countries) >= 7, countries
+          for rel in ("popularity.yaml", "approved_changes.yaml"):
+              p = Path("/app/config") / rel
+              assert p.is_file() and p.read_text(encoding="utf-8"), p
+          print("OK smoke-jobs:", sorted(countries))
+          '
 
   # Pushes to main (and manual runs on main): build, push to GHCR with provenance + SBOM.
   push:
@@ -273,6 +305,45 @@ jobs:
             echo "::error::the web image writes outside /tmp and .next/cache (see above)"; exit 1
           fi
           echo "OK: healthy, pages 2xx on a read-only root, no writes outside /tmp and .next/cache"
+
+  # Main only: pull the pushed jobs image and verify it runs read-only under AppInfra server limits
+  # (1 GB / 1 CPU, no-new-privileges, cap-drop ALL, no network; Decision 006, T-189).
+  smoke-jobs:
+    needs: push
+    name: smoke jobs (server runtime limits)
+    runs-on: ubuntu-24.04-arm
+    permissions: {}
+    timeout-minutes: 10
+    env:
+      IMAGE: ghcr.io/zkmenno/ev-finder-jobs:${{ github.sha }}
+    steps:
+      - name: Pull the pushed image
+        run: docker pull "$IMAGE"
+
+      - name: Run it read-only with the server limits
+        run: |
+          set -eu
+          run_jobs() {
+            docker run --rm --read-only \
+              --security-opt no-new-privileges:true --cap-drop ALL \
+              --memory 1g --memory-swap 1g --cpus 1.0 --pids-limit 256 \
+              --network none \
+              --tmpfs /tmp:size=256m,mode=1777 \
+              --tmpfs /data:size=16m,uid=10001,gid=10001 \
+              "$@"
+          }
+          run_jobs "$IMAGE" --help >/dev/null
+          run_jobs --entrypoint git "$IMAGE" --version
+          run_jobs --entrypoint python "$IMAGE" -c '
+          from pathlib import Path
+          from ev_pipeline.sources.geonames.adapter import launch_countries
+          countries = launch_countries()
+          assert len(countries) >= 7, countries
+          for rel in ("popularity.yaml", "approved_changes.yaml"):
+              p = Path("/app/config") / rel
+              assert p.is_file() and p.read_text(encoding="utf-8"), p
+          print("OK smoke-jobs:", sorted(countries))
+          '
 
   # Main only: deploy the image to staging via AppInfra (#88 point 2). Secrets live in the
   # `staging` environment (Menno adds them by hand; never in a chat). The server's forced
