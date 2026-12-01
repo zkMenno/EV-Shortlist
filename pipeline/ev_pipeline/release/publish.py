@@ -24,6 +24,7 @@ import os
 import shutil
 import subprocess
 import tempfile
+import time
 from collections.abc import Callable
 from dataclasses import dataclass, field
 from datetime import UTC, datetime
@@ -582,18 +583,46 @@ Downloader = Callable[[str, Path, int], None]
 """(url, destination file, max bytes) -> writes the file or raises."""
 
 
-def http_downloader(cfg: PublishConfig, *, transport: Any = None) -> Downloader:
+_RETRY_STATUSES = frozenset({429, 500, 502, 503, 504})
+_DOWNLOAD_ATTEMPTS = 4
+# GitHub's 500 HTML error page is ~165 KiB; floor safe_client's cap so raise_for_status()
+# sees HTTP 500 and retries instead of ResponseTooLarge (_place still checks exact size).
+_ERROR_BODY_FLOOR_BYTES = 256 * 1024
+
+
+def http_downloader(
+    cfg: PublishConfig,
+    *,
+    transport: Any = None,
+    sleep: Callable[[float], None] = time.sleep,
+) -> Downloader:
+    import httpx
+
     from ev_pipeline.net import safe_client
 
     def download(url: str, dest: Path, max_bytes: int) -> None:
-        with safe_client(
-            "release-assets", hosts=cfg.download_hosts, max_bytes=max_bytes,
-            max_seconds=600, transport=transport,
-        ) as client, client.stream("GET", url) as resp:  # fmt: skip
-            resp.raise_for_status()
-            with dest.open("wb") as fh:
-                for chunk in resp.iter_bytes():
-                    fh.write(chunk)
+        for attempt in range(_DOWNLOAD_ATTEMPTS):
+            try:
+                with safe_client(
+                    "release-assets", hosts=cfg.download_hosts,
+                    max_bytes=max(max_bytes, _ERROR_BODY_FLOOR_BYTES),
+                    max_seconds=600, transport=transport,
+                ) as client, client.stream("GET", url) as resp:  # fmt: skip
+                    resp.raise_for_status()
+                    with dest.open("wb") as fh:
+                        for chunk in resp.iter_bytes():
+                            fh.write(chunk)
+                    return
+            except httpx.HTTPStatusError as exc:
+                if (
+                    exc.response.status_code not in _RETRY_STATUSES
+                    or attempt + 1 == _DOWNLOAD_ATTEMPTS
+                ):
+                    raise
+            except httpx.TransportError:
+                if attempt + 1 == _DOWNLOAD_ATTEMPTS:
+                    raise
+            sleep(1.0 * (2**attempt))
 
     return download
 
