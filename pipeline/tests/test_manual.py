@@ -308,7 +308,11 @@ def test_manual_price_year_feeds_the_used_price_lookup(data_dir: Path) -> None:
     v = next(v for v in up["variants"] if v["variant_id"] == "tesla-model-3-gen1-lr")
     be = {b["build_year"]: b for b in v["bands"]["BE"]}
     assert (be[2021]["list_price"], be[2021]["list_basis"]) == (53000, "year")
-    assert be[2021]["list_source_ids"] == ["manual"]
+    # T-181: the exact citation, not bare `manual`, and the release's sources name it.
+    (cid,) = be[2021]["list_source_ids"]
+    assert cid.startswith("manual-cite-") and up["list_price_source_ids"].count(cid) == 1
+    src = {s["id"]: s for s in res.catalogue["sources"]}
+    assert src[cid]["url"] == "https://example.org/be-price-list-2021"
     assert (be[2023]["list_price"], be[2023]["list_basis"]) == (50000, "year")
     assert be[2022]["list_basis"] == "nearest_year"
     # FR has no year: never used as FR's own list price

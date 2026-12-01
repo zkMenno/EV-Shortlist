@@ -134,10 +134,10 @@ facts:
     field: consumption_kwh_100km
     value: 18.7
     unit: kWh/100km
-    source_url: https://audi-mediacenter.com/en/press-releases/audis-most-powerful-production-vehicle-the-new-rs-e-tron-gt-performance-16222/download
-    source_name: "Audi press release 'The new RS e-tron GT performance', Ingolstadt/Neckarsulm, 17 September 2024 (Audi MediaCenter)"
-    retrieved: 2026-11-18
-    locator: "Consumption footnote: 'combined power consumption: 20.8-18.7 kWh / 100 km'; 18.7 = the best equipment"
+    source_url: https://www.audi.com/en/media-releases/audis-most-powerful-production-vehicle-the-new-rs-e-tron-gt-performance-16222
+    source_name: "Audi press release 'The new RS e-tron GT performance', Ingolstadt/Neckarsulm, 17 September 2024 (audi.com media releases)"
+    retrieved: 2026-12-01
+    locator: "Consumption footnote: 'Combined electric power consumption in kWh/100 km (62.1 mi): 20.8–18.7'; 18.7 = the best equipment. T-181 (A-38 N5): the old audi-mediacenter.com '/download' URL returned HTTP 404; same release on audi.com, re-read 2026-12-01"
     confidence: high
     claim: true
   # DC peak: KilowattApp's 320 kW alone does not set dc_peak_kw (data/field_sources.yaml), so Audi's figure is cited.
@@ -166,9 +166,9 @@ facts:
     field: dc_peak_kw
     value: 320
     unit: kW
-    source_url: https://audi-mediacenter.com/en/press-releases/audis-most-powerful-production-vehicle-the-new-rs-e-tron-gt-performance-16222/download
-    source_name: "Audi press release 'The new RS e-tron GT performance', Ingolstadt/Neckarsulm, 17 September 2024 (Audi MediaCenter)"
-    retrieved: 2026-11-18
+    source_url: https://www.audi.com/en/media-releases/audis-most-powerful-production-vehicle-the-new-rs-e-tron-gt-performance-16222
+    source_name: "Audi press release 'The new RS e-tron GT performance', Ingolstadt/Neckarsulm, 17 September 2024 (audi.com media releases)"
+    retrieved: 2026-12-01
     quote: 'The maximum charging power has been increased by 50 kW up to 320 kW.'
     locator: "Charging section"
     confidence: high

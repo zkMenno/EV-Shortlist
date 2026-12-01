@@ -344,7 +344,8 @@ def safe_client(
 ) -> httpx.Client:
     """An httpx.Client for one source: allowlisted hosts, SSRF guard, timeouts, size cap.
 
-    `hosts` overrides data/sources.yaml (tests only). `transport` replaces the network layer
+    `hosts` overrides data/sources.yaml (tests, and `ev manual check --check-links`, whose
+    allowlist is exactly the hosts the manual facts cite). `transport` replaces the network layer
     (tests pass httpx.MockTransport); the allowlist and limits still apply on top of it.
     """
     policy = FetchPolicy(

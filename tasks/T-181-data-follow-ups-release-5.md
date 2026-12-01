@@ -1,6 +1,6 @@
 # T-181 Data follow-ups from release 5 + release-test check
 Role: builder   Lane: WS1 (pipeline) + WS3 (data/manual)   Wave: launch (before public launch; not blocking the QA re-check)
-Status: todo
+Status: doing (Antigravity: batch T-181 (2026-11-30), claimed 2026-11-30)
 
 ## Goal
 Release 5 leftovers fixed, and release-shape code tested on a real release before it merges.
