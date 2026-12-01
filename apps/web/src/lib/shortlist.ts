@@ -342,7 +342,15 @@ export function scoreFor(row: ExploreRow, rp: ResolvedProfile, rules: ShortlistR
   });
   const points = new Map<string, number>();
   for (const b of rp.base.bonuses) points.set(`bonus:${b.id}`, b.points);
-  for (const p of [...rp.base.penalties, ...(rp.modifier?.penalties ?? [])]) points.set(`penalty:${p.id}`, p.points);
+  // Mirror pipeline/ev_pipeline/derive/shortlist.py: filter base penalties by areaId,
+  // and keep base-profile overrides (e.g. road-tripper's -16) ahead of modifier defaults (-8).
+  const areaId = rp.modifier?.id ?? null;
+  for (const p of rp.base.penalties) {
+    if (p.applies_with === null || p.applies_with === areaId) points.set(`penalty:${p.id}`, p.points);
+  }
+  for (const p of rp.modifier?.penalties ?? []) {
+    if (!points.has(`penalty:${p.id}`)) points.set(`penalty:${p.id}`, p.points);
+  }
   const adjustments = c.reasons
     .filter((r) => r.startsWith("bonus:") || r.startsWith("penalty:"))
     .map((r) => ({ id: r.slice(r.indexOf(":") + 1), points: points.get(r) ?? 0 }));

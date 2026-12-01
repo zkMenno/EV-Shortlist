@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it } from "vitest";
+import { COUNTRY_SLUGS } from "@/config/countries";
 import { getCatalogue } from "./catalogue";
-import { pagePaths } from "./sitemap";
+import { pagePaths, sitemapUrls } from "./sitemap";
 
 describe("sitemap and parked features (Decision 051)", () => {
   afterEach(() => {
@@ -13,6 +14,7 @@ describe("sitemap and parked features (Decision 051)", () => {
     expect(paths).toEqual(
       expect.arrayContaining([
         "",
+        "/cars",
         "/about",
         "/learn",
         "/learn/charging-2026",
@@ -36,6 +38,15 @@ describe("sitemap and parked features (Decision 051)", () => {
     ]) {
       expect(paths).not.toContain(hidden);
     }
+  });
+  it("lists /{country}/en/cars for every launch country (English only per Decision 082)", () => {
+    const urls = sitemapUrls(getCatalogue(), "https://evshortlist.com");
+    for (const country of COUNTRY_SLUGS) {
+      expect(urls).toContain(`https://evshortlist.com/${country}/en/cars`);
+    }
+    const carUrls = urls.filter((u) => u.endsWith("/cars"));
+    expect(carUrls).toHaveLength(COUNTRY_SLUGS.length);
+    expect(carUrls.every((u) => /\/en\/cars$/.test(u))).toBe(true);
   });
   it("lists them when switched on", () => {
     process.env.PARKED = "1";

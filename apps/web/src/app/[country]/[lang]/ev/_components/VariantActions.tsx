@@ -1,5 +1,6 @@
 "use client";
 // Heart + add-to-compare for a variant page. Reuses the tray's stores (read-only import).
+import { useId } from "react";
 import { COMPARE_MAX, compareStore } from "@/lib/compare-store";
 import { favouriteStore } from "@/lib/favourites";
 import { useListStore } from "@/lib/use-list-store";
@@ -7,7 +8,6 @@ import { useListStore } from "@/lib/use-list-store";
 export interface VariantActionsText {
   favAdd: string;
   favRemove: string;
-  compareAdd: string;
   compareFull: string;
   compare: string;
 }
@@ -23,6 +23,7 @@ export function VariantActions({
   text: VariantActionsText;
   favouritesEnabled?: boolean;
 }) {
+  const fullId = useId();
   const favs = useListStore(favouriteStore);
   const cmp = useListStore(compareStore);
   const fav = favs.includes(id);
@@ -30,20 +31,30 @@ export function VariantActions({
   const full = !inCmp && cmp.length >= COMPARE_MAX;
   return (
     <div className="flex flex-wrap items-center gap-2 print:hidden">
+      {/* Full tray: aria-disabled (not disabled) so keyboard and screen-reader users still reach it and hear why (AGENTS.md rule 12). */}
       <button
         type="button"
         aria-pressed={inCmp}
+        aria-disabled={full || undefined}
+        aria-describedby={full ? fullId : undefined}
         title={full ? text.compareFull : undefined}
-        disabled={full}
         data-testid="compare-toggle"
-        onClick={() => (inCmp ? compareStore.remove(id) : compareStore.add({ id, label: name }))}
-        className={`inline-flex min-h-11 items-center gap-2 rounded-md border px-4 text-sm font-semibold disabled:cursor-not-allowed disabled:opacity-50 ${inCmp ? "border-blue-800 bg-blue-800 text-white" : "border-slate-500 text-slate-900 hover:bg-slate-100"}`}
+        onClick={() => {
+          if (inCmp) compareStore.remove(id);
+          else if (!full) compareStore.add({ id, label: name });
+        }}
+        className={`inline-flex min-h-11 items-center gap-2 rounded-md border px-4 text-sm font-semibold aria-disabled:cursor-not-allowed aria-disabled:opacity-50 ${inCmp ? "border-blue-800 bg-blue-800 text-white" : "border-slate-500 text-slate-900 hover:bg-slate-100"}`}
       >
         <span aria-hidden="true">{inCmp ? "✓" : "+"}</span>
         {text.compare}
         {/* Name = the visible word + the car (WCAG 2.5.3 Label in Name; T-096). */}
         <span className="sr-only">: {name}</span>
       </button>
+      {full ? (
+        <span id={fullId} className="sr-only">
+          {text.compareFull}
+        </span>
+      ) : null}
       {favouritesEnabled ? (
         <button
           type="button"

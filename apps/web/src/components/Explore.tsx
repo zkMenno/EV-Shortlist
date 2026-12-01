@@ -64,6 +64,7 @@ import { OfficialRange, type OfficialRangeText } from "./OfficialRange";
 import { numLabels, type NumLabels } from "./num-labels";
 import { QualityBadge } from "./QualityBadge";
 import { InfoTip, TermInfo, TermLabel, type TermText } from "./Term";
+import { trapTab } from "./focus-trap";
 import { usePopover } from "./use-popover";
 // Type only: the trip module itself is loaded with import() on demand (T-036, JS budget).
 import type * as TripModuleNs from "./trip/TripModule";
@@ -980,7 +981,6 @@ function BrandFilter({ f, onChange, brands, ctx }: { f: ExploreFilters; onChange
 const BRANDS_SHOWN = 6;
 /** Tailwind's lg breakpoint: the sidebar layout. */
 const LG_UP = "(min-width: 64rem)";
-const FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), summary, [tabindex]:not([tabindex="-1"])';
 
 function FiltersPanel({
   filters: f,
@@ -1023,20 +1023,12 @@ function FiltersPanel({
     const opener = document.activeElement as HTMLElement | null;
     closeRef.current?.focus();
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") closeFn.current();
-      if (e.key !== "Tab" || !sheetRef.current) return;
-      const items = [...sheetRef.current.querySelectorAll<HTMLElement>(FOCUSABLE)].filter((el) => el.offsetParent !== null);
-      const first = items[0];
-      const last = items[items.length - 1];
-      if (!first || !last) return;
-      const inside = sheetRef.current.contains(document.activeElement);
-      if (e.shiftKey && (document.activeElement === first || !inside)) {
-        e.preventDefault();
-        last.focus();
-      } else if (!e.shiftKey && (document.activeElement === last || !inside)) {
-        e.preventDefault();
-        first.focus();
+      // An open ⓘ tip (use-popover.ts) takes its Escape first and marks it handled; the next Escape closes the sheet.
+      if (e.key === "Escape" && !e.defaultPrevented) {
+        closeFn.current();
+        return;
       }
+      if (sheetRef.current) trapTab(e, sheetRef.current);
     };
     document.addEventListener("keydown", onKey);
     const wide = window.matchMedia?.(LG_UP);
