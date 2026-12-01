@@ -571,6 +571,10 @@ export interface HeroResult {
   shortlistN: number;
   /** Priced picks; they come first in `picks`. The rest have no price and no rank. */
   priced: number;
+  /** Total distinct models that fit the answers AND have a known price within budget (before TOP_N cut, T-179). */
+  pricedTotal: number;
+  /** Total distinct models that fit the driving answers (presets, gates, known must-haves), regardless of budget or price (T-179). */
+  fitDriving: number;
   /** Models that qualified (before cutting to TOP_N). */
   qualifying: number;
   /** How many of the picks have no price yet. */
@@ -784,7 +788,7 @@ export function rankHero(
   opts: { hasScores: boolean; ownerEras?: Readonly<Record<string, OwnerVerdict>> },
   rules: ShortlistRules = RULES,
 ): HeroResult {
-  const empty: HeroResult = { status: "no-scores", picks: [], shortlistN: 0, priced: 0, qualifying: 0, unpriced: 0, unpricedFar: 0, unpricedCapped: 0, unknownMustHave: 0, unknownFields: [], closest: [], ruledOutByGate: 0, overBudget: 0, unscored: 0 };
+  const empty: HeroResult = { status: "no-scores", picks: [], shortlistN: 0, priced: 0, pricedTotal: 0, fitDriving: 0, qualifying: 0, unpriced: 0, unpricedFar: 0, unpricedCapped: 0, unknownMustHave: 0, unknownFields: [], closest: [], ruledOutByGate: 0, overBudget: 0, unscored: 0 };
   if (!opts.hasScores) return empty;
   const presets = presetsFor(rp).filter((p) => !q.presetsOff.includes(p.field));
   let ruledOutByGate = 0;
@@ -815,6 +819,11 @@ export function rankHero(
     const v = eras[row.generation_id];
     return v !== undefined && v !== "ruled_out";
   };
+  const fitsUnknown = (row: ExploreRow, checks: readonly (readonly [PresetField, "pass" | "fail" | "unknown"])[]) => {
+    const unknown = checks.filter(([, c]) => c === "unknown").map(([f]) => f);
+    return !unknown.length || (vetted(row) && unknown.length === 1 && !siblingsFail(row, unknown[0]!));
+  };
+  const drivingModels = new Set<string>();
   const farModels = new Set<string>();
   const unknownModels = new Map<string, Set<PresetField>>();
   // T-180 (Decision 094): the nearest miss per model, kept aside in case fewer than SHORTLIST_N pass.
@@ -848,6 +857,10 @@ export function rankHero(
     const { fit, status } = pf(row);
     if (status === "over" || (status === "unpriced" && over(row))) {
       overBudget++;
+      if (!drivingModels.has(row.model_id) && fitsUnknown(row, checks)) {
+        const res = scoreFor(row, rp, rules);
+        if (res && res.band !== "ruled-out" && eras[row.generation_id] !== "ruled_out") drivingModels.add(row.model_id);
+      }
       continue;
     }
     const result = scoreFor(row, rp, rules);
@@ -865,6 +878,7 @@ export function rankHero(
     if (status === "unpriced" && far(row)) {
       overBudget++;
       farModels.add(row.model_id);
+      if (fitsUnknown(row, checks)) drivingModels.add(row.model_id);
       continue;
     }
     // T-138 (A-36 B1, A-37 M1): an unknown must-have counts as not met, so a car with no data on
@@ -873,13 +887,14 @@ export function rankHero(
     const unknown = checks.filter(([, c]) => c === "unknown").map(([f]) => f);
     // T-183: a generation the owner vetted for this use (any verdict but ruled out) isn't dropped
     // for one figure we haven't sourced yet (Tesla Model 3 boot, Menno 2026-11-29). Two or more unknown: still out.
-    if (unknown.length && !(vetted(row) && unknown.length === 1 && !siblingsFail(row, unknown[0]!))) {
+    if (!fitsUnknown(row, checks)) {
       const seen = unknownModels.get(row.model_id) ?? new Set<PresetField>();
       for (const f of unknown) seen.add(f);
       unknownModels.set(row.model_id, seen);
       keepNear(row, fit, result);
       continue;
     }
+    drivingModels.add(row.model_id);
     const pick = {
       rank: 0,
       row,
@@ -938,6 +953,8 @@ export function rankHero(
     picks,
     shortlistN: Math.min(SHORTLIST_N, priced),
     priced,
+    pricedTotal: pricedAll.length,
+    fitDriving: drivingModels.size,
     qualifying: sorted.length,
     unpriced: fill.length,
     unpricedFar: room > 0 ? farModels.size : 0,

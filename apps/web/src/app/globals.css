@@ -237,8 +237,12 @@ body {
 .evs-cmp { display: inline-flex; width: 44px; height: 44px; align-items: center; justify-content: center; border-radius: 10px; border: 2px solid var(--line-strong); background: var(--surface); color: var(--ink); font-size: 22px; font-weight: 700; line-height: 1; cursor: pointer; }
 .evs-cmp[aria-pressed="true"] { border-color: var(--ink); background: var(--sunflower-tint); }
 .evs-cmp[aria-disabled="true"] { opacity: 0.6; cursor: not-allowed; }
-/* "Also worth a look": one line per car. */
-.evs-lrow { display: grid; grid-template-columns: 1.75rem minmax(0, 1fr) auto auto 2.75rem; gap: 4px 12px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 15px; }
+/* "Also worth a look" and no-price rows (T-179): compact layout — phones put price + winter on their
+   own line so the name keeps its width at 360 px (also with wider letters), then reason + See listings below. */
+.evs-lrow { display: grid; grid-template-columns: 1.75rem auto minmax(0, 1fr) 2.75rem; grid-template-areas: "rank car car act" ". price winter winter" ". why why why"; gap: 4px 12px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 15px; }
+@media (min-width: 640px) {
+  .evs-lrow { grid-template-columns: 1.75rem minmax(0, 1fr) auto auto 2.75rem; grid-template-areas: "rank car price winter act" ". why why why ."; }
+}
 .evs-lrow__rank { font-weight: 700; color: var(--ink-2); }
 /* T-180: closest cars carry no place number, so no rank column. Phones: name and compare on top,
    price and winter range on their own line, what it misses below (the name keeps the full width). */

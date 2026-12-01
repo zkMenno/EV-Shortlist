@@ -3,11 +3,14 @@ import { SERVED_ROUTES } from "./langs";
 import { HAS_SCORES, HAS_USED_PRICES, NO_SCORES_REASON } from "./release";
 import ownerNotes from "../src/config/owner-notes.generated.json" with { type: "json" };
 
-/** "N models fit your answers": the number of models that qualified (before the top-10 cut). */
+/** Total qualifying models from hero-count ("N models fit…" or "P of N cars that fit your driving…"). */
 async function fitCount(page: import("@playwright/test").Page): Promise<number> {
   const count = page.getByTestId("hero-count");
-  await expect(count).toHaveText(/\d+ models? fits?/);
-  return Number(/(\d+)/.exec(await count.innerText())![1]);
+  await expect(count).toHaveText(/(\d+ of \d+ cars? that fit|\d+ models? fits?|1 car fits)/);
+  const text = await count.innerText();
+  const ofMatch = /\d+ of (\d+) cars?/.exec(text);
+  if (ofMatch) return Number(ofMatch[1]);
+  return Number(/(\d+)/.exec(text)![1]);
 }
 
 // T-080: the landing-page hero ranks the published release for each profile.
@@ -645,3 +648,56 @@ test("hero: a second car with a distance says both (review S3)", async ({ page }
   await page.goto("/nl/en?role=second&km=150&back=1&charge=home&area=town&budget=30000");
   await expect(page.getByTestId("hero-trail-use").or(page.getByText("A second car · 150 km there and back")).first()).toContainText("A second car · 150 km there and back");
 });
+
+// T-179 (A-37 S6, S7): rows 6–10 show reason + See listings, count line matches budget, fits 360 px + wider letters.
+test("hero: rows 6-10 show reason + See listings, count explains budget, fits 360 px + 0.06em (T-179, G-44)", async ({ page }) => {
+  test.skip(!HAS_SCORES || !HAS_USED_PRICES, "needs a release with shortlist_scores.json and used_prices.json (Decisions 064/065)");
+  // Runabout at €25k has 10 picks (shortlist 1–5 + "Also worth a look" 6–10).
+  await page.goto("/nl/en?role=second&charge=home&area=city&budget=25000");
+  const moreCards = page.getByTestId("hero-more").getByTestId("hero-card");
+  const moreN = await moreCards.count();
+  expect(moreN, "Also worth a look has rows 6–10").toBeGreaterThan(0);
+  // Every card in the results (shortlist + Also worth a look + no-price) has a reason and See listings link.
+  const allCards = page.getByTestId("hero-card");
+  const totalCards = await allCards.count();
+  await expect(page.getByTestId("hero-more").getByTestId("hero-why")).toHaveCount(moreN);
+  await expect(page.getByTestId("hero-more").getByTestId("hero-listings")).toHaveCount(moreN);
+  for (let i = 0; i < moreN; i++) {
+    await expect(moreCards.nth(i).getByTestId("hero-why")).not.toBeEmpty();
+    await expect(moreCards.nth(i).getByTestId("hero-listings")).toHaveAttribute("href", /^https:\/\//);
+  }
+  await expect(page.getByTestId("hero-why")).toHaveCount(totalCards);
+  await expect(page.getByTestId("hero-listings")).toHaveCount(totalCards);
+
+  // Budget count line: says how many cars fit driving AND are within the budget (A-37 S7).
+  const count = page.getByTestId("hero-count");
+  await expect(count).toHaveText(/\d+ of \d+ cars that fit your driving are within €25,000\./);
+  const [, pricedStr, totalStr] = /(\d+) of (\d+) cars/.exec(await count.innerText())!;
+  expect(Number(pricedStr)).toBeLessThanOrEqual(Number(totalStr));
+
+  // FR €30k road-tripper (the A-37 S7 repro): priced count in hero-count matches the heading when < 10.
+  await page.goto("/fr/en?role=only&trips=monthly&charge=home&budget=30000");
+  await expect(count).toHaveText(/\d+ of \d+ cars that fit your driving are within €30,000\./);
+  const [, frPriced, frTotal] = /(\d+) of (\d+) cars/.exec(await count.innerText())!;
+  const frPricedNum = Number(frPriced);
+  expect(frPricedNum).toBeLessThanOrEqual(Number(frTotal));
+  if (frPricedNum > 0 && frPricedNum < 10) {
+    await expect(page.getByTestId("hero-results").getByRole("heading", { level: 2 })).toHaveText(`Your top ${frPricedNum}`);
+  }
+
+  // 360 px + 0.06em wider letters (G-44) in both light and dark themes on rows 6–10.
+  await page.setViewportSize({ width: 360, height: 800 });
+  for (const theme of ["light", "dark"] as const) {
+    await page.emulateMedia({ colorScheme: theme });
+    await page.goto("/nl/en?role=second&charge=home&area=city&budget=25000");
+    await expect(page.getByTestId("hero-more").getByTestId("hero-why").first()).toBeVisible();
+    await page.addStyleTag({ content: "* { letter-spacing: 0.06em !important; }" });
+    const over = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+    expect(over, `no sideways scroll at 360px + 0.06em (${theme})`).toBeLessThanOrEqual(0);
+    for (const card of await page.getByTestId("hero-more").getByTestId("hero-card").all()) {
+      const box = (await card.boundingBox())!;
+      expect(box.x + box.width, `more row fits 360px (${theme})`).toBeLessThanOrEqual(360);
+    }
+  }
+});
+

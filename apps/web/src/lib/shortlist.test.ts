@@ -888,3 +888,50 @@ describe("trip distance must-have (T-185)", () => {
     expect(presetCheck(row("t2", { real_range_km: need }), p)).toBe("pass");
   });
 });
+
+// T-179 (A-37 S7): count line distinguishes driving fits from priced fits within budget.
+describe("hero count breakdown: pricedTotal and fitDriving (T-179)", () => {
+  const on = { hasScores: true, ownerEras: {} };
+  const q = (budget: number | null) => ({
+    country: "NL" as const,
+    cond: "any" as const,
+    budget,
+    filters: defaultFilters(),
+    presetsOff: [] as string[],
+    nowYear: 2026,
+  });
+  const ok = { dc_km_per_20min: 150, real_range_km: 400, boot_l: 450 };
+  const model = (year: number, median: number): [number, number | null, number, number | null, number] => [year, null, median, null, 0];
+
+  it("counts priced fits separately from over-budget and unpriced driving fits", () => {
+    const cheap = scored(row("cheap", { model_id: "cheap", generation_id: "cheap-g", ...ok, used_bands: { NL: [model(2022, 20000)] } }), "road-tripper", 80);
+    const dear = scored(row("dear", { model_id: "dear", generation_id: "dear-g", ...ok, used_bands: { NL: [model(2023, 45000)] } }), "road-tripper", 85);
+    const unpriced = scored(row("unp", { model_id: "unp", generation_id: "unp-g", ...ok }), "road-tripper", 75);
+    const farUnpriced = scored(row("far", { model_id: "far", generation_id: "far-g", ...ok, price_new: { DE: { amount: 90000, currency: "EUR" } } }), "road-tripper", 90);
+    const gated = scored(row("gated", { model_id: "gated", generation_id: "gated-g", ...ok, used_bands: { NL: [model(2022, 45000)] } }), "road-tripper", 20, "ruled-out");
+    const shortRange = scored(row("short", { model_id: "short", generation_id: "short-g", ...ok, real_range_km: 150, used_bands: { NL: [model(2022, 20000)] } }), "road-tripper", 60);
+
+    const withBudget = rankHero([cheap, dear, unpriced, farUnpriced, gated, shortRange], roadTripper, q(30000), on);
+    expect(withBudget.priced).toBe(1);
+    expect(withBudget.pricedTotal).toBe(1);
+    // cheap + dear + unpriced + farUnpriced = 4 models fit driving; gated and shortRange do not.
+    expect(withBudget.fitDriving).toBe(4);
+    expect(withBudget.qualifying).toBe(2); // cheap + unpriced
+
+    const noBudget = rankHero([cheap, dear, unpriced, farUnpriced, gated, shortRange], roadTripper, q(null), on);
+    expect(noBudget.pricedTotal).toBe(2); // cheap + dear
+    expect(noBudget.fitDriving).toBe(4);
+    expect(noBudget.qualifying).toBe(4);
+  });
+
+  it("keeps pricedTotal uncapped above TOP_N while priced stays capped at 10", () => {
+    const twelve = Array.from({ length: 12 }, (_, i) =>
+      scored(row(`c${i}`, { model_id: `c${i}`, generation_id: `c${i}-g`, ...ok, used_bands: { NL: [model(2022, 20000)] } }), "road-tripper", 60 + i),
+    );
+    const res = rankHero(twelve, roadTripper, q(30000), on);
+    expect(res.priced).toBe(10);
+    expect(res.pricedTotal).toBe(12);
+    expect(res.fitDriving).toBe(12);
+  });
+});
+
