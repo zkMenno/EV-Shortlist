@@ -110,4 +110,8 @@ def qa_md(doc: dict[str, Any]) -> str:
     flags = doc["checks"]["diff"]["details"].get("flags") or []
     if flags:
         lines += ["", "## Diff flags", "", *[f"- {f}" for f in flags]]
+    fb = ((doc["checks"].get("cache_fallback") or {}).get("details") or {}).get("sources") or []
+    if fb:
+        lines += ["", "## Source cache fallback", ""]
+        lines += [f"- {s['source']} ({s['status']}): {s['message']}" for s in fb]
     return "\n".join(lines) + "\n"

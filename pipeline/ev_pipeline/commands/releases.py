@@ -418,6 +418,52 @@ def cmd_approvals(args: argparse.Namespace) -> int:
     return 1 if warnings and args.strict else 0
 
 
+def cmd_scratch_test(args: argparse.Namespace) -> int:
+    """T-181 retro: rebuild a scratch release in a temp dir and run test_real_release.py on it."""
+    import os
+    import shutil
+    import subprocess
+    import sys
+    import tempfile
+
+    from ev_pipeline.release.build import build_release, write_release
+
+    data_dir = Path(args.data_dir) if args.data_dir else default_data_dir()
+    pipeline_dir = Path(__file__).resolve().parents[2]
+    with tempfile.TemporaryDirectory(prefix="ev-scratch-release-") as td:
+        s = Path(td) / "data"
+        s.mkdir()
+        for name in ("seed", "manual", "taxonomy", "used-prices", "editorial", "images"):
+            src = data_dir / name
+            if src.is_dir():
+                shutil.copytree(src, s / name, ignore=shutil.ignore_patterns("cache"))
+        for name in ("sources.yaml", "field_sources.yaml", "countries.yaml"):
+            src = data_dir / name
+            if src.is_file():
+                shutil.copy(src, s / name)
+        staging = data_dir / "staging"
+        if staging.is_dir() and any(staging.glob("*.jsonl")):
+            (s / "staging").symlink_to(staging.resolve(), target_is_directory=True)
+            mode = "staging"
+        else:
+            (s / "staging").mkdir()
+            mode = "committed-data (no staging)"
+        res = build_release(s, now=datetime.now(UTC), release=1)
+        out = write_release(res, s)
+        print(
+            f"scratch-test: rebuilt release in {out} ({mode}: "
+            f"{len(res.catalogue['rows'])} rows, {len(res.facts)} facts)"
+        )
+        env = {**os.environ, "EV_TEST_RELEASE_DIR": str(out)}
+        cp = subprocess.run(
+            [sys.executable, "-m", "pytest", "-q", "tests/test_real_release.py"],
+            cwd=pipeline_dir,
+            env=env,
+            check=False,
+        )
+        return int(cp.returncode)
+
+
 def register(sub: argparse._SubParsersAction) -> None:
     rel = sub.choices.get("release")
     if rel is None:
@@ -425,7 +471,7 @@ def register(sub: argparse._SubParsersAction) -> None:
     actions = rel.add_subparsers(
         dest="release_action",
         required=False,
-        metavar="{rollback,diff,list,package,publish,fetch,verify,approvals}",
+        metavar="{rollback,diff,list,package,publish,fetch,verify,approvals,scratch-test}",
     )
     p = actions.add_parser("rollback", help="point data/releases/latest at an older release")
     p.add_argument("--to", type=int, required=True, help="release number")
@@ -474,3 +520,9 @@ def register(sub: argparse._SubParsersAction) -> None:
     p.add_argument("--data-dir", help="default: EV_DATA_DIR or data/")
     p.add_argument("--strict", action="store_true", help="exit 1 on a warning too")
     p.set_defaults(func=cmd_approvals)
+    p = actions.add_parser(
+        "scratch-test",
+        help="rebuild a scratch release and run test_real_release.py against it (T-181 retro)",
+    )
+    p.add_argument("--data-dir", help="default: EV_DATA_DIR or data/")
+    p.set_defaults(func=cmd_scratch_test)

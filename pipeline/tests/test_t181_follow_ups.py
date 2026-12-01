@@ -98,3 +98,76 @@ def test_photo_tool_reads_pages_with_the_balanced_parser() -> None:
     )
     # CC BY templates on the page are not CC0 / PD picks
     assert page("{{self|cc-by-sa-4.0}}") == ([], [])
+
+
+def test_check_cache_fallback_warns_without_blocking() -> None:
+    """T-181: QA flags (non-blocking) when refresh.json shows a source fell back to cache."""
+    from ev_pipeline.qa.checks import check_cache_fallback
+    from ev_pipeline.qa.report import overall_status, qa_document, qa_md
+
+    skipped = check_cache_fallback(None)
+    assert (skipped.status, skipped.blocking) == ("skipped", False)
+
+    clean = check_cache_fallback(
+        {"sources": {"rdw": {"status": "ok", "message": "6224 records"}, "eea": {"status": "ok"}}}
+    )
+    assert (clean.status, clean.blocking) == ("pass", False)
+
+    fallen = check_cache_fallback(
+        {
+            "sources": {
+                "rdw": {"status": "ok", "message": "6224 records"},
+                "eea": {
+                    "status": "failed",
+                    "message": "fetch failed; restored 5025 cached records from release 6",
+                },
+                "kba-fz10": {"status": "drift", "message": "columns changed"},
+            }
+        }
+    )
+    assert (fallen.status, fallen.blocking) == ("flag", False)
+    assert [s["source"] for s in fallen.details["sources"]] == ["eea", "kba-fz10"]
+    assert overall_status([fallen]) == "review"
+
+    doc = qa_document(
+        {"release": 8, "generated_at": "2026-12-01"},
+        [
+            fallen,
+            *(check_cache_fallback(None) for _ in ()),
+        ],
+        {"status": "skipped", "note": "n/a"},
+    )
+    # Minimal required keys for qa_md rendering
+    for cid in ("provenance", "licence_gate", "outliers", "diff"):
+        doc["checks"][cid] = {
+            "title": cid,
+            "blocking": False,
+            "status": "pass",
+            "summary": "ok",
+            "details": {},
+        }
+    md = qa_md(doc)
+    assert "## Source cache fallback" in md
+    assert "eea (failed): fetch failed; restored 5025 cached records from release 6" in md
+
+
+def test_safe_client_accepts_httpx_timeout() -> None:
+    """T-181: EEA sets a 30 s connect timeout with a 300 s read timeout."""
+    from ev_pipeline import net
+
+    t = httpx.Timeout(300.0, connect=30.0)
+    cl = net.safe_client(
+        "eea", timeout=t, transport=httpx.MockTransport(lambda _: httpx.Response(200))
+    )
+    try:
+        assert cl.timeout.connect == 30.0 and cl.timeout.read == 300.0
+    finally:
+        cl.close()
+
+
+def test_id3_gtx_and_enyaq_rs_facts_cited() -> None:
+    """T-181 / T-178: ID.3 GTX 79 kWh net battery and Enyaq RS 220 kW settled by OEM sources."""
+    load = load_manual_dir(REPO_DATA, date(2026, 12, 1), load_registry(REPO_DATA / "sources.yaml"))
+    got = {(mf.fact.subject_id.root, mf.fact.field.value): mf.fact.value for mf in load.facts}
+    assert got[("volkswagen-id3-gen1-gtx", "battery_kwh_net")] == 79
+    assert got[("skoda-enyaq-gen1-rs", "power_kw")] == 220

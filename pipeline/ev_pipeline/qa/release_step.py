@@ -110,6 +110,11 @@ def finish_release(
     from ev_pipeline.qa.top_figures import check_top_figures
 
     checks.append(check_top_figures(catalogue))  # T-178 (A-37 S5), report only
+    from ev_pipeline.qa.checks import check_cache_fallback
+
+    rf_path = out_dir / "refresh.json"
+    refresh_doc = json.loads(rf_path.read_text(encoding="utf-8")) if rf_path.exists() else None
+    checks.append(check_cache_fallback(refresh_doc))  # T-181, non-blocking warning
     backtest = release_backtest(data_dir, registry.releasable, prev_bt)
     doc = qa_document(catalogue, checks, backtest)
     doc["release_diff"] = diff_check.details or {"status": diff_check.status}

@@ -42,3 +42,28 @@ facts:
   locator: "Hyundai IONIQ 6 at a glance > Convenience; the same release covers the 53 kWh standard battery (13.9 kWh/100 km WLTP)"
   confidence: medium
   notes: Model-wide figure in a release that covers the 53 kWh and 77.4 kWh batteries; norm not named here (the UK sheet names VDA for the same 401 l). Frunk (45 l RWD) not included.
+- variant_id: volkswagen-id3-gen1-gtx
+  field: battery_kwh_net
+  value: 79
+  unit: kWh
+  source_url: https://www.volkswagen-newsroom.com/en/press-releases/the-sportiest-electric-volkswagen-to-date-start-of-pre-sales-for-the-id3-gtx-performance-18547
+  source_name: "Volkswagen Newsroom, press release 'Start of pre-sales for the ID.3 GTX Performance' (6 August 2024)"
+  retrieved: 2026-12-01
+  quote: 'The energy comes from a 79 kWh lithium-ion battery (net), which absorbs up to 185 kW 05 of power at DC quick-charging stations'
+  locator: "Section 'Powerful engine, large battery and high charging capacity'"
+  confidence: high
+  claim: true
+  notes: Settles 79 kWh net vs OpenEV/seed 77 kWh (T-181 / T-178); both ID.3 GTX (210 kW) and ID.3 GTX Performance (240 kW) use the 79 kWh net pack.
+- variant_id: skoda-enyaq-gen1-rs
+  field: power_kw
+  value: 220
+  unit: kW
+  source_url: https://www.skoda-storyboard.com/en/press-kits/the-new-skoda-enyaq-rs-iv-media-launch-press-kit/drivetrain-two-motors-all-wheel-drive-and-220-kw-system-output/
+  source_name: "Škoda Storyboard, media launch press kit 'Drivetrain: Two motors, all-wheel drive and 220 kW* system output' (5 December 2022)"
+  retrieved: 2026-12-01
+  quote: 'The ENYAQ RS iV has all-wheel drive with two electric motors, one on the front and one on the rear axle. The system output is 220 kW*, and the maximum torque of 460 Nm is available immediately'
+  locator: "Section 'All-wheel drive thanks to one electric motor on each axle'"
+  confidence: high
+  claim: true
+  notes: Settles 220 kW vs OpenEV 225 kW for the 2022-2023 Enyaq RS iV (T-181 / T-178; MY24+ later moved to 250 kW).
+

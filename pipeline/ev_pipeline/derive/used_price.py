@@ -395,6 +395,7 @@ def build_used_prices(
     variants = []
     counts: Counter[str] = Counter()
     used_sources: set[str] = set()
+    above_list: list[str] = []
     model_medians: dict[tuple[str, str, int], float] = {}
     for row in sorted(rows, key=lambda r: r["variant_id"]):
         vid = row["variant_id"]
@@ -417,9 +418,24 @@ def build_used_prices(
                     continue
                 g = fresh_gen.get((gid, cc, y))
                 if g and g["currency"] == cur:
-                    out_rows.append(_sample_row(g, y, "generation"))
-                    counts[f"{cc} generation samples"] += 1
-                    continue
+                    # T-181: the generation's band mixes trims (Decision 069). Above this
+                    # variant's own list price for that year it does not fit this trim
+                    # (Juniper LR RWD NL: band 53,800 vs list 51,340): use the estimate below.
+                    if (
+                        lp is not None
+                        and lp["basis"] == "year"
+                        and lp["currency"] == cur
+                        and g["median"] > lp["amount"]
+                    ):
+                        counts[f"{cc} generation band above own list price"] += 1
+                        above_list.append(
+                            f"{vid} {cc} {y}: band median {g['median']:.0f} "
+                            f"> list {lp['amount']:.0f}"
+                        )
+                    else:
+                        out_rows.append(_sample_row(g, y, "generation"))
+                        counts[f"{cc} generation samples"] += 1
+                        continue
                 if lp is None or share is None:
                     counts[f"{cc} not enough data"] += 1
                     continue
@@ -505,6 +521,7 @@ def build_used_prices(
         "sample_rows_read": samples_read,
         "sample_files_dropped_by_source_gate": dict(sorted(dropped.items())),
         "sample_problems": problems,
+        "generation_bands_above_own_list_price": above_list,
         "backtest": {k: v for k, v in bt.items() if k != "rows"},
     }
     return out
