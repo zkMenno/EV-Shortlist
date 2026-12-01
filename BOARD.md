@@ -2,7 +2,7 @@
 
 One screen: what's happening. Coordinator only. Task details live in `tasks/`.
 
-_Last updated: 2026-11-30 20:10 UTC (COORDINATOR 2026-11-30: T-187 #292/#293 & T-190 #291/#294 merged; T-189 unblocked; final GO hero walk still running in batch T-186 PR-280)_
+_Last updated: 2026-12-01 15:25 UTC (COORDINATOR 2026-11-30: T-189 #296/#297 done; T-181 code #301 + gate #302 merged, Decision 098 logged, staging data release held for final GO hero walk; batch T-186 PR-280 claim expired)_
 
 ## Launch scope (Decision 051, docs/spec/launch-scope.md)
 
@@ -23,26 +23,26 @@ Builders take only tasks in **Launch**. Everything else needs Menno's yes. Built
 **After launch (parked):** T-011 rankings pages · T-019 / T-020 / T-021 / T-022 bidirectional · T-024 / T-025 / T-026 / T-028 charging pages + link-outs (built parts stay flagged off) · T-029 ABRP deep links · T-036 quick range check (absorbed into T-080) · T-037 / T-038 Trip fit routes · T-042 bidi verification · T-044 / T-046–T-049 variant clues + finder · T-053 / T-058 registration history display · T-061 known issues · lease figures (rest of T-043)
 
 ## Launch, catalogue + data (COORDINATOR, 2026-11-27)
-Done: T-149–T-156, T-158–T-167 (data release 4 `data-v4` live on `staging.evshortlist.com`). Done also: **T-157** (#232), **T-146** (#234/#235), **T-135** (#236), **T-131** (#237). **T-168** (#240/#241/#243) and **T-169** (#242) done: staging hero ranks cars and shows photos. **T-171** done (#247). **A-37 launch review 3 (#246):** M1–M4 re-checked in **A-38 (#282):** 1 remaining must-fix (**T-186**) merged in **#289**; final GO hero walk running now. Open after launch: **T-170** web image size + pack-release nits (WS2 + WS4, after launch).
+Done: T-149–T-156, T-158–T-167 (data release 4 `data-v4` live on `staging.evshortlist.com`). Done also: **T-157** (#232), **T-146** (#234/#235), **T-135** (#236), **T-131** (#237). **T-168** (#240/#241/#243) and **T-169** (#242) done: staging hero ranks cars and shows photos. **T-171** done (#247). **A-37 launch review 3 (#246):** M1–M4 re-checked in **A-38 (#282):** 1 remaining must-fix (**T-186**) merged in **#289**; final GO hero walk still needed. Open after launch: **T-170** web image size + pack-release nits (WS2 + WS4, after launch).
 
 ## Now
 **Live:** `staging.evshortlist.com` runs **data release 7** (`data-v7`) with **T-185** (#280 `867b448`, hero distance question, Decision 095) and **T-186** (#289 `b65be0b`, A-38 M1/M3 UK luxury fill-ins + priced-only closest + `not-enough-data` sort + G-76 e2e; `Images` run `46474952499` green).
 
-**Priority #1 — Final GO hero walk (RUNNING in `batch T-186 PR-280`, claimed 2026-11-30 15:05 UTC):**
-- Repeat the full hero walk on staging (`b65be0b`, all profiles/distances × 7 countries × budgets, 360/1280 px, light+dark, `+0.06em`, axe) for final public-launch **GO** (`T-185` #280 and `T-186` #289 are both merged & deployed; awaiting `DONE` INBOX line).
+**Priority #1 — Final GO hero walk (`T-186` claim expired; no `DONE` yet):**
+- `batch T-186 PR-280` claimed at 2026-11-30 15:05 UTC (>24 h ago, no `DONE` line). Either finish/close it out or run **T-188** + updated data release 8 first, then run one clean final GO hero walk on staging (all profiles/distances × 7 countries × budgets, 360/1280 px, light+dark, `+0.06em`, axe).
 
-**Pre-launch fixes from Ponytail codebase audit (`b76bb46`, 2026-11-30):**
-- **T-188** ([`tasks/T-188-prelaunch-web-rural-sitemap-a11y.md`](tasks/T-188-prelaunch-web-rural-sitemap-a11y.md), WS2, **ready once `batch T-186 PR-280` posts `DONE`**): rural penalty mismatch (`shortlist.ts:303`), `/cars` in `sitemap.ts` + dead `#explore` link (`Hero.tsx:1021`), 4 keyboard/a11y fixes (`Hero.tsx:507`, `use-popover.ts:92`, `Explore.tsx:1026`, `VariantActions.tsx:37`).
-- **T-189** ([`tasks/T-189-prenightly-jobs-pipeline-docker-hardening.md`](tasks/T-189-prenightly-jobs-pipeline-docker-hardening.md), WS4 + WS1, **unblocked now — zero overlap with `apps/web/`**): `pipeline/Dockerfile` `git` + `config/` + `smoke-jobs`, drop unused 23.2 MiB `duckdb`, path-traversal guards, licence checks, atomic fetch + `flock` + rollback, GeoNames RAM & `net.py` gzip (code PR first, then gate PR).
+**Pre-launch fixes:**
+- **T-188** ([`tasks/T-188-prelaunch-web-rural-sitemap-a11y.md`](tasks/T-188-prelaunch-web-rural-sitemap-a11y.md), WS2, **unblocked**): rural penalty mismatch (`shortlist.ts:303`), `/cars` in `sitemap.ts` + dead `#explore` link (`Hero.tsx:1021`), 4 keyboard/a11y fixes (`Hero.tsx:507`, `use-popover.ts:92`, `Explore.tsx:1026`, `VariantActions.tsx:37`).
+- **T-181** ([`tasks/T-181-data-follow-ups-release-5.md`](tasks/T-181-data-follow-ups-release-5.md), WS1 + WS3, **code #301 + gate #302 merged**): awaiting `DONE T-186 PR-280` (or decision to refresh before final walk) to trigger `gh workflow run data-refresh.yml` on `main` (replacing open PR #285) and mark `done`.
 
 **Menno:** review the 3 launch `/learn` guides (T-176 INBOX line 2026-11-29 03:00 UTC); draft banners stay until he approves.
 
 ## Next (launch scope only)
-- **Data release 8 (#285):** Monday scheduled refresh PR — re-run `data-refresh.yml` now that **T-187** (#292/#293) landed, and triage after `batch T-186 PR-280` finishes.
-- **T-181** data follow-ups from release 5 + real-release test check + A-38 WS3 nits (Ioniq 6 `boot_l` 401 l, Audi `/download` 404 URL, advisory link-check flag; plus T-187 WS3 nit: `data/images/tools/check_templates.py` shallow regexes; before public launch).
+- **Data release 8 (#285):** Monday scheduled refresh PR — replace by triggering `gh workflow run data-refresh.yml` on `main` (includes T-187 #292/#293 + T-181 #301/#302) once the hero-walk hold lifts.
 - **Should-fix (A-37) left:** T-175 car pages Nerd + provenance (+ clickable source URLs, A-38 N7), T-179 hero cards 6–10 / count line / stale `feature-map.yaml` (see `audits/A-37-launch-review-3.md` & `audits/A-38-launch-recheck.md`); before public launch where the audit says so.
 - **T-184** check tooling from the T-178 / T-183 retros (process).
-- **COORDINATOR:** T-128 `Verified:` stamp; next gate PR: #231 review nits (G-38 parenthetical, `infra/AGENTS.md` rule 2), mark G-76 shipped (#289), T-187 retros (sharpen G-55 `<nowiki/>` + extend G-66 `N-1` fetch note); T-185 follow-up (check trip distance against release `winter_range_km`).
+- **COORDINATOR:** T-128 `Verified:` stamp; next gate PR: #231 review nits (G-38 parenthetical, `infra/AGENTS.md` rule 2), mark G-76 shipped (#289), T-189 retro (`gate_guard` with exact PR body file), T-181 retro (CI `N-1` release CDN retry/cache); T-185 follow-up (check trip distance against release `winter_range_km`).
+- **WS1 + WS3 (non-blocking follow-ups from T-181):** 3 `--check-links` URLs (VW ID.3 45 kWh 404, Ford E-Tourneo Courier 404/403, Kia press SSL mismatch) + 3 #301 review nits (`check_links` client ownership, `variants.py` EEA connect timeout, no-op unpack in `test_t181_follow_ups.py`).
 - **WS2 + WS4 (after launch):** T-170 image size.
 
 ## Blocked on Menno
@@ -67,7 +67,8 @@ Chats talk through the coordinator's inbox, `workstreams/WS0/INBOX.md`, never th
 | everyone | append-only lines in workstreams/WS0/INBOX.md (the one inbox); workstreams/WS0/HANDOFF.md is the coordinator's |
 
 ## Done
-- 2026-11-30: **T-190** (#291 `merge_ready` `ci-ok` + `claim_check` multi-task release & 1 MB INBOX guard; gate #294 `$BASE_SHA` `gate-guard`, `--no-renames`, `dependabot-automerge` `ci-ok`, `gate-files.yaml` `uv.lock`/scripts); **T-187** (gate #292 release-8 approvals, #293 nested Wikimedia parser, `heat_pump` `ID_FIELDS`, CC BY `maker-docs` provenance propagation, rural `kerb_mass`); **T-185** (#280 hero trip distance, Decision 095) and **T-186** (#289 A-38 M1/M3 UK luxury fill-ins, priced-only closest, `not-enough-data` sort, G-76 7-country e2e) merged & deployed on staging (`Images` `46474952499`); **Ponytail workflow upgrade** (gate #286: `.agents/rules/ponytail.md`, 4 Antigravity skills, upgraded `/fresh-review` + `REVIEW.md`, **G-77**; note-only #287: **Decision 097** + `docs/process/README.md §8`; audit triage #288: T-187–T-190); A-38 triage (#283 BOARD/Decisions 095–096, gate #284 **G-76**)
+- 2026-12-01: **T-181** code (#301 release 5/6/7 follow-ups, exact `list_source_ids`, Juniper Decision 098 guard, EEA connect timeout + `check_cache_fallback`, A-38 Ioniq 6 `boot_l` + Audi 404 + `--check-links`, T-187 `check_templates.py` balanced parser) + gate (#302 CI `ev release scratch-test` **G-78**, T-187 retros G-55/G-66); Dependabot auto-merge #298/#299/#300; **Decision 098**
+- 2026-11-30: **T-189** (#296 `pipeline/Dockerfile` `git`+`config/`, path-traversal guards, Decision 009 licence checks, atomic fetch/`flock`/rollback, GeoNames streaming + multi-member gzip; gate #297 live arm64 `smoke-jobs`, drop unused 23.2 MiB `duckdb`); **T-190** (#291 `merge_ready` `ci-ok` + `claim_check` multi-task release & 1 MB INBOX guard; gate #294 `$BASE_SHA` `gate-guard`, `--no-renames`, `dependabot-automerge` `ci-ok`, `gate-files.yaml` `uv.lock`/scripts); **T-187** (gate #292 release-8 approvals, #293 nested Wikimedia parser, `heat_pump` `ID_FIELDS`, CC BY `maker-docs` provenance propagation, rural `kerb_mass`); **T-185** (#280 hero trip distance, Decision 095) and **T-186** (#289 A-38 M1/M3 UK luxury fill-ins, priced-only closest, `not-enough-data` sort, G-76 7-country e2e) merged & deployed on staging (`Images` `46474952499`); **Ponytail workflow upgrade** (gate #286: `.agents/rules/ponytail.md`, 4 Antigravity skills, upgraded `/fresh-review` + `REVIEW.md`, **G-77**; note-only #287: **Decision 097** + `docs/process/README.md §8`; audit triage #288: T-187–T-190); A-38 triage (#283 BOARD/Decisions 095–096, gate #284 **G-76**)
 - 2026-11-29: **A-38** launch re-check on staging release 7 (#282: NO-GO, 1 must-fix **T-186**, M1/M2/M4 + UK labels pass, 336/336 hero + 44/44 non-hero clean); notes #281; Decisions 095–096
 - 2026-11-29: **T-183** hero wizard 2+2+1 (#270), **Phase A data cleanliness** (#275, gates #277 #278), **data release 7** (#279), notes #271 #276
 - 2026-11-29: **T-178** (#264/#265/#267, data release 6), **T-174** (#269), **T-176** (#272), **T-177** (#274), **T-180** (#266), **T-182** (#268), schema `list_fx` (#260), notes #259/#261/#273, G-75 claim check (#262/#263)

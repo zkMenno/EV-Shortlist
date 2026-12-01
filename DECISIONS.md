@@ -10,12 +10,12 @@ Engineering decisions for this repo, in a light ADR (Architectural Decision Reco
 
 | Block | Owner |
 |---|---|
-| 001–039, 050–051, 062–069, 080–097 | WS0 / COORDINATOR |
+| 001–039, 050–051, 062–069, 080–098 | WS0 / COORDINATOR |
 | 040–049 | WS1 pipeline |
 | 052–056 | WS2 web (052–054 went to the Dependabot fix chat) |
 | 057–061 | WS3 curation |
 | 070–079 | WS4 infra, WS5 growth, UX (ask WS0 for a sub-range) |
-| 098–099 | spare; ask COORDINATOR |
+| 099–119 | spare; ask COORDINATOR |
 
 
 ---
@@ -1116,5 +1116,16 @@ Engineering decisions for this repo, in a light ADR (Architectural Decision Reco
 - **Skip zero-value upstream pieces:** do not commit Claude/Codex/Cursor `hooks/` or `hooks/band/` (Claude Code already gets them from Menno's plugin), 15+ other IDE adapters, `/ponytail-gain` (hardcoded Opus benchmark chart), or `/ponytail-help` (Claude/Codex-specific card).
 
 **Consequences:** Builders produce leaner diffs, check all callers on bug fixes, and track deliberate deferrals via `shortcut:` comments; reviewers catch out-of-diff caller breaks in plain English without running two reviews; gate files stay split from note-only docs per `gate-guard` (Decision 090, rule G-06). Reversible by reverting the gate PR and removing `.agents/rules/ponytail.md` and `.agents/skills/ponytail*/`.
+
+## Decision 098: Skip a generation-scope used-price band when a variant's own year list price is below the band median (refines Decision 069)
+
+**Status:** Accepted (COORDINATOR, 2026-12-01; T-181 PR #301, reversible)
+**Date:** 2026-12-01
+
+**Context:** Decision 069 lets a generation's sample band stand in for variants without their own band (`basis: band`, `scope: generation`), ahead of the depreciation estimate. In release 5–7, Tesla Model Y Juniper LR RWD in NL had its own 2025 list price of €51,340, while the generation-scope Marktplaats band (mixed across LR RWD, LR AWD, and Performance trims) had a 2025 median of €53,800 — displaying a used price *above* the car's own new list price.
+
+**Decision:** Refine Decision 069: when a variant has its own `basis == "year"` list price in the same currency and the generation-scope sample band's median exceeds that list price, skip the generation-scope band so the variant falls back to its own depreciation-model estimate. Record skipped rows in `out.log["generation_bands_above_own_list_price"]`. Variant-level sample bands (`scope: variant`) are unaffected and still win.
+
+**Consequences:** Implemented in **T-181** (PR #301 `f4094a3`, `pipeline/ev_pipeline/used_price.py`). Prevents dearer trims in a mixed generation sample from pushing a base trim's shown used price above its own new list price, while keeping generation bands everywhere they are plausible. Reversible by removing the list-price guard in `used_price.py`.
 
 <!-- Agentic Scaffold v0.5.0 | https://github.com/montymerlin/agentic-scaffold-plugin -->

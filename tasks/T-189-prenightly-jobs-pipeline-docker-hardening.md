@@ -1,23 +1,23 @@
 # T-189 Pre-nightly-jobs pipeline & Dockerfile hardening (Ponytail audit)
 Role: builder   Lane: WS4 (`pipeline/Dockerfile`, `.github/workflows/images.yml`) + WS1 (`pipeline/`)   Wave: pre-nightly-jobs (before enabling nightly `ev-jobs` on AppInfra; does not block web launch)
-Status: doing (Antigravity: batch T-189 (2026-11-30))
+Status: done (Antigravity: batch T-189 (2026-11-30); PR #296 `d8b172f` + PR #297 `092f955`, 2026-11-30)
 
 ## Goal
 Harden the nightly jobs container and pipeline runtime before enabling automated `ev-jobs` on AppInfra, fixing every runtime, security, memory, and dependency finding from the full-repo Ponytail audit on `main` (`b76bb46`).
 
 ## Acceptance criteria
-- [ ] **Jobs image & smoke test (WS4; gate-only PR for `.github/workflows/images.yml` per G-06/G-72):**
+- [x] **Jobs image & smoke test (WS4; gate-only PR for `.github/workflows/images.yml` per G-06/G-72):**
   - `pipeline/Dockerfile`: install `git` (required by `openev` and `kilowatt-openev` clone adapters) and copy `config/` into the runtime image so `ev refresh` / `ev release` work inside the container.
   - `.github/workflows/images.yml`: add a `smoke-jobs` step that runs the built `ev-finder-jobs` image read-only under server limits and verifies `ev --help`, `git --version`, and `config/` readability.
-- [ ] **Drop unused `duckdb` (23.2 MiB):** remove unused `duckdb` from `pipeline/pyproject.toml` + `pipeline/uv.lock` (in the companion gate-only PR per G-06/G-72) and `pipeline/tests/test_smoke.py` (`Test-change:` line if removing parametrize entry).
-- [ ] **Path-traversal guards (WS1):** sanitize/validate output paths in `pipeline/ev_pipeline/sources/meteostat/adapter.py` and `pipeline/ev_pipeline/sources/kilowatt_openev/adapter.py` so upstream station IDs or archive/repo paths can never escape their target directories; regression unit tests with `../` fixtures.
-- [ ] **Source licence checks (WS1):** enforce explicit licence verification in `rdw`, `openev`, and `eafo` adapters (Decision 009) with unit tests covering missing/unexpected licence metadata.
-- [ ] **Atomic fetch, `flock` staging lock & crash rollback (WS1):**
+- [x] **Drop unused `duckdb` (23.2 MiB):** remove unused `duckdb` from `pipeline/pyproject.toml` + `pipeline/uv.lock` (in the companion gate-only PR per G-06/G-72) and `pipeline/tests/test_smoke.py` (`Test-change:` line if removing parametrize entry).
+- [x] **Path-traversal guards (WS1):** sanitize/validate output paths in `pipeline/ev_pipeline/sources/meteostat/adapter.py` and `pipeline/ev_pipeline/sources/kilowatt_openev/adapter.py` so upstream station IDs or archive/repo paths can never escape their target directories; regression unit tests with `../` fixtures.
+- [x] **Source licence checks (WS1):** enforce explicit licence verification in `rdw`, `openev`, and `eafo` adapters (Decision 009) with unit tests covering missing/unexpected licence metadata.
+- [x] **Atomic fetch, `flock` staging lock & crash rollback (WS1):**
   - Write raw fetches atomically (temp file + `os.replace`) so truncated downloads never poison cache/staging.
   - Replace the stale-lock race in `refresh/` (`#185` nit 3) with an OS-level `fcntl.flock` exclusive lock on staging.
   - Add crash rollback / atomic swap around staging/release writes so an interrupted nightly job leaves the last good state intact.
-- [ ] **GeoNames RAM & multi-member gzip (WS1):** stream GeoNames parsing to stay comfortably inside Decision 006's 1 GB nightly memory cap, and fix `pipeline/ev_pipeline/net.py` to handle multi-member gzip streams (`zlib` / `gzip.decompress`); unit tests with fixtures (no network calls, G-12).
-- [ ] **PR split & verification (G-06, G-72):** open gate PR (`.github/workflows/images.yml`, `pipeline/pyproject.toml`, `pipeline/uv.lock`) and code PR (`pipeline/Dockerfile`, `pipeline/ev_pipeline/**`, `pipeline/tests/**`) in declared merge order; full local `ruff` + `pytest` green; fresh independent review per PR in its own worktree (G-71); `sh scripts/merge_ready.sh <PR>` READY; `Verified:` on every commit.
+- [x] **GeoNames RAM & multi-member gzip (WS1):** stream GeoNames parsing to stay comfortably inside Decision 006's 1 GB nightly memory cap, and fix `pipeline/ev_pipeline/net.py` to handle multi-member gzip streams (`zlib` / `gzip.decompress`); unit tests with fixtures (no network calls, G-12).
+- [x] **PR split & verification (G-06, G-72):** open gate PR (`.github/workflows/images.yml`, `pipeline/pyproject.toml`, `pipeline/uv.lock`) and code PR (`pipeline/Dockerfile`, `pipeline/ev_pipeline/**`, `pipeline/tests/**`) in declared merge order; full local `ruff` + `pytest` green; fresh independent review per PR in its own worktree (G-71); `sh scripts/merge_ready.sh <PR>` READY; `Verified:` on every commit.
 
 ## Inputs
 Full-repo Ponytail codebase audit on `main` (`b76bb46`, 2026-11-30); Decisions 005, 006, 009, 097; T-158 `#185` nit 3; rules G-06, G-12, G-71, G-72, G-77.
@@ -40,3 +40,5 @@ Full-repo Ponytail codebase audit on `main` (`b76bb46`, 2026-11-30); Decisions 0
 
 ## Review
 - PR #296 round 1 (fresh reviewer, 2026-11-30, `499cc65`, `#issuecomment-7292246771`): `CHANGES` (`R0–R3, D2, D13`: pass; connected-code findings: non-atomic `.bak` copy, temp dirs inside `target` polluting `scan_tree`, symlink escape on `kilowatt_openev` `data/v2` + `brands.json`, local imports, `LOCK_SH` probe). All 5 items fixed in round 2 with regression tests.
+- PR #296 round 2 (fresh reviewer, 2026-11-30, `b854014`, `#issuecomment-7292593720`): `PASS` (merged `d8b172f`, CI `46516053215` + `46516053210` green, `merge_ready` READY; 41 offline tests in `test_t189_hardening.py`).
+- PR #297 (fresh reviewer, 2026-11-30, `da49b88`, `#issuecomment-7293004124`): `PASS` (merged `092f955`, CI `46519352279` + `46519352162` green incl. live arm64 `smoke-jobs`, `merge_ready` READY; gate-only).
