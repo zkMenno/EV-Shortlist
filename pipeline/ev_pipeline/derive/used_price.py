@@ -30,6 +30,7 @@ from typing import Any
 
 import yaml
 
+from ev_pipeline.release.citations import CITED_BASES, citation_id
 from ev_pipeline.release.gate import Registry, load_registry
 
 FILE_NAME = "used_prices.json"
@@ -98,9 +99,13 @@ def list_prices(
         cc, v = f.get("country"), f.get("value")
         if not cc or not isinstance(v, int | float) or isinstance(v, bool) or v <= 0:
             continue
-        raw[(f["subject_id"], cc)][int(y)].append(
-            (float(v), str(f["source"]["id"]), str(f.get("unit") or ""))
-        )
+        src = f["source"]
+        sid = str(src["id"])
+        # T-181: a cited source (manual, maker-docs) names its own document, the same id
+        # release/citations.py gives the fact in sources.json (539× bare `manual` in release 5).
+        if sid in CITED_BASES:
+            sid = citation_id(sid, src.get("url"), src.get("name"))
+        raw[(f["subject_id"], cc)][int(y)].append((float(v), sid, str(f.get("unit") or "")))
     out: dict[tuple[str, str], dict[int, tuple[float, set[str], str]]] = {}
     for key, by_year in raw.items():
         out[key] = {
@@ -390,6 +395,7 @@ def build_used_prices(
     variants = []
     counts: Counter[str] = Counter()
     used_sources: set[str] = set()
+    above_list: list[str] = []
     model_medians: dict[tuple[str, str, int], float] = {}
     for row in sorted(rows, key=lambda r: r["variant_id"]):
         vid = row["variant_id"]
@@ -412,9 +418,24 @@ def build_used_prices(
                     continue
                 g = fresh_gen.get((gid, cc, y))
                 if g and g["currency"] == cur:
-                    out_rows.append(_sample_row(g, y, "generation"))
-                    counts[f"{cc} generation samples"] += 1
-                    continue
+                    # T-181: the generation's band mixes trims (Decision 069). Above this
+                    # variant's own list price for that year it does not fit this trim
+                    # (Juniper LR RWD NL: band 53,800 vs list 51,340): use the estimate below.
+                    if (
+                        lp is not None
+                        and lp["basis"] == "year"
+                        and lp["currency"] == cur
+                        and g["median"] > lp["amount"]
+                    ):
+                        counts[f"{cc} generation band above own list price"] += 1
+                        above_list.append(
+                            f"{vid} {cc} {y}: band median {g['median']:.0f} "
+                            f"> list {lp['amount']:.0f}"
+                        )
+                    else:
+                        out_rows.append(_sample_row(g, y, "generation"))
+                        counts[f"{cc} generation samples"] += 1
+                        continue
                 if lp is None or share is None:
                     counts[f"{cc} not enough data"] += 1
                     continue
@@ -500,6 +521,7 @@ def build_used_prices(
         "sample_rows_read": samples_read,
         "sample_files_dropped_by_source_gate": dict(sorted(dropped.items())),
         "sample_problems": problems,
+        "generation_bands_above_own_list_price": above_list,
         "backtest": {k: v for k, v in bt.items() if k != "rows"},
     }
     return out

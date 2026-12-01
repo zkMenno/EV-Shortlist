@@ -7,6 +7,7 @@ release is committed. Added by the T-005/006/007 review, 2026-11-15.
 from __future__ import annotations
 
 import json
+import os
 from pathlib import Path
 from typing import Any
 
@@ -28,6 +29,13 @@ NO_LICENCE = {"", "none", "unknown", "n/a"}
 
 
 def _release_dir() -> Path:
+    # T-181 retro: let CI and `ev verify` run these release-shape checks on a freshly rebuilt
+    # scratch release before a release/ or qa/ PR merges, instead of only the already-published one.
+    override = os.environ.get("EV_TEST_RELEASE_DIR")
+    if override:
+        p = Path(override)
+        assert p.is_dir(), f"EV_TEST_RELEASE_DIR does not exist: {p}"
+        return p
     latest = RELEASES / "latest"
     if not latest.exists():
         pytest.skip("no committed release")
