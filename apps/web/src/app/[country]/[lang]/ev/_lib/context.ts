@@ -7,7 +7,7 @@ import type { Metadata } from "next";
 import { COUNTRIES, isCountrySlug, isServed, type CountryConfig, type CountrySlug, type Lang } from "@/config/countries";
 import { getT, type T } from "@/i18n";
 import { getCatalogue, type Catalogue } from "@/lib/catalogue";
-import { sourceNames } from "@/lib/explore-data";
+import { sourceMeta, type SourceMeta } from "@/lib/explore-data";
 import { localeFor } from "@/lib/format";
 import { alternates, siteBase } from "@/lib/site-paths";
 import { localizeTaxonomy, type UiTaxonomy } from "@/lib/taxonomy";
@@ -22,8 +22,8 @@ export interface PageCtx {
   t: T;
   cat: Catalogue;
   labels: NumLabels;
-  /** All source id → name. Pass `sourcesFor(ctx, prov)` to <Num> to keep the payload small. */
-  sources: Record<string, string>;
+  /** All source id → { name, licence, url }. Pass `sourcesFor(ctx, prov)` to <Num> to keep the payload small. */
+  sources: Record<string, SourceMeta>;
   tax: UiTaxonomy;
   asOf: string;
   termText: TermText;
@@ -44,15 +44,22 @@ export function pageCtx(country: CountrySlug, lang: Lang): PageCtx {
     t,
     cat,
     labels: numLabels(t, { base, terms: tax.terms }),
-    sources: sourceNames(cat.sources()),
+    sources: sourceMeta(cat.sources()),
     tax,
     asOf: cat.generatedAt().slice(0, 10),
     termText: { about: t("term.about"), learnMore: t("term.learnMore") },
   };
 }
 
-export function sourcesFor(ctx: PageCtx, prov: FieldProvenance | undefined): Record<string, string> {
-  return Object.fromEntries((prov?.source_ids ?? []).map((s) => [s, ctx.sources[s] ?? s]));
+export function sourcesFor(ctx: PageCtx, prov: FieldProvenance | undefined): Record<string, SourceMeta> {
+  return Object.fromEntries((prov?.source_ids ?? []).map((s) => [s, ctx.sources[s] ?? { name: s }]));
+}
+
+export function levelSwitchLabels(t: T) {
+  return {
+    group: t("level"),
+    levels: { simple: t("level.simple"), detailed: t("level.detailed"), nerd: t("level.nerd") },
+  };
 }
 
 /** The URL's country × language if it is a served pair (the layout 404s otherwise). */

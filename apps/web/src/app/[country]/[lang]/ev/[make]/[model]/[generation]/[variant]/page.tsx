@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { ChargingLinks } from "@/components/ChargingLinks";
 import { abrpLink, chargingLinks } from "@/lib/charging-links";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { LevelSwitch } from "@/components/LevelSwitch";
 import { PriceBand } from "@/components/PriceBand";
 import { UsedByYear } from "../../../../_components/UsedByYear";
 import { Term, TermInfo } from "@/components/Term";
@@ -27,7 +28,7 @@ import { FieldLabel, SpecValue } from "../../../../_components/SpecValue";
 import { VariantActions } from "../../../../_components/VariantActions";
 import { YearsBadge } from "../../../../_components/YearsBadge";
 import { yearsStatus } from "../../../../_lib/data";
-import { pageCtx, pageMeta, servedRoute } from "../../../../_lib/context";
+import { levelSwitchLabels, pageCtx, pageMeta, servedRoute } from "../../../../_lib/context";
 import { findVariant, generationHref, generationRows, modelHref, variantHref, variantParams } from "../../../../_lib/routes";
 
 type Props = { params: Promise<{ country: string; lang: string; make: string; model: string; generation: string; variant: string }> };
@@ -97,7 +98,10 @@ export default async function VariantPage({ params }: Props) {
         />
       </div>
 
-      <h2 className="mt-8 text-xl font-semibold">{t("variant.specs")}</h2>
+      <div className="mt-8 flex flex-wrap items-center justify-between gap-2">
+        <h2 className="text-xl font-semibold">{t("variant.specs")}</h2>
+        <LevelSwitch labels={levelSwitchLabels(t)} term={ctx.tax.terms["detail-level"]} base={base} termText={ctx.termText} />
+      </div>
       <div className="mt-3 grid gap-6 lg:grid-cols-2">
         {SPEC_GROUPS.map((group) => {
           const fields = SPEC_FIELDS.filter((f) => f.group === group);
@@ -140,9 +144,20 @@ export default async function VariantPage({ params }: Props) {
                     <td className="py-2 align-top">
                       {usedByYear?.length ? (
                         <UsedByYear ctx={ctx} bands={usedByYear} currency={cfg.currency} />
-                      ) : (
-                        <PriceBand band={usedBandFor(ctx.cat.usedPrices(), row.generation_id, cfg.code, cfg.currency)} currency={cfg.currency} locale={ctx.locale} notEnoughLabel={t("price.notEnough")} samplesLabel={t("price.samples")} />
-                      )}
+                      ) : (() => {
+                        const band = usedBandFor(ctx.cat.usedPrices(), row.generation_id, cfg.code, cfg.currency);
+                        return (
+                          <PriceBand
+                            band={band}
+                            currency={cfg.currency}
+                            locale={ctx.locale}
+                            notEnoughLabel={t("price.notEnough")}
+                            samplesLabel={t("price.samples")}
+                            source={band ? ctx.sources[band.source_id] : undefined}
+                            sourceLabel={t("num.source")}
+                          />
+                        );
+                      })()}
                     </td>
                   </tr>
                 ) : null}

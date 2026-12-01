@@ -15,7 +15,7 @@ import { COUNTRIES, COUNTRY_SLUGS, isServed, type CountrySlug, type Lang } from 
 import { makeT, type Dict, type MsgKey, type T } from "@/i18n/t";
 import { loadClientCatalogue } from "@/lib/client-catalogue";
 import { compareStore, COMPARE_MAX } from "@/lib/compare-store";
-import type { ExploreRow } from "@/lib/explore-data";
+import type { ExploreRow, SourceEntry } from "@/lib/explore-data";
 import { onFilters, publishAnswers, publishFilters } from "@/lib/filter-bus";
 import { effectiveLoan, monthlyFor, type FinanceProfileView } from "@/lib/finance";
 import { formatList, formatMoney, formatNumber, formatYears, localeFor } from "@/lib/format";
@@ -92,7 +92,7 @@ export interface HeroProps {
   /** Release number (Nerd mode names where the scores come from). */
   release: number;
   /** Source id → name (Nerd mode: where a price comes from). */
-  sources: Record<string, string>;
+  sources: Record<string, SourceEntry>;
   dataUrl: string;
   total: number;
   finance: FinanceProfileView | null;

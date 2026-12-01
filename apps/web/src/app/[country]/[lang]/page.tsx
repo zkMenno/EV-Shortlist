@@ -12,7 +12,7 @@ import { COUNTRIES, isCountrySlug, isServed } from "@/config/countries";
 import { getClientDict, getT } from "@/i18n";
 import { clientCatalogueKey, getCatalogue } from "@/lib/catalogue";
 import { chargingLinks } from "@/lib/charging-links";
-import { sourceNames, toExploreRow } from "@/lib/explore-data";
+import { sourceMeta, toExploreRow } from "@/lib/explore-data";
 import { financeProfile } from "@/lib/finance-profiles";
 import { heroFromSearchParams } from "@/lib/hero-state";
 import { article, articleTitle } from "@/lib/learn";
@@ -114,7 +114,7 @@ export default async function ExplorePage({ params, searchParams }: Props) {
         initialResult={heroResult}
         hasScores={hasScores}
         release={cat.release()}
-        sources={sourceNames(cat.sources())}
+        sources={sourceMeta(cat.sources())}
         dataUrl={dataUrl}
         total={all.length}
         finance={financeProfile(cfg.code)}
@@ -134,7 +134,7 @@ export default async function ExplorePage({ params, searchParams }: Props) {
         locale={localeFor(lang)}
         t={t}
         photos={photos}
-        sources={sourceNames(cat.sources())}
+        sources={sourceMeta(cat.sources())}
         labels={numLabels(t, { base: siteBase(country, lang), terms: tax.terms })}
         asOf={cat.generatedAt().slice(0, 10)}
         countryName={t(`country.in.${cfg.code}` as MsgKey)}

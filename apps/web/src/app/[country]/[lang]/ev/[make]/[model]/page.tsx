@@ -6,12 +6,13 @@ import { notFound } from "next/navigation";
 import { ChargingLinks } from "@/components/ChargingLinks";
 import { abrpLink, chargingLinks } from "@/lib/charging-links";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
-import { Num } from "@/components/Num";
+import { LevelNum } from "@/components/LevelGate";
+import { LevelSwitch } from "@/components/LevelSwitch";
 import { TermInfo } from "@/components/Term";
 import { isCountrySlug, isServed } from "@/config/countries";
 import { getCatalogue } from "@/lib/catalogue";
 import { formatYears } from "@/lib/format";
-import { pageCtx, pageMeta, servedRoute, sourcesFor } from "../../_lib/context";
+import { levelSwitchLabels, pageCtx, pageMeta, servedRoute, sourcesFor } from "../../_lib/context";
 import { YearsBadge } from "../../_components/YearsBadge";
 import { firstWith, groupGenerations } from "../../_lib/data";
 import { generationHref, modelParams, modelRows } from "../../_lib/routes";
@@ -52,7 +53,10 @@ export default async function ModelPage({ params }: Props) {
           : t("model.intro", { generations: gens.length, variants: rows.length })}
       </p>
 
-      <h2 className="mt-8 text-xl font-semibold">{t("model.generations")}</h2>
+      <div className="mt-8 flex flex-wrap items-center justify-between gap-2">
+        <h2 className="text-xl font-semibold">{t("model.generations")}</h2>
+        <LevelSwitch labels={levelSwitchLabels(t)} term={ctx.tax.terms["detail-level"]} base={base} termText={ctx.termText} />
+      </div>
       <ul className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {gens.map((g) => {
           const rdw = firstWith(g.rows, "registered_count_nl");
@@ -73,7 +77,7 @@ export default async function ModelPage({ params }: Props) {
               <p className="text-sm text-slate-800">{t("model.variants", { n: g.rows.length })}</p>
               {rdw ? (
                 <p className="text-sm">
-                  <Num
+                  <LevelNum
                     value={rdw.registered_count_nl}
                     digits={0}
                     provenance={rdw.provenance.registered_count_nl}

@@ -4,6 +4,7 @@
 import Link from "next/link";
 import type { Currency } from "@ev/schema";
 import type { T } from "@/i18n/t";
+import type { SourceEntry } from "@/lib/explore-data";
 import { formatMoney, formatNumber, formatYears } from "@/lib/format";
 import { isClaimField } from "@/lib/dc";
 import { POPULAR_USED, minusSign, popularTitles, type PopularCard, type PopularUsedMethod } from "@/lib/popular-used";
@@ -47,7 +48,7 @@ export function PopularUsed({
   locale: string;
   t: T;
   photos: Record<string, PhotoRef>;
-  sources: Record<string, string>;
+  sources: Record<string, SourceEntry>;
   labels: NumLabels;
   asOf: string;
   /** "in the Netherlands" (per-country key: prepositions differ). */

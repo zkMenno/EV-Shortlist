@@ -9,7 +9,7 @@ import { parkedEnabled, tripFitEnabled } from "@/config/features";
 import popularityInputs from "@/config/popularity.generated.json";
 import { getClientDict, getT } from "@/i18n";
 import { clientCatalogueKey, getCatalogue } from "@/lib/catalogue";
-import { sourceNames, toExploreRow } from "@/lib/explore-data";
+import { sourceMeta, toExploreRow } from "@/lib/explore-data";
 import { applyFilters, sortRows } from "@/lib/filters";
 import { brandCounts, generationCount } from "@/lib/generation-cards";
 import { normalizePayMode } from "@/lib/finance";
@@ -115,7 +115,7 @@ export default async function CataloguePage({ params, searchParams }: Props) {
         brands={brandCounts(all)}
         photos={photos}
         dataUrl={`/data/catalogue-${clientCatalogueKey(cat)}.json`}
-        sources={sourceNames(cat.sources())}
+        sources={sourceMeta(cat.sources())}
         tripFit={tripFit}
         leaseEnabled={leaseEnabled}
         favouritesEnabled={favouritesEnabled}

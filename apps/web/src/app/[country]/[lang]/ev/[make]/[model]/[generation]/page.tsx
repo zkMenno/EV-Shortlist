@@ -8,7 +8,9 @@ import { abrpLink, chargingLinks } from "@/lib/charging-links";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { CarFigure, photoText } from "@/components/CarPhoto";
 import { generationPhoto } from "@/lib/photos";
-import { Missing, Num } from "@/components/Num";
+import { LevelNum } from "@/components/LevelGate";
+import { LevelSwitch } from "@/components/LevelSwitch";
+import { Missing } from "@/components/Num";
 import { PriceBand } from "@/components/PriceBand";
 import { PricePanel } from "@/components/PriceMode";
 import { getClientDict } from "@/i18n";
@@ -33,7 +35,7 @@ import { OwnerNote } from "../../../_components/OwnerNote";
 import { Registrations } from "../../../_components/Registrations";
 import { YearsBadge } from "../../../_components/YearsBadge";
 import { FieldLabel, SpecValue, textValue } from "../../../_components/SpecValue";
-import { pageCtx, pageMeta, servedRoute, sourcesFor, type PageCtx } from "../../../_lib/context";
+import { levelSwitchLabels, pageCtx, pageMeta, servedRoute, sourcesFor, type PageCtx } from "../../../_lib/context";
 import { firstWith, generationTitle, generationView } from "../../../_lib/data";
 import { generationParams, generationRows, modelHref, variantHref } from "../../../_lib/routes";
 
@@ -108,9 +110,12 @@ export default async function GenerationPage({ params }: Props) {
       </div>
 
       <section aria-labelledby="key-facts" className="mt-6">
-        <h2 id="key-facts" className="text-xl font-semibold">
-          {t("gen.keyFacts")}
-        </h2>
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h2 id="key-facts" className="text-xl font-semibold">
+            {t("gen.keyFacts")}
+          </h2>
+          <LevelSwitch labels={levelSwitchLabels(t)} term={ctx.tax.terms["detail-level"]} base={base} termText={ctx.termText} />
+        </div>
         <dl className="mt-3 grid gap-x-6 gap-y-3 sm:grid-cols-2 lg:grid-cols-3">
           {keyFacts.map((f) => (
             <div key={f.key}>
@@ -127,7 +132,7 @@ export default async function GenerationPage({ params }: Props) {
               <Term term={rdwTerm ? { ...rdwTerm, label: t("gen.rdw") } : undefined} fallback={t("gen.rdw")} base={base} text={ctx.termText} showTechnical={false} />
             </dt>
             <dd className="font-medium" data-testid="rdw-count">
-              <Num
+              <LevelNum
                 value={rdw?.registered_count_nl}
                 digits={0}
                 provenance={rdw?.provenance.registered_count_nl}
@@ -153,7 +158,20 @@ export default async function GenerationPage({ params }: Props) {
               <Term term={ctx.tax.terms["used-price"] ? { ...ctx.tax.terms["used-price"], label: t("gen.usedPrice", { country: cfg.name }) } : undefined} fallback={t("gen.usedPrice", { country: cfg.name })} base={base} text={ctx.termText} showTechnical={false} />
             </dt>
             <dd>
-              <PriceBand band={usedBandFor(ctx.cat.usedPrices(), g.id, cfg.code, cfg.currency)} currency={cfg.currency} locale={ctx.locale} notEnoughLabel={t("price.notEnough")} samplesLabel={t("price.samples")} />
+              {(() => {
+                const band = usedBandFor(ctx.cat.usedPrices(), g.id, cfg.code, cfg.currency);
+                return (
+                  <PriceBand
+                    band={band}
+                    currency={cfg.currency}
+                    locale={ctx.locale}
+                    notEnoughLabel={t("price.notEnough")}
+                    samplesLabel={t("price.samples")}
+                    source={band ? ctx.sources[band.source_id] : undefined}
+                    sourceLabel={t("num.source")}
+                  />
+                );
+              })()}
             </dd>
           </div>
         </dl>

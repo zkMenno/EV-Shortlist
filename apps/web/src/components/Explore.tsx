@@ -17,7 +17,7 @@ import type { CountrySlug, Lang } from "@/config/countries";
 import { makeT, type Dict, type MsgKey, type T } from "@/i18n/t";
 import { compareStore, COMPARE_MAX } from "@/lib/compare-store";
 import { hasDcData, isClaimField } from "@/lib/dc";
-import type { ExploreRow } from "@/lib/explore-data";
+import { sourceName, type ExploreRow, type SourceEntry } from "@/lib/explore-data";
 import { favouriteStore } from "@/lib/favourites";
 import { activeGroups, applyFilters, displayName, mostRestrictive, priceFor, sortRows, withoutGroup, type FilterGroup } from "@/lib/filters";
 import { generationCards, generationCount, type GenCard, type Span } from "@/lib/generation-cards";
@@ -92,7 +92,7 @@ export interface ExploreProps {
   initialMatches: number;
   total: number;
   dataUrl: string;
-  sources: Record<string, string>;
+  sources: Record<string, SourceEntry>;
   taxonomy: UiTaxonomy;
   /** Release date (YYYY-MM-DD), shown with sources at nerd level. */
   asOf: string;
@@ -129,7 +129,7 @@ interface Ctx {
   popAsOf?: string;
   locale: string;
   labels: NumLabels;
-  sources: Record<string, string>;
+  sources: Record<string, SourceEntry>;
   code: Country;
   currency: Currency;
   country: CountrySlug;
@@ -1588,7 +1588,7 @@ const PROV_LABELS: readonly [string, MsgKey][] = [
 ];
 
 /** Rows of the per-row sources list: label, source names, confidence. Exported for tests. */
-export function rowSources(r: ExploreRow, code: Country, sources: Record<string, string>) {
+export function rowSources(r: ExploreRow, code: Country, sources: Record<string, SourceEntry>) {
   const out: { key: string; label: MsgKey; names: string; confidence: FieldProvenance["confidence"]; estimate: boolean }[] = [];
   const dc = hasDcData(r);
   for (const [key, label] of PROV_LABELS) {
@@ -1596,7 +1596,7 @@ export function rowSources(r: ExploreRow, code: Country, sources: Record<string,
     const p = key === "price_new" ? (r.provenance[`price_new.${code}`] ?? r.provenance.price_new) : r.provenance[key];
     const value = key === "price_new" ? priceFor(r, code) : (r as unknown as Record<string, unknown>)[key];
     if (!p || value === null || value === undefined) continue;
-    out.push({ key, label, names: p.source_ids.map((s) => sources[s] ?? s).join(", "), confidence: p.confidence, estimate: !!p.estimate });
+    out.push({ key, label, names: p.source_ids.map((s) => sourceName(sources, s)).join(", "), confidence: p.confidence, estimate: !!p.estimate });
   }
   return out;
 }

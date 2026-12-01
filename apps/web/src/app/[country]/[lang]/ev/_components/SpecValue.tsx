@@ -1,7 +1,8 @@
 // Renders one spec field of one variant: numbers through <Num> (source + confidence + badges),
 // taxonomy ids as localised labels. Server component; shared by variant, generation and compare pages.
 import type { PublishedVariant } from "@ev/schema";
-import { Missing, Num } from "@/components/Num";
+import { LevelNum } from "@/components/LevelGate";
+import { Missing } from "@/components/Num";
 import { OfficialRange } from "@/components/OfficialRange";
 import { Term, TermInfo } from "@/components/Term";
 import { hasMsgKey, type MsgKey } from "@/i18n";
@@ -89,7 +90,7 @@ export function SpecValue({ ctx, row, field }: { ctx: PageCtx; row: PublishedVar
     const m = row.price_new?.[ctx.cfg.code];
     const prov = row.provenance[`price_new.${ctx.cfg.code}`];
     return (
-      <Num
+      <LevelNum
         value={m?.amount}
         text={m ? formatMoney(m.amount, m.currency, ctx.locale) : undefined}
         provenance={prov}
@@ -111,7 +112,7 @@ export function SpecValue({ ctx, row, field }: { ctx: PageCtx; row: PublishedVar
         sources={sourcesFor(ctx, prov)}
         locale={ctx.locale}
         labels={ctx.labels}
-        level="detailed"
+        followLevel
         asOf={ctx.asOf}
         text={{ label: ctx.t("range.wltp.label"), notKnown: ctx.t("range.wltp.notKnown"), tip: ctx.t("range.wltp.tip") }}
         showLabel={false}
@@ -124,7 +125,7 @@ export function SpecValue({ ctx, row, field }: { ctx: PageCtx; row: PublishedVar
     const optProv = row.provenance.ac_kw_optional;
     return (
       <span className="inline-flex flex-wrap items-start gap-x-1" data-testid="ac-optional">
-        <Num
+        <LevelNum
           value={typeof v === "number" ? v : null}
           unit={field.unit}
           digits={field.digits}
@@ -136,7 +137,7 @@ export function SpecValue({ ctx, row, field }: { ctx: PageCtx; row: PublishedVar
         />
         <span className="inline-flex items-start">
           <span aria-hidden="true">(</span>
-          <Num
+          <LevelNum
             value={opt}
             unit={field.unit}
             digits={field.digits}
@@ -155,7 +156,7 @@ export function SpecValue({ ctx, row, field }: { ctx: PageCtx; row: PublishedVar
   const note =
     field.key === "real_range_km" && row.real_range_rung ? msg(ctx, `rung.${row.real_range_rung}`, row.real_range_rung) : undefined;
   return (
-    <Num
+    <LevelNum
       value={typeof v === "number" ? v : null}
       unit={field.unit}
       digits={field.digits}

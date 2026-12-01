@@ -22,7 +22,7 @@ export interface VariantBand {
   /** Estimate rows on a fitted curve: the countries whose samples fitted it. */
   curve_fitted_on: string[];
   /** Where the figure comes from: the sample source (band) or the curve's source (estimate). */
-  source: { name: string; url: string | null; ref: string | null } | null;
+  source: { name: string; url: string | null; ref: string | null; licence: string | null } | null;
   /** Date of the samples (band) or of the curve (estimate). */
   date: string | null;
   /** Estimate rows: the list price it starts from, its source ids, and the share of value kept at that age. */
@@ -116,7 +116,7 @@ function band(v: unknown): VariantBand | null {
     scope: b.scope === "variant" || b.scope === "generation" ? b.scope : null,
     curve: str(b.curve),
     curve_fitted_on: strs(b.curve_fitted_on),
-    source: src && str(src.name) ? { name: str(src.name)!, url: str(src.url), ref: str(src.ref) } : null,
+    source: src && str(src.name) ? { name: str(src.name)!, url: str(src.url), ref: str(src.ref), licence: str(src.licence) } : null,
     date: str(b.date),
     list_price: num(b.list_price) && b.list_price > 0 ? b.list_price : null,
     list_source_ids: strs(b.list_source_ids),

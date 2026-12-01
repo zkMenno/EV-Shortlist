@@ -111,12 +111,21 @@ export type ExploreRow = Pick<PublishedVariant, (typeof EXPLORE_FIELDS)[number]>
   pop_rank?: number;
 };
 
+export interface SourceMeta {
+  name: string;
+  licence?: string;
+  url?: string;
+}
+
+/** A source entry in <Num> and client data: plain display name or structured metadata with licence and URL. */
+export type SourceEntry = string | SourceMeta;
+
 export interface ClientCatalogue {
   release: number;
   /** The release has shortlist_scores.json (else the hero says "ranking not available yet"). */
   scores: boolean;
-  /** source id → display name, for the provenance popovers. */
-  sources: Record<string, string>;
+  /** source id → display name (+ licence and URL, T-175 / A-38 N7), for the provenance popovers. */
+  sources: Record<string, SourceEntry>;
   rows: ExploreRow[];
 }
 
@@ -157,6 +166,25 @@ export function sourceNames(sources: Source[]): Record<string, string> {
   return Object.fromEntries(sources.map((s) => [s.id, s.name]));
 }
 
+export function sourceMeta(sources: Source[]): Record<string, SourceMeta> {
+  return Object.fromEntries(
+    sources.map((s) => [
+      s.id,
+      { name: s.name, ...(s.licence ? { licence: s.licence } : {}), ...(s.url ? { url: s.url } : {}) },
+    ]),
+  );
+}
+
+export function sourceName(sources: Record<string, SourceEntry> | undefined, id: string): string {
+  const e = sources?.[id];
+  return typeof e === "string" ? e : (e?.name ?? id);
+}
+
+/** Only allow http(s) URLs in external source links. Pure, safe on server and client. */
+export function safeSourceUrl(url: string | null | undefined): string | undefined {
+  return url && /^https?:\/\//i.test(url) ? url : undefined;
+}
+
 export function toClientCatalogue(
   release: number,
   sources: Source[],
@@ -165,7 +193,7 @@ export function toClientCatalogue(
   scores?: ReleaseScores | null,
   popularity?: Map<string, Popularity>,
 ): ClientCatalogue {
-  return { release, scores: !!scores, sources: sourceNames(sources), rows: rows.map((r) => toExploreRow(r, used, scores, popularity)) };
+  return { release, scores: !!scores, sources: sourceMeta(sources), rows: rows.map((r) => toExploreRow(r, used, scores, popularity)) };
 }
 
 /** How the band was made, from the row's own fields (Decision 064, Nerd mode); undefined when nothing is known. */

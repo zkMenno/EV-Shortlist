@@ -1,10 +1,11 @@
 "use client";
 // Every number on the site goes through <Num>: it shows the value and, on hover, focus or tap,
-// where the value comes from (source + confidence). Reusable on server pages: pass plain
+// where the value comes from (source, licence + confidence). Reusable on server pages: pass plain
 // strings in `labels` (build them with numLabels(t) from "@/components/num-labels").
 import type { FieldProvenance } from "@ev/schema";
 import Link from "next/link";
-import type { ReactNode } from "react";
+import { Fragment, type ReactNode } from "react";
+import { safeSourceUrl, type SourceEntry, type SourceMeta } from "@/lib/explore-data";
 import { DASH, formatNumber } from "@/lib/format";
 import type { Level } from "@/lib/state";
 import type { NumLabels, NumTermKey } from "./num-labels";
@@ -15,8 +16,8 @@ export interface NumProps {
   /** Metric unit shown after the value, e.g. "km", "kWh". */
   unit?: string;
   provenance?: FieldProvenance | undefined;
-  /** source id → display name. */
-  sources?: Record<string, string>;
+  /** source id → display name or { name, licence, url }. */
+  sources?: Record<string, SourceEntry>;
   locale: string;
   labels: NumLabels;
   /** Max fraction digits (default 1). Nerd level shows up to 2. */
@@ -31,7 +32,7 @@ export interface NumProps {
   claim?: boolean;
   /**
    * simple: value only (details in the popover); detailed (default): + text badges;
-   * nerd: + raw value, sources and confidence inline.
+   * nerd: + raw value, sources, licence and confidence inline.
    */
   level?: Level;
   /** Release date, shown with sources at nerd level (FieldProvenance has no date yet). */
@@ -75,6 +76,12 @@ export function numBadges(provenance: FieldProvenance | undefined, labels: NumLa
   return numBadgeTerms(provenance, labels, claim).map((b) => b.text);
 }
 
+function resolveSource(entry: SourceEntry | undefined, id: string): SourceMeta {
+  if (typeof entry === "string") return { name: entry };
+  if (entry) return entry;
+  return { name: id };
+}
+
 /** A popover word linked to its glossary page (when the glossary has it), else plain text. */
 function Gloss({ labels, term, open, children }: { labels: NumLabels; term: NumTermKey; open: boolean; children: ReactNode }) {
   const href = labels.glossary?.[term];
@@ -112,7 +119,9 @@ export function Num({
   }
 
   const shown = text ?? `${formatNumber(value, locale, level === "nerd" ? Math.max(digits, 2) : digits)}${unit ? `\u00a0${unit}` : ""}`;
-  const names = provenance?.source_ids.map((s) => sources?.[s] ?? s).join(", ");
+  const resolved = (provenance?.source_ids ?? []).map((id) => ({ id, ...resolveSource(sources?.[id], id) }));
+  const names = resolved.map((s) => s.name).join(", ");
+  const licences = [...new Set(resolved.map((s) => s.licence).filter((l): l is string => Boolean(l)))];
   const badges = level === "simple" ? [] : numBadges(provenance, labels, claim);
 
   return (
@@ -126,7 +135,7 @@ export function Num({
       </button>
       {note ? <span className="text-xs text-slate-600">{note}</span> : null}
       {badges.length ? (
-        <span className="flex flex-wrap gap-1" data-testid="num-badges">
+        <span className="flex flex-wrap gap-1 font-normal" data-testid="num-badges">
           {badges.map((b) => (
             <span key={b} className="whitespace-nowrap rounded border border-slate-400 px-1 text-[0.7rem] leading-4 text-slate-700">
               {b}
@@ -135,12 +144,13 @@ export function Num({
         </span>
       ) : null}
       {level === "nerd" ? (
-        <span className="max-w-48 text-left text-[0.7rem] leading-4 text-slate-700" data-testid="num-nerd">
+        <span className="max-w-48 text-left text-[0.7rem] font-normal leading-4 text-slate-700" data-testid="num-nerd">
           {text ? <span className="block tabular-nums">raw: {value}</span> : null}
           {provenance ? (
             <span className="block">
               {names} · {labels.conf[provenance.confidence]}
               {asOf ? ` · ${asOf}` : ""}
+              {licences.length ? ` · ${licences.join(", ")}` : ""}
             </span>
           ) : (
             <span className="block">{labels.noSource}</span>
@@ -153,8 +163,34 @@ export function Num({
         {provenance ? (
           <>
             <span className="block">
-              <span className="font-semibold">{labels.source}:</span> {names}
+              <span className="font-semibold">{labels.source}:</span>{" "}
+              {resolved.map((s, i) => {
+                const href = open ? safeSourceUrl(s.url) : undefined;
+                return (
+                  <Fragment key={s.id}>
+                    {i > 0 ? ", " : null}
+                    {href ? (
+                      <a
+                        href={href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-blue-800 underline underline-offset-2"
+                        data-testid="num-source-link"
+                      >
+                        {s.name}
+                      </a>
+                    ) : (
+                      s.name
+                    )}
+                  </Fragment>
+                );
+              })}
             </span>
+            {licences.length ? (
+              <span className="block" data-testid="num-licence">
+                <span className="font-semibold">{labels.licence}:</span> {licences.join(", ")}
+              </span>
+            ) : null}
             <span className="block">
               <span className="font-semibold">
                 <Gloss labels={labels} open={open} term="confidence">
