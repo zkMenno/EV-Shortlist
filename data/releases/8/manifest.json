@@ -1,0 +1,3848 @@
+{
+ "schema": "ev-release-manifest/1",
+ "release": 8,
+ "generated_at": "2026-12-01T22:18:22+00:00",
+ "packaged_at": "2026-12-01T22:20:32+00:00",
+ "storage": {
+  "kind": "github",
+  "repo": "zkMenno/EV-Shortlist",
+  "tag": "data-v8",
+  "download_url": "https://github.com/zkMenno/EV-Shortlist/releases/download/data-v8/{asset}"
+ },
+ "counts": {
+  "rows": 419,
+  "generations": 260,
+  "files": 290,
+  "bytes": 77823948
+ },
+ "qa": {
+  "status": "review",
+  "blocking_failures": 0
+ },
+ "split": {
+  "index": "catalogue/index.json",
+  "generation": "catalogue/generations/{generation_id}.json"
+ },
+ "files": [
+  {
+   "path": "README.md",
+   "asset": "README.md",
+   "bytes": 112931,
+   "sha256": "c4cecf6f4220a286b07c8709fee1145f258130315552673147024112629782a2",
+   "in_git": true
+  },
+  {
+   "path": "catalogue/generations/abarth-500e-gen1.json",
+   "asset": "catalogue.generations.abarth-500e-gen1.json",
+   "bytes": 30461,
+   "sha256": "feadce6f4a31f9aaa95cfd101eddf36d13d30b3fd3d89d83b4700270a1760b7a",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/abarth-600e-gen1.json",
+   "asset": "catalogue.generations.abarth-600e-gen1.json",
+   "bytes": 242,
+   "sha256": "759d30bbf29263a65b35a12902f954b85c142918d7f8ec4dc8f7f67e94715653",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/aion-v-gen1.json",
+   "asset": "catalogue.generations.aion-v-gen1.json",
+   "bytes": 224,
+   "sha256": "4e03bdba5f1237c8844e7963bdc23baa16fedfae57cba1d7b28464b7fc272fd5",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/aiways-u5-gen1.json",
+   "asset": "catalogue.generations.aiways-u5-gen1.json",
+   "bytes": 1244,
+   "sha256": "06df9b78791459116440887e33bd0232a3453eae509a62588af9b95061741dfc",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/alfa-romeo-junior-elettrica-gen1.json",
+   "asset": "catalogue.generations.alfa-romeo-junior-elettrica-gen1.json",
+   "bytes": 302,
+   "sha256": "4c527f391833748390cf5d7d27ea1cbbc61c98b62747ff148adab43ba836788e",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/alpine-a290-gen1.json",
+   "asset": "catalogue.generations.alpine-a290-gen1.json",
+   "bytes": 242,
+   "sha256": "dd51f1e410c0a4d8eac1ce2bac47db0967d1468dfbeea9b0d134237270ac0841",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/audi-a2-e-tron-gen1.json",
+   "asset": "catalogue.generations.audi-a2-e-tron-gen1.json",
+   "bytes": 1207,
+   "sha256": "39c2d4fd06d4702dd965ebf72e879e8e1821dcdb12ff00e3dc723e4b9a732491",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/audi-a6-e-tron-gen1.json",
+   "asset": "catalogue.generations.audi-a6-e-tron-gen1.json",
+   "bytes": 55846,
+   "sha256": "932d1433d4ebd0b1e5812c1c19197ce1fdc2202e0efce798355e1553f297b167",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/audi-e-tron-ge.json",
+   "asset": "catalogue.generations.audi-e-tron-ge.json",
+   "bytes": 214477,
+   "sha256": "7817b1824bf57f8e702d2aff0c84467d3f170d4368718ed2d227a98052bc5ccd",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/audi-e-tron-gt-facelift.json",
+   "asset": "catalogue.generations.audi-e-tron-gt-facelift.json",
+   "bytes": 67456,
+   "sha256": "d9b6fbe597711622dadba65faea0c78ea3cc67be34a5aed5f29982ba8a7b9dea",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/audi-e-tron-gt-gen1.json",
+   "asset": "catalogue.generations.audi-e-tron-gt-gen1.json",
+   "bytes": 53694,
+   "sha256": "78e5a3aaa242dcc92db171ef956709dec38894d9db02447d57bc23d2cf321f80",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/audi-e-tron-q8.json",
+   "asset": "catalogue.generations.audi-e-tron-q8.json",
+   "bytes": 278682,
+   "sha256": "67969329a2a145b77620b6e28a0a142112110c65e4035646e3c71f165a10c0e8",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/audi-q4-e-tron-gen1.json",
+   "asset": "catalogue.generations.audi-q4-e-tron-gen1.json",
+   "bytes": 240097,
+   "sha256": "caca6d00a834fba32f9c479c3186165882df2d8f3982f7bd574600a089c87d23",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/audi-q6-e-tron-gen1.json",
+   "asset": "catalogue.generations.audi-q6-e-tron-gen1.json",
+   "bytes": 99852,
+   "sha256": "7417157c4bc1db8ca6d6cc3bcaa89b1127f02284a27e5069893fabfbe59f30e7",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/bluecar-bluecar-gen1.json",
+   "asset": "catalogue.generations.bluecar-bluecar-gen1.json",
+   "bytes": 268,
+   "sha256": "382ad0484823a7ea0d339bcf27c474b40813adc56843d69b526bbecec23522cd",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/bluecar-bluesummer-gen1.json",
+   "asset": "catalogue.generations.bluecar-bluesummer-gen1.json",
+   "bytes": 269,
+   "sha256": "5c816bb8439bb7ef8f3ec8b2e2d93e1cb9d8658be2c008c0c922577bfe51051b",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/bmw-i3-i01.json",
+   "asset": "catalogue.generations.bmw-i3-i01.json",
+   "bytes": 156444,
+   "sha256": "75f00f548efc3ac4a8d57cf0fb20ad6ba0141fec053a192ba346e35199c9e12e",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/bmw-i4-g26.json",
+   "asset": "catalogue.generations.bmw-i4-g26.json",
+   "bytes": 215557,
+   "sha256": "bef8b806d2847d2ed0101bff412b0869659929bbc0c54b2e120ef6ccb307ddfe",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/bmw-i5-gen1.json",
+   "asset": "catalogue.generations.bmw-i5-gen1.json",
+   "bytes": 197181,
+   "sha256": "3c019b15ee8938d6d1826266b451a5ec9feaeaef9a8661d74e91e955eb6585b8",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/bmw-i7-g70.json",
+   "asset": "catalogue.generations.bmw-i7-g70.json",
+   "bytes": 87260,
+   "sha256": "86dc4e5de24bac1dee9855d4693a404fb855ce5fd1f1047f8e15b8025333d683",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/bmw-ix-gen1.json",
+   "asset": "catalogue.generations.bmw-ix-gen1.json",
+   "bytes": 150303,
+   "sha256": "ab0b5bb1e78c5a3b4e004b6156e425254652bd6df52cfdb76e9ec35d5fbbdd00",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/bmw-ix1-gen1.json",
+   "asset": "catalogue.generations.bmw-ix1-gen1.json",
+   "bytes": 94295,
+   "sha256": "ab342dfc456c578df0b2bbb9232959f77e30aa6bf59d58e3cdc43f4790c84ba9",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/bmw-ix2-gen1.json",
+   "asset": "catalogue.generations.bmw-ix2-gen1.json",
+   "bytes": 44168,
+   "sha256": "1d70221f55d88092038f1714ae12bdefd94e12d0ebd171eb939bc856a329c88b",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/bmw-ix3-gen1.json",
+   "asset": "catalogue.generations.bmw-ix3-gen1.json",
+   "bytes": 42810,
+   "sha256": "3682d22b4dbc88db949fce6df3556de145748048477cd614c06a7e3307ce4403",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/bmw-ix3-gen2.json",
+   "asset": "catalogue.generations.bmw-ix3-gen2.json",
+   "bytes": 1105,
+   "sha256": "ee6ce3c20ac7526e3d68358e7e23de81011829dd95f12cee16a9be03b2833772",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/byd-atto-2-gen1.json",
+   "asset": "catalogue.generations.byd-atto-2-gen1.json",
+   "bytes": 241,
+   "sha256": "6bb29a1b4a92c1e9ec798be15579db1aad6fa91a9da38edc946d7b3e009e9293",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/byd-atto-3-gen1.json",
+   "asset": "catalogue.generations.byd-atto-3-gen1.json",
+   "bytes": 76455,
+   "sha256": "11414bde8978d2882d5dd79d38f338ee28a764a993ac0bbab42ca46b88ebfd4c",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/byd-dolphin-gen1.json",
+   "asset": "catalogue.generations.byd-dolphin-gen1.json",
+   "bytes": 80002,
+   "sha256": "3f447782952b77dda16a25d61527a05ac9e85fe690983d87cdcc7ccf87fb0734",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/byd-dolphin-surf-gen1.json",
+   "asset": "catalogue.generations.byd-dolphin-surf-gen1.json",
+   "bytes": 265,
+   "sha256": "10a0a15267510cd90deb8bc3b2bf1659857c1a83c51e1d3e57fe8c0dcd4c1499",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/byd-han-gen1.json",
+   "asset": "catalogue.generations.byd-han-gen1.json",
+   "bytes": 17734,
+   "sha256": "7ad26a105ed7acf0aa09e29e00d9725b03f54e73b2097b08a1f02b1537712514",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/byd-seal-gen1.json",
+   "asset": "catalogue.generations.byd-seal-gen1.json",
+   "bytes": 69809,
+   "sha256": "3d109877ee1fe3e411c9c5ee65416f220b0053ee5f41a80d7fa926695604c8f1",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/byd-seal-u-gen1.json",
+   "asset": "catalogue.generations.byd-seal-u-gen1.json",
+   "bytes": 241,
+   "sha256": "5d4d271254f4b3285507628e8c350da82c6110c3bae6e68b74e0431b549bbebb",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/byd-sealion-7-gen1.json",
+   "asset": "catalogue.generations.byd-sealion-7-gen1.json",
+   "bytes": 52587,
+   "sha256": "61b584ec3cfd2fac26e1ad9c68c66eef7506642cb935e3f388fda5ba22b2ddc3",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/byd-tang-gen1.json",
+   "asset": "catalogue.generations.byd-tang-gen1.json",
+   "bytes": 22738,
+   "sha256": "554d3f2f18ae4d7e90144499eb5eea7bc38c11eeb8bad64d1a681ca3f871e4a9",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/cadillac-lyriq-gen1.json",
+   "asset": "catalogue.generations.cadillac-lyriq-gen1.json",
+   "bytes": 34251,
+   "sha256": "b4773a62cc2456ba3bb65bc5553beb19a7d1497ca4122c95e9d0b3c9bdf063bb",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/citroen-c-zero-gen1.json",
+   "asset": "catalogue.generations.citroen-c-zero-gen1.json",
+   "bytes": 253,
+   "sha256": "825f9cbcadc9afdb82487bb295ab9a10830b7160182524f9a0120c1f65eeae69",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/citroen-e-berlingo-b9.json",
+   "asset": "catalogue.generations.citroen-e-berlingo-b9.json",
+   "bytes": 277,
+   "sha256": "9d088296650b7e3d07f634adb76188b81d897f2abb45a7017d64eb3270d330a8",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/citroen-e-berlingo-gen3.json",
+   "asset": "catalogue.generations.citroen-e-berlingo-gen3.json",
+   "bytes": 31575,
+   "sha256": "11a67f8e4d1e2981ec5aab678a573fd8b03919631283bde32b476f4326c377bc",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/citroen-e-c3-aircross-gen1.json",
+   "asset": "catalogue.generations.citroen-e-c3-aircross-gen1.json",
+   "bytes": 282,
+   "sha256": "cb51e6fceb3185a0bb02f4ad0f952de8b5380d619790a553dc969bd1b6c7e17e",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/citroen-e-c3-gen1.json",
+   "asset": "catalogue.generations.citroen-e-c3-gen1.json",
+   "bytes": 42936,
+   "sha256": "c1ecab5e755609857ccd41df8d1d8ad899b63747341150e93b2699e9a24961f2",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/citroen-e-c4-c41.json",
+   "asset": "catalogue.generations.citroen-e-c4-c41.json",
+   "bytes": 76300,
+   "sha256": "d642d6db78c7ae5f37f93498a12155e6529a011c9ce2227c490e431734bb4c5f",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/citroen-e-c5-aircross-gen1.json",
+   "asset": "catalogue.generations.citroen-e-c5-aircross-gen1.json",
+   "bytes": 289,
+   "sha256": "4432dd943b29281e49f84f21bfe5fc75db7ea45153213f65a11a353e228de97f",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/citroen-e-mehari-gen1.json",
+   "asset": "catalogue.generations.citroen-e-mehari-gen1.json",
+   "bytes": 261,
+   "sha256": "7839d1dc1d1dc1d182f0fbafb3421e8e0d8af31709658b1b9963042dc1748185",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/citroen-e-spacetourer-gen1.json",
+   "asset": "catalogue.generations.citroen-e-spacetourer-gen1.json",
+   "bytes": 95351,
+   "sha256": "8629cc56454837cf149b0f2f18ffe68a194fd3a6dd45076794389e788dc53a22",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/cupra-born-gen1.json",
+   "asset": "catalogue.generations.cupra-born-gen1.json",
+   "bytes": 195938,
+   "sha256": "125f2906f896ed0f2015efeea97f0ea11d800a010c8b431ed6ecf69d04d847af",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/cupra-tavascan-gen1.json",
+   "asset": "catalogue.generations.cupra-tavascan-gen1.json",
+   "bytes": 35578,
+   "sha256": "e612037a4c1395b2b0595605f8b7db1cfb8a47263176cb0753cb08f3c0c733dc",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/dacia-spring-gen1.json",
+   "asset": "catalogue.generations.dacia-spring-gen1.json",
+   "bytes": 119527,
+   "sha256": "48d34426fb0730e247e75d3f1cd90bbb1e936e2ce529d31a3f3e0ecba2a43a92",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/deepal-s05-gen1.json",
+   "asset": "catalogue.generations.deepal-s05-gen1.json",
+   "bytes": 238,
+   "sha256": "b9b63745202f6edfb7b3f4ee38566f33fc63b646723acb8ec9dd6884f6c31134",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/deepal-s07-gen1.json",
+   "asset": "catalogue.generations.deepal-s07-gen1.json",
+   "bytes": 238,
+   "sha256": "fd890058c72c7e3f45a6cc48a9e0ebc8288242c6b9c16eabe124b7f8f68e5457",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/dongfeng-box-gen1.json",
+   "asset": "catalogue.generations.dongfeng-box-gen1.json",
+   "bytes": 244,
+   "sha256": "325ec2825e6b95cc8040057d71b4451f930cbfc40f9651c8b318dc78fb23566c",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/dr-eq1-gen1.json",
+   "asset": "catalogue.generations.dr-eq1-gen1.json",
+   "bytes": 238,
+   "sha256": "6f9e3cc8827708eca2a0ebf9f38713b01e92619d58a967dcf84c6203360daeda",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/ds-3-e-tense-crossback.json",
+   "asset": "catalogue.generations.ds-3-e-tense-crossback.json",
+   "bytes": 1929,
+   "sha256": "9fd4cfb64ae61de38fdd91136a87aebcb569f1b04aaa67536350ae13bf95cef3",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/ds-3-e-tense-facelift.json",
+   "asset": "catalogue.generations.ds-3-e-tense-facelift.json",
+   "bytes": 23967,
+   "sha256": "3f72d18f347d89ae8a60ef409b037efc2b9107d717c4e7eaebdefd7c89d83621",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/ds-n8-gen1.json",
+   "asset": "catalogue.generations.ds-n8-gen1.json",
+   "bytes": 224,
+   "sha256": "79271e0ce18860703d6956dabb3da3ef09622dac13a93859c9f38dab706f21a9",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/ego-life-gen1.json",
+   "asset": "catalogue.generations.ego-life-gen1.json",
+   "bytes": 233,
+   "sha256": "4d8a93c0db14c79fe15d8d0306e9b59728813f24c88ba696ae6c5097cfc356b2",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/elaris-pio-gen1.json",
+   "asset": "catalogue.generations.elaris-pio-gen1.json",
+   "bytes": 238,
+   "sha256": "24c0cc6485aa499cdad539ab90731aad569590faab2fa229ba3c745325954bd2",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/exlantix-et-gen1.json",
+   "asset": "catalogue.generations.exlantix-et-gen1.json",
+   "bytes": 240,
+   "sha256": "84fc4809494a2b2147a440b847e1b82837da1899ea7a76001f6e77d9775e956a",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/fiat-500e-312.json",
+   "asset": "catalogue.generations.fiat-500e-312.json",
+   "bytes": 14713,
+   "sha256": "da9c361e540aab58feda1bfa641aca4631b726ae4891f042473ffdce110e6bd7",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/fiat-500e-332.json",
+   "asset": "catalogue.generations.fiat-500e-332.json",
+   "bytes": 185224,
+   "sha256": "08aba1621ac0dd36b20380cfd119fcec42d61206ddaeb1be12d701d98eb76afb",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/fiat-600e-gen1.json",
+   "asset": "catalogue.generations.fiat-600e-gen1.json",
+   "bytes": 61196,
+   "sha256": "c54abeae2d262b77eb7692dd9092431284d8eb3391db34d5c83e28e44ca53961",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/fiat-e-doblo-gen1.json",
+   "asset": "catalogue.generations.fiat-e-doblo-gen1.json",
+   "bytes": 249,
+   "sha256": "d9ad25f3cda5847d8276c67ff0d850bc318ce0f27d0af98102ff687ad937f39f",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/fiat-e-ulysse-gen1.json",
+   "asset": "catalogue.generations.fiat-e-ulysse-gen1.json",
+   "bytes": 949,
+   "sha256": "06f04b2cc321195cc451a45979e4df284741892f04fc71535fcc20f4187624d5",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/fiat-grande-panda-gen1.json",
+   "asset": "catalogue.generations.fiat-grande-panda-gen1.json",
+   "bytes": 268,
+   "sha256": "ca1b4d1a16599827a7ede74c641e187ec747ccb8f1b0430cceb1cbaaa81f0c11",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/fisker-ocean-gen1.json",
+   "asset": "catalogue.generations.fisker-ocean-gen1.json",
+   "bytes": 246,
+   "sha256": "95fc381636cbf51dc45dc208c998d0d534e88b09e3f241666c8750bd03291efb",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/ford-capri-gen1.json",
+   "asset": "catalogue.generations.ford-capri-gen1.json",
+   "bytes": 25327,
+   "sha256": "50e38b3a535617bd575d09095a639b5cc40e51ae7ae7ae660174864433164761",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/ford-e-tourneo-courier-gen1.json",
+   "asset": "catalogue.generations.ford-e-tourneo-courier-gen1.json",
+   "bytes": 19578,
+   "sha256": "e0d9a3aef959025b5255b92475abe8582fced396dc8b0fca1d7772391b598420",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/ford-e-tourneo-custom-gen1.json",
+   "asset": "catalogue.generations.ford-e-tourneo-custom-gen1.json",
+   "bytes": 284,
+   "sha256": "dec2a09baf690c0fad70b0c707538c659c4237457aabc71937a4ec51814b9f1d",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/ford-explorer-gen1.json",
+   "asset": "catalogue.generations.ford-explorer-gen1.json",
+   "bytes": 18770,
+   "sha256": "dec9d1e732222bd1ac4969220d0e1b89d5a21cf1c96485653a5d325ebe905281",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/ford-mustang-mach-e-gen1.json",
+   "asset": "catalogue.generations.ford-mustang-mach-e-gen1.json",
+   "bytes": 208016,
+   "sha256": "e07d1e618a0783cd250a075094649276062d1246f6013e6263206c45e0679e05",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/ford-puma-gen-e-gen1.json",
+   "asset": "catalogue.generations.ford-puma-gen-e-gen1.json",
+   "bytes": 11633,
+   "sha256": "c1a59e059e026c2ba62ff0a729f571e9d4786a021acc0b8aae957b38918fe72a",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/geely-e5-gen1.json",
+   "asset": "catalogue.generations.geely-e5-gen1.json",
+   "bytes": 1152,
+   "sha256": "e81201c88f9c82e279f8eb826efb6b6ff1211056cb1a64072f46661b395c8434",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/genesis-gv60-gen1.json",
+   "asset": "catalogue.generations.genesis-gv60-gen1.json",
+   "bytes": 55028,
+   "sha256": "46189b63df6f33ce97871964bfce254ed6ccb74cbccb63e398c396ebe62160da",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/gwm-ora-03-gen1.json",
+   "asset": "catalogue.generations.gwm-ora-03-gen1.json",
+   "bytes": 13856,
+   "sha256": "ff3153d52f3e9e4d8cb60bf41c1a430f49e9bd63a4d15a1de4c1cd7f56c00071",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/honda-e-gen1.json",
+   "asset": "catalogue.generations.honda-e-gen1.json",
+   "bytes": 23969,
+   "sha256": "f6523377009c2f0e3df1c3ec92d047dc951f40b57b5a0112162803617b2bc474",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/honda-e-ny1-gen1.json",
+   "asset": "catalogue.generations.honda-e-ny1-gen1.json",
+   "bytes": 243,
+   "sha256": "a2802a0decb888bddf9f5a78204addd2d1241cd2bb82e7e7c8691c06d79573aa",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/hongqi-e-hs9-gen1.json",
+   "asset": "catalogue.generations.hongqi-e-hs9-gen1.json",
+   "bytes": 28760,
+   "sha256": "c95ca513419c014fe4aec57a8978631784d25b8c68eeb5d45d77fc498b1361c7",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/hongqi-ehs7-gen1.json",
+   "asset": "catalogue.generations.hongqi-ehs7-gen1.json",
+   "bytes": 242,
+   "sha256": "46c2bea35fe8b09fb85ca583ed339f7c8dc4ff79c9934ebd7011769d0e70783c",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/hyundai-inster-gen1.json",
+   "asset": "catalogue.generations.hyundai-inster-gen1.json",
+   "bytes": 29750,
+   "sha256": "8edf1176c16e9452b57183cc9be765f254edd75e8e2941f0082fdd24e72f94c9",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/hyundai-ioniq-3-gen1.json",
+   "asset": "catalogue.generations.hyundai-ioniq-3-gen1.json",
+   "bytes": 1269,
+   "sha256": "1e01102caf9563be0e70e8c748f44595ab201a06556c8b34c81632ad6467adc8",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/hyundai-ioniq-5-facelift.json",
+   "asset": "catalogue.generations.hyundai-ioniq-5-facelift.json",
+   "bytes": 107168,
+   "sha256": "f121bd127aacb7c7bdd1cfb283cfb55e1a43c9683fc156c152644bec10ce4c52",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/hyundai-ioniq-5-gen1.json",
+   "asset": "catalogue.generations.hyundai-ioniq-5-gen1.json",
+   "bytes": 112306,
+   "sha256": "28ee882e178747c521d028ee9e6ffdd5883423b15d0b74f383c49d4d71f8bbf2",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/hyundai-ioniq-6-gen1.json",
+   "asset": "catalogue.generations.hyundai-ioniq-6-gen1.json",
+   "bytes": 114918,
+   "sha256": "747d0d36caf7aaa01473c3539b86fd5e1501f3fee6ae1a319158d9e8bd50efbf",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/hyundai-ioniq-9-gen1.json",
+   "asset": "catalogue.generations.hyundai-ioniq-9-gen1.json",
+   "bytes": 17605,
+   "sha256": "90c84423bcbaec3135687e7d3154780590a822ed8a7b9893126d02bb4a452582",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/hyundai-ioniq-electric-gen1.json",
+   "asset": "catalogue.generations.hyundai-ioniq-electric-gen1.json",
+   "bytes": 47752,
+   "sha256": "9c2e6b4f500fc757ae8fcf53f2654fb7bc8b95862d79595d45963e172f5763cd",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/hyundai-kona-electric-os.json",
+   "asset": "catalogue.generations.hyundai-kona-electric-os.json",
+   "bytes": 73831,
+   "sha256": "3a9effcc1e6be4055fc197a89286ccdd17cf6a909923bfd487a74a36a50fd038",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/hyundai-kona-electric-sx2.json",
+   "asset": "catalogue.generations.hyundai-kona-electric-sx2.json",
+   "bytes": 60714,
+   "sha256": "138c3b29ebeff475c5a131bee4afc952c62b624ca04fd0fa56c39ffcfd6e44bf",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/jac-e-js4-gen1.json",
+   "asset": "catalogue.generations.jac-e-js4-gen1.json",
+   "bytes": 237,
+   "sha256": "cd30317e6c62a3cbe7e78b5ed0bca7a613abbfeafa40c67091e30389857b0d03",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/jaecoo-5-ev-gen1.json",
+   "asset": "catalogue.generations.jaecoo-5-ev-gen1.json",
+   "bytes": 242,
+   "sha256": "c465901fc8a707655e1e65765b8f8e0963a937a14c4ef93b17649bd37258f834",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/jaguar-i-pace-x590.json",
+   "asset": "catalogue.generations.jaguar-i-pace-x590.json",
+   "bytes": 44248,
+   "sha256": "44564e2b695ae5501b6f3275a38692c2c02e5618793ed39b1b9336a7cb3e2ad8",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/jeep-avenger-gen1.json",
+   "asset": "catalogue.generations.jeep-avenger-gen1.json",
+   "bytes": 21640,
+   "sha256": "e6a37f16dc5b4f5710ed405a7783ee37d072a59384cbf2a82ae929cee5cb5f3d",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/kia-ev3-gen1.json",
+   "asset": "catalogue.generations.kia-ev3-gen1.json",
+   "bytes": 40957,
+   "sha256": "7d5639609f68b5fe935742fdaa9dc371acacd22ff04862fb828a756f0e5b141c",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/kia-ev4-gen1.json",
+   "asset": "catalogue.generations.kia-ev4-gen1.json",
+   "bytes": 1130,
+   "sha256": "e233fdbfecb1d4c3ac90983a1cb225ea184d6ab39dd18b08efe10970f9ef325c",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/kia-ev5-gen1.json",
+   "asset": "catalogue.generations.kia-ev5-gen1.json",
+   "bytes": 229,
+   "sha256": "b46cc363b8d49b864b294632318c61609276a86fcaf81bdbbb171501f71639ce",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/kia-ev6-facelift.json",
+   "asset": "catalogue.generations.kia-ev6-facelift.json",
+   "bytes": 53443,
+   "sha256": "4e7139aa166b6dc7fc0db2880b5086d4a482ee8fed1a38b1800b484d00d2572c",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/kia-ev6-gen1.json",
+   "asset": "catalogue.generations.kia-ev6-gen1.json",
+   "bytes": 70142,
+   "sha256": "32f46ad825441efb3009f94cc1cf9e1a9b22b956cfa1d77b10b248d2d1cce463",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/kia-ev9-gen1.json",
+   "asset": "catalogue.generations.kia-ev9-gen1.json",
+   "bytes": 75724,
+   "sha256": "9c6f1c8d289339fc328a65017f0e5fafbe60669dbfb76a67d5ae1ca3f8e26702",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/kia-niro-ev-de.json",
+   "asset": "catalogue.generations.kia-niro-ev-de.json",
+   "bytes": 66051,
+   "sha256": "b1c5ea091d734d96848fe9f1c78abfd8a6048b52ef95b156f0568ec934a5a6b2",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/kia-niro-ev-sg2.json",
+   "asset": "catalogue.generations.kia-niro-ev-sg2.json",
+   "bytes": 25701,
+   "sha256": "8200b0d64f24071087680984d0c52cf66a78651985430c49e9ae11ce4519408a",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/kia-pv5-passenger-gen1.json",
+   "asset": "catalogue.generations.kia-pv5-passenger-gen1.json",
+   "bytes": 269,
+   "sha256": "d71a561edf636bdea201e43ebc7f45d82d0d3f584b8b9efd696719f8aeedf456",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/kia-soul-ev-ps.json",
+   "asset": "catalogue.generations.kia-soul-ev-ps.json",
+   "bytes": 20406,
+   "sha256": "bc7104f7c3d50c1bca0be4ae2ef0cccd8747066d20e58f1770e3fcf4c3233d03",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/kia-soul-ev-sk3.json",
+   "asset": "catalogue.generations.kia-soul-ev-sk3.json",
+   "bytes": 55321,
+   "sha256": "2f2f5546b28e9170befa6494317ddc137148e0faae7c8c600648e1183bc385e8",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/lancia-ypsilon-electric-gen1.json",
+   "asset": "catalogue.generations.lancia-ypsilon-electric-gen1.json",
+   "bytes": 298,
+   "sha256": "380acb09ba8449d0840965776e79a4c86d1ec766ac136ad492fef154f6bb8b4e",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/leapmotor-b05-gen1.json",
+   "asset": "catalogue.generations.leapmotor-b05-gen1.json",
+   "bytes": 1196,
+   "sha256": "be9668f213d6c3f1e42f7551ff384df2b97d21586c0fc60f49289b9cd2ec33bd",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/leapmotor-b10-gen1.json",
+   "asset": "catalogue.generations.leapmotor-b10-gen1.json",
+   "bytes": 21731,
+   "sha256": "6e7162e3ed99c796290dbf547431b741ee378c0f052601625582450b89463165",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/leapmotor-c10-gen1.json",
+   "asset": "catalogue.generations.leapmotor-c10-gen1.json",
+   "bytes": 22225,
+   "sha256": "70fb6d5a60635fdf478766b1600b0e676bc71f64a08efc72d834a6cc6f0d102b",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/lexus-rz-gen1.json",
+   "asset": "catalogue.generations.lexus-rz-gen1.json",
+   "bytes": 71754,
+   "sha256": "ddc00c89df604093a1083b44686c5742a746bd9e235c09ce250f0eb8f1258934",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/lexus-ux-300e-gen1.json",
+   "asset": "catalogue.generations.lexus-ux-300e-gen1.json",
+   "bytes": 23549,
+   "sha256": "c7c8aaa39bfb724ded5ef87cdb648bc633e439366aee56a29b56cccc381a438a",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/lotus-eletre-gen1.json",
+   "asset": "catalogue.generations.lotus-eletre-gen1.json",
+   "bytes": 66347,
+   "sha256": "5f82106950449e3a216f4372dcf8608806c1120a98469bce0ec6fd1d9216f9c4",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/lotus-emeya-gen1.json",
+   "asset": "catalogue.generations.lotus-emeya-gen1.json",
+   "bytes": 24365,
+   "sha256": "086dd3cee778cec0da4762d19b7782dd25b82b96b07b6a2aae3443737934e998",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/lucid-air-gen1.json",
+   "asset": "catalogue.generations.lucid-air-gen1.json",
+   "bytes": 85397,
+   "sha256": "9505012597f5ab304c601a9835ee840548ac8cf93df9e0a847fbd7d41d0446c7",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/lucid-gravity-gen1.json",
+   "asset": "catalogue.generations.lucid-gravity-gen1.json",
+   "bytes": 22778,
+   "sha256": "26bfd930d1b06f99a36f280c604cab2a508b3ec02de84a19fc362f4ac25ffbbc",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/lynk-co-02-gen1.json",
+   "asset": "catalogue.generations.lynk-co-02-gen1.json",
+   "bytes": 1214,
+   "sha256": "47296c9f1f5c5da5131fb0a1c94656ba31c6a5d289805e0f34571ed0b3441d6f",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/maserati-granturismo-folgore-gen1.json",
+   "asset": "catalogue.generations.maserati-granturismo-folgore-gen1.json",
+   "bytes": 308,
+   "sha256": "93bb7c6b0fe792950dcbf9be7f2c568dce44b80c6267be1197c881cef7c092f1",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/maserati-grecale-folgore-gen1.json",
+   "asset": "catalogue.generations.maserati-grecale-folgore-gen1.json",
+   "bytes": 18471,
+   "sha256": "91b24e320a06012cd22a21b1354eb44f6f2ebc7986d58c1a55512de7477b52cd",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/maxus-euniq-5-gen1.json",
+   "asset": "catalogue.generations.maxus-euniq-5-gen1.json",
+   "bytes": 251,
+   "sha256": "ea9dc9d8b759bc614d03c962d1fc8883ccdd731cd11525b1e906d5b2ae1e54e5",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/maxus-euniq-6-gen1.json",
+   "asset": "catalogue.generations.maxus-euniq-6-gen1.json",
+   "bytes": 251,
+   "sha256": "709f108cc0070471ac75b0c4a2ba95a87946a75df03d224922bfe985a3e23057",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/maxus-mifa-9-gen1.json",
+   "asset": "catalogue.generations.maxus-mifa-9-gen1.json",
+   "bytes": 247,
+   "sha256": "63d98d813996c06c4f5b33658e85028b4038bf3e94a9ef0a568693f0ee2a9c98",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/mazda-6e-gen1.json",
+   "asset": "catalogue.generations.mazda-6e-gen1.json",
+   "bytes": 231,
+   "sha256": "9b4cd58088e51581c73be0648bf206f38bac030cae432421f1111cfb6072423c",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/mazda-mx-30-gen1.json",
+   "asset": "catalogue.generations.mazda-mx-30-gen1.json",
+   "bytes": 31082,
+   "sha256": "3cc19b476d46da9051d8d70f20e8a42ea7811417ec37612f5f4c53c9f5ad1ef2",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/mercedes-b-250-e-w242.json",
+   "asset": "catalogue.generations.mercedes-b-250-e-w242.json",
+   "bytes": 282,
+   "sha256": "3eb9829e713048630da2392ce05e491ae87190b3651d4920bbf27b70b9aa4a9e",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/mercedes-cla-gen1.json",
+   "asset": "catalogue.generations.mercedes-cla-gen1.json",
+   "bytes": 28310,
+   "sha256": "387f31feb357f43f8df9fbe5676b8ceb8970ec2d358408f9324cef0af908752b",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/mercedes-eqa-h243.json",
+   "asset": "catalogue.generations.mercedes-eqa-h243.json",
+   "bytes": 175165,
+   "sha256": "a5c0a3e3afed30e9e0501f4bc7408ab03911c2ea0346fbc6a66e7ca2ef9b2401",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/mercedes-eqb-gen1.json",
+   "asset": "catalogue.generations.mercedes-eqb-gen1.json",
+   "bytes": 192893,
+   "sha256": "04f42252fc4cfb6eef438d30366b490823203431d8b30814e6621dde9d9db95a",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/mercedes-eqb-glb.json",
+   "asset": "catalogue.generations.mercedes-eqb-glb.json",
+   "bytes": 1311,
+   "sha256": "386539a19e193fb75c1b3e5ea0ad8e287257ca4e06b863bbaa42c306fd087a12",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/mercedes-eqc-n293.json",
+   "asset": "catalogue.generations.mercedes-eqc-n293.json",
+   "bytes": 32343,
+   "sha256": "870c4321dddd2753cfad65b90cc7a0a1447e73248595c78c3e79350623365ab3",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/mercedes-eqe-gen1.json",
+   "asset": "catalogue.generations.mercedes-eqe-gen1.json",
+   "bytes": 261849,
+   "sha256": "a4213dc494c88f70a93ba90d8d792a851670cd1c8ea4d5529c0697265edcb172",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/mercedes-eqe-suv-gen1.json",
+   "asset": "catalogue.generations.mercedes-eqe-suv-gen1.json",
+   "bytes": 54597,
+   "sha256": "695e12638bfc15e202a1775ef09c9b693cda8f788225193eecf9dc583d8656e0",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/mercedes-eqs-gen1.json",
+   "asset": "catalogue.generations.mercedes-eqs-gen1.json",
+   "bytes": 161161,
+   "sha256": "0270300a5162d788e5769197820f610db32b7d6757249029594856fed45d53cf",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/mercedes-eqs-suv-gen1.json",
+   "asset": "catalogue.generations.mercedes-eqs-suv-gen1.json",
+   "bytes": 47012,
+   "sha256": "bfd3052e05a2e1bde6915601947e721539b2a23b7ae3b2deb58d9ddd9da24056",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/mercedes-eqt-gen1.json",
+   "asset": "catalogue.generations.mercedes-eqt-gen1.json",
+   "bytes": 244,
+   "sha256": "d35474580bf0e0b0cb32546f4d24106c5dc399b11729b7e445a930b45d81cda8",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/mercedes-eqv-gen1.json",
+   "asset": "catalogue.generations.mercedes-eqv-gen1.json",
+   "bytes": 192987,
+   "sha256": "5dc8a4d0ac682ab6876eff7632058a65749b6cd1f5c313edcbcfbac0921fb2a9",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/mercedes-evito-tourer-gen1.json",
+   "asset": "catalogue.generations.mercedes-evito-tourer-gen1.json",
+   "bytes": 986,
+   "sha256": "7716f9cd5cde6b3770281bd58fdad8f9dcc33c8ea96ec2e6675c1c3cdd64dde6",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/mercedes-g-580-gen1.json",
+   "asset": "catalogue.generations.mercedes-g-580-gen1.json",
+   "bytes": 26985,
+   "sha256": "c32696c15252f0f966be112feae5820170d3e32b3bc4d606ca5a0c246e8a1acd",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/mg-cyberster-gen1.json",
+   "asset": "catalogue.generations.mg-cyberster-gen1.json",
+   "bytes": 20184,
+   "sha256": "6ac408277314dacc2698e969e525b092e64fef934b8879c7a9994afc0b40155a",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/mg-im6-gen1.json",
+   "asset": "catalogue.generations.mg-im6-gen1.json",
+   "bytes": 10057,
+   "sha256": "d0cb1e8f4e65c172f26fabf8d3465e0035e5da034c86df2f8737f0816470f853",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/mg-marvel-r-gen1.json",
+   "asset": "catalogue.generations.mg-marvel-r-gen1.json",
+   "bytes": 33875,
+   "sha256": "11404fd4b0538d79db8faa51bb24e6e47b046ad67ae334555d883881e16bdcf3",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/mg-mg4-gen1.json",
+   "asset": "catalogue.generations.mg-mg4-gen1.json",
+   "bytes": 131339,
+   "sha256": "4f3c2ae6de8c823baa2841de2a01c9ae282116f175189a8e5b04a99352172cab",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/mg-mg5-gen1.json",
+   "asset": "catalogue.generations.mg-mg5-gen1.json",
+   "bytes": 1920,
+   "sha256": "23351b8dad5c60fd689b22f8a2098d5cbc3fb97fcf09c50bef962358ecc29993",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/mg-s5-gen1.json",
+   "asset": "catalogue.generations.mg-s5-gen1.json",
+   "bytes": 15004,
+   "sha256": "b4c90745f12b3ed843a34a8d26009f306b1054d82c9d4294273d5c48a1b310da",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/mg-zs-ev-gen1.json",
+   "asset": "catalogue.generations.mg-zs-ev-gen1.json",
+   "bytes": 66818,
+   "sha256": "1f3f0adf65cffd6676f5d5a017b3ae053eb433faf1b2ecbfa6d17b9f300ccca4",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/mia-mia-gen1.json",
+   "asset": "catalogue.generations.mia-mia-gen1.json",
+   "bytes": 229,
+   "sha256": "9c8846c5c138e7fd0591165519327539c55a0dc24aecb4dcb6d55b8680fa1250",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/mini-aceman-gen1.json",
+   "asset": "catalogue.generations.mini-aceman-gen1.json",
+   "bytes": 40956,
+   "sha256": "07df4970c38c605a1ebbfc723238c17e05e16c19659a297e1da255340079028d",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/mini-cooper-se-f56.json",
+   "asset": "catalogue.generations.mini-cooper-se-f56.json",
+   "bytes": 34683,
+   "sha256": "66351312fbdecdf0fc06f6874a7d0fd7ea5e342872a9e3bb05c8e0ea8d8f606e",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/mini-cooper-se-j01.json",
+   "asset": "catalogue.generations.mini-cooper-se-j01.json",
+   "bytes": 26295,
+   "sha256": "614b248df6e965f5a7504f24d0003161f5f4fddc6e11b205d04afc89286f10b1",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/mini-countryman-e-gen1.json",
+   "asset": "catalogue.generations.mini-countryman-e-gen1.json",
+   "bytes": 31185,
+   "sha256": "d6fb10303bcb2ac35157d971e154093cde42b7ca09396fa52646b2eb10c9cad7",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/mitsubishi-i-miev-gen1.json",
+   "asset": "catalogue.generations.mitsubishi-i-miev-gen1.json",
+   "bytes": 262,
+   "sha256": "6b532668d147068f46b4afe602c5d38e99023181208ab5af05191db0307c7900",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/mobilize-limo-gen1.json",
+   "asset": "catalogue.generations.mobilize-limo-gen1.json",
+   "bytes": 248,
+   "sha256": "485d2987cb446b655c6396b8cebdfdcbbe54a7273bb3a874a3c405cf509927ca",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/moke-electric-gen1.json",
+   "asset": "catalogue.generations.moke-electric-gen1.json",
+   "bytes": 257,
+   "sha256": "e65f563e6598849b67ec10ae974dba1bf093908095413cc9bece90322ce80973",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/nio-el6-gen1.json",
+   "asset": "catalogue.generations.nio-el6-gen1.json",
+   "bytes": 229,
+   "sha256": "98cca3edd3c751a176d8a8b13e0bf4571ac4d4d767ddc648e21aeb31380da097",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/nio-el7-gen1.json",
+   "asset": "catalogue.generations.nio-el7-gen1.json",
+   "bytes": 229,
+   "sha256": "25f12adc07d47edfec779ee3b77592e3ffc5cc0c44a443c637bc2f1b8378279d",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/nio-es8-gen1.json",
+   "asset": "catalogue.generations.nio-es8-gen1.json",
+   "bytes": 34513,
+   "sha256": "a19cc82dfe11e2ea4f3aa0d344ee92e68a246f284aaa17151a400e846a3552ad",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/nio-et5-gen1.json",
+   "asset": "catalogue.generations.nio-et5-gen1.json",
+   "bytes": 52335,
+   "sha256": "c6abfdfeac42a0fdc08b97a702fbffcb5d5af12e68c32a94145e0d00c1bc448e",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/nio-et5-touring-gen1.json",
+   "asset": "catalogue.generations.nio-et5-touring-gen1.json",
+   "bytes": 261,
+   "sha256": "3c9fbf4d18d32e502656924747b82da4dcf5972bbaed8522275ee41aaed7a304",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/nio-et7-gen1.json",
+   "asset": "catalogue.generations.nio-et7-gen1.json",
+   "bytes": 50533,
+   "sha256": "e94a223f7d2b429813091e7dbd31cfbbc30c86b1e0c98a6da22adc03e9095c25",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/nissan-ariya-gen1.json",
+   "asset": "catalogue.generations.nissan-ariya-gen1.json",
+   "bytes": 137391,
+   "sha256": "0a61ae1957a18161a42dcc59b822b46644d6bc5c5ec565e44bfae10930f0fc1f",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/nissan-e-nv200-gen1.json",
+   "asset": "catalogue.generations.nissan-e-nv200-gen1.json",
+   "bytes": 263,
+   "sha256": "6e96e07c5ceba2420637f4029bdf66180782d06b599ac6ff0b71642378daeb68",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/nissan-leaf-gen3.json",
+   "asset": "catalogue.generations.nissan-leaf-gen3.json",
+   "bytes": 1137,
+   "sha256": "d01a8c3223e2a36ba12a42bdde9b2be596ed702c57fc61bc44238f89fab11289",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/nissan-leaf-ze0.json",
+   "asset": "catalogue.generations.nissan-leaf-ze0.json",
+   "bytes": 34806,
+   "sha256": "b57ad56e316726512544e0ae9106af6bb43fc45c6f5e641898f40d9575955e94",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/nissan-leaf-ze1.json",
+   "asset": "catalogue.generations.nissan-leaf-ze1.json",
+   "bytes": 93232,
+   "sha256": "6eaacfa154d934bbab257cf0542a5dc40057b0aaf45b8fe3b6497cb47838cd2c",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/nissan-micra-ev-gen6.json",
+   "asset": "catalogue.generations.nissan-micra-ev-gen6.json",
+   "bytes": 29184,
+   "sha256": "8680f9d8babc0d108cea24346d2157848e0a97a58e96a3bfad903eff54dab2bb",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/nissan-townstar-ev-gen1.json",
+   "asset": "catalogue.generations.nissan-townstar-ev-gen1.json",
+   "bytes": 270,
+   "sha256": "6e5f95a28450a858c10b224cc3b58182a6c510eaddcff274e1e1eb5f326a4d2b",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/omoda-e5-gen1.json",
+   "asset": "catalogue.generations.omoda-e5-gen1.json",
+   "bytes": 244,
+   "sha256": "eeac355ab8e06581fa94578fdf1cf34d87e788feb1a067cf9b169d2d8c203cce",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/opel-ampera-e-gen1.json",
+   "asset": "catalogue.generations.opel-ampera-e-gen1.json",
+   "bytes": 3309,
+   "sha256": "ec91c5c974a312ae4b0da18dd3e79152c34f63a7166663c3cca50c123ef60386",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/opel-astra-electric-gen1.json",
+   "asset": "catalogue.generations.opel-astra-electric-gen1.json",
+   "bytes": 1258,
+   "sha256": "e87e8f478f47211185be68384a6615021754daec00cc72d8f47ddac0f98f04fa",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/opel-combo-e-life-gen1.json",
+   "asset": "catalogue.generations.opel-combo-e-life-gen1.json",
+   "bytes": 268,
+   "sha256": "d008d6490b3c6009ba3cf5f410e2a0f772c9bc8ad6221ad24bab8c3a8ef1b47e",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/opel-corsa-e-f.json",
+   "asset": "catalogue.generations.opel-corsa-e-f.json",
+   "bytes": 87024,
+   "sha256": "e8d90fd2c77f96c8ce9e9ba9ac45e114848bc023589c6351420c2ea87d744840",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/opel-frontera-gen1.json",
+   "asset": "catalogue.generations.opel-frontera-gen1.json",
+   "bytes": 261,
+   "sha256": "48b4626ec970d5c035d3a116649f238f7066ccc56c658cb4cc670d1a8af8b211",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/opel-grandland-electric-gen1.json",
+   "asset": "catalogue.generations.opel-grandland-electric-gen1.json",
+   "bytes": 299,
+   "sha256": "2cbd3b3e50e0407bcd98cffe563bf9b1f765f4cb9205cadf666c181c28d517b9",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/opel-mokka-gen1.json",
+   "asset": "catalogue.generations.opel-mokka-gen1.json",
+   "bytes": 57856,
+   "sha256": "2d1609bfeda248673ed81460b98b281ce06013a49565a47859a5e588873653ab",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/opel-zafira-e-life-gen1.json",
+   "asset": "catalogue.generations.opel-zafira-e-life-gen1.json",
+   "bytes": 2288,
+   "sha256": "a18a7e35e8e4d032404873b09732f3eea1c0a6d33b7fe00675eea92c69f7d4c2",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/peugeot-e-2008-p24.json",
+   "asset": "catalogue.generations.peugeot-e-2008-p24.json",
+   "bytes": 96664,
+   "sha256": "1a2f99b0a415f58b13b6a9894196de97bebf0dd9a909baa92232c9f1da7a03a5",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/peugeot-e-208-p21.json",
+   "asset": "catalogue.generations.peugeot-e-208-p21.json",
+   "bytes": 116755,
+   "sha256": "99769839027f72c04fa9a87fcff5cfc2a3abae747992f53675c6261acc99353d",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/peugeot-e-3008-gen1.json",
+   "asset": "catalogue.generations.peugeot-e-3008-gen1.json",
+   "bytes": 51111,
+   "sha256": "04ae3c3244d5448d7ead6fadedda0d6f29052ddf97c81741434117a8e2c85f84",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/peugeot-e-308-gen1.json",
+   "asset": "catalogue.generations.peugeot-e-308-gen1.json",
+   "bytes": 1204,
+   "sha256": "d426374e8498eca5291dae6aa7a92cd56a66c5a3cce41a9df6da5fa9abb259a3",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/peugeot-e-408-gen1.json",
+   "asset": "catalogue.generations.peugeot-e-408-gen1.json",
+   "bytes": 13492,
+   "sha256": "228661ed32ece54c6ef83f1299da7d73ba2faa9f1513c325a35706aae19c2bea",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/peugeot-e-5008-gen1.json",
+   "asset": "catalogue.generations.peugeot-e-5008-gen1.json",
+   "bytes": 49415,
+   "sha256": "0817a7809904b4d7cdf2006f642926f111ba731ede04ccca271f2388f0da6bce",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/peugeot-e-rifter-gen1.json",
+   "asset": "catalogue.generations.peugeot-e-rifter-gen1.json",
+   "bytes": 355,
+   "sha256": "2773e5a0c529fcd4c00c10bedcbb5db218e3e0aa5a1d7d9731209ad0d2e64685",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/peugeot-e-traveller-gen1.json",
+   "asset": "catalogue.generations.peugeot-e-traveller-gen1.json",
+   "bytes": 273,
+   "sha256": "2dcb63997eaffeafbc5a076066c29634880e5b4b1abfd9d0f93d0baabcd9eb62",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/peugeot-ion-gen1.json",
+   "asset": "catalogue.generations.peugeot-ion-gen1.json",
+   "bytes": 241,
+   "sha256": "6990979890d1bdb78da9705fa997b2222f37d280c3b32128922cb80d2efa5e66",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/peugeot-partner-tepee-electric-gen1.json",
+   "asset": "catalogue.generations.peugeot-partner-tepee-electric-gen1.json",
+   "bytes": 317,
+   "sha256": "63b36937c761361f3fb8b27855ca27e409a9f0c096075e28883d49bbd09e64fe",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/polestar-2-gen1.json",
+   "asset": "catalogue.generations.polestar-2-gen1.json",
+   "bytes": 222262,
+   "sha256": "4f9998948ddbb86273a5928c5366e25e23509aea36041d494f858744150ca986",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/polestar-3-gen1.json",
+   "asset": "catalogue.generations.polestar-3-gen1.json",
+   "bytes": 47407,
+   "sha256": "eaf95bb759a1bc1d8051e97cd6c4eaddd3c79853dabc2fe6af789a3465bba354",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/polestar-4-gen1.json",
+   "asset": "catalogue.generations.polestar-4-gen1.json",
+   "bytes": 54407,
+   "sha256": "cbdd075ce5a75b25dab87252cbe75bb757345d01e64c6b6fc83158ca39e5a766",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/porsche-macan-electric-gen1.json",
+   "asset": "catalogue.generations.porsche-macan-electric-gen1.json",
+   "bytes": 48975,
+   "sha256": "f39cbc4cfdf3cbc0f872c75bb51c952963e139fd11dc31d9f64d81c3c9653e87",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/porsche-taycan-gen1.json",
+   "asset": "catalogue.generations.porsche-taycan-gen1.json",
+   "bytes": 291469,
+   "sha256": "cfd3f6a84ad6325dff1ba3407442cb2ce290b7493d6c3710438ab3efc5bf1eea",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/renault-4-e-tech-gen1.json",
+   "asset": "catalogue.generations.renault-4-e-tech-gen1.json",
+   "bytes": 41711,
+   "sha256": "b7a9450671115543958be02962cb3c3fa08ec70e304a148c4a7e7c66075b5a91",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/renault-5-e-tech-gen1.json",
+   "asset": "catalogue.generations.renault-5-e-tech-gen1.json",
+   "bytes": 76695,
+   "sha256": "a3bb25e21044eff011bc3c631d8c5695fa83b7a809e39a705c0d656d2ac02581",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/renault-fluence-ze-gen1.json",
+   "asset": "catalogue.generations.renault-fluence-ze-gen1.json",
+   "bytes": 271,
+   "sha256": "af1181bb2008d1fe3cc078c0ae8138e10f352108c0a4235d9167ca45895faeaa",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/renault-kangoo-e-tech-gen1.json",
+   "asset": "catalogue.generations.renault-kangoo-e-tech-gen1.json",
+   "bytes": 21958,
+   "sha256": "84b15d52e410a79356a659b3d2032d87355c3e30c2d8d3f29be9cab1eb92f498",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/renault-megane-e-tech-gen1.json",
+   "asset": "catalogue.generations.renault-megane-e-tech-gen1.json",
+   "bytes": 83039,
+   "sha256": "7b379a339a53519bb8f5738b7f84e11d34821e8695e41907000aa5de7a88d18a",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/renault-scenic-e-tech-gen1.json",
+   "asset": "catalogue.generations.renault-scenic-e-tech-gen1.json",
+   "bytes": 55221,
+   "sha256": "fac255bfabc406bf3aceb6a4fa18df964ac81f12dc29757e7626a2ec194edab9",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/renault-twingo-e-tech.json",
+   "asset": "catalogue.generations.renault-twingo-e-tech.json",
+   "bytes": 281,
+   "sha256": "89dbb0e398090a425fb4d09fb1afaebf1ee0376acfa5088f175614a00d6a3d3f",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/renault-twingo-gen3.json",
+   "asset": "catalogue.generations.renault-twingo-gen3.json",
+   "bytes": 43350,
+   "sha256": "228287c91bdaee7788fb73d53e35fa12df0ed7b5ec2914c7ab83c1dea95e2970",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/renault-zoe-ph1.json",
+   "asset": "catalogue.generations.renault-zoe-ph1.json",
+   "bytes": 70985,
+   "sha256": "152829cec7a17861708c7d5ad61b071d3ea5f1945e6a1c007e38e20f9cfd447c",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/renault-zoe-ph2.json",
+   "asset": "catalogue.generations.renault-zoe-ph2.json",
+   "bytes": 60666,
+   "sha256": "50209aa263c2a700e853af6f482c52fddd02d668375aa1b1fc6bac2d5e389578",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/rolls-royce-spectre-gen1.json",
+   "asset": "catalogue.generations.rolls-royce-spectre-gen1.json",
+   "bytes": 43147,
+   "sha256": "0c2f3a16c3474aa2972accb7081904759cabdbc2af9354571fb3e00828fdd021",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/seat-mii-electric-gen1.json",
+   "asset": "catalogue.generations.seat-mii-electric-gen1.json",
+   "bytes": 21177,
+   "sha256": "77c604dde479261d896301d3fc626abd892d26bd9348403cd976fcc286e0c977",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/seres-3-gen1.json",
+   "asset": "catalogue.generations.seres-3-gen1.json",
+   "bytes": 233,
+   "sha256": "63ac119274111ca81c692f822f2d9fc8a05750b14c096757abb9db5297c4f46e",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/seres-5-gen1.json",
+   "asset": "catalogue.generations.seres-5-gen1.json",
+   "bytes": 233,
+   "sha256": "80e22a4e0af6e74fc9bb0b40a8076b6b9695ef230a4a0abc1f4c5e552a2a5b59",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/skoda-citigo-e-gen1.json",
+   "asset": "catalogue.generations.skoda-citigo-e-gen1.json",
+   "bytes": 17714,
+   "sha256": "090eb44d22053c77529cd343af73f785701d20d1247c89e291be27011816c0d9",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/skoda-elroq-gen1.json",
+   "asset": "catalogue.generations.skoda-elroq-gen1.json",
+   "bytes": 93749,
+   "sha256": "7c05956838fdc2a9ce40d98d37468375d024e22d4f1d01f18541f71e309c48f3",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/skoda-enyaq-gen1.json",
+   "asset": "catalogue.generations.skoda-enyaq-gen1.json",
+   "bytes": 360244,
+   "sha256": "924e430472f6c34a4941d1ce216b1a57f344d8dd44f053be3dfb5a39c29373ad",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/skywell-be11-gen1.json",
+   "asset": "catalogue.generations.skywell-be11-gen1.json",
+   "bytes": 245,
+   "sha256": "c0f98c55c397131e5fc1db4421894f4783ab2acfa792fb1951a42fdde856e098",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/smart-1-gen1.json",
+   "asset": "catalogue.generations.smart-1-gen1.json",
+   "bytes": 44356,
+   "sha256": "6dcc93d017031eb2c89b1fa1cb5f9c49807598e2ebe6b2b169881b3383fa48c1",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/smart-3-gen1.json",
+   "asset": "catalogue.generations.smart-3-gen1.json",
+   "bytes": 28436,
+   "sha256": "bc4a819a3d0d3205e7bb3c78ac79c963e0ecf2b0b5f3c9d2b842662b27017206",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/smart-5-gen1.json",
+   "asset": "catalogue.generations.smart-5-gen1.json",
+   "bytes": 228,
+   "sha256": "0d8ef32282c2cc37cbad61c32e1303b6a94f657b0a692726ade34afc57b769d8",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/smart-eq-forfour-453.json",
+   "asset": "catalogue.generations.smart-eq-forfour-453.json",
+   "bytes": 31940,
+   "sha256": "97efe0a9443d5c229f22011e408bbc768184a97c4d53957a37b852214ed694da",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/smart-eq-fortwo-451.json",
+   "asset": "catalogue.generations.smart-eq-fortwo-451.json",
+   "bytes": 12945,
+   "sha256": "57ddfe6dc269bccc8dad1b83478bedf2fc925bf3e06d81f6c7ab251e2f99bfa8",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/smart-eq-fortwo-453.json",
+   "asset": "catalogue.generations.smart-eq-fortwo-453.json",
+   "bytes": 45713,
+   "sha256": "29b3fd78942a3210437a86411433c5873ada8dd26cd7e1d3923bc031d74fdeda",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/ssangyong-korando-e-motion-gen1.json",
+   "asset": "catalogue.generations.ssangyong-korando-e-motion-gen1.json",
+   "bytes": 299,
+   "sha256": "28dc5c10568a9618b2d7c3e78fe59471510ac9734b6211ba0275fbfc3d37e4ef",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/ssangyong-torres-evx-gen1.json",
+   "asset": "catalogue.generations.ssangyong-torres-evx-gen1.json",
+   "bytes": 275,
+   "sha256": "bc09e76af147e8e229232c87c5fc289def0c6a080a69e8bcdde28281a3f4d8b3",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/subaru-solterra-gen1.json",
+   "asset": "catalogue.generations.subaru-solterra-gen1.json",
+   "bytes": 258,
+   "sha256": "a8d9105e7aaefb4752756e432f70adbbbb8e746e915f6c313232903f7c99fedf",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/subaru-uncharted-gen1.json",
+   "asset": "catalogue.generations.subaru-uncharted-gen1.json",
+   "bytes": 1280,
+   "sha256": "fa800e44ac92333208e67ef18bd39dbc976c41dbd7ac6f461950902281f8d8ee",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/suzuki-e-vitara-gen1.json",
+   "asset": "catalogue.generations.suzuki-e-vitara-gen1.json",
+   "bytes": 258,
+   "sha256": "ffd37dfd7471f4f0ad5507ec848b3bfa5e23d814f55096613a5415cdd890ea93",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/tesla-model-3-gen1.json",
+   "asset": "catalogue.generations.tesla-model-3-gen1.json",
+   "bytes": 141569,
+   "sha256": "00c5244ea6c2e0f894471d0ffab6a30efa72c2f464ce9b075198027ea37b6490",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/tesla-model-3-highland.json",
+   "asset": "catalogue.generations.tesla-model-3-highland.json",
+   "bytes": 96369,
+   "sha256": "4ec94a19ca9c25b896b9c2754cd480e83c01950a1fdd2acd418eeb244376ea83",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/tesla-model-s-facelift.json",
+   "asset": "catalogue.generations.tesla-model-s-facelift.json",
+   "bytes": 134903,
+   "sha256": "caf3aeae4c0ca81bef97eb5011ea1f72c4b60fc3d0ba46367f7fdb60af78b5df",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/tesla-model-s-gen1.json",
+   "asset": "catalogue.generations.tesla-model-s-gen1.json",
+   "bytes": 69161,
+   "sha256": "042609958f33f74d731ec3fbfe8f25a7d69f0266748b438053ba6d326d6730c0",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/tesla-model-s-palladium.json",
+   "asset": "catalogue.generations.tesla-model-s-palladium.json",
+   "bytes": 84315,
+   "sha256": "1c3c804594ab662db90367388c7b10fac9b10098955f87d26b46b4fbed101de0",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/tesla-model-x-gen1.json",
+   "asset": "catalogue.generations.tesla-model-x-gen1.json",
+   "bytes": 236711,
+   "sha256": "9114423d75903ec6dc0b2a4b8bd3d5594689496180b5eb556346a1f4b64e8b2c",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/tesla-model-x-palladium.json",
+   "asset": "catalogue.generations.tesla-model-x-palladium.json",
+   "bytes": 68644,
+   "sha256": "c329e23d5467066e031a92f7b4e5ea696b34e74d989f321ec260414228ecb2c7",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/tesla-model-y-gen1.json",
+   "asset": "catalogue.generations.tesla-model-y-gen1.json",
+   "bytes": 211981,
+   "sha256": "9773625c1fc6d3261aff7cec6ef6c479698ab972007c3b2e20601e0cbd667997",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/tesla-model-y-juniper.json",
+   "asset": "catalogue.generations.tesla-model-y-juniper.json",
+   "bytes": 55704,
+   "sha256": "a23cb61dfdb457075707ff48483d916af2a362586950b3f40cfff8bdbb5979bf",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/think-city-gen1.json",
+   "asset": "catalogue.generations.think-city-gen1.json",
+   "bytes": 239,
+   "sha256": "24759ec8adc7017a87b363b40554a3c1f98305ad54a9f7758176c8d4ece79e5e",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/togg-t10x-gen1.json",
+   "asset": "catalogue.generations.togg-t10x-gen1.json",
+   "bytes": 236,
+   "sha256": "bd97f7f129c4962c4abf4765c9d810e4399744e267e052ef400ceb3437a0bf20",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/toyota-bz4x-gen1.json",
+   "asset": "catalogue.generations.toyota-bz4x-gen1.json",
+   "bytes": 86366,
+   "sha256": "ab4ae55d315a20572f8abbc707f74d1767f9f0d89e3cd9a1b7ab42bec5d2d4d9",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/toyota-proace-city-verso-gen1.json",
+   "asset": "catalogue.generations.toyota-proace-city-verso-gen1.json",
+   "bytes": 303,
+   "sha256": "f0ac648312ccb41496ef56cc4150036ac36ef3ff2b00964a405364418046667a",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/toyota-proace-verso-gen1.json",
+   "asset": "catalogue.generations.toyota-proace-verso-gen1.json",
+   "bytes": 283,
+   "sha256": "2be7c1765fd0fcdeb9c9e8ea6042a9de828ee52055caf5555160f2ae5bb12474",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/vinfast-vf6-gen1.json",
+   "asset": "catalogue.generations.vinfast-vf6-gen1.json",
+   "bytes": 43169,
+   "sha256": "8e025641997f5bdc3d1da6b2296710dd99e8613f71d6e7698e3514aff3c1ae36",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/vinfast-vf8-gen1.json",
+   "asset": "catalogue.generations.vinfast-vf8-gen1.json",
+   "bytes": 57676,
+   "sha256": "83a4781113b59c595b954673806803afd8ebb05f4f0c5a0f095f44b833d30d0e",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/volkswagen-e-golf-mk7.json",
+   "asset": "catalogue.generations.volkswagen-e-golf-mk7.json",
+   "bytes": 21989,
+   "sha256": "a238eed5f7bd6065ffe64337d84cdf7a8ac07cd79979417f794777445d4e134a",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/volkswagen-e-golf-mk75.json",
+   "asset": "catalogue.generations.volkswagen-e-golf-mk75.json",
+   "bytes": 37808,
+   "sha256": "7b5a2ecd0de5fe5cbabb5b00ac982463f5a80832da586625be6e365db5366a5b",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/volkswagen-e-up-gen1.json",
+   "asset": "catalogue.generations.volkswagen-e-up-gen1.json",
+   "bytes": 77138,
+   "sha256": "b96d0043ce2e7925536ce9191adee7325ff3d454df1d2f2b3b226fb2daa6c9dc",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/volkswagen-id-buzz-gen1.json",
+   "asset": "catalogue.generations.volkswagen-id-buzz-gen1.json",
+   "bytes": 95894,
+   "sha256": "3f50583221589b18e35c113d550e406230ff89be391343d1c040f83c34087f25",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/volkswagen-id3-gen1.json",
+   "asset": "catalogue.generations.volkswagen-id3-gen1.json",
+   "bytes": 367439,
+   "sha256": "b8b1bad083d8609b1771d820acde427f8cf465a5d38af022aafc69a689bed216",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/volkswagen-id4-gen1.json",
+   "asset": "catalogue.generations.volkswagen-id4-gen1.json",
+   "bytes": 268034,
+   "sha256": "56fdee4b0a6ee399accd5b24b8bb3f8d2f9dd2f17198c2ec4c18c8ab15e93b76",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/volkswagen-id5-gen1.json",
+   "asset": "catalogue.generations.volkswagen-id5-gen1.json",
+   "bytes": 85862,
+   "sha256": "572bb7f27d473b39c0c279b3c55b856060fc8aa3cc57e164f03cc48c7ca6ef0c",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/volkswagen-id7-gen1.json",
+   "asset": "catalogue.generations.volkswagen-id7-gen1.json",
+   "bytes": 122015,
+   "sha256": "e0bb8242a908d6333cf070136e297c60c7fecccdd52056b18878a8267ea91345",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/volvo-ec40-c40.json",
+   "asset": "catalogue.generations.volvo-ec40-c40.json",
+   "bytes": 34596,
+   "sha256": "4d9054818fc67a1a1fd3fba4f89332499ffe002f8429c03a07e26233aaa32efa",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/volvo-ec40-ec40.json",
+   "asset": "catalogue.generations.volvo-ec40-ec40.json",
+   "bytes": 35492,
+   "sha256": "da0607110013f5df558396ac79bc8c5a5a21c63968f61ff0950d5fd0e0d026d4",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/volvo-ex30-gen1.json",
+   "asset": "catalogue.generations.volvo-ex30-gen1.json",
+   "bytes": 128444,
+   "sha256": "a500c526df56a5b80cd0e14d68385275cc470705249523fe2b80996500323acd",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/volvo-ex50-gen1.json",
+   "asset": "catalogue.generations.volvo-ex50-gen1.json",
+   "bytes": 239,
+   "sha256": "f373167321d97d6cb11ec96982e5d822e1ac2d74f6c1d452ee5a6318a11a67bf",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/volvo-ex60-gen1.json",
+   "asset": "catalogue.generations.volvo-ex60-gen1.json",
+   "bytes": 1134,
+   "sha256": "2e15cda6a4ce76c880ddae275d8fdd4980d4799bdc714fe1ea0665dc013417d3",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/volvo-ex90-gen1.json",
+   "asset": "catalogue.generations.volvo-ex90-gen1.json",
+   "bytes": 22388,
+   "sha256": "12750215d75c36acf24a40118ed2e03a5d8b237c51df1018d609c5a352975780",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/volvo-xc40-recharge-ex40.json",
+   "asset": "catalogue.generations.volvo-xc40-recharge-ex40.json",
+   "bytes": 41799,
+   "sha256": "66ac5978ab643656d872db28114ad12bb2b618865e76821258548ab88682ce49",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/volvo-xc40-recharge-gen1.json",
+   "asset": "catalogue.generations.volvo-xc40-recharge-gen1.json",
+   "bytes": 99145,
+   "sha256": "ef40860f722816a9498cbfba344dc0b1a46bf40d5e0ca68d989089a783e02a0d",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/voyah-free-gen1.json",
+   "asset": "catalogue.generations.voyah-free-gen1.json",
+   "bytes": 17639,
+   "sha256": "d8fff0fa928d543f723e0c59678607cfccbbce7304e922fe3a03ddf4dcbb0dbc",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/xpeng-g3-gen1.json",
+   "asset": "catalogue.generations.xpeng-g3-gen1.json",
+   "bytes": 237,
+   "sha256": "e6d908d47209f54b066ccf6e4d5ebe09deccbc434be5afe0209b366fa0278630",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/xpeng-g6-facelift.json",
+   "asset": "catalogue.generations.xpeng-g6-facelift.json",
+   "bytes": 1308,
+   "sha256": "5b71ad25811fa9ac37577e0c86ad78a1835b03e4c373847c9754fc3938bacedc",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/xpeng-g6-gen1.json",
+   "asset": "catalogue.generations.xpeng-g6-gen1.json",
+   "bytes": 58824,
+   "sha256": "128b37c9c92a7d89b7b9b3aa59bd030e0206dfe44c1253138d130db4f8eb298b",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/xpeng-g9-gen1.json",
+   "asset": "catalogue.generations.xpeng-g9-gen1.json",
+   "bytes": 649,
+   "sha256": "3d4fe439e66140b9e25111c64e59e3a7c8e405295113102c2506e1feb883b4b8",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/xpeng-l03-gen1.json",
+   "asset": "catalogue.generations.xpeng-l03-gen1.json",
+   "bytes": 1146,
+   "sha256": "bb663bd88245a7410e0ea0019e521e13b90cadb8001a971b359d7b84e3540cdc",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/xpeng-l05-gen1.json",
+   "asset": "catalogue.generations.xpeng-l05-gen1.json",
+   "bytes": 235,
+   "sha256": "b87178538a334b90ca11f4b1615ba30efccb025b78ba9a68ba3ed7c03d0a07c4",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/xpeng-p7-gen1.json",
+   "asset": "catalogue.generations.xpeng-p7-gen1.json",
+   "bytes": 27673,
+   "sha256": "35c15fadc58e9fd76db8c4701e43156217f685f95d5fbbb2d00f307f3873af3f",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/xpeng-p7-plus-gen1.json",
+   "asset": "catalogue.generations.xpeng-p7-plus-gen1.json",
+   "bytes": 10220,
+   "sha256": "0d326d1185201c4b9ff8b2fafeceae65b3a571ef9a8bf53a8e3fb3526e8422fa",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/yudo-3-gen1.json",
+   "asset": "catalogue.generations.yudo-3-gen1.json",
+   "bytes": 229,
+   "sha256": "4a8103a599a391e38c8b9d7c1d8d9b3bb767ee1b332fcaa5def24d170d65dc97",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/zeekr-001-gen1.json",
+   "asset": "catalogue.generations.zeekr-001-gen1.json",
+   "bytes": 67800,
+   "sha256": "9c5cc8f8d4608d63b38299fadab19fbd087800ed481b5dc3323126411a0faa13",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/zeekr-7gt-gen1.json",
+   "asset": "catalogue.generations.zeekr-7gt-gen1.json",
+   "bytes": 1117,
+   "sha256": "0af43baf2e10c0e31f0759bee79b824206db46628da563c5420034616060f1ea",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/zeekr-7x-gen1.json",
+   "asset": "catalogue.generations.zeekr-7x-gen1.json",
+   "bytes": 39157,
+   "sha256": "4dd62e3b9534d16f933ab5bfdc7584c5a8ec8792c048a9f96932833170335a7d",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/generations/zeekr-x-gen1.json",
+   "asset": "catalogue.generations.zeekr-x-gen1.json",
+   "bytes": 25535,
+   "sha256": "b81569a53c132dae5f10bd34ae0d300849bc5c52d69899e63546d706931b60b9",
+   "in_git": false
+  },
+  {
+   "path": "catalogue/index.json",
+   "asset": "catalogue.index.json",
+   "bytes": 1826495,
+   "sha256": "c9bb51de0205448c466f2edc55c287a1f32828b49f2d7586db23d10058edb18a",
+   "in_git": false
+  },
+  {
+   "path": "catalogue.json",
+   "asset": "catalogue.json",
+   "bytes": 12687403,
+   "sha256": "60856b989ba8ca302b8f355d7b5730e72a5842f890f171f1938c7af92a9e67fa",
+   "in_git": false
+  },
+  {
+   "path": "catalogue.parquet",
+   "asset": "catalogue.parquet",
+   "bytes": 486289,
+   "sha256": "a59ca0e22a010149e95bd4be2dca06ff5fc787a553f7d79b03eee4929f0f25bf",
+   "in_git": false
+  },
+  {
+   "path": "charging_stats.json",
+   "asset": "charging_stats.json",
+   "bytes": 2036979,
+   "sha256": "1762aadb9fba7cade7381ea8ac25aadd9f63d6e55c64feb109dbfe71c830dbfd",
+   "in_git": false
+  },
+  {
+   "path": "consumption_matrix.json",
+   "asset": "consumption_matrix.json",
+   "bytes": 2299905,
+   "sha256": "da080159845bc2b2747ca4d1181b756dbe1c89577137ecbc5e5a4e0cc01949d8",
+   "in_git": false
+  },
+  {
+   "path": "coverage.md",
+   "asset": "coverage.md",
+   "bytes": 24830,
+   "sha256": "6a682e944337ee21698b5bb548769b992b417c413e5973e929f829649f759843",
+   "in_git": true
+  },
+  {
+   "path": "diff.json",
+   "asset": "diff.json",
+   "bytes": 2543858,
+   "sha256": "f43a8c770a9885ca2ddf77778093c21c326b5777b632a5738cb78155b3ee80b8",
+   "in_git": true
+  },
+  {
+   "path": "facts.parquet",
+   "asset": "facts.parquet",
+   "bytes": 570239,
+   "sha256": "cbbfe88639350ebc705da7da49274ed7241a7b4b41a4e97cd837adf181980a59",
+   "in_git": false
+  },
+  {
+   "path": "open/ATTRIBUTION.md",
+   "asset": "open.ATTRIBUTION.md",
+   "bytes": 4415,
+   "sha256": "223f8dd0db828d4aff4899b99f5b8d681b5fdf71a3d0ced50539712efd7721ef",
+   "in_git": false
+  },
+  {
+   "path": "open/LICENSE",
+   "asset": "open.LICENSE",
+   "bytes": 715,
+   "sha256": "f2d27d98b4552b1b73b6ba430483dacf89816592d325a1035d429eee481c091a",
+   "in_git": false
+  },
+  {
+   "path": "open/README.md",
+   "asset": "open.README.md",
+   "bytes": 15804,
+   "sha256": "fb22e282d9ade61d1e29abf6fde018dd617459798fe3e393bd98f68c5402b057",
+   "in_git": false
+  },
+  {
+   "path": "open/variants.csv",
+   "asset": "open.variants.csv",
+   "bytes": 1543738,
+   "sha256": "f8c83ef5900474f57334cbbf3ac2c06903555a722c1abbdc748363d9c5999f83",
+   "in_git": false
+  },
+  {
+   "path": "open/variants.json",
+   "asset": "open.variants.json",
+   "bytes": 3480910,
+   "sha256": "5581171c0eb2832d1ac5ba44569a043cd2de30719b7534bed128ff312db9956b",
+   "in_git": false
+  },
+  {
+   "path": "qa.json",
+   "asset": "qa.json",
+   "bytes": 178357,
+   "sha256": "44e99b95f796735ff20aba3e0dcb8e62c7b27d76e8ba064f62fcf5791c29c8be",
+   "in_git": true
+  },
+  {
+   "path": "qa.md",
+   "asset": "qa.md",
+   "bytes": 5873,
+   "sha256": "603874993c60ee703e66d52eeddbddb96ab5bb5fe50e077261f7c18c5e6ed9be",
+   "in_git": true
+  },
+  {
+   "path": "refresh.json",
+   "asset": "refresh.json",
+   "bytes": 2002,
+   "sha256": "0cb90c898872f7e17ed88753c09ac6496724e0ad6cda80f613bceb999f99192b",
+   "in_git": false
+  },
+  {
+   "path": "retired_ids.json",
+   "asset": "retired_ids.json",
+   "bytes": 623,
+   "sha256": "db309b285b844295ff743251c20e9ad8559e2ef76287897461989d41ab14db3f",
+   "in_git": true
+  },
+  {
+   "path": "run_log.json",
+   "asset": "run_log.json",
+   "bytes": 62898,
+   "sha256": "202bdedf99493694a405cdd8e36bb0e95c0248a63669f2b9cfa5f683bd3bf6cd",
+   "in_git": false
+  },
+  {
+   "path": "shortlist_scores.json",
+   "asset": "shortlist_scores.json",
+   "bytes": 1345504,
+   "sha256": "d80e494d521a69940276eb044c964871a4a31b554958f71987865d715a6c24e1",
+   "in_git": false
+  },
+  {
+   "path": "sources.json",
+   "asset": "sources.json",
+   "bytes": 2119729,
+   "sha256": "dc1784d25790748330d38e0245d4d8333046c58e20b67ced98b8544155e7c95a",
+   "in_git": false
+  },
+  {
+   "path": "towns/be.json",
+   "asset": "towns.be.json",
+   "bytes": 140425,
+   "sha256": "e94827b504ed338ec02c4cad5c2780f9f34093b7f1c5eaebf53f0b1b3ee62e18",
+   "in_git": false
+  },
+  {
+   "path": "towns/de.json",
+   "asset": "towns.de.json",
+   "bytes": 603599,
+   "sha256": "7787056c0e150ac85d9b3e6ac9f660bb9e60310e3320c7867ed3333d148f473a",
+   "in_git": false
+  },
+  {
+   "path": "towns/es.json",
+   "asset": "towns.es.json",
+   "bytes": 281147,
+   "sha256": "4eae32793bb9ccdbda12148bf5944bae6ae0985b9405ee6d78059f8bc5aa3ac8",
+   "in_git": false
+  },
+  {
+   "path": "towns/fr.json",
+   "asset": "towns.fr.json",
+   "bytes": 415600,
+   "sha256": "56eb93801a6fd9b282587f16818e1d749dddf9a4f5a50c894a83e1780671bec4",
+   "in_git": false
+  },
+  {
+   "path": "towns/it.json",
+   "asset": "towns.it.json",
+   "bytes": 483011,
+   "sha256": "73ff2e9988aa494879b44d4779af874f38de1dece0c6715b4406b4224c8d4ef8",
+   "in_git": false
+  },
+  {
+   "path": "towns/nl.json",
+   "asset": "towns.nl.json",
+   "bytes": 109709,
+   "sha256": "17d7ba0ced401a28716b73671cd128d9a9e8e7fd7d33da39da252e03823e87b6",
+   "in_git": false
+  },
+  {
+   "path": "towns/uk.json",
+   "asset": "towns.uk.json",
+   "bytes": 344913,
+   "sha256": "21cc2630164af043a55998070a668de8300c19af0ddbde0ef7ff4165ff69d3d7",
+   "in_git": false
+  },
+  {
+   "path": "used_prices.json",
+   "asset": "used_prices.json",
+   "bytes": 2375896,
+   "sha256": "4574972a4765fc8532a14ee4b8181ae3e2b85656635f90b3088abecbe6f0d987",
+   "in_git": false
+  },
+  {
+   "path": "images.tar",
+   "asset": "images.tar",
+   "bytes": 29296640,
+   "sha256": "388dce27b3d50b6b94316effa17bfdf2e3a3b79eaf8163e36ec0c2efb6612710",
+   "in_git": false,
+   "bundle": {
+    "folder": "images/",
+    "files": [
+     {
+      "path": "images/audi-a2-e-tron-gen1-9ad70528-1600.webp",
+      "bytes": 122708,
+      "sha256": "ea84bf0113a3d0f1f72df7eee8431ef803f865afb4ca3f87ae17c56c355d4087"
+     },
+     {
+      "path": "images/audi-a2-e-tron-gen1-9ad70528-400.webp",
+      "bytes": 17096,
+      "sha256": "dfbd15fb083f34f3decf9ead9180ad3b6d87c505ce6f34df4e060276e9a5420b"
+     },
+     {
+      "path": "images/audi-a2-e-tron-gen1-9ad70528-800.webp",
+      "bytes": 48260,
+      "sha256": "d3d2aac8141fc248e1d9ed328344f6d440f08a5dac793a732bd54d8a5e0b081c"
+     },
+     {
+      "path": "images/audi-a6-e-tron-gen1-72e5dd8a-1600.webp",
+      "bytes": 94012,
+      "sha256": "add2585e9f788ea576add647aaaf0b290326bfb13cc0e6bca096a157116044c9"
+     },
+     {
+      "path": "images/audi-a6-e-tron-gen1-72e5dd8a-400.webp",
+      "bytes": 10874,
+      "sha256": "2e380f89bf8418f2c510251ee2c7d0301f46157c3b3e5b84ff9ecd9165620d49"
+     },
+     {
+      "path": "images/audi-a6-e-tron-gen1-72e5dd8a-800.webp",
+      "bytes": 31576,
+      "sha256": "3e77b11ffa782c7421f972ebf6e37e67d6d7b75c9ce19ec1b18fd0701481dcea"
+     },
+     {
+      "path": "images/audi-e-tron-ge-6c5aae0c-1600.webp",
+      "bytes": 135386,
+      "sha256": "90863795c9dcd1a6446ea6e8dae6cc7aaab1110940eda7f85d23833e5fd86507"
+     },
+     {
+      "path": "images/audi-e-tron-ge-6c5aae0c-400.webp",
+      "bytes": 18834,
+      "sha256": "34e3620f48a86b7e691c1d7b7f054ea38cb7f57ae3695cb9378dc39324eeed1f"
+     },
+     {
+      "path": "images/audi-e-tron-ge-6c5aae0c-800.webp",
+      "bytes": 53386,
+      "sha256": "d1f78cabc7a18aa8931b14adf2fa269d69e1edd2c64e2d74312b0218cc8af533"
+     },
+     {
+      "path": "images/audi-e-tron-q8-4438e792-1600.webp",
+      "bytes": 214180,
+      "sha256": "fda0f17969fc98a39b24fca216a4759c98001b927e3d82fbbaff599c3f7e9dce"
+     },
+     {
+      "path": "images/audi-e-tron-q8-4438e792-400.webp",
+      "bytes": 21042,
+      "sha256": "8536442eb7336f4a6389ff3f78aa33fa6f159ca5f7c45e91fd9748daf3883e2c"
+     },
+     {
+      "path": "images/audi-e-tron-q8-4438e792-800.webp",
+      "bytes": 70472,
+      "sha256": "f7ae2061a80e63ed33844c94da90d2ae200aa6f6cf21074274941c8c4a931a3c"
+     },
+     {
+      "path": "images/audi-q4-e-tron-gen1-97edf81a-1600.webp",
+      "bytes": 125642,
+      "sha256": "d371a99cf961284196e59a1066ad3c1afada59ed541ef4664d3c110219715642"
+     },
+     {
+      "path": "images/audi-q4-e-tron-gen1-97edf81a-400.webp",
+      "bytes": 20120,
+      "sha256": "585a84bd67a24e449ba779c02cd745adc1b1f7427516b380850fc45ee1d06ef8"
+     },
+     {
+      "path": "images/audi-q4-e-tron-gen1-97edf81a-800.webp",
+      "bytes": 56738,
+      "sha256": "6df9f93728c80448f750868dbf023942e614fb2499c1d6b555a6e53a94fbb877"
+     },
+     {
+      "path": "images/audi-q6-e-tron-gen1-b8e950ca-1600.webp",
+      "bytes": 199196,
+      "sha256": "bb91703648f56020726010efdc616550672054913499d169f190c2dfe5347c86"
+     },
+     {
+      "path": "images/audi-q6-e-tron-gen1-b8e950ca-400.webp",
+      "bytes": 18112,
+      "sha256": "86e2d0db8777c1ac55405cb7a7cb6f4e047f19007d8df221648f26d197864268"
+     },
+     {
+      "path": "images/audi-q6-e-tron-gen1-b8e950ca-800.webp",
+      "bytes": 61404,
+      "sha256": "9e9ec26488f4779680172bf34d3c4d2ca3154afe988e19b949d7513f13edaee5"
+     },
+     {
+      "path": "images/bmw-i3-i01-2fbb11c6-1600.webp",
+      "bytes": 112420,
+      "sha256": "f8d840bc149a4999ca006513150ecdab462e1d05900c4559977edde988d88dcf"
+     },
+     {
+      "path": "images/bmw-i3-i01-2fbb11c6-400.webp",
+      "bytes": 13702,
+      "sha256": "4c2de79a077de421104c32f1b4e928218c716c60402d5cb62f92dd9bbd10a437"
+     },
+     {
+      "path": "images/bmw-i3-i01-2fbb11c6-800.webp",
+      "bytes": 40472,
+      "sha256": "51bd6806398ab16331192b5740b1f6658a3db466c3f1ec6f664219675e5f2ae3"
+     },
+     {
+      "path": "images/bmw-i4-g26-75cbafa3-1600.webp",
+      "bytes": 165826,
+      "sha256": "c27daff4ccd5701df8f05f78d8766e14e37d104ea11bb3c7332279ce8e37e68f"
+     },
+     {
+      "path": "images/bmw-i4-g26-75cbafa3-400.webp",
+      "bytes": 17290,
+      "sha256": "9b4f59bcb90f8a835fe768afd6c4e09e5b617fb35f93168b3c4b8f6e0af888a2"
+     },
+     {
+      "path": "images/bmw-i4-g26-75cbafa3-800.webp",
+      "bytes": 56448,
+      "sha256": "9a9ab0bc97da766e87c555311a3072f4dc09eb4fe179896010e4d7b486a7a271"
+     },
+     {
+      "path": "images/bmw-i5-gen1-a113d397-1600.webp",
+      "bytes": 105872,
+      "sha256": "797c704164981dbd802e19c0046925163c9f30783319d6b82a1c6ad8b09fbc0e"
+     },
+     {
+      "path": "images/bmw-i5-gen1-a113d397-400.webp",
+      "bytes": 14898,
+      "sha256": "378f8dda5b03433b87e0ef1bb4b20cc822046ce9fe49bdf0a0b617e6d93b572b"
+     },
+     {
+      "path": "images/bmw-i5-gen1-a113d397-800.webp",
+      "bytes": 42408,
+      "sha256": "021e9a3f71b7581771c69b2ce7713bb435f4dd3460e440200643c2e631136d1f"
+     },
+     {
+      "path": "images/bmw-ix-gen1-8e539771-1600.webp",
+      "bytes": 219982,
+      "sha256": "4c3523ec7b88c0c4986443990ca2781a47867bcdd05e0821f64d40512fdc3828"
+     },
+     {
+      "path": "images/bmw-ix-gen1-8e539771-400.webp",
+      "bytes": 20632,
+      "sha256": "a629fe00f1274246e0d3dacd98e9eece57e5ebbba6bd96a19e0a6624620c44ee"
+     },
+     {
+      "path": "images/bmw-ix-gen1-8e539771-800.webp",
+      "bytes": 72712,
+      "sha256": "13446afcd3b1331ae13f4506dee536c7b22761a2339707f2959775cba2628bf1"
+     },
+     {
+      "path": "images/bmw-ix1-gen1-56a77cd8-1600.webp",
+      "bytes": 83452,
+      "sha256": "35cec3e9271b0b0dd25693d08a599090b5751a1711abf8e2ca0ae41c9589f2e3"
+     },
+     {
+      "path": "images/bmw-ix1-gen1-56a77cd8-400.webp",
+      "bytes": 10390,
+      "sha256": "42489bedfd679091436816cf1c8de457b472904da5d64643d9b56038e50a4146"
+     },
+     {
+      "path": "images/bmw-ix1-gen1-56a77cd8-800.webp",
+      "bytes": 28916,
+      "sha256": "9a3ad8dd1ad2d9a49bde15f457c67f40d8f0cc333af24c35f10a5a046284ef47"
+     },
+     {
+      "path": "images/bmw-ix3-gen1-5af5e6bc-1600.webp",
+      "bytes": 351992,
+      "sha256": "5f0e513171172da10613efb2c482e044b60b060d3a9921faf8c24ce70b469d4c"
+     },
+     {
+      "path": "images/bmw-ix3-gen1-5af5e6bc-400.webp",
+      "bytes": 21906,
+      "sha256": "4ee18502feff0ce3da6facd8511e60e5434dc74b2e7da66becb63c55259da96c"
+     },
+     {
+      "path": "images/bmw-ix3-gen1-5af5e6bc-800.webp",
+      "bytes": 89284,
+      "sha256": "3b94ab4294ec24c928b87fa559933f20b4f845f1abceb8a698a0e135f7844e5e"
+     },
+     {
+      "path": "images/bmw-ix3-gen2-d00cfde0-1600.webp",
+      "bytes": 292618,
+      "sha256": "e93788b85189af9d872750a003b6c631309ff40808c95d227d18d5f0389972c4"
+     },
+     {
+      "path": "images/bmw-ix3-gen2-d00cfde0-400.webp",
+      "bytes": 31266,
+      "sha256": "2e38ac0f14df941f79e01c081d3f9f3a86bc5899372cc7ee84d8ef9f3060f49b"
+     },
+     {
+      "path": "images/bmw-ix3-gen2-d00cfde0-800.webp",
+      "bytes": 104786,
+      "sha256": "20f4c5a85f61474dccc62b9c78d359b7984f94e663c0c1230bdc136da1f3a7a7"
+     },
+     {
+      "path": "images/byd-atto-3-gen1-47e0d331-1600.webp",
+      "bytes": 229904,
+      "sha256": "702049298b8ed9352e2321d80c7e0082aea4bc5c68f84f0614b6c5ae0877d8b7"
+     },
+     {
+      "path": "images/byd-atto-3-gen1-47e0d331-400.webp",
+      "bytes": 19764,
+      "sha256": "3d38487c3d4150fe61e4cefaa0663aa66ee7847d4a22874ff90a85809a0f6052"
+     },
+     {
+      "path": "images/byd-atto-3-gen1-47e0d331-800.webp",
+      "bytes": 67334,
+      "sha256": "835bb47102f3cf77d00febb4831ddf3092f3eade97671d45904804e3d83aa20f"
+     },
+     {
+      "path": "images/byd-sealion-7-gen1-01e1d5fd-1600.webp",
+      "bytes": 120192,
+      "sha256": "5678cb248fb74d55a0acd8f6375eba842649688d53f5926a45ba98259cbf4d0c"
+     },
+     {
+      "path": "images/byd-sealion-7-gen1-01e1d5fd-400.webp",
+      "bytes": 12466,
+      "sha256": "ea37888fff201ea30fbbd33ce97814136aeebfd095891ca2b9ee2b99154cabe3"
+     },
+     {
+      "path": "images/byd-sealion-7-gen1-01e1d5fd-800.webp",
+      "bytes": 37366,
+      "sha256": "116425ea5e7d5ef570b109f7b656f6c5c7e01d2989313f78dbb2972099ccc64e"
+     },
+     {
+      "path": "images/citroen-e-c4-c41-c8d78965-1600.webp",
+      "bytes": 323204,
+      "sha256": "9b16f094cb8aa75861a4923f0e6170b821128dc755993f718d090b16a3f84da1"
+     },
+     {
+      "path": "images/citroen-e-c4-c41-c8d78965-400.webp",
+      "bytes": 28982,
+      "sha256": "bd9145e8bc113c02bbb8389549614c4e839f581aa952f752d201e3a1dea30e52"
+     },
+     {
+      "path": "images/citroen-e-c4-c41-c8d78965-800.webp",
+      "bytes": 99906,
+      "sha256": "e029273c22cb2f45ad60e53c0110e4fd1c27105b5a67dfdad893125dd5dd3ee2"
+     },
+     {
+      "path": "images/cupra-born-gen1-594a53f0-1600.webp",
+      "bytes": 81986,
+      "sha256": "bf7ff99c30037532584ab11fad08c47c4d05593f62651effa6509f9778de2179"
+     },
+     {
+      "path": "images/cupra-born-gen1-594a53f0-400.webp",
+      "bytes": 11910,
+      "sha256": "fe2fc825073ee86fc23da5880ad71e9db22c462ac81666bdb99ec7a02ce3f0ab"
+     },
+     {
+      "path": "images/cupra-born-gen1-594a53f0-800.webp",
+      "bytes": 32248,
+      "sha256": "95f9542d4ab0c189bd193cb95420f5528542ca01f0edca88dd9b42db5ab83ab8"
+     },
+     {
+      "path": "images/cupra-tavascan-gen1-79678b23-1600.webp",
+      "bytes": 277720,
+      "sha256": "b2c55cdc59ffcf5595c761e0d3a788748dabb17bd69327a8c879f3dfc64c0623"
+     },
+     {
+      "path": "images/cupra-tavascan-gen1-79678b23-400.webp",
+      "bytes": 22682,
+      "sha256": "b02c0090b10a132ceaeca5219439bbf499c323bfee18ee188be7f7a3f77972f7"
+     },
+     {
+      "path": "images/cupra-tavascan-gen1-79678b23-800.webp",
+      "bytes": 79506,
+      "sha256": "5d7429c8d7fca352ba1c619c0c4a1486a719600d236fdc429d7d85144091fe58"
+     },
+     {
+      "path": "images/dacia-spring-gen1-8f94958c-1600.webp",
+      "bytes": 172420,
+      "sha256": "451358fd935f0c09d316d7eab8392f2cba214474ce1e37fd04ba64c1fc20b318"
+     },
+     {
+      "path": "images/dacia-spring-gen1-8f94958c-400.webp",
+      "bytes": 22434,
+      "sha256": "b7f5a862bb8e38b11b9ebdf999949776cf45bfd17f2945268be0488046e7d4c3"
+     },
+     {
+      "path": "images/dacia-spring-gen1-8f94958c-800.webp",
+      "bytes": 75220,
+      "sha256": "e36d2c2f25f88ea4e6ba243c45caa0d98880bd8185ac56b5c3cc5556e38e9d8e"
+     },
+     {
+      "path": "images/ds-3-e-tense-crossback-7c6a134e-1600.webp",
+      "bytes": 408440,
+      "sha256": "865833bd31e5eeef1a3ee397c8afd39b90cbaf175acc36915bbc3f064d808868"
+     },
+     {
+      "path": "images/ds-3-e-tense-crossback-7c6a134e-400.webp",
+      "bytes": 28556,
+      "sha256": "b2ca1b12b48221fe26acbe4be6cd2c8357e036a03a9844a3410cc97113869554"
+     },
+     {
+      "path": "images/ds-3-e-tense-crossback-7c6a134e-800.webp",
+      "bytes": 109670,
+      "sha256": "d1f08f05d7a21ef63abdccb9d63b0a177520e69f23b3675a956f4644dd0eaf4d"
+     },
+     {
+      "path": "images/ds-3-e-tense-facelift-7382c4ae-1600.webp",
+      "bytes": 88526,
+      "sha256": "9b6bd79cca31717316c47dba0f5f28c2cf15ba375f9ebef97251787b16b4efbe"
+     },
+     {
+      "path": "images/ds-3-e-tense-facelift-7382c4ae-400.webp",
+      "bytes": 14960,
+      "sha256": "d59ca2a2e0c8fe12d7b862da5f7e4b215ef7da59b34545e5ccefdabc284e81f7"
+     },
+     {
+      "path": "images/ds-3-e-tense-facelift-7382c4ae-800.webp",
+      "bytes": 36226,
+      "sha256": "b1f36a6b3909e4fda1bf1ccffaad20467e6a1975105d221869b23a2428f44794"
+     },
+     {
+      "path": "images/fiat-500e-312-76dfafbd-1600.webp",
+      "bytes": 138176,
+      "sha256": "c62f785525af501c8ead0469c198f28e3beaa6e1c31b19aaed892592b578b8ff"
+     },
+     {
+      "path": "images/fiat-500e-312-76dfafbd-400.webp",
+      "bytes": 17228,
+      "sha256": "1b8dc385d5abcec53fe55868f34ef4d04e18761e666a892eee86638296e40cc8"
+     },
+     {
+      "path": "images/fiat-500e-312-76dfafbd-800.webp",
+      "bytes": 52348,
+      "sha256": "58a71b1b48fce1efaf750af34e7e1ac01164ee4eed5dbbe4439f4e1590791588"
+     },
+     {
+      "path": "images/fiat-500e-332-1f68dc59-1600.webp",
+      "bytes": 113920,
+      "sha256": "c345a7a285c976546200e7abea1a97f5a8585adc9d18904a419df2df74f75f5b"
+     },
+     {
+      "path": "images/fiat-500e-332-1f68dc59-400.webp",
+      "bytes": 15684,
+      "sha256": "348d091b242b92d4526c80cdc70516e822c6c17ac280af298082b560fe7bc3e3"
+     },
+     {
+      "path": "images/fiat-500e-332-1f68dc59-800.webp",
+      "bytes": 43516,
+      "sha256": "9750f968f6c6d4a92aa03d10f3ea9dabc81460a64bf8db02aafcb241674dafa7"
+     },
+     {
+      "path": "images/fiat-600e-gen1-d07c8c77-1600.webp",
+      "bytes": 258172,
+      "sha256": "5f24cc87392720b0b5245ebc756d69ea3835e2148818082ff5cc528da87738fd"
+     },
+     {
+      "path": "images/fiat-600e-gen1-d07c8c77-400.webp",
+      "bytes": 22888,
+      "sha256": "09fcb6bc2461099bc22e393064ed8fc4223781144838e47deb8b655302229810"
+     },
+     {
+      "path": "images/fiat-600e-gen1-d07c8c77-800.webp",
+      "bytes": 75674,
+      "sha256": "7ff034f9e77be2754f9297ad2c36ff29bde8f6cc6ae49728b925681d9be02998"
+     },
+     {
+      "path": "images/ford-explorer-gen1-5d9dc865-1600.webp",
+      "bytes": 242680,
+      "sha256": "e26a6dd61b4f360f6fe4fa22b2678dc529bfa02c28b317c53e114a6af82b32d2"
+     },
+     {
+      "path": "images/ford-explorer-gen1-5d9dc865-400.webp",
+      "bytes": 29454,
+      "sha256": "52c6ddd3891adec96d6304cab75bb72ff2ac0ca286d592c755be876731b4d48b"
+     },
+     {
+      "path": "images/ford-explorer-gen1-5d9dc865-800.webp",
+      "bytes": 85250,
+      "sha256": "3362049dd3211a1dcdf52807662ce4fd86c44c954419a5317f51de2d487c5ade"
+     },
+     {
+      "path": "images/ford-mustang-mach-e-gen1-404adbd6-1600.webp",
+      "bytes": 232910,
+      "sha256": "647791506c8516c5abc58455a7bea5f614ce1064be7f9e50dafca4cb393c546c"
+     },
+     {
+      "path": "images/ford-mustang-mach-e-gen1-404adbd6-400.webp",
+      "bytes": 20228,
+      "sha256": "e7a22f001a37b850d59c09d3614ad82d4dc94bd33500c0285b7471a2834063c4"
+     },
+     {
+      "path": "images/ford-mustang-mach-e-gen1-404adbd6-800.webp",
+      "bytes": 72466,
+      "sha256": "9a526f2191e3a3fd180d9239749f3df7b15d887e05855e78f592f5fa512e4424"
+     },
+     {
+      "path": "images/ford-puma-gen-e-gen1-d4ab63ee-1600.webp",
+      "bytes": 119514,
+      "sha256": "7e6771237f59def0706b3f3f0067dccf1c4fef7035a9756799e8a008847a0416"
+     },
+     {
+      "path": "images/ford-puma-gen-e-gen1-d4ab63ee-400.webp",
+      "bytes": 18184,
+      "sha256": "d90a3805574a1c8a7eb3b07603a5336f9fd2b9a8780af8ca3ecda368352e5a82"
+     },
+     {
+      "path": "images/ford-puma-gen-e-gen1-d4ab63ee-800.webp",
+      "bytes": 46638,
+      "sha256": "2c0da0722cea19139ecb0666678af2b74451dc8a186e68a0e54a7e70422300de"
+     },
+     {
+      "path": "images/geely-e5-gen1-75ae8588-1600.webp",
+      "bytes": 119528,
+      "sha256": "bc4edfa5d92275be0427d4086a20dd20f49bf96215e85d10867789a3fa3bbadf"
+     },
+     {
+      "path": "images/geely-e5-gen1-75ae8588-400.webp",
+      "bytes": 15708,
+      "sha256": "1d4d3f2736ea7230cca2a4ab9de68848069c95b5184b72419d315b844ec4595c"
+     },
+     {
+      "path": "images/geely-e5-gen1-75ae8588-800.webp",
+      "bytes": 44812,
+      "sha256": "a4fd724652f5693ef80bc232a2237f81f9d8cd64de2466898f20eb60a9b6e56f"
+     },
+     {
+      "path": "images/genesis-gv60-gen1-533bfa65-1600.webp",
+      "bytes": 267890,
+      "sha256": "79c8913d1aea67c186facfccf898c614a1b57118d0bb811b9af181ea8f40637e"
+     },
+     {
+      "path": "images/genesis-gv60-gen1-533bfa65-400.webp",
+      "bytes": 21328,
+      "sha256": "933caaf6f90b90383e40bdddb845a40fd92e3bff27b2942e9a94bfcb5a38c4b7"
+     },
+     {
+      "path": "images/genesis-gv60-gen1-533bfa65-800.webp",
+      "bytes": 86488,
+      "sha256": "9b807e2b4b5863fbf96d9c61df3fe0835813ee6b2c8f2de902bd3ad867b1e92c"
+     },
+     {
+      "path": "images/honda-e-gen1-f0b0b0dc-1600.webp",
+      "bytes": 123296,
+      "sha256": "5c3d874d8dc5349caf23c70c8e5a6f6105e33ff28a39ea67a6379a8e7dc563aa"
+     },
+     {
+      "path": "images/honda-e-gen1-f0b0b0dc-400.webp",
+      "bytes": 14720,
+      "sha256": "4ec92c2d164b07d20ec8b68f1b15f49e31b6a1a6213bb58d24f422a406b4a256"
+     },
+     {
+      "path": "images/honda-e-gen1-f0b0b0dc-800.webp",
+      "bytes": 42296,
+      "sha256": "97d62e9c7559e3af2be1bc5f51f221f2a5cb891587c4420283ceb5a3ef96b5c5"
+     },
+     {
+      "path": "images/hyundai-inster-gen1-872a3e39-1600.webp",
+      "bytes": 314682,
+      "sha256": "cdcc5ee71b1d1e48402e6af9071114ebeb3e724bdd27d8a0f392f0904bf6f925"
+     },
+     {
+      "path": "images/hyundai-inster-gen1-872a3e39-400.webp",
+      "bytes": 27644,
+      "sha256": "11bfb35cf5de27b8e6bd8ac050cba41670ab3c173fcd66d32b170126be06756f"
+     },
+     {
+      "path": "images/hyundai-inster-gen1-872a3e39-800.webp",
+      "bytes": 103506,
+      "sha256": "d975f31f415fa197bd12d4b842ddb5613b529743541232dee35e2054bbc7485c"
+     },
+     {
+      "path": "images/hyundai-ioniq-3-gen1-0a924589-1600.webp",
+      "bytes": 40860,
+      "sha256": "7d938a7bd8258c6ae73cbfb1d8778525fe138576415d282cedc72346b8f1f07d"
+     },
+     {
+      "path": "images/hyundai-ioniq-3-gen1-0a924589-400.webp",
+      "bytes": 7648,
+      "sha256": "5510ef178ee316a0cc40b32f6f2a9c899d3cc9ddeb7b24d305528421c2c325ea"
+     },
+     {
+      "path": "images/hyundai-ioniq-3-gen1-0a924589-800.webp",
+      "bytes": 18810,
+      "sha256": "4def61ea29255393ed5e36355471651992b42f0ddc74344e568f3921735644cc"
+     },
+     {
+      "path": "images/hyundai-ioniq-5-facelift-80a76243-1600.webp",
+      "bytes": 207124,
+      "sha256": "0ce5b3073931fe9352f5eca4953d2d18c3fce641b9021f3862df650375f51457"
+     },
+     {
+      "path": "images/hyundai-ioniq-5-facelift-80a76243-400.webp",
+      "bytes": 15546,
+      "sha256": "f29c5409405fbedd190870e084b079d55dd6cb936a792f7bf9addfd65c92837c"
+     },
+     {
+      "path": "images/hyundai-ioniq-5-facelift-80a76243-800.webp",
+      "bytes": 54882,
+      "sha256": "6f48b35a26409a0644a52e634068e8acebe1fade8a9aa6657b10c5abdc167e14"
+     },
+     {
+      "path": "images/hyundai-ioniq-5-gen1-82efff65-1600.webp",
+      "bytes": 110510,
+      "sha256": "2ff1270ddee5d69141a90cde8365686d551b0aefaf4ceae555d0e2a3bb729d48"
+     },
+     {
+      "path": "images/hyundai-ioniq-5-gen1-82efff65-400.webp",
+      "bytes": 15766,
+      "sha256": "95c40a7cc1618d0b921ffef0496d0e7cbe307f01a1db71f4c3c384a6e75f1094"
+     },
+     {
+      "path": "images/hyundai-ioniq-5-gen1-82efff65-800.webp",
+      "bytes": 44260,
+      "sha256": "54aa404df2d5fc739571bbd4ec8380c3398314e79ebc858d3f03748339ab7e91"
+     },
+     {
+      "path": "images/hyundai-ioniq-6-gen1-1bf517da-1600.webp",
+      "bytes": 250940,
+      "sha256": "3fb65f05d68a022b484c80c74b42cd2b15c25ad6b9f2c1221e07d910f242f6ab"
+     },
+     {
+      "path": "images/hyundai-ioniq-6-gen1-1bf517da-400.webp",
+      "bytes": 15472,
+      "sha256": "c5ea9970123842050281479550c60fb607e6874ccdc0dbd4a9f96f62894d9614"
+     },
+     {
+      "path": "images/hyundai-ioniq-6-gen1-1bf517da-800.webp",
+      "bytes": 60320,
+      "sha256": "d8c0890e72e42b3fffc707c1843edcc8d78b0ea84c71d437d540a5bb962bac72"
+     },
+     {
+      "path": "images/hyundai-ioniq-electric-gen1-ce1f2107-1600.webp",
+      "bytes": 71308,
+      "sha256": "b574c94797ed74d3fb2aa321f008f6eb3cfce0d49a8d4cb0824388fbbc1e1d92"
+     },
+     {
+      "path": "images/hyundai-ioniq-electric-gen1-ce1f2107-400.webp",
+      "bytes": 10584,
+      "sha256": "2fc7f87c662722b3e671e0a9e79a8f93b390e176a1bdff468a07aa24e8165731"
+     },
+     {
+      "path": "images/hyundai-ioniq-electric-gen1-ce1f2107-800.webp",
+      "bytes": 28088,
+      "sha256": "a5d3bb91ceba6105e43222300a7abb0bd28c688710224c83f73b5ffe78561302"
+     },
+     {
+      "path": "images/hyundai-kona-electric-os-bba42c20-1600.webp",
+      "bytes": 134448,
+      "sha256": "9a41fe95e3d336a98ba6d2410bf22481476fafb357cd6bd0b1068f4ca2327032"
+     },
+     {
+      "path": "images/hyundai-kona-electric-os-bba42c20-400.webp",
+      "bytes": 12786,
+      "sha256": "bfc0fa531358fe39cbe82455bc2a87f360085ae0b3682babff4c76d5a7006ebd"
+     },
+     {
+      "path": "images/hyundai-kona-electric-os-bba42c20-800.webp",
+      "bytes": 41234,
+      "sha256": "77912fb4b8928ede50011d9186b76663e77caf87c9ed71452ef08d5d0de92bed"
+     },
+     {
+      "path": "images/hyundai-kona-electric-sx2-132ec17e-1600.webp",
+      "bytes": 235764,
+      "sha256": "47b943f40d8e2329ccbd6314fad7579d8024c01bf2ec73b5ba5da8cc10c16497"
+     },
+     {
+      "path": "images/hyundai-kona-electric-sx2-132ec17e-400.webp",
+      "bytes": 17874,
+      "sha256": "f85bcd958625e34bf5002bd9a984f5b6c3d1e34784daeb93133a904111d88245"
+     },
+     {
+      "path": "images/hyundai-kona-electric-sx2-132ec17e-800.webp",
+      "bytes": 62282,
+      "sha256": "6d963024785334bc15d7197d0397c384889bee926e5c45a1b698fb1d1a0ab84b"
+     },
+     {
+      "path": "images/jaguar-i-pace-x590-411c865b-1600.webp",
+      "bytes": 162700,
+      "sha256": "0102cacf54ecbf27f6012c28bbc19a1a748c5cdfed88af5373a087d29d8430b0"
+     },
+     {
+      "path": "images/jaguar-i-pace-x590-411c865b-400.webp",
+      "bytes": 16264,
+      "sha256": "c17dcf52395d6418e94414f7656937f18b8abb363af3b5d7c0f137a08fa4f50f"
+     },
+     {
+      "path": "images/jaguar-i-pace-x590-411c865b-800.webp",
+      "bytes": 52840,
+      "sha256": "3d9e36c883d663f622ea402a66fc27f6c92b72f9b544d395981767ec6ae1070b"
+     },
+     {
+      "path": "images/kia-ev3-gen1-f4bc2152-1600.webp",
+      "bytes": 201254,
+      "sha256": "7e7d599fadaeea481965dee597a454437d88c9725a2ec886f27039c01fbf9004"
+     },
+     {
+      "path": "images/kia-ev3-gen1-f4bc2152-400.webp",
+      "bytes": 18922,
+      "sha256": "4ccfaa2878d72937953bc050f47546e4dc59b1650c556dfc7a2665b0389ab3e5"
+     },
+     {
+      "path": "images/kia-ev3-gen1-f4bc2152-800.webp",
+      "bytes": 62888,
+      "sha256": "fa26d94a075a32ef29ad68a3317f0536e1504a12c162f214e974249901e428c2"
+     },
+     {
+      "path": "images/kia-ev4-gen1-605ef939-1600.webp",
+      "bytes": 110876,
+      "sha256": "5d5c5c7ec5d8faa2ba9a88f5c95a7da752944e0f945e5fd797d1691190baad3c"
+     },
+     {
+      "path": "images/kia-ev4-gen1-605ef939-400.webp",
+      "bytes": 15296,
+      "sha256": "23ac70025850d1fab554a764b5d7b1883b6fba1c2a8318629f3b2f977a50f541"
+     },
+     {
+      "path": "images/kia-ev4-gen1-605ef939-800.webp",
+      "bytes": 42478,
+      "sha256": "3fe1abb64149b39bc793463522e16e006c3685841bedc2bbb7a3d4f2ae9bf14f"
+     },
+     {
+      "path": "images/kia-ev6-facelift-71802290-1600.webp",
+      "bytes": 283840,
+      "sha256": "e18b6f75d1a4ab1e296c3453c355303bd64c703464a7a9b5f5e83e99df899ec0"
+     },
+     {
+      "path": "images/kia-ev6-facelift-71802290-400.webp",
+      "bytes": 25576,
+      "sha256": "7097651e30f420841032be8c3c2e21038544e1101326a6b683e7a3e6e79aecfb"
+     },
+     {
+      "path": "images/kia-ev6-facelift-71802290-800.webp",
+      "bytes": 87258,
+      "sha256": "e5bd18cafb75a1440f6b0bad99e782b4b35fa19f0dda594d165af43296a80330"
+     },
+     {
+      "path": "images/kia-ev6-gen1-96db8975-1600.webp",
+      "bytes": 150664,
+      "sha256": "d32d846b058d14c35bb5b0aa2f0a2fdc30eb74d655c2e02429718058fa3330ba"
+     },
+     {
+      "path": "images/kia-ev6-gen1-96db8975-400.webp",
+      "bytes": 17142,
+      "sha256": "438220b6564efbec3d624532c318eb17fe1b5c10e3d9b2cdeae559e290bd72cb"
+     },
+     {
+      "path": "images/kia-ev6-gen1-96db8975-800.webp",
+      "bytes": 51952,
+      "sha256": "529cbe278a025dfbe229d2cbec20bec1a57e773830ca7917ed639d6fba41db4c"
+     },
+     {
+      "path": "images/kia-niro-ev-de-6c19f4bc-1600.webp",
+      "bytes": 435792,
+      "sha256": "149ec5d778b6c180b80569bd4400e83ea9928394a9cf5d7a9bc5238b479e6d22"
+     },
+     {
+      "path": "images/kia-niro-ev-de-6c19f4bc-400.webp",
+      "bytes": 31898,
+      "sha256": "30fdfc4f6f48c5bb78e6f74ef3944887599a53aeea3a60b5e5c48b2ef493543a"
+     },
+     {
+      "path": "images/kia-niro-ev-de-6c19f4bc-800.webp",
+      "bytes": 115416,
+      "sha256": "6afb24e5a30f8d721c7ac33f05571294aeef3db32eac74937686f61af04c7f97"
+     },
+     {
+      "path": "images/kia-niro-ev-sg2-ed314d04-1600.webp",
+      "bytes": 276074,
+      "sha256": "28629ec236ac0c1b9d5f4bfe945014f7ec989096cc31aea9b532bf4e2bf5117a"
+     },
+     {
+      "path": "images/kia-niro-ev-sg2-ed314d04-400.webp",
+      "bytes": 20396,
+      "sha256": "91697864ed0912cf4697cb7ab61c3a65655ae85be83a714dc840d9e77b67f323"
+     },
+     {
+      "path": "images/kia-niro-ev-sg2-ed314d04-800.webp",
+      "bytes": 80732,
+      "sha256": "1af7f42b0e71f54047d6d18827e6d4ae6d2a22320dbca10fbec7662f42daf00c"
+     },
+     {
+      "path": "images/kia-soul-ev-ps-2bc9506e-1600.webp",
+      "bytes": 117126,
+      "sha256": "8613edc885d233834e38dfef2d3a447fdd31219067a533b0e8154c91120d075d"
+     },
+     {
+      "path": "images/kia-soul-ev-ps-2bc9506e-400.webp",
+      "bytes": 14962,
+      "sha256": "d1b6e1e4c9e1eaf0cd7cf49ff8ac72d1b263e7ebe96c2624bf173884b20f5def"
+     },
+     {
+      "path": "images/kia-soul-ev-ps-2bc9506e-800.webp",
+      "bytes": 42606,
+      "sha256": "95ed8a5323a8da5c2bd6bbedd967937bb83c55826d9b2cb99d3bf66f3c76ee03"
+     },
+     {
+      "path": "images/kia-soul-ev-sk3-8ab231f0-1600.webp",
+      "bytes": 74536,
+      "sha256": "ea8a93d7dab7d4f1bb638e07fe4ebcdd05eb1b37c67640b17635fb25dfd14a10"
+     },
+     {
+      "path": "images/kia-soul-ev-sk3-8ab231f0-400.webp",
+      "bytes": 11856,
+      "sha256": "1f8a34a4c60f526592915a54ca79de6125ca3964a7fb18799e0c840fdb7b8b39"
+     },
+     {
+      "path": "images/kia-soul-ev-sk3-8ab231f0-800.webp",
+      "bytes": 30580,
+      "sha256": "eaf9eba72540146c718a4978b516804b9d6f4b4999c199ba9e85c66606486a78"
+     },
+     {
+      "path": "images/leapmotor-b05-gen1-65e94973-1600.webp",
+      "bytes": 131840,
+      "sha256": "a21bfeafed13ca73ff78f7a21e79fcd4ed878453f771285b89aa0ad9b34c9ec9"
+     },
+     {
+      "path": "images/leapmotor-b05-gen1-65e94973-400.webp",
+      "bytes": 17868,
+      "sha256": "524f1df6f8716e6c266ab64ab41c1189f988bb74d5fd88a95e0fd5a5f05ed4bd"
+     },
+     {
+      "path": "images/leapmotor-b05-gen1-65e94973-800.webp",
+      "bytes": 49812,
+      "sha256": "b8645b502812dc943ed604b2678b57a8a20844aa314a1062295595ba6d4c7bbb"
+     },
+     {
+      "path": "images/lynk-co-02-gen1-3cf65c9f-1600.webp",
+      "bytes": 116008,
+      "sha256": "c35792e763812e0ac14776eaaeeb2d79aaf177653a14a5cd3323c4e45bc74c3c"
+     },
+     {
+      "path": "images/lynk-co-02-gen1-3cf65c9f-400.webp",
+      "bytes": 10878,
+      "sha256": "35762568b2b70bc0524ddc52ef8bd6aee3eb643d7fc867fd63e684436c075e16"
+     },
+     {
+      "path": "images/lynk-co-02-gen1-3cf65c9f-800.webp",
+      "bytes": 35206,
+      "sha256": "366871a841864581f5a46748e063c30fb10fdeccf759dde22a8d655bfa0edf5c"
+     },
+     {
+      "path": "images/mercedes-cla-gen1-2b4c5d75-1600.webp",
+      "bytes": 192168,
+      "sha256": "2aeb3b82f909e73440b9bee2e05717271814493266a071cac403e09bb69b5a5a"
+     },
+     {
+      "path": "images/mercedes-cla-gen1-2b4c5d75-400.webp",
+      "bytes": 17076,
+      "sha256": "86a3be226e7c342279f626f7b98029defdf407bbe6e799efd77e9b1636dc0aac"
+     },
+     {
+      "path": "images/mercedes-cla-gen1-2b4c5d75-800.webp",
+      "bytes": 57448,
+      "sha256": "333278ab74dbdae33b45797ad0d9c1d5de41e08d8d84d99e8308683023c26c69"
+     },
+     {
+      "path": "images/mercedes-eqa-h243-4c2883cc-1600.webp",
+      "bytes": 157212,
+      "sha256": "737362a9b29a1b3887ce01ba0b7e44bb1876bf4c75f83e7949c2e07edf138c00"
+     },
+     {
+      "path": "images/mercedes-eqa-h243-4c2883cc-400.webp",
+      "bytes": 19372,
+      "sha256": "58a0ee34dd63f53582b54de316c7af56846231b3efec2b645c02fed4a9ca30a7"
+     },
+     {
+      "path": "images/mercedes-eqa-h243-4c2883cc-800.webp",
+      "bytes": 58668,
+      "sha256": "c50fb16e2b7173f307ad90dfa317a9043a76defea7cd9050f78ba31af61d1c5e"
+     },
+     {
+      "path": "images/mercedes-eqb-gen1-8287df96-1600.webp",
+      "bytes": 138474,
+      "sha256": "175ba762f19cb6df50ccc1b5943af4f0558157207fed699c11f6825ad85a3f29"
+     },
+     {
+      "path": "images/mercedes-eqb-gen1-8287df96-400.webp",
+      "bytes": 15476,
+      "sha256": "b60c9377e9f246958ce31941945235ccdc99fac94e31deec57235b660c7e538b"
+     },
+     {
+      "path": "images/mercedes-eqb-gen1-8287df96-800.webp",
+      "bytes": 48014,
+      "sha256": "60430c27ae21e407f2c98a05184ca1dfd55cb3198d9c6722b32e355d57b00634"
+     },
+     {
+      "path": "images/mercedes-eqb-glb-7dd25636-1600.webp",
+      "bytes": 197824,
+      "sha256": "0d969e8ce57aa8ece8566db317b959cb11d82e67741a61da89a74ee5d348447a"
+     },
+     {
+      "path": "images/mercedes-eqb-glb-7dd25636-400.webp",
+      "bytes": 16226,
+      "sha256": "7a097b0c042f8addbfb97e667f3d95c8b0ad97d8a8c23370fcd9994fef6e08b1"
+     },
+     {
+      "path": "images/mercedes-eqb-glb-7dd25636-800.webp",
+      "bytes": 55068,
+      "sha256": "3deaf057c73ad9028ae85d1363bd3c7c3acfeac6ff6924d6ed07a7e5b50d2f1e"
+     },
+     {
+      "path": "images/mercedes-eqc-n293-2b20e7a9-1600.webp",
+      "bytes": 203328,
+      "sha256": "a78521d37c773b71303a948996d9937b15fa9e014eadd2199a9833333e066d7f"
+     },
+     {
+      "path": "images/mercedes-eqc-n293-2b20e7a9-400.webp",
+      "bytes": 20278,
+      "sha256": "0f8891028cc1113011ce017c65be374b47d5e5d75bcea477dc0607f681bbcb34"
+     },
+     {
+      "path": "images/mercedes-eqc-n293-2b20e7a9-800.webp",
+      "bytes": 66156,
+      "sha256": "6f6c77bdee9231ad99ec8c9f56fd9fad43a6571e655cf40598e159b3ddb30abe"
+     },
+     {
+      "path": "images/mg-im6-gen1-bc468d6c-1600.webp",
+      "bytes": 81776,
+      "sha256": "772c82250f03070be6aecfab6cd2376d6f0317e3f5d362ba5426ae56e3a24587"
+     },
+     {
+      "path": "images/mg-im6-gen1-bc468d6c-400.webp",
+      "bytes": 11666,
+      "sha256": "668f4a3d0c656b017abac289785fb78f088d583e0e1790324d55516426f5f4a5"
+     },
+     {
+      "path": "images/mg-im6-gen1-bc468d6c-800.webp",
+      "bytes": 31594,
+      "sha256": "ed14b035f277cd28444d99a91f8c881a678d3c9bcebcd4c761ecc79956f7d645"
+     },
+     {
+      "path": "images/mg-marvel-r-gen1-bb23cfe8-1600.webp",
+      "bytes": 109600,
+      "sha256": "dcbd9001031dbc9da4a2c08559c709df11627adb267cad26a43f0ae6877d4f80"
+     },
+     {
+      "path": "images/mg-marvel-r-gen1-bb23cfe8-400.webp",
+      "bytes": 14620,
+      "sha256": "28288c492a207cbb6cdaad2e17b874e78a21dc84e3506a87c8af9ce8381facbf"
+     },
+     {
+      "path": "images/mg-marvel-r-gen1-bb23cfe8-800.webp",
+      "bytes": 41254,
+      "sha256": "c507c68001df905e3a86ba62bdb6f16ed10757e24d95a8eaca6a9e3c20bc87db"
+     },
+     {
+      "path": "images/mg-mg4-gen1-6b47d4e1-1600.webp",
+      "bytes": 204650,
+      "sha256": "b12000dc0569c9551a19e2f093a1673edf5c95c5e52c665d62fd62028c252854"
+     },
+     {
+      "path": "images/mg-mg4-gen1-6b47d4e1-400.webp",
+      "bytes": 23266,
+      "sha256": "a4921072657946f296aa45f27824f21435bb518e3c5756a8556249080fc2fe7c"
+     },
+     {
+      "path": "images/mg-mg4-gen1-6b47d4e1-800.webp",
+      "bytes": 74638,
+      "sha256": "374efe6508bed466d30060bf59ae2764cd8f4d9a56431ceadf682bb9ab50dc43"
+     },
+     {
+      "path": "images/mg-mg5-gen1-d78a4faf-1600.webp",
+      "bytes": 108010,
+      "sha256": "15dba405015695104c83648785f0f3887e5f63aad7c4d2fec6b5e0af582145ee"
+     },
+     {
+      "path": "images/mg-mg5-gen1-d78a4faf-400.webp",
+      "bytes": 12666,
+      "sha256": "de48ed8fab6ecee4f75da5db397a1bccd32fbf00ba946004b830281d91c2efc0"
+     },
+     {
+      "path": "images/mg-mg5-gen1-d78a4faf-800.webp",
+      "bytes": 39554,
+      "sha256": "d1ed30aa84f18efb9be72fe925187f9ea12b91aa90b2f53d377a33d3cd16054e"
+     },
+     {
+      "path": "images/mg-s5-gen1-d6ae13d5-1600.webp",
+      "bytes": 121658,
+      "sha256": "98f181185c9566c6c1a7146bfb7ad7d1c9876a498e03d2f539de7f99199db4d8"
+     },
+     {
+      "path": "images/mg-s5-gen1-d6ae13d5-400.webp",
+      "bytes": 17546,
+      "sha256": "c6ff87ef6a89d6dc9252ea7078a6373e41cbd8786c4b8945a6a8c2fc85199819"
+     },
+     {
+      "path": "images/mg-s5-gen1-d6ae13d5-800.webp",
+      "bytes": 46558,
+      "sha256": "88f29b6d650d394f893837df1e738793fed1627ce957af376765f7a97c2d45d4"
+     },
+     {
+      "path": "images/mg-zs-ev-gen1-c7e063b6-1600.webp",
+      "bytes": 150922,
+      "sha256": "887a3b43d3d3d478d60fb722d7a171205d31000d7a6cfc932bb12b14a33d5f01"
+     },
+     {
+      "path": "images/mg-zs-ev-gen1-c7e063b6-400.webp",
+      "bytes": 11922,
+      "sha256": "dbbb8a908dd76444f2faabf096a0fec0bffe18b2d51258d4f9517a23e5c1e7c3"
+     },
+     {
+      "path": "images/mg-zs-ev-gen1-c7e063b6-800.webp",
+      "bytes": 41448,
+      "sha256": "66439fa85a0af0cc505ca173e5d7e480cf5d5900276208c441c3c74fb5423de6"
+     },
+     {
+      "path": "images/mini-cooper-se-f56-91c9479d-1600.webp",
+      "bytes": 182624,
+      "sha256": "490224fe0d0225eb7abd84c6d7ddc5cf614060a227c78dfa5e437d4b37986dff"
+     },
+     {
+      "path": "images/mini-cooper-se-f56-91c9479d-400.webp",
+      "bytes": 19616,
+      "sha256": "9a8b79d048a3922018097b935ea4e4076b44466848c3d3cd01a50d63507d75a7"
+     },
+     {
+      "path": "images/mini-cooper-se-f56-91c9479d-800.webp",
+      "bytes": 60610,
+      "sha256": "c448efd7fef86f620304c0ab5c08bc0f91c085e554d4b2b10224472cc0294dd3"
+     },
+     {
+      "path": "images/mini-cooper-se-j01-acbcd1be-1600.webp",
+      "bytes": 91542,
+      "sha256": "6e2b1e610f2bc4e71c1dda36cfe32e422635dae0d1c0de0b40539c078d4c08a9"
+     },
+     {
+      "path": "images/mini-cooper-se-j01-acbcd1be-400.webp",
+      "bytes": 13680,
+      "sha256": "57591396f8d3fc781e83ab34cb36d087cdc31312b246b531f8f44e7a3c3e0b4e"
+     },
+     {
+      "path": "images/mini-cooper-se-j01-acbcd1be-800.webp",
+      "bytes": 36048,
+      "sha256": "f15cb15c5cdf45a26ad12b512abe88034c1dab0fbb7fe7e22125fa03e88a5981"
+     },
+     {
+      "path": "images/nissan-ariya-gen1-0c0bae67-1600.webp",
+      "bytes": 193600,
+      "sha256": "3f362fb10a0273737592bd3109f1e743bfa60fb3b2f7bd7e832430be16322720"
+     },
+     {
+      "path": "images/nissan-ariya-gen1-0c0bae67-400.webp",
+      "bytes": 18768,
+      "sha256": "bdb272a375cd6a98fa3f64eee64c21bfb9cb34922d372dc9d08c3da7934cd3cf"
+     },
+     {
+      "path": "images/nissan-ariya-gen1-0c0bae67-800.webp",
+      "bytes": 63228,
+      "sha256": "00c7f9e499cbbd2bd34bab3f97b4b6010c6620431592e045d9062eacc8db4556"
+     },
+     {
+      "path": "images/nissan-leaf-gen3-fdd89e1e-1600.webp",
+      "bytes": 123318,
+      "sha256": "a3911b7c68bcfbf7e7b4fe34c4e0b497f3741095ad6cf9639dae2df3e39e4ff1"
+     },
+     {
+      "path": "images/nissan-leaf-gen3-fdd89e1e-400.webp",
+      "bytes": 18094,
+      "sha256": "5143c1aa8a42dc39b60a76c2fc0aca1dd523f398c47d2de4d6f156da9de1f6b5"
+     },
+     {
+      "path": "images/nissan-leaf-gen3-fdd89e1e-800.webp",
+      "bytes": 49756,
+      "sha256": "40c881a1ef99c49eebfd59bab97b1cea119e4c6eb052dae49382701408e13191"
+     },
+     {
+      "path": "images/nissan-leaf-ze0-1d878354-1600.webp",
+      "bytes": 94546,
+      "sha256": "1ac98470dfafa9c8ce6a10a825bf6f634e3b0bf65c85cb2482e509e8eda5c8c1"
+     },
+     {
+      "path": "images/nissan-leaf-ze0-1d878354-400.webp",
+      "bytes": 10836,
+      "sha256": "16cf655118074d94d176fb2dfba5d24158623624753ea27d65c56ce113755a6b"
+     },
+     {
+      "path": "images/nissan-leaf-ze0-1d878354-800.webp",
+      "bytes": 31844,
+      "sha256": "f577e48637ec765a73d0d97f28a6711f9e5e3b1da45a32c3e7907771640c4c4b"
+     },
+     {
+      "path": "images/nissan-leaf-ze1-c822da5f-1600.webp",
+      "bytes": 71458,
+      "sha256": "2939beaad2b32ec1a84e0e0fced49d42eccce26740046f437356c97e1ca7b11e"
+     },
+     {
+      "path": "images/nissan-leaf-ze1-c822da5f-400.webp",
+      "bytes": 11188,
+      "sha256": "5ce1350f6db95b205e931370de5df6248543cc70b6dc8cd24873f4e3deee9acf"
+     },
+     {
+      "path": "images/nissan-leaf-ze1-c822da5f-800.webp",
+      "bytes": 27984,
+      "sha256": "6cd1261bdc7993dbbb5b1777086591ae29aa538f1b8caa3e6a2df5590c20aaa2"
+     },
+     {
+      "path": "images/opel-ampera-e-gen1-fc4e055b-1600.webp",
+      "bytes": 83872,
+      "sha256": "cfb03d702e73f2350aae881963ac247519a93bbac5339101f5b8eda629fdaa51"
+     },
+     {
+      "path": "images/opel-ampera-e-gen1-fc4e055b-400.webp",
+      "bytes": 12216,
+      "sha256": "f53c698383041ef37f5f228637dfb87c0341cce9398611bffd18bb7a460fdfc3"
+     },
+     {
+      "path": "images/opel-ampera-e-gen1-fc4e055b-800.webp",
+      "bytes": 32686,
+      "sha256": "283022326a9beb4d88eae4e8f95a1d3f54439adce70d13f8fcc4a268ac595968"
+     },
+     {
+      "path": "images/opel-astra-electric-gen1-d0421292-1600.webp",
+      "bytes": 246850,
+      "sha256": "44aafecb35993a67ba230237bd2d8ae296e5720084c01d5c47519dfa0aca59f0"
+     },
+     {
+      "path": "images/opel-astra-electric-gen1-d0421292-400.webp",
+      "bytes": 24832,
+      "sha256": "f1f55448eeeee0dd34bd72570ef3ac21493325dd43d46bd37bb6ba755b68122a"
+     },
+     {
+      "path": "images/opel-astra-electric-gen1-d0421292-800.webp",
+      "bytes": 82934,
+      "sha256": "c82fa0c42ae6dcf0ec221a43583a6b7bc010ff47ed53e44cff18ac866f90f550"
+     },
+     {
+      "path": "images/opel-corsa-e-f-073b7784-1600.webp",
+      "bytes": 257446,
+      "sha256": "fdec17be7d3d72f9d4ec872471d15af4b24ed2d0225c8598f3f40c80b9546f64"
+     },
+     {
+      "path": "images/opel-corsa-e-f-073b7784-400.webp",
+      "bytes": 21148,
+      "sha256": "b4568386d8558f71d20fba495637dcd49c250b84b34ffd4724620198f277fc54"
+     },
+     {
+      "path": "images/opel-corsa-e-f-073b7784-800.webp",
+      "bytes": 75666,
+      "sha256": "bbfb3a3981bb7fa729188d357ad5b8671794800dd81ef00fc1f47aa8cd468bea"
+     },
+     {
+      "path": "images/opel-mokka-gen1-f8bc9536-1600.webp",
+      "bytes": 148264,
+      "sha256": "c6241800bf0b84b8b1ec85ab984c6458c0b2f91505dae308ae0a0d9f83a0a83e"
+     },
+     {
+      "path": "images/opel-mokka-gen1-f8bc9536-400.webp",
+      "bytes": 16198,
+      "sha256": "f1af95d5b610e4d8ed721f7820503ce242a7cf7796847ed0b9570c5977e0f3d0"
+     },
+     {
+      "path": "images/opel-mokka-gen1-f8bc9536-800.webp",
+      "bytes": 50604,
+      "sha256": "af9eb9217a69300033fffbf3f5ca087288d4556132016b9896f29f8f6fda20b3"
+     },
+     {
+      "path": "images/peugeot-e-2008-p24-a8eb2f2e-1600.webp",
+      "bytes": 200904,
+      "sha256": "0f124a4f608a8e88f1b9c450806258af04d17a8d484f33d17ed3537bf569c035"
+     },
+     {
+      "path": "images/peugeot-e-2008-p24-a8eb2f2e-400.webp",
+      "bytes": 20226,
+      "sha256": "07cfdf3d315e2cc8dea1dabb60be7d423234df0e56b417b4a277cd8f9f049370"
+     },
+     {
+      "path": "images/peugeot-e-2008-p24-a8eb2f2e-800.webp",
+      "bytes": 64442,
+      "sha256": "dce5a8947b9629aa996ca0cd610f25c3c1d40a0d7ed9483e9b7592232b2bf16f"
+     },
+     {
+      "path": "images/peugeot-e-208-p21-472fa5d3-1600.webp",
+      "bytes": 143700,
+      "sha256": "a3f89dfda7c582ad72425574dfcd0cb938abb268d21f8ae18598e33004a4a143"
+     },
+     {
+      "path": "images/peugeot-e-208-p21-472fa5d3-400.webp",
+      "bytes": 17848,
+      "sha256": "9f185a6ab777d437b497d7e0b3b65c91d545c08a1abfdcf1e492caf8518bdf6a"
+     },
+     {
+      "path": "images/peugeot-e-208-p21-472fa5d3-800.webp",
+      "bytes": 53710,
+      "sha256": "8da12b8f4ae3d84d7c0cdfdebc54a7a0aa4600b2fe78d82c440078c2071f507a"
+     },
+     {
+      "path": "images/peugeot-e-308-gen1-8c8fd91f-1600.webp",
+      "bytes": 367232,
+      "sha256": "37f16e1ce4da367c5a06fb45dd94c2ef34ed0f808eafe46d7b354889343d976e"
+     },
+     {
+      "path": "images/peugeot-e-308-gen1-8c8fd91f-400.webp",
+      "bytes": 19210,
+      "sha256": "2133856843d43aee45eb057d056df5e62b3dd5653279f9766db97d6c907c9959"
+     },
+     {
+      "path": "images/peugeot-e-308-gen1-8c8fd91f-800.webp",
+      "bytes": 84834,
+      "sha256": "2733579cae920b21d6e2905b2070944b3c5d0aaa07ec6eebd324bee1397dd3d7"
+     },
+     {
+      "path": "images/polestar-2-gen1-2dac593e-1600.webp",
+      "bytes": 166458,
+      "sha256": "50bc80fe1a6923acbdd8ce05b7261713abf09a8eaab7135e9a063df791a327f2"
+     },
+     {
+      "path": "images/polestar-2-gen1-2dac593e-400.webp",
+      "bytes": 17270,
+      "sha256": "a04ec4a157e267dbc3b462f15df7acc1091ef9004bad8c3eeb282bbfbd75f9e1"
+     },
+     {
+      "path": "images/polestar-2-gen1-2dac593e-800.webp",
+      "bytes": 54024,
+      "sha256": "9986e8c60a44e3c5b9baa1aaa695c57dee9024efb293de6beb928dd54e641c43"
+     },
+     {
+      "path": "images/polestar-4-gen1-9af5f161-1600.webp",
+      "bytes": 269520,
+      "sha256": "8011f9a97329d47ff50818793420ad8a63631c36572a7e5efe584976a3d722cc"
+     },
+     {
+      "path": "images/polestar-4-gen1-9af5f161-400.webp",
+      "bytes": 19640,
+      "sha256": "26dd3a01f52effbb0bbc2b2e2d55029f7dd15a17e5c2a3d05e7f6aac13b0a269"
+     },
+     {
+      "path": "images/polestar-4-gen1-9af5f161-800.webp",
+      "bytes": 72330,
+      "sha256": "0402ab8de0e15b26091fe51f50ec7f264018232db99452a5bce3cbab86317632"
+     },
+     {
+      "path": "images/porsche-macan-electric-gen1-6b572b96-1600.webp",
+      "bytes": 143408,
+      "sha256": "bdac65b99fa9a3411c9eabb1c23788349b86b3d290da56619c383329f93fa562"
+     },
+     {
+      "path": "images/porsche-macan-electric-gen1-6b572b96-400.webp",
+      "bytes": 16148,
+      "sha256": "555a5dca97f5f2df8b984ffd63e9ab592c92dfddf068883384652239ab9f29a9"
+     },
+     {
+      "path": "images/porsche-macan-electric-gen1-6b572b96-800.webp",
+      "bytes": 47828,
+      "sha256": "cec967e14dab4ff1072ff1c5126a9ec96771ef37a688f13578c9d602205091ee"
+     },
+     {
+      "path": "images/porsche-taycan-gen1-7429f283-1600.webp",
+      "bytes": 193456,
+      "sha256": "aa6c9a29e6d1086c587e3798f8641ee74c54d7ebc4c3c171abe3a0517f4b5cf8"
+     },
+     {
+      "path": "images/porsche-taycan-gen1-7429f283-400.webp",
+      "bytes": 17020,
+      "sha256": "29500b12d4ab84dd6c760ef8c023d2d05a5b8419374a37f72cb1f5fc3fb369ff"
+     },
+     {
+      "path": "images/porsche-taycan-gen1-7429f283-800.webp",
+      "bytes": 53152,
+      "sha256": "270e7b6ff04f0c26cc7c144125e3eeb3901ef9162b59fe784e6fa3f65df74894"
+     },
+     {
+      "path": "images/renault-4-e-tech-gen1-ee596009-1600.webp",
+      "bytes": 284162,
+      "sha256": "dc5a5678ef40fa20570d48d0d12c942f3c280dddba498debd0296cb6c9eb8c57"
+     },
+     {
+      "path": "images/renault-4-e-tech-gen1-ee596009-400.webp",
+      "bytes": 26062,
+      "sha256": "bfa4beaabbf0d6c638f5ee235e1fa6ba7046f853e10abddbb9c20d9988d99b95"
+     },
+     {
+      "path": "images/renault-4-e-tech-gen1-ee596009-800.webp",
+      "bytes": 88706,
+      "sha256": "7b7c2224f737635256be886932513f7800da01bc790ca73d9870eda1ee57ad97"
+     },
+     {
+      "path": "images/renault-5-e-tech-gen1-d935853f-1600.webp",
+      "bytes": 206284,
+      "sha256": "17a6914c29d9c7b295480642d86c7301bc991fbe5f7215583d8c49b6b5193c12"
+     },
+     {
+      "path": "images/renault-5-e-tech-gen1-d935853f-400.webp",
+      "bytes": 16410,
+      "sha256": "7260b70a51fa19097abb86a9b8bfa94f536f8d3591bec8563adf1c1f9b27e8fb"
+     },
+     {
+      "path": "images/renault-5-e-tech-gen1-d935853f-800.webp",
+      "bytes": 63632,
+      "sha256": "9f9a1862613efbdb1db60926df4f44065ba99d20f764393a9329b10c0c90df83"
+     },
+     {
+      "path": "images/renault-megane-e-tech-gen1-21c9bf99-1600.webp",
+      "bytes": 110810,
+      "sha256": "61ac522d53cd185f7d118c6b58c17657d5d5caecf49f22b59df2b6a5c79a9359"
+     },
+     {
+      "path": "images/renault-megane-e-tech-gen1-21c9bf99-400.webp",
+      "bytes": 15586,
+      "sha256": "a4bd188d789729a06d4eabe19ae3e597a1baf87565fb31a41dcc72d16d127f32"
+     },
+     {
+      "path": "images/renault-megane-e-tech-gen1-21c9bf99-800.webp",
+      "bytes": 42466,
+      "sha256": "58f11d7a0d297928cbbd3c4f81ca78e7500a133154f3eaf1170b714f3988674e"
+     },
+     {
+      "path": "images/renault-scenic-e-tech-gen1-fc760e7b-1600.webp",
+      "bytes": 181632,
+      "sha256": "6a8c631ae7085a7afc8409a205e7f708271f9214c4f3e226640ce987535cf9b3"
+     },
+     {
+      "path": "images/renault-scenic-e-tech-gen1-fc760e7b-400.webp",
+      "bytes": 17188,
+      "sha256": "889fd408b56f44c7bc7dde7971a9966dc2f7031858415c046666287ea8aab472"
+     },
+     {
+      "path": "images/renault-scenic-e-tech-gen1-fc760e7b-800.webp",
+      "bytes": 57006,
+      "sha256": "0364606ae3ff082a78a9fca4cbe7e47ec5c42e860807f717afdd0053bac8c2ec"
+     },
+     {
+      "path": "images/renault-zoe-ph1-6628917d-1600.webp",
+      "bytes": 119562,
+      "sha256": "69c504fc3c343e3c21d3748381326cec16f4d2db722ab411843bc33fac91474f"
+     },
+     {
+      "path": "images/renault-zoe-ph1-6628917d-400.webp",
+      "bytes": 14026,
+      "sha256": "dba4a834ac52f6f404834c7bc5f2bbd3596451d1874880c25c6cb981ff56ae35"
+     },
+     {
+      "path": "images/renault-zoe-ph1-6628917d-800.webp",
+      "bytes": 41132,
+      "sha256": "25b1737ff8c9fe393906019f3ee7c33a9b516061976747b15c029798995ef3c4"
+     },
+     {
+      "path": "images/renault-zoe-ph2-fbe47365-1600.webp",
+      "bytes": 311214,
+      "sha256": "5f3a20b63f050d30d63f56b6a91380d5ed5d62cb12bc3e22d5a836664d2ebf9f"
+     },
+     {
+      "path": "images/renault-zoe-ph2-fbe47365-400.webp",
+      "bytes": 37494,
+      "sha256": "7293b656560aca387e3d205860829424db166f3d29103098e8bc6463abc014d7"
+     },
+     {
+      "path": "images/renault-zoe-ph2-fbe47365-800.webp",
+      "bytes": 118884,
+      "sha256": "2ad9d2f5d3c4dfc5a5d91fe9307aee329697e5fcbb67c0cb2e468fa69ceef52f"
+     },
+     {
+      "path": "images/skoda-elroq-gen1-16ca8691-1600.webp",
+      "bytes": 140052,
+      "sha256": "6f0a5f42fe75c7b20cc8b662eb31bbc659e9bad89a200d6bce86b87fda3ac8d8"
+     },
+     {
+      "path": "images/skoda-elroq-gen1-16ca8691-400.webp",
+      "bytes": 17652,
+      "sha256": "9b01ded3dad525c46ae8141e1a7d7e4cf28ac0fbaed36695be8ccda05ddb15ad"
+     },
+     {
+      "path": "images/skoda-elroq-gen1-16ca8691-800.webp",
+      "bytes": 51408,
+      "sha256": "5aecd9efc7782634fd48bdabb33394e84c1c2a3e2bb21a3bbe5d8d4fad277a05"
+     },
+     {
+      "path": "images/skoda-enyaq-gen1-df774cee-1600.webp",
+      "bytes": 245586,
+      "sha256": "52b8d30347e21740ed31009f67524d2cdc17aca4bbe7f6db9bc4993264c5bd4c"
+     },
+     {
+      "path": "images/skoda-enyaq-gen1-df774cee-400.webp",
+      "bytes": 23122,
+      "sha256": "2661ae81d3d18fd0bf0de96e9a88544f805976e2914c032e217e1a2d20961e12"
+     },
+     {
+      "path": "images/skoda-enyaq-gen1-df774cee-800.webp",
+      "bytes": 79354,
+      "sha256": "6c5fff84f35892f4080607d12c6d049c10660a5b1d54aa1087ea77aa91fbce7c"
+     },
+     {
+      "path": "images/smart-3-gen1-c97974c3-1600.webp",
+      "bytes": 151152,
+      "sha256": "80bb8a492ac86a82fc11aefb8c0ed9ee6cac969a60e26a23c55da15ad9767d97"
+     },
+     {
+      "path": "images/smart-3-gen1-c97974c3-400.webp",
+      "bytes": 18342,
+      "sha256": "c9451d76b03494d84b5b6977684073ec52deac4b455bbd60cea081a8b5af5738"
+     },
+     {
+      "path": "images/smart-3-gen1-c97974c3-800.webp",
+      "bytes": 52122,
+      "sha256": "57a2ce7cd343c8ca8b039e50d268bd872ef1a8940e70958ee59cc54ff3039fd6"
+     },
+     {
+      "path": "images/smart-eq-fortwo-451-598192c9-1600.webp",
+      "bytes": 128346,
+      "sha256": "03352ff2f083fda7bfa488e4bfea029832b9219ed0c47693ad883f48c64b83fa"
+     },
+     {
+      "path": "images/smart-eq-fortwo-451-598192c9-400.webp",
+      "bytes": 18090,
+      "sha256": "f38275ff3e26045bce4d1d257e7f8d02758e594813182b9fb22536b5f691ffb6"
+     },
+     {
+      "path": "images/smart-eq-fortwo-451-598192c9-800.webp",
+      "bytes": 49834,
+      "sha256": "f0ba0d79f0b29825188ce08d42a6f860e292f33f224534cb022e5a407e582e53"
+     },
+     {
+      "path": "images/smart-eq-fortwo-453-a09dd891-1600.webp",
+      "bytes": 168888,
+      "sha256": "4ee8231e6961a9a72702b4fb287d0b9e44c9797d83b1659bccc350401997fe1b"
+     },
+     {
+      "path": "images/smart-eq-fortwo-453-a09dd891-400.webp",
+      "bytes": 19544,
+      "sha256": "706a2ac7328d8e91fad6f6f119b7079198a95ae4f7327eb081755d93702d0a69"
+     },
+     {
+      "path": "images/smart-eq-fortwo-453-a09dd891-800.webp",
+      "bytes": 60718,
+      "sha256": "7256cc19488a03b72d5c17ecef345be3ca09293787588dd4720279cd29c74fe4"
+     },
+     {
+      "path": "images/subaru-uncharted-gen1-f4a833bd-1600.webp",
+      "bytes": 167846,
+      "sha256": "d5a43a7b2afe12cd5480efc4cbef0d357e1ab61c05e27aabe80c361212a104aa"
+     },
+     {
+      "path": "images/subaru-uncharted-gen1-f4a833bd-400.webp",
+      "bytes": 20350,
+      "sha256": "2bc6e6b49709a51edc81b96ec15ee575c525f4a0af0df8921e53a11b6277a08d"
+     },
+     {
+      "path": "images/subaru-uncharted-gen1-f4a833bd-800.webp",
+      "bytes": 59312,
+      "sha256": "5ddbe32aeb44d38a019e8c97edcfb15796a3f1c4cbd397192e4723927987c86e"
+     },
+     {
+      "path": "images/tesla-model-3-gen1-8ed57e9a-1600.webp",
+      "bytes": 191602,
+      "sha256": "b8995b9a05c4db71806ca05cccdd3ad38ba7731c10de6de3729b561330cd0c76"
+     },
+     {
+      "path": "images/tesla-model-3-gen1-8ed57e9a-400.webp",
+      "bytes": 16042,
+      "sha256": "7536fc5fc3f110c59343b86e8073ca323c21967842a5ed6c543c6a75cf6806e7"
+     },
+     {
+      "path": "images/tesla-model-3-gen1-8ed57e9a-800.webp",
+      "bytes": 55430,
+      "sha256": "486f734bde8bb85505d02583f440df83e1644ef2e2548224de92e38d50ff1ee1"
+     },
+     {
+      "path": "images/tesla-model-3-highland-4b5840df-1600.webp",
+      "bytes": 57330,
+      "sha256": "76d7054df3171a2fbed2174039b13bc30ee419fdfc325991c8a43d7fdc675ded"
+     },
+     {
+      "path": "images/tesla-model-3-highland-4b5840df-400.webp",
+      "bytes": 8944,
+      "sha256": "1be731e08a8f4a356b19b2281f647d4f6dd636c181a16fe1f683c581c900b100"
+     },
+     {
+      "path": "images/tesla-model-3-highland-4b5840df-800.webp",
+      "bytes": 22668,
+      "sha256": "a3db4d720a72c9d67e71c0b0704b717320927af6c8f1d6ca2c4620c49daa45d6"
+     },
+     {
+      "path": "images/tesla-model-s-facelift-bcc65a20-1600.webp",
+      "bytes": 393960,
+      "sha256": "7b7efbe2335aa8f9e49f3e5b001c1e863f4400a32dc203ed9bad2c54ff38d33e"
+     },
+     {
+      "path": "images/tesla-model-s-facelift-bcc65a20-400.webp",
+      "bytes": 29972,
+      "sha256": "80d34c0648f520e8a4357e38f8d05e77fdccbf244b4a30a551138cd1f49ac1f2"
+     },
+     {
+      "path": "images/tesla-model-s-facelift-bcc65a20-800.webp",
+      "bytes": 108778,
+      "sha256": "62c67f64ece5c1e54b150b9ad4e646fc9d050aa20ce67d0dbae06b7e34bff289"
+     },
+     {
+      "path": "images/tesla-model-s-gen1-8eaf4095-1600.webp",
+      "bytes": 173400,
+      "sha256": "914cf514a075702b0eb55c6ca169d1bc6f9a570b8ade5ca6cea6fbfbe7a6fcef"
+     },
+     {
+      "path": "images/tesla-model-s-gen1-8eaf4095-400.webp",
+      "bytes": 17014,
+      "sha256": "3a707ff5e805ddcfa1e253907ebdd872e64534cacab23c15280cfcceff8c3647"
+     },
+     {
+      "path": "images/tesla-model-s-gen1-8eaf4095-800.webp",
+      "bytes": 57426,
+      "sha256": "74b97fc83ad716def210e20efbb9030785e43d166dc33a5dbf05513373be00c3"
+     },
+     {
+      "path": "images/tesla-model-s-palladium-5ab237a3-1600.webp",
+      "bytes": 57982,
+      "sha256": "8e00a3b57d97e81dd71e65c4b5e19a2db7ca17796362a515df789a9631b7348d"
+     },
+     {
+      "path": "images/tesla-model-s-palladium-5ab237a3-400.webp",
+      "bytes": 10440,
+      "sha256": "7f798801f2beaec95c04687bdbfe415b897f9dab415576dcdf51f3498765d4b1"
+     },
+     {
+      "path": "images/tesla-model-s-palladium-5ab237a3-800.webp",
+      "bytes": 24208,
+      "sha256": "476f07b51cea362de24ed9ca955733e831148947470601c8a72705f6852be121"
+     },
+     {
+      "path": "images/tesla-model-y-gen1-60400f69-1600.webp",
+      "bytes": 112542,
+      "sha256": "e5bef5152fcdbe7b6c0d7a95cecd9bdbb1a148a11d313707c7e122704470f080"
+     },
+     {
+      "path": "images/tesla-model-y-gen1-60400f69-400.webp",
+      "bytes": 13592,
+      "sha256": "6c9ec9cc8492b316740ea790a3d2cb3f9ed48b5b0e9a5263b250ca2eaf8944d0"
+     },
+     {
+      "path": "images/tesla-model-y-gen1-60400f69-800.webp",
+      "bytes": 41572,
+      "sha256": "6ba5c0079fde6cf3d671412bc41f05113feda1b2170ffd62b8d139622ca76dce"
+     },
+     {
+      "path": "images/tesla-model-y-juniper-45bc328e-1600.webp",
+      "bytes": 97682,
+      "sha256": "74d7b4074ae7aa1181d04064eec65743e449309ddb7202ef77c7ca307f5b3979"
+     },
+     {
+      "path": "images/tesla-model-y-juniper-45bc328e-400.webp",
+      "bytes": 14330,
+      "sha256": "3cf84caf7f089096ae165f08ef9767c43e4054d13287b66f624616df111b2cbc"
+     },
+     {
+      "path": "images/tesla-model-y-juniper-45bc328e-800.webp",
+      "bytes": 37944,
+      "sha256": "ec8577854d7cc9eba351776b2fd1702dad429b973c6c6a9d9c158f9938a99957"
+     },
+     {
+      "path": "images/toyota-bz4x-gen1-c1470ec1-1600.webp",
+      "bytes": 129114,
+      "sha256": "323ed03468a7adbfee16473dd8adb60f2a2baa1d117cbb0c9707308cb7ef2e0d"
+     },
+     {
+      "path": "images/toyota-bz4x-gen1-c1470ec1-400.webp",
+      "bytes": 15610,
+      "sha256": "4a763a9f6a369bd46104870b801461c575bb900f48416141f95a7ddce79b8314"
+     },
+     {
+      "path": "images/toyota-bz4x-gen1-c1470ec1-800.webp",
+      "bytes": 45316,
+      "sha256": "c0fd1f292b0f07b29103b62f698a24aa3faec6efb46327e638e56443ac75fb7e"
+     },
+     {
+      "path": "images/volkswagen-e-golf-mk7-5a22c2dc-1600.webp",
+      "bytes": 105282,
+      "sha256": "b788a31dec325c646ec65eefcc5741b8dbfda0546b83c80c0e2fcc696911a25c"
+     },
+     {
+      "path": "images/volkswagen-e-golf-mk7-5a22c2dc-400.webp",
+      "bytes": 12182,
+      "sha256": "6dcfffd891742a9251f4d2bb3ef26c20b93eb058dd60463840f07b89997e2698"
+     },
+     {
+      "path": "images/volkswagen-e-golf-mk7-5a22c2dc-800.webp",
+      "bytes": 34460,
+      "sha256": "fa9335a7e77cdea7ff066e599b4165925076aa591525c4dbea7e34f2d7f64403"
+     },
+     {
+      "path": "images/volkswagen-e-golf-mk75-8239bc82-1600.webp",
+      "bytes": 199382,
+      "sha256": "710b42b1a738d824f3e90ceb63a688844f878b178bb133bbf98f06b937b2a9f7"
+     },
+     {
+      "path": "images/volkswagen-e-golf-mk75-8239bc82-400.webp",
+      "bytes": 20130,
+      "sha256": "2127e84d0d93ad6cb38f2b020c6c352530a90ef8cd5549395adf1520d2cebfa4"
+     },
+     {
+      "path": "images/volkswagen-e-golf-mk75-8239bc82-800.webp",
+      "bytes": 64818,
+      "sha256": "763286a9892e6044ee4fcb7a55b90404fd1da3181fff3c7d631b64b17f58c547"
+     },
+     {
+      "path": "images/volkswagen-id-buzz-gen1-c78bb445-1600.webp",
+      "bytes": 179712,
+      "sha256": "0938c00c8341da27b1b69864b6ce3df659b31ba4a00248b1ef84587c7c859f75"
+     },
+     {
+      "path": "images/volkswagen-id-buzz-gen1-c78bb445-400.webp",
+      "bytes": 19812,
+      "sha256": "d5135edddf880cad4826e47eda6f2eb7c0dc75a8cf3b889e2bcc3de0ee311e97"
+     },
+     {
+      "path": "images/volkswagen-id-buzz-gen1-c78bb445-800.webp",
+      "bytes": 62030,
+      "sha256": "bd42ade8f535738d471fc1c65e458e606b27e9d6eb312e44cc9b6186519a27db"
+     },
+     {
+      "path": "images/volkswagen-id3-gen1-e94ee435-1600.webp",
+      "bytes": 149114,
+      "sha256": "2f348f0e0e8d0f369176ade46748d5b1c7fc73b1a99854739944a13ef3aeb6f0"
+     },
+     {
+      "path": "images/volkswagen-id3-gen1-e94ee435-400.webp",
+      "bytes": 14518,
+      "sha256": "4ee2f88331a6f1cf08a7ab7a3355a7a9cd5d23165ca55b291786183e9ece45cb"
+     },
+     {
+      "path": "images/volkswagen-id3-gen1-e94ee435-800.webp",
+      "bytes": 46664,
+      "sha256": "5233574b4b8d871372a6dc1a636fe2e42777943a106c1ab94166997ee775d415"
+     },
+     {
+      "path": "images/volkswagen-id4-gen1-d3f25d4b-1600.webp",
+      "bytes": 125550,
+      "sha256": "4b6e7329a7d8b5c187fd76f11ecadcff5f8c13fb8e72221d4157bd1c0e9183fe"
+     },
+     {
+      "path": "images/volkswagen-id4-gen1-d3f25d4b-400.webp",
+      "bytes": 16564,
+      "sha256": "a62e5f1ecb2b597973241691341524b035250dbe9a7f9315043b3ecbf51f745b"
+     },
+     {
+      "path": "images/volkswagen-id4-gen1-d3f25d4b-800.webp",
+      "bytes": 49572,
+      "sha256": "2d11cb30189994d6f0b89755625637994928e6c6461a32bcb265ffeb2dec7518"
+     },
+     {
+      "path": "images/volkswagen-id5-gen1-e3b4aeb6-1600.webp",
+      "bytes": 177224,
+      "sha256": "e2ed3d282decc10cd31b4c5e2b924996cb183d372902d914861b2d070a84b4c6"
+     },
+     {
+      "path": "images/volkswagen-id5-gen1-e3b4aeb6-400.webp",
+      "bytes": 16142,
+      "sha256": "f9ec0724258b942a250c6f1489cca651c11d93d8ee71c59563dad9bd1faa77ed"
+     },
+     {
+      "path": "images/volkswagen-id5-gen1-e3b4aeb6-800.webp",
+      "bytes": 54246,
+      "sha256": "03ab7a524bddedb1cf2ac9c675d98864c1b0eb7cbc7e3692682c65604d190a83"
+     },
+     {
+      "path": "images/volkswagen-id7-gen1-6dfa0b31-1600.webp",
+      "bytes": 211610,
+      "sha256": "a20a93cc217254a21008a0ab8d6a14ece2b67c5687e30e78aef327307d2d336b"
+     },
+     {
+      "path": "images/volkswagen-id7-gen1-6dfa0b31-400.webp",
+      "bytes": 20238,
+      "sha256": "bb585235953078c75d4604b646dd653f06e586bfbd7447cb6cb134fe73b39460"
+     },
+     {
+      "path": "images/volkswagen-id7-gen1-6dfa0b31-800.webp",
+      "bytes": 71110,
+      "sha256": "9bc82ad1dc9bcaf0230e3a42d6a1f9a9b313d8b7a48b9e5c338c3f4efbfed6c5"
+     },
+     {
+      "path": "images/volvo-ec40-c40-2998d12b-1600.webp",
+      "bytes": 209916,
+      "sha256": "a008a3575c3e755845381c9947f9c824b65385056b967b1819e7e0b92aa9ec35"
+     },
+     {
+      "path": "images/volvo-ec40-c40-2998d12b-400.webp",
+      "bytes": 21014,
+      "sha256": "668e5b3b78df0fe68bac1b59e720e558d5b6b69b402b9a17c8e5df2519d785c9"
+     },
+     {
+      "path": "images/volvo-ec40-c40-2998d12b-800.webp",
+      "bytes": 66250,
+      "sha256": "2647f0a04e3b14205fc87d407b8da2c1967e3a4bef51b9b0b637446fc360c5b4"
+     },
+     {
+      "path": "images/volvo-ec40-ec40-912296a1-1600.webp",
+      "bytes": 140722,
+      "sha256": "55fb81119635d8d28c63faaf0852cda897f1078c6ad9cf899f3a438732f309f0"
+     },
+     {
+      "path": "images/volvo-ec40-ec40-912296a1-400.webp",
+      "bytes": 16798,
+      "sha256": "cde0cdf0c5d9f353ea86197ebeef8fd4021af210c14bb3e5d308863721241a99"
+     },
+     {
+      "path": "images/volvo-ec40-ec40-912296a1-800.webp",
+      "bytes": 53558,
+      "sha256": "34abc164b3a1f6771e3531c84e5e5b404cff9cc404df9a116181c749ce4a0b10"
+     },
+     {
+      "path": "images/volvo-ex30-gen1-aff92d82-1600.webp",
+      "bytes": 86544,
+      "sha256": "ad724a8bc390a7dc285ab519421ae9c31e62d26e3f75f5e31b8de5f6c10f0c1e"
+     },
+     {
+      "path": "images/volvo-ex30-gen1-aff92d82-400.webp",
+      "bytes": 11754,
+      "sha256": "b964ae6cf2f1aebee5142547880cb62b19d3952f52c838a1d10f31b2cd03977a"
+     },
+     {
+      "path": "images/volvo-ex30-gen1-aff92d82-800.webp",
+      "bytes": 32332,
+      "sha256": "82362f05338edd82023b169d52e16f6884030f5a46b34985bc69c290ed7381aa"
+     },
+     {
+      "path": "images/volvo-ex60-gen1-e2a2da1e-1600.webp",
+      "bytes": 95286,
+      "sha256": "06e9583588626e180c421dcb422b180d4be82d9bf30a8faf508734c112de1626"
+     },
+     {
+      "path": "images/volvo-ex60-gen1-e2a2da1e-400.webp",
+      "bytes": 15128,
+      "sha256": "77761b6c8f7f2902e64e948eb5415517da1d46eb630923af56604b61a0dfccde"
+     },
+     {
+      "path": "images/volvo-ex60-gen1-e2a2da1e-800.webp",
+      "bytes": 39096,
+      "sha256": "72a388f7db54bcbac9df847780edf1a667031ae4e0d2d041dcfeea9886cc6a84"
+     },
+     {
+      "path": "images/volvo-xc40-recharge-ex40-34083886-1600.webp",
+      "bytes": 149012,
+      "sha256": "c469194fc2289cf353af80fab74ede379f44567d63a68b642302c9f50b125906"
+     },
+     {
+      "path": "images/volvo-xc40-recharge-ex40-34083886-400.webp",
+      "bytes": 18450,
+      "sha256": "062280aa2e62da23df7b4d2d1e97820623815764937c6028fcbecc3d3f111cb0"
+     },
+     {
+      "path": "images/volvo-xc40-recharge-ex40-34083886-800.webp",
+      "bytes": 53264,
+      "sha256": "6c1055e6e79e607008570b5eecf36e5fecc585c427d76d76fd5b9f4b58a56923"
+     },
+     {
+      "path": "images/volvo-xc40-recharge-gen1-b32083b7-1600.webp",
+      "bytes": 255072,
+      "sha256": "b3242f83d85bd6548f9df30d272aa1750870f4da882a78a1ff9ed3f380d75f72"
+     },
+     {
+      "path": "images/volvo-xc40-recharge-gen1-b32083b7-400.webp",
+      "bytes": 24228,
+      "sha256": "f37d86df7fe4126eb9f7f3ec7b1f093074dfea33b74605fe01410e0b135e8125"
+     },
+     {
+      "path": "images/volvo-xc40-recharge-gen1-b32083b7-800.webp",
+      "bytes": 84192,
+      "sha256": "aa70443abd9dc29a59b1a83b5a36d9fc68e34765d742434a5901dc99b19b22f2"
+     },
+     {
+      "path": "images/xpeng-g6-facelift-dd960ab0-1600.webp",
+      "bytes": 189392,
+      "sha256": "c738a87c11957b9f5a4d5e18ed8aa409ea6dc3e3aee7bbadbe72e1f1d4ae3115"
+     },
+     {
+      "path": "images/xpeng-g6-facelift-dd960ab0-400.webp",
+      "bytes": 24286,
+      "sha256": "330ee7ace32f500f77bd00d702bee0720e3ea434ca6a92ae0b8d45b213df24e9"
+     },
+     {
+      "path": "images/xpeng-g6-facelift-dd960ab0-800.webp",
+      "bytes": 69212,
+      "sha256": "739dc62c897b78a1dc850cfe060d7c08e43c78d1549d391f0895f77f9abb79c0"
+     },
+     {
+      "path": "images/xpeng-g6-gen1-eab51dae-1600.webp",
+      "bytes": 120732,
+      "sha256": "acde943f7b7eb89cece1357e01bf6065ec786c4a7ba85cb4e7c683dc2dc6510a"
+     },
+     {
+      "path": "images/xpeng-g6-gen1-eab51dae-400.webp",
+      "bytes": 16092,
+      "sha256": "b7eaafacc409b35efc84c763b42636d40e3336269b98a981520df2bf392ea4ca"
+     },
+     {
+      "path": "images/xpeng-g6-gen1-eab51dae-800.webp",
+      "bytes": 46178,
+      "sha256": "668ed847b57b7dec0f649f45ef2f9f209628315acfd5af12bfced9f497c1e73c"
+     },
+     {
+      "path": "images/xpeng-l03-gen1-feb29a0c-1600.webp",
+      "bytes": 114288,
+      "sha256": "9644713feb8e3eb19a0efcb5cfb0c4763f13b0372a3973a7f301d0b4649401c6"
+     },
+     {
+      "path": "images/xpeng-l03-gen1-feb29a0c-400.webp",
+      "bytes": 16624,
+      "sha256": "3cb7e74f2135f4975eda707d4d5333a0a5bdfa3698ae2b4b045224d2b861214a"
+     },
+     {
+      "path": "images/xpeng-l03-gen1-feb29a0c-800.webp",
+      "bytes": 43936,
+      "sha256": "4358f73e4693c89812a6e3390fc3eb6f1159ea4c0f55455fa6bea51fa308a1e5"
+     },
+     {
+      "path": "images/xpeng-p7-gen1-af356802-1600.webp",
+      "bytes": 93172,
+      "sha256": "00033643a2f86b14ad80e852442215d0dfbb8bd07c91cf3b9e5cd6961413c353"
+     },
+     {
+      "path": "images/xpeng-p7-gen1-af356802-400.webp",
+      "bytes": 15208,
+      "sha256": "5612b82f37a5a7c0c8e8df3f28f159e61118e3ca07d87218bfc1cb0482d305b7"
+     },
+     {
+      "path": "images/xpeng-p7-gen1-af356802-800.webp",
+      "bytes": 39106,
+      "sha256": "5fea6b342eb4d1c8f8c38a6d5d0e20874b0798b9be76f2074f4e88ec2959203b"
+     },
+     {
+      "path": "images/xpeng-p7-plus-gen1-490632de-1600.webp",
+      "bytes": 159030,
+      "sha256": "1bc451a30ae66a1a352a9b6e70b76709311f4d4ecf73a37c8f7d23a517b0ef1e"
+     },
+     {
+      "path": "images/xpeng-p7-plus-gen1-490632de-400.webp",
+      "bytes": 20996,
+      "sha256": "78561e10b6eb4547b0b2c06ca2ff8434f8253b6ffb2e656dfd0e8de84b12c4c6"
+     },
+     {
+      "path": "images/xpeng-p7-plus-gen1-490632de-800.webp",
+      "bytes": 60678,
+      "sha256": "b408e81959f82bbccb611cc0e1bf13783e9eab9ad0d8b6fc58b54dfa24f769f2"
+     },
+     {
+      "path": "images/zeekr-001-gen1-332328df-1600.webp",
+      "bytes": 135032,
+      "sha256": "ca8f9549ab9adcadf8e89ab1ba4ada4253d44827e2450a6941b9429dc18c25cb"
+     },
+     {
+      "path": "images/zeekr-001-gen1-332328df-400.webp",
+      "bytes": 18958,
+      "sha256": "e497875d60eb5a7c04c66c7257c1a7cd960b62be4e5835c8d0bb026d14971dad"
+     },
+     {
+      "path": "images/zeekr-001-gen1-332328df-800.webp",
+      "bytes": 50806,
+      "sha256": "c241113a2295bc2a6294d2f6092392e009180dcbc27d6fc8ba36b901ff0f76a3"
+     },
+     {
+      "path": "images/zeekr-7gt-gen1-371160be-1600.webp",
+      "bytes": 81744,
+      "sha256": "c543e11fd5030865a8ff872e4d3311296f8be8002c61677302b06cd878ca1f7d"
+     },
+     {
+      "path": "images/zeekr-7gt-gen1-371160be-400.webp",
+      "bytes": 13714,
+      "sha256": "49c1d0d6c2a9db86903155a1ee6417baf2f6d95edc41cfd0d25007a5a0999611"
+     },
+     {
+      "path": "images/zeekr-7gt-gen1-371160be-800.webp",
+      "bytes": 33908,
+      "sha256": "5cba9dfac1d12a328570f5d0e08b58b3cd16a4cc859fbb0b66db753b1f422fd0"
+     },
+     {
+      "path": "images/zeekr-7x-gen1-74ff0fbe-1600.webp",
+      "bytes": 76492,
+      "sha256": "337afa09bd9f1575b3dfbd28622273d5d01ddda2b9729fa094d316b3d3bd9cb6"
+     },
+     {
+      "path": "images/zeekr-7x-gen1-74ff0fbe-400.webp",
+      "bytes": 12770,
+      "sha256": "4b8f6ff25b594130e05981b19659f9ffc65ce8f01b4ef816ec9939b8d75aa3cb"
+     },
+     {
+      "path": "images/zeekr-7x-gen1-74ff0fbe-800.webp",
+      "bytes": 32810,
+      "sha256": "79541684226c7321858a4a5e7c9999e58ee6d0afe89f3d96b0aad21dc357b843"
+     },
+     {
+      "path": "images/zeekr-x-gen1-83c819c7-1600.webp",
+      "bytes": 103812,
+      "sha256": "8dd20428bd9d3bcc9c3745f03fea5d39b17bd4d7136edda40e66dfdf78fd02f3"
+     },
+     {
+      "path": "images/zeekr-x-gen1-83c819c7-400.webp",
+      "bytes": 14712,
+      "sha256": "b7165f7f030b4adea3cdfc887dea6e35722afc81b259ec276e886acbac765626"
+     },
+     {
+      "path": "images/zeekr-x-gen1-83c819c7-800.webp",
+      "bytes": 39874,
+      "sha256": "b15db998968cd2e9637428afa92282a56bb51de5bb390e9002a9254cf49473fe"
+     }
+    ]
+   }
+  }
+ ]
+}
