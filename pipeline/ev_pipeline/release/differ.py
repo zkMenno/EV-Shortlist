@@ -708,6 +708,22 @@ def previous_release_dir(data_dir: Path, n: int) -> Path | None:
     return releases / str(nums[-1]) if nums else None
 
 
+def _diff_only(cfg: Config) -> frozenset[str] | None:
+    """Manifest paths read by diff_releases (avoids fetching ~270 per-generation files)."""
+    paths = {CHARGING_FILE, "retired_ids.json"}
+    for spec in cfg.files:
+        pat = str(spec["file"])
+        if any(ch in pat for ch in "*?[]"):
+            prefix = pat.split("*", 1)[0]
+            if prefix.endswith("/") and not any(ch in prefix for ch in "*?[]"):
+                paths.add(prefix)
+            else:
+                return None
+        else:
+            paths.add(pat)
+    return frozenset(paths)
+
+
 def release_diff_check(
     data_dir: Path,
     new_dir: Path,
@@ -728,9 +744,10 @@ def release_diff_check(
         return Check("release_diff", title, True, status, text, details), None
     try:
         cfg = load_config(config_path())
-        ensure_local(data_dir, int(prev.name))
+        only = _diff_only(cfg)
+        ensure_local(data_dir, int(prev.name), only=only)
         if fetch_new:  # a committed release: its asset files may not be on disk yet
-            ensure_local(data_dir, release)
+            ensure_local(data_dir, release, only=only)
         res = diff_releases(prev, new_dir, cfg, release=release, cache=cache)
     except (DiffConfigError, PublishError, OSError, json.JSONDecodeError) as e:
         return Check(
