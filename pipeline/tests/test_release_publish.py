@@ -372,7 +372,10 @@ def test_http_downloader_retries_transient_5xx(tmp_path: Path) -> None:
         nonlocal calls
         calls += 1
         if calls < 3:
-            return httpx.Response(500, request=req)
+            body = b"x" * 2048  # larger than max_bytes=100, like GitHub's 165 KiB 500 page
+            return httpx.Response(
+                500, content=body, headers={"Content-Length": str(len(body))}, request=req
+            )
         return httpx.Response(200, content=b"ok", request=req)
 
     dl = http_downloader(cfg, transport=httpx.MockTransport(handler), sleep=delays.append)

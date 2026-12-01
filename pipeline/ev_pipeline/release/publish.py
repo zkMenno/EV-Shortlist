@@ -585,6 +585,9 @@ Downloader = Callable[[str, Path, int], None]
 
 _RETRY_STATUSES = frozenset({429, 500, 502, 503, 504})
 _DOWNLOAD_ATTEMPTS = 4
+# GitHub's 500 HTML error page is ~165 KiB; floor safe_client's cap so raise_for_status()
+# sees HTTP 500 and retries instead of ResponseTooLarge (_place still checks exact size).
+_ERROR_BODY_FLOOR_BYTES = 256 * 1024
 
 
 def http_downloader(
@@ -601,7 +604,8 @@ def http_downloader(
         for attempt in range(_DOWNLOAD_ATTEMPTS):
             try:
                 with safe_client(
-                    "release-assets", hosts=cfg.download_hosts, max_bytes=max_bytes,
+                    "release-assets", hosts=cfg.download_hosts,
+                    max_bytes=max(max_bytes, _ERROR_BODY_FLOOR_BYTES),
                     max_seconds=600, transport=transport,
                 ) as client, client.stream("GET", url) as resp:  # fmt: skip
                     resp.raise_for_status()
