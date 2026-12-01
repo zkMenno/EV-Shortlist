@@ -363,6 +363,45 @@ def test_http_downloader_refuses_hosts_outside_allowlist(tmp_path: Path) -> None
         dl("https://evil.example.com/x.json", tmp_path / "x", 100)
 
 
+def test_http_downloader_retries_transient_5xx(tmp_path: Path) -> None:
+    cfg = load_config(tmp_path)
+    calls = 0
+    delays: list[float] = []
+
+    def handler(req: httpx.Request) -> httpx.Response:
+        nonlocal calls
+        calls += 1
+        if calls < 3:
+            return httpx.Response(500, request=req)
+        return httpx.Response(200, content=b"ok", request=req)
+
+    dl = http_downloader(cfg, transport=httpx.MockTransport(handler), sleep=delays.append)
+    dest = tmp_path / "x.json"
+    dl("https://github.com/zkMenno/EV-Shortlist/releases/download/data-v1/x.json", dest, 100)
+    assert dest.read_bytes() == b"ok"
+    assert calls == 3 and delays == [1.0, 2.0]
+
+
+def test_http_downloader_does_not_retry_404(tmp_path: Path) -> None:
+    cfg = load_config(tmp_path)
+    calls = 0
+    delays: list[float] = []
+
+    def handler(req: httpx.Request) -> httpx.Response:
+        nonlocal calls
+        calls += 1
+        return httpx.Response(404, request=req)
+
+    dl = http_downloader(cfg, transport=httpx.MockTransport(handler), sleep=delays.append)
+    with pytest.raises(httpx.HTTPStatusError):
+        dl(
+            "https://github.com/zkMenno/EV-Shortlist/releases/download/data-v1/x.json",
+            tmp_path / "x",
+            100,
+        )
+    assert calls == 1 and delays == []
+
+
 def test_ensure_local_fetches_missing_and_refuses_tampered(
     built: Path, data_dir: Path, tmp_path: Path
 ) -> None:
