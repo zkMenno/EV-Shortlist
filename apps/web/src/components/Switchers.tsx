@@ -62,6 +62,7 @@ export function CountrySwitcher({
       <select
         className={selectCls}
         value={country}
+        data-testid="country-switcher"
         onChange={(e) => {
           window.location.assign(swapCountry(window.location.pathname, window.location.search, e.target.value as CountrySlug));
         }}

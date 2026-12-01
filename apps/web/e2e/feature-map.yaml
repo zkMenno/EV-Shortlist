@@ -200,6 +200,16 @@ features:
         on: release
         what: the "Also worth a look" rows after the shortlist
         why: cars six to ten are missing or unlabelled
+      - visible: "@hero-more @hero-why"
+        on: release
+        what: the one-line reason on "Also worth a look" rows
+        why: rows 6 to 10 don't say why they rank there (A-37 S6)
+      - attr: "@hero-more @hero-listings"
+        name: href
+        match: "^https://"
+        on: release
+        what: the 'See listings' link on "Also worth a look" rows
+        why: rows 6 to 10 have no link out to a marketplace (A-37 S6)
       - visible: "@hero-side"
         what: the answers sidebar beside the results
         why: the visitor can't see what the ranking is based on
@@ -480,22 +490,21 @@ features:
     triggers: [src/config/countries*.ts, src/components/Switchers.tsx, scripts/countries.mjs, scripts/listings.mjs, src/config/countries.generated.json]
     steps:
       - goto: /nl/en?role=only&trips=monthly&budget=30000
-      - follow: "@hero-countries a[href^='/es/en']"
-      - wait: "@hero-card"
+      - select: ["@country-switcher", "es"]
     expect:
-      - lang: en
-        what: the English page for Spain
-        why: Spain isn't served in English (Decision 082)
       - url: "/es/en.*budget=30000"
         what: the Spanish address in English with the answers kept
         why: switching country loses the hero answers or lands on a hidden language
+      - lang: en
+        what: the English page for Spain
+        why: Spain isn't served in English (Decision 082)
       - count: "@hero-card"
         min: 1
         what: ranked cars for Spain
         why: the Spanish hero shows no cars
-      - count: "@hero-countries a[href^='/it/en']"
+      - count: "@country-switcher option[value='it']"
         eq: 1
-        what: Italy in the country step
+        what: Italy in the country picker
         why: Italy can't be picked
 
   # ── Content pages ──────────────────────────────────────────────────────────────────────────

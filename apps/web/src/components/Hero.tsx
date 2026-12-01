@@ -1218,7 +1218,7 @@ function Results(r: ResultsProps) {
             </button>
           </div>
           <p className="mt-1 text-sm text-slate-800" aria-live="polite" data-testid="hero-count">
-            {result ? t("hero.results.count", { n: result.qualifying }) : t("hero.results.updating")}
+            {result ? countText(result, r.hero.budget, r.money, t) : t("hero.results.updating")}
           </p>
           <ul className="mt-2 grid gap-1 text-xs text-slate-700">
             <li>{rp.base.calibrated ? t("hero.caveat.owner") : t("hero.caveat.research")}</li>
@@ -1358,6 +1358,22 @@ function Results(r: ResultsProps) {
       </div>
     </section>
   );
+}
+
+/** Count line above the results (T-179, A-37 S7): says how many cars fit both driving and budget (or have a known price). */
+function countText(result: HeroResult, budget: number | null, money: (n: number) => string, t: T): string {
+  if (budget !== null) {
+    if (result.fitDriving === 0) return t("hero.results.count", { n: 0 });
+    if (result.fitDriving === 1) {
+      return t(result.pricedTotal === 1 ? "hero.results.countBudget.oneFit" : "hero.results.countBudget.oneNone", { budget: money(budget) });
+    }
+    return t("hero.results.countBudget", { priced: result.pricedTotal, total: result.fitDriving, budget: money(budget) });
+  }
+  if (result.qualifying > 0 && result.pricedTotal < result.qualifying) {
+    if (result.qualifying === 1) return t("hero.results.countPriced.oneNone");
+    return t("hero.results.countPriced", { priced: result.pricedTotal, total: result.qualifying });
+  }
+  return t(result.qualifying === 1 ? "hero.results.count.one" : "hero.results.count", { n: result.qualifying });
 }
 
 function reasonText(pick: HeroPick, r: ResultsProps): string {
@@ -1624,31 +1640,51 @@ function Card({ pick, r }: { pick: HeroPick; r: ResultsProps }) {
   );
 }
 
-/** "Also worth a look" and no-price rows: one line each (rank, name, price, winter range, compare). */
+/** "Also worth a look" and no-price rows (T-179): compact layout with one-line reason and "See listings". */
 function LineCard({ pick, r }: { pick: HeroPick; r: ResultsProps }) {
-  const { t, locale, level } = r;
+  const { t, locale, level, props } = r;
   const { row, price, short, winter, compare, rank, link } = useCardData(pick, r);
+  const site = props.listingSites[0];
   return (
     <li className="evs-lrow" {...cardAttrs(pick)}>
-      <span className="evs-lrow__rank">{rank}</span>
-      <span className="min-w-0">
+      <span className="evs-lrow__rank" style={{ gridArea: "rank" }}>{rank}</span>
+      <span className="min-w-0" style={{ gridArea: "car" }}>
         <span className="block font-semibold leading-snug">{link}</span>
         <span className="block text-[13px] text-[var(--ink-2)]">
           {row.variant_name} · {formatYears(row.year_start, row.year_end, t("years.now"))}
         </span>
       </span>
-      <span className="text-right font-bold tabular-nums" title={price}>
+      <span className="font-bold tabular-nums sm:text-right" style={{ gridArea: "price" }} title={price}>
         <span className="sr-only" data-testid="hero-price">
           {price}
         </span>
         <span aria-hidden="true">{short}</span>
       </span>
-      <span className="whitespace-nowrap text-right tabular-nums" data-testid="hero-winter">
+      <span className="whitespace-nowrap tabular-nums sm:text-right" style={{ gridArea: "winter" }} data-testid="hero-winter">
         <span aria-hidden="true">❄ </span>
         {winter !== undefined ? `${formatNumber(winter, locale, 0)} km` : <Unknown t={t} />}
         <span className="sr-only"> {t("hero.card.winterShort")}</span>
       </span>
-      {compare}
+      <span style={{ gridArea: "act" }}>{compare}</span>
+      <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 text-[13px] text-[var(--ink-2)]" style={{ gridArea: "why" }}>
+        <p className="min-w-0 [overflow-wrap:anywhere]" data-testid="hero-why">
+          <strong className="sr-only">{t("hero.card.whyLabel")} </strong>
+          {reasonText(pick, r)}
+        </p>
+        {site ? (
+          <a
+            href={buildListingUrl(site, row.make_name, row.model_name)}
+            rel="nofollow noopener"
+            target="_blank"
+            className="shrink-0 font-semibold text-blue-800 underline underline-offset-2"
+            data-testid="hero-listings"
+          >
+            {t("hero.card.listings", { site: site.label })}
+            <span aria-hidden="true"> ↗</span>
+            <span className="sr-only"> {t("hero.card.newTab")}</span>
+          </a>
+        ) : null}
+      </div>
       {level === "nerd" ? (
         <div className="col-span-full min-w-0">
           <NerdScore pick={pick} r={r} />
