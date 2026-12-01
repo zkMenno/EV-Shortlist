@@ -656,3 +656,45 @@ def check_sections(catalogue: dict[str, Any], charging: dict[str, Any] | None = 
     )
     return Check("sections", "New sections (T-059)", False, "flag" if disagree else "info",
                  summary, details)  # fmt: skip
+
+
+def check_cache_fallback(refresh: dict[str, Any] | None) -> Check:
+    """T-181: warn (non-blocking flag) when any source in `refresh.json` fell back to cached
+    data (status failed/drift or restored from a previous release)."""
+    if refresh is None:
+        return Check(
+            "cache_fallback",
+            "Source cache fallback",
+            False,
+            "skipped",
+            "no refresh.json (manual release)",
+            {"sources": []},
+        )
+    sources = refresh.get("sources") or {}
+    fallen: list[dict[str, str]] = []
+    if isinstance(sources, dict):
+        for sid, info in sorted(sources.items()):
+            if not isinstance(info, dict):
+                continue
+            status = str(info.get("status") or "")
+            msg = str(info.get("message") or "")
+            if status in {"failed", "drift"} or "restored " in msg.lower():
+                fallen.append({"source": str(sid), "status": status, "message": msg})
+    if fallen:
+        names = ", ".join(f["source"] for f in fallen)
+        return Check(
+            "cache_fallback",
+            "Source cache fallback",
+            False,
+            "flag",
+            f"{len(fallen)} source(s) fell back to cached data: {names}",
+            {"sources": fallen},
+        )
+    return Check(
+        "cache_fallback",
+        "Source cache fallback",
+        False,
+        "pass",
+        "all refreshed sources live (0 cache fallbacks)",
+        {"sources": []},
+    )

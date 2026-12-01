@@ -15,9 +15,12 @@ import argparse
 import json
 from datetime import UTC, datetime
 from pathlib import Path
+from urllib.parse import urlsplit
 
+import httpx
 import yaml
 
+from ev_pipeline import net
 from ev_pipeline.manual.facts import ManualIssue, gate_reason, load_manual_dir
 from ev_pipeline.release.gate import load_registry
 from ev_pipeline.release.retired import load_hand_kept
@@ -105,11 +108,55 @@ def check(data_dir: Path, today=None) -> tuple[int, list[str]]:
     return (1 if errors else 0), lines
 
 
+def check_links(urls: list[str], client: httpx.Client | None = None) -> list[str]:
+    """T-181 (A-38 N5): advisory liveness check of cited URLs, one GET per URL, body not read.
+
+    Manual / off-CI only (G-12: tests pass a MockTransport client). Maker CMSs move pages
+    (audi-mediacenter.com `/download` → HTTP 404), so a dead link is reported, never an error.
+    The allowlist is exactly the cited hosts; a redirect to any other host is reported too.
+    """
+    urls = sorted({u for u in urls if u.startswith("https://")})
+    if client is None:
+        hosts = {h for u in urls if (h := urlsplit(u).hostname)}
+        # bare host <-> www. is the same site (renault.co.uk -> www.renault.co.uk)
+        hosts |= {f"www.{h}" for h in hosts} | {h.removeprefix("www.") for h in hosts}
+        client = net.safe_client("manual", hosts=hosts, timeout=20, max_seconds=60)
+    lines: list[str] = []
+    with client:
+        for url in urls:
+            try:
+                with client.stream("GET", url) as r:
+                    code = r.status_code
+            except httpx.HTTPError as e:
+                lines.append(f"link {type(e).__name__}: {url} ({e})")
+                continue
+            if code >= 400:
+                hint = (
+                    " (CMS '/download' URL: try the page without '/download')"
+                    if urlsplit(url).path.rstrip("/").endswith("/download")
+                    else ""
+                )
+                lines.append(f"link HTTP {code}: {url}{hint}")
+    lines.append(f"Links (advisory): {len(urls)} checked, {len(lines)} problems.")
+    return lines
+
+
 def _run(args: argparse.Namespace) -> int:
     data_dir = Path(args.data_dir) if args.data_dir else _default_data_dir()
     code, lines = check(data_dir)
     for line in lines:
         print(line)
+    if args.check_links:
+        load = load_manual_dir(
+            data_dir, datetime.now(UTC).date(), load_registry(data_dir / "sources.yaml")
+        )
+        urls = [
+            str(mf.fact.source.url)
+            for mf in load.facts
+            if mf.fact.source.url and mf.path not in load.fixture_files
+        ]
+        for line in check_links(urls):
+            print(line)
     return code
 
 
@@ -118,4 +165,9 @@ def register(subparsers: argparse._SubParsersAction) -> None:  # type: ignore[ty
     sub = p.add_subparsers(dest="manual_command", required=True)
     c = sub.add_parser("check", help="validate every data/manual/<topic>/*.yaml file")
     c.add_argument("--data-dir", help="data folder (default: EV_DATA_DIR or repo data/)")
+    c.add_argument(
+        "--check-links",
+        action="store_true",
+        help="also GET every cited URL and list dead ones (advisory, network; never in CI)",
+    )
     c.set_defaults(func=_run)

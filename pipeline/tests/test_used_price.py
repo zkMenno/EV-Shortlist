@@ -381,6 +381,32 @@ def test_variant_band_beats_generation_band(tmp_path: Path) -> None:
     assert (b["scope"], b["median"]) == ("generation", 23000)
 
 
+def test_generation_band_above_own_list_price_falls_back_to_the_estimate(tmp_path: Path) -> None:
+    """T-181 (Juniper LR RWD NL): a mixed-trim generation band above a cheaper trim's own
+    list price for that year is not shown for that trim; a dearer trim keeps it."""
+    write_samples(
+        tmp_path,
+        {
+            "country": "NL",
+            "generation_id": "m-gen1",
+            "observed_at": "2026-11-01",
+            "currency": "EUR",
+            "source": SRC,
+            "rows": [{"build_year": 2022, "n": 20, "median": 53800}],
+        },
+    )
+    rows = [row("m-gen1-a", 2022, 2022), row("m-gen1-b", 2022, 2022)]
+    facts = [(fact("m-gen1-a", "NL", 51340), 2022), (fact("m-gen1-b", "NL", 55590), 2022)]
+    res = run(tmp_path, rows, facts)
+    a, b = bands(res, "m-gen1-a", "NL")[2022], bands(res, "m-gen1-b", "NL")[2022]
+    assert a["basis"] == "estimate" and a["median"] < 51340 and a["list_price"] == 51300
+    assert (b["scope"], b["median"]) == ("generation", 53800)
+    assert res.log["generation_bands_above_own_list_price"] == [
+        "m-gen1-a NL 2022: band median 53800 > list 51340"
+    ]
+    assert res.log["bands"]["NL generation band above own list price"] == 1
+
+
 def test_stale_or_small_generation_samples_do_not_stand_in(tmp_path: Path) -> None:
     write_samples(
         tmp_path,

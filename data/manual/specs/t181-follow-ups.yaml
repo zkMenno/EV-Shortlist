@@ -1,0 +1,69 @@
+# T-181 (batch T-181, 2026-12-01): cited follow-ups from releases 5-7 and QA A-38.
+#  - boot_l for hyundai-ioniq-6-gen1 (A-38 M1: the only must-have the generation still showed as
+#    unknown, so it leaned on the Decision 096 one-unknown exception). Hyundai states the rear
+#    luggage space as one figure for every gen1 version (401 l, VDA); the frunk (45 l RWD /
+#    14.5 l AWD) is separate and not counted. The 77.4 kWh rows cite the UK tech-spec sheet
+#    (VDA named per column); the 53 kWh row cites Hyundai Europe's launch press release, which
+#    gives the model-wide figure (that sheet has no 53 kWh column).
+# Source `manual` (Decisions 068, 087): single facts per car, never a whole spec table.
+schema: manual-facts/v1
+entered_by: ws3 (agent, batch T-181)
+facts:
+- variant_id: hyundai-ioniq-6-gen1-77kwh-rwd
+  field: boot_l
+  value: 401
+  unit: l
+  source_url: https://www.hyundai.news/newsroom/dam/uk/press-kits/hyundai-uk-ioniq-6-tech-spec-pricing-model-year-2023-0424.pdf
+  source_name: "Hyundai UK, 'IONIQ 6 Technical, Specifications and Pricing, Model Year 23' (data correct April 2024, Hyundai UK newsroom)"
+  retrieved: 2026-12-01
+  quote: 'Luggage Capacity VDA (litres) - Seats Up 401'
+  locator: "Technical page, row 'Frunk + Trunk Capacity (VDA)(L)': 45+401 (RWD) / 14.5+401 (AWD); Premium / Ultimate 77kWh RWD columns"
+  confidence: high
+  notes: Rear boot with seats up, VDA; frunk (45 l RWD) not included.
+- variant_id: hyundai-ioniq-6-gen1-77kwh-awd
+  field: boot_l
+  value: 401
+  unit: l
+  source_url: https://www.hyundai.news/newsroom/dam/uk/press-kits/hyundai-uk-ioniq-6-tech-spec-pricing-model-year-2023-0424.pdf
+  source_name: "Hyundai UK, 'IONIQ 6 Technical, Specifications and Pricing, Model Year 23' (data correct April 2024, Hyundai UK newsroom)"
+  retrieved: 2026-12-01
+  quote: 'Luggage Capacity VDA (litres) - Seats Up 401'
+  locator: "Technical page, row 'Frunk + Trunk Capacity (VDA)(L)': 45+401 (RWD) / 14.5+401 (AWD); Premium / Ultimate / First Edition 77kWh AWD columns"
+  confidence: high
+  notes: Rear boot with seats up, VDA; frunk (14.5 l AWD) not included.
+- variant_id: hyundai-ioniq-6-gen1-53kwh-rwd
+  field: boot_l
+  value: 401
+  unit: l
+  source_url: https://www.hyundai.news/eu/models/electrified/ioniq-6/press-kit/hyundai-ioniq-6-delivers-a-new-electric-mobility-experience.html
+  source_name: "Hyundai Motor Europe press release 'Hyundai IONIQ 6 delivers a new electric mobility experience', 19 January 2023 (hyundai.news)"
+  retrieved: 2026-12-01
+  quote: 'IONIQ 6 provides 401 litres of cargo space'
+  locator: "Hyundai IONIQ 6 at a glance > Convenience; the same release covers the 53 kWh standard battery (13.9 kWh/100 km WLTP)"
+  confidence: medium
+  notes: Model-wide figure in a release that covers the 53 kWh and 77.4 kWh batteries; norm not named here (the UK sheet names VDA for the same 401 l). Frunk (45 l RWD) not included.
+- variant_id: volkswagen-id3-gen1-gtx
+  field: battery_kwh_net
+  value: 79
+  unit: kWh
+  source_url: https://www.volkswagen-newsroom.com/en/press-releases/the-sportiest-electric-volkswagen-to-date-start-of-pre-sales-for-the-id3-gtx-performance-18547
+  source_name: "Volkswagen Newsroom, press release 'Start of pre-sales for the ID.3 GTX Performance' (6 August 2024)"
+  retrieved: 2026-12-01
+  quote: 'The energy comes from a 79 kWh lithium-ion battery (net), which absorbs up to 185 kW 05 of power at DC quick-charging stations'
+  locator: "Section 'Powerful engine, large battery and high charging capacity'"
+  confidence: high
+  claim: true
+  notes: Settles 79 kWh net vs OpenEV/seed 77 kWh (T-181 / T-178); both ID.3 GTX (210 kW) and ID.3 GTX Performance (240 kW) use the 79 kWh net pack.
+- variant_id: skoda-enyaq-gen1-rs
+  field: power_kw
+  value: 220
+  unit: kW
+  source_url: https://www.skoda-storyboard.com/en/press-kits/the-new-skoda-enyaq-rs-iv-media-launch-press-kit/drivetrain-two-motors-all-wheel-drive-and-220-kw-system-output/
+  source_name: "Škoda Storyboard, media launch press kit 'Drivetrain: Two motors, all-wheel drive and 220 kW* system output' (5 December 2022)"
+  retrieved: 2026-12-01
+  quote: 'The ENYAQ RS iV has all-wheel drive with two electric motors, one on the front and one on the rear axle. The system output is 220 kW*, and the maximum torque of 460 Nm is available immediately'
+  locator: "Section 'All-wheel drive thanks to one electric motor on each axle'"
+  confidence: high
+  claim: true
+  notes: Settles 220 kW vs OpenEV 225 kW for the 2022-2023 Enyaq RS iV (T-181 / T-178; MY24+ later moved to 250 kW).
+

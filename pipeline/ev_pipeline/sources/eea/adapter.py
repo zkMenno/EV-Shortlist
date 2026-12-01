@@ -363,7 +363,9 @@ def restore_from_release(data_dir: Path, release_num: int) -> list[SourceRecord]
 def fetch_cmd(client: httpx.Client | None = None) -> int:
     target = c.raw_dir(NAME)
     own = client is None
-    client = client or net.safe_client(NAME, timeout=300)
+    # T-181: Discodata SQL queries can be slow (300 s read), but a dropped TCP SYN (e.g.
+    # EEA's firewall dropping GitHub Actions Azure IPs) should fail in 30 s, not ~137 s.
+    client = client or net.safe_client(NAME, timeout=httpx.Timeout(300.0, connect=30.0))
     try:
         rows = fetch(client, target)
     except (httpx.HTTPError, RuntimeError) as exc:

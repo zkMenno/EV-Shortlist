@@ -334,7 +334,7 @@ class GuardedTransport(httpx.BaseTransport):
 def safe_client(
     source_id: str,
     *,
-    timeout: float = DEFAULT_TIMEOUT_S,
+    timeout: float | httpx.Timeout = DEFAULT_TIMEOUT_S,
     max_bytes: int = DEFAULT_MAX_BYTES,
     max_seconds: float = DEFAULT_MAX_SECONDS,
     transport: httpx.BaseTransport | None = None,
@@ -344,7 +344,8 @@ def safe_client(
 ) -> httpx.Client:
     """An httpx.Client for one source: allowlisted hosts, SSRF guard, timeouts, size cap.
 
-    `hosts` overrides data/sources.yaml (tests only). `transport` replaces the network layer
+    `hosts` overrides data/sources.yaml (tests, and `ev manual check --check-links`, whose
+    allowlist is exactly the hosts the manual facts cite). `transport` replaces the network layer
     (tests pass httpx.MockTransport); the allowlist and limits still apply on top of it.
     """
     policy = FetchPolicy(
@@ -356,7 +357,7 @@ def safe_client(
     inner = transport if transport is not None else pinned_transport(resolver)
     return httpx.Client(
         transport=GuardedTransport(policy, inner),
-        timeout=httpx.Timeout(timeout),
+        timeout=timeout if isinstance(timeout, httpx.Timeout) else httpx.Timeout(timeout),
         follow_redirects=True,
         max_redirects=MAX_REDIRECTS,
         trust_env=False,

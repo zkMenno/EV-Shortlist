@@ -9,7 +9,7 @@ Fix: at release time each distinct citation of a cited source gets its own sourc
 `<base>-cite-<8 hex>` (sha1 of base, URL and name), with the fact's own name and URL. Row
 provenance lists those ids instead of the bare base id, so the site's popover (which looks
 names up by source id) shows the right document. The base entry stays in `sources` with the
-registry's generic name (used_prices.json `list_source_ids` still name the base id).
+registry's generic name (T-181: used_prices.json `list_source_ids` name the citation id too).
 
 Fact ids, facts.parquet and the merge keep the base id. `Registry.canonical` maps a citation
 id back to its base, so every licence gate (release, QA, open data) decides on the base entry.

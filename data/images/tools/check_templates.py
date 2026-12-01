@@ -4,7 +4,12 @@ Decision 083: check the template on the file page itself (wikitext via action=ra
 category or a mirror. Writes licence_templates.json; build_photos.py refuses a CC0 / PD pick whose
 template is missing or not in ALLOWED_TEMPLATES.
 
-Usage: python3 -I data/images/tools/check_templates.py   (network; ~2 s per file)
+Usage: uv run --project pipeline python data/images/tools/check_templates.py  (network; ~2 s/file)
+
+T-181 (T-187 review nit): the page is read with the pipeline's balanced `{{...}}` parser
+(ev_pipeline.images.store, #293), not shallow regexes, so nested templates, failed Flickr /
+licence reviews and commented-out or <nowiki> templates are judged the same way as at release
+time. `allowed` stays stdlib-only: build_photos.py imports it offline with `python3 -I`.
 """
 
 import json
@@ -30,12 +35,7 @@ ALLOWED_TEMPLATES = {
     "pd-old-100",
 }
 REFUSED = re.compile(r"^(pd-us|pd-usgov|pd-textlogo|pd-ineligible)", re.I)
-WARNINGS = re.compile(
-    r"\{\{\s*(delete|speedydelete|copyvio|no permission|no source|no license|personality rights"
-    r"|nofop|no fop|fop-)",
-    re.I,
-)
-LICENCE = re.compile(r"\{\{\s*((?:self\s*\|\s*)?(?:cc-zero|pd-[a-z0-9-]+))\s*(?:\||\}\})", re.I)
+CC0_OR_PD = re.compile(r"^(?:self\|)?(?:cc-zero|pd-)", re.I)
 
 
 def norm(t: str) -> str:
@@ -45,6 +45,13 @@ def norm(t: str) -> str:
 def allowed(template: str) -> bool:
     t = norm(template)
     return t in ALLOWED_TEMPLATES and not REFUSED.match(t.removeprefix("self|"))
+
+
+def templates_on_page(raw: str) -> tuple[list[str], list[str]]:
+    """(CC0 / PD licence templates in page order, warning templates) of a file page's wikitext."""
+    from ev_pipeline.images.store import licence_templates, warning_templates
+
+    return [t for t in licence_templates(raw) if CC0_OR_PD.match(t)], warning_templates(raw)
 
 
 def read_page(title: str) -> str:
@@ -60,11 +67,11 @@ def main() -> None:
     result = {}
     for title in titles:
         raw = read_page(title)
-        found = [m.group(1) for m in LICENCE.finditer(raw)]
+        found, warnings = templates_on_page(raw)
         result[title] = {
             "page_template": found[0] if found else None,
             "all_licence_templates": found,
-            "warning_templates": [m.group(1) for m in WARNINGS.finditer(raw)],
+            "warning_templates": warnings,
             "method": "file page wikitext (action=raw)",
             "checked_at": date.today().isoformat(),
         }
