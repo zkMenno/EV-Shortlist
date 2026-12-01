@@ -21,6 +21,7 @@ export type NumTermKey = keyof typeof NUM_TERMS;
 
 export interface NumLabels {
   source: string;
+  licence: string;
   confidence: string;
   derived: string;
   details: string;
@@ -62,6 +63,7 @@ export function numGlossary({ base, terms }: NumGlossary): Partial<Record<NumTer
 export function numLabels(t: T, glossary?: NumGlossary): NumLabels {
   return {
     source: t("num.source"),
+    licence: t("num.licence"),
     confidence: t("num.confidence"),
     derived: t("num.derived"),
     details: t("num.details"),

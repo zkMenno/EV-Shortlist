@@ -3,7 +3,9 @@
 // RDW shared-year cars, Q-066) say so: "generation unknown, shown on all X generations".
 // Server component; numbers through <Num> with provenance key `registrations.<CC>`.
 import type { PublishedVariant } from "@ev/schema";
-import { Missing, Num } from "@/components/Num";
+import { LevelNum } from "@/components/LevelGate";
+import { Missing } from "@/components/Num";
+import { sourceName } from "@/lib/explore-data";
 import { registrationItemKey, registrationsFor, registrationsProvKey } from "@/lib/registrations";
 import { sourcesFor, type PageCtx } from "../_lib/context";
 
@@ -19,7 +21,7 @@ export function Registrations({ ctx, row }: { ctx: PageCtx; row: PublishedVarian
           ctx.t(r.kind === "fleet" ? "reg.fleet" : "reg.new"),
           r.period,
           r.level === "model" ? ctx.t("reg.modelLevel", { model: `${row.make_name} ${row.model_name}` }) : undefined,
-          ctx.sources[r.source_id] ?? r.source_id,
+          sourceName(ctx.sources, r.source_id),
         ].filter(Boolean);
         return (
           <li
@@ -30,7 +32,7 @@ export function Registrations({ ctx, row }: { ctx: PageCtx; row: PublishedVarian
             data-source={r.source_id}
             className="flex flex-wrap items-baseline gap-x-1"
           >
-            <Num
+            <LevelNum
               value={r.count}
               digits={0}
               provenance={prov}

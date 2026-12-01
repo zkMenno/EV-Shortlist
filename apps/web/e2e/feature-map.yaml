@@ -424,6 +424,36 @@ features:
         what: the car's name
         why: the car page has no heading
 
+  - id: car-page-nerd
+    title: "Car page: Nerd level switch, used-price basis source/date, popover licence & source link (T-175)"
+    triggers: ["src/app/[[]country]/[[]lang]/ev/**", src/components/LevelSwitch.tsx, src/components/LevelGate.tsx, src/components/OfficialRange.tsx, src/lib/use-level.ts, src/lib/variant-prices.ts, src/lib/price-how.ts]
+    steps:
+      - goto: /nl/en/ev/skoda/enyaq/gen1/85?level=nerd
+      - wait: "@num-nerd"
+      - click: "(//table//td//button[@aria-describedby])[1]"
+    expect:
+      - text: "@level-switch button[aria-pressed='true']"
+        contains: Nerd
+        what: the Nerd button pressed in the level switch
+        why: car pages do not honour ?level=nerd in the level switch
+      - count: "@num-nerd"
+        min: 3
+        what: inline Nerd provenance under spec numbers
+        why: spec numbers stay fixed at detailed level instead of following ?level=nerd
+      - visible: "@used-by-year-source"
+        on: release
+        what: the used-price basis source, date and licence
+        why: the used price panel does not name its basis source and date
+      - visible: "@num-licence"
+        what: the source licence inside the opened number popover
+        why: number popovers omit the source's licence
+      - attr: "@num-source-link"
+        name: href
+        match: "^https?://"
+        on: release
+        what: a clickable source URL inside the opened number popover
+        why: source names in popovers are plain text instead of clickable links (A-38 N7)
+
   - id: generation-diff-only
     title: "Generation page: 'Differences only' hides shared rows"
     triggers: ["src/app/[[]country]/[[]lang]/ev/[[]make]/[[]model]/[[]generation]/page.tsx", src/components/DiffOnly.tsx, src/components/SpecDiff.tsx, src/lib/spec-diff.ts]

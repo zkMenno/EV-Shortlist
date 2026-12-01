@@ -13,6 +13,7 @@ import { LineChart, type ChartSeries } from "@/components/LineChart";
 import { Num } from "@/components/Num";
 import { TermInfo } from "@/components/Term";
 import { isCountrySlug, isServed } from "@/config/countries";
+import type { SourceEntry } from "@/lib/explore-data";
 import { getT } from "@/i18n";
 import {
   blockNotes,
@@ -58,7 +59,7 @@ function StatNum({
 }: {
   ctx: PageCtx;
   p: StatPoint | undefined;
-  sources: Record<string, string>;
+  sources: Record<string, SourceEntry>;
 }) {
   return (
     <Num
@@ -82,7 +83,7 @@ function DataTable({
 }: {
   ctx: PageCtx;
   block: DefinitionBlock;
-  sources: Record<string, string>;
+  sources: Record<string, SourceEntry>;
   caption: string;
 }) {
   const { t } = ctx;
@@ -158,7 +159,7 @@ function Block({
   ctx: PageCtx;
   block: DefinitionBlock;
   idx: number;
-  sources: Record<string, string>;
+  sources: Record<string, SourceEntry>;
   sourceLine: ReactNode;
 }) {
   const { t } = ctx;
@@ -297,8 +298,14 @@ export default async function ChargingPage({ params }: Props) {
   const blocks = chargingBlocks(rel, cfg.code, cat.taxonomy(), lang);
 
   const sourceFor = (id: string) => (rel ? statSource(rel, id) : undefined);
-  const sourceNames: Record<string, string> = Object.fromEntries(
-    blocks.map((b) => [b.sourceId, sourceFor(b.sourceId)?.name ?? b.sourceId]),
+  const sourceNames = Object.fromEntries(
+    blocks.map((b) => {
+      const s = sourceFor(b.sourceId);
+      return [
+        b.sourceId,
+        s ? { name: s.name, ...(s.licence ? { licence: s.licence } : {}), ...(s.url ? { url: s.url } : {}) } : { name: b.sourceId },
+      ];
+    }),
   );
   const sourceLine = (b: DefinitionBlock) => {
     const s = sourceFor(b.sourceId);

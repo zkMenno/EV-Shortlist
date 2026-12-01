@@ -2,7 +2,9 @@
 // style, labelled "Official (WLTP)". A missing figure reads "not known": never our estimate in its place.
 // No "use client": it renders the client parts (Num, InfoTip) and works from server pages and from Explore.
 import type { FieldProvenance } from "@ev/schema";
+import type { SourceEntry } from "@/lib/explore-data";
 import type { Level } from "@/lib/state";
+import { LevelNum } from "./LevelGate";
 import { Num } from "./Num";
 import type { NumLabels } from "./num-labels";
 import { InfoTip, type TermText } from "./Term";
@@ -21,10 +23,12 @@ export interface OfficialRangeProps {
   value: number | null | undefined;
   min?: number;
   provenance?: FieldProvenance;
-  sources?: Record<string, string>;
+  sources?: Record<string, SourceEntry>;
   locale: string;
   labels: NumLabels;
   level?: Level;
+  /** Follow the page's Simple/Detailed/Nerd level via useLevel() instead of a fixed `level` (T-175). */
+  followLevel?: boolean;
   asOf?: string;
   focusable?: boolean;
   text: OfficialRangeText;
@@ -45,6 +49,7 @@ export function OfficialRange({
   locale,
   labels,
   level = "simple",
+  followLevel = false,
   asOf,
   focusable,
   text,
@@ -55,6 +60,18 @@ export function OfficialRange({
   testId = "wltp-range",
 }: OfficialRangeProps) {
   const known = typeof value === "number" && Number.isFinite(value) && value > 0;
+  const numProps = {
+    value,
+    text: valueText ? `${valueText}\u00a0km` : undefined,
+    unit: valueText ? undefined : "km",
+    digits: 0,
+    provenance,
+    sources,
+    locale,
+    labels,
+    asOf,
+    focusable,
+  };
   return (
     <span
       className={`inline-flex min-w-0 flex-wrap items-center gap-x-1 text-xs font-normal text-slate-700 ${className}`}
@@ -65,19 +82,7 @@ export function OfficialRange({
       {showLabel ? <span>{text.label}</span> : null}
       {known ? (
         <span className="font-semibold tabular-nums text-slate-800">
-          <Num
-            value={value}
-            text={valueText ? `${valueText}\u00a0km` : undefined}
-            unit={valueText ? undefined : "km"}
-            digits={0}
-            provenance={provenance}
-            sources={sources}
-            locale={locale}
-            labels={labels}
-            level={level}
-            asOf={asOf}
-            focusable={focusable}
-          />
+          {followLevel ? <LevelNum {...numProps} /> : <Num {...numProps} level={level} />}
         </span>
       ) : (
         <span data-testid="wltp-not-known">{text.notKnown}</span>
