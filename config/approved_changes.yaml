@@ -882,5 +882,47 @@ approved:
   - {<<: *t187_rural_mass, id: zeekr-001-gen1-base}
   - {<<: *t187_rural_mass, id: zeekr-001-gen1-base-2024}
   - {<<: *t187_rural_mass, id: zeekr-7x-gen1-all-wheel-drive-extended-range-all-wheel-drive-100-kwh}
-
-
+  # T-181 (Decision 098, PR #301): skip generation-scope used-price bands whose median exceeds the
+  # variant's own year list price in the same currency, falling back to the model estimate.
+  # Measured in data-refresh run 46719484755 (6 blocking lines: median/p25/p75 on both variants).
+  - &t181_d098
+    release: 8
+    file: used_prices.json
+    approved_by: "Decision 098 (PR #301, T-181)"
+    reason: "T-181 (Decision 098, PR #301): generation-scope NL 2025 Marktplaats bands exceeded each variant's own 2025 NL list price (Model Y Juniper LR RWD band median 53,800 vs list 51,340 EUR; VW ID.4 Pure band median 41,900 vs list 39,800 EUR) because the generation band mixes pricier trims. Skipping those generation bands lets each variant fall back to its own depreciation model estimate. Measured in data-refresh run 46719484755 (6 blocking lines)."
+    id: tesla-model-y-juniper-long-range-rwd
+    field: "bands.NL?2025/marktplaats?.*"
+    change: cleared
+  - {<<: *t181_d098, id: volkswagen-id4-gen1-pure}
+  # Release 8 RDW live drift (2026-11-30 registrations): volkswagen-id7-gen1-gtx (33 blocking lines).
+  # In release 7, RDW 2026 ID.7 TOURER GTX (ACEFRBEEWBL1IX1) had n=6 ___7% plates with WLTP IQR/med
+  # 0.0597 (> 0.05 MAX_IQR_RATIO), so RDW dropped it and the row fell back to rdw-tgk (627 km / 15.2
+  # kWh/100km, above VW's own 595 km saloon / 584 km Tourer spec). A 2026-11-30 plate (581 km) brings
+  # n=7 and IQR/med to 0.0398 (<= 0.05), so RDW's fleet median (578 km / 16.9 kWh/100km) now passes
+  # and outranks rdw-tgk; motorway consumption, DC km, consumption matrix and one urban score follow.
+  - &r8_id7_gtx
+    release: 8
+    file: catalogue.json
+    approved_by: "PR #285 (T-181 release 8)"
+    reason: "Release 8 RDW live drift (verified against opendata.rdw.nl 2026-12-01): 2026-11-30 registration on ID.7 TOURER GTX (ACEFRBEEWBL1IX1, 581 km) narrowed the ___7% plate-sample WLTP IQR/median from 0.0597 (n=6, dropped in release 7) to 0.0398 (n=7, <= 0.05 MAX_IQR_RATIO). RDW's NL fleet median (578 km, 16.9 kWh/100km — aligned with VW's own 584-595 km spec) now passes and outranks rdw-tgk's 627 km / 15.2 kWh/100km. Derived motorway consumption (19.7 -> 22.0), DC km (117.4 -> 105.4 / 234.8 -> 210.8), 27 consumption-matrix cells, and road-tripper+kerbside.urban.score (69.3 -> 58.1) follow. Measured in data-refresh run 46719484755 (33 blocking lines)."
+    id: volkswagen-id7-gen1-gtx
+    field: wltp_range_km
+    change: changed
+  - {<<: *r8_id7_gtx, field: "consumption_*"}
+  - {<<: *r8_id7_gtx, field: "dc_km_per_*"}
+  - {<<: *r8_id7_gtx, file: consumption_matrix.json, field: "cells*wh_km"}
+  - {<<: *r8_id7_gtx, file: shortlist_scores.json, field: "scores.road-tripper+kerbside.urban.score"}
+  # Release 8 RDW live drift (2026-11-30 registrations): peugeot-e-3008-gen1-long-range (2 blocking
+  # lines). Two 2026-11-30 plates (NHK76R 53,174 EUR, NHK77R 57,925 EUR) widened the 2026 ZKMX-A0C000
+  # ___7% price IQR/median from 0.0426 (n=13) to 0.0538 (n=15, > 0.05 MAX_IQR_RATIO; full-fleet n=152
+  # IQR is 0.1091 across Allure/GT trims), so RDW drops its NL list price and its model-only used
+  # prices clear. Not a top-30 model (top-30 used-price coverage stays 30/30 in all 7 countries).
+  - &r8_e3008_lr
+    release: 8
+    file: catalogue.json
+    approved_by: "PR #285 (T-181 release 8)"
+    reason: "Release 8 RDW live drift (verified against opendata.rdw.nl 2026-12-01): two 2026-11-30 registrations (NHK76R 53,174 EUR, NHK77R 57,925 EUR) widened the 2026 PEUGEOT 3008 ZKMX-A0C000 ___7% plate-sample price IQR/median from 0.0426 (n=13) to 0.0538 (n=15, > 0.05 MAX_IQR_RATIO; full-fleet n=152 IQR is 0.1091 across Allure/GT trims). RDW's spread guard rightly drops price_new.NL.amount (55,015 EUR) and used_prices.json removes the model-only entry. Top-30 used-price coverage remains 30/30 in all 7 countries. Measured in data-refresh run 46719484755 (2 blocking lines)."
+    id: peugeot-e-3008-gen1-long-range
+    field: "price_new.NL.amount"
+    change: cleared
+  - {<<: *r8_e3008_lr, file: used_prices.json, field: "*", change: removed}
