@@ -14,7 +14,7 @@
 /* global process, console, setTimeout, fetch, URL, document, window */
 import { spawn, execFileSync } from "node:child_process";
 import { createConnection } from "node:net";
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
@@ -69,12 +69,71 @@ export function selectFeatures(map, changed) {
   return { features: picked, reason: picked.length ? "triggers matched" : "no feature's triggers matched" };
 }
 
+/** Extract every data-testid referenced in a feature-map selector (`@id`, `[data-testid="id"]`, XPath `@data-testid='id'`). */
+export function testIdsInSelector(sel) {
+  if (typeof sel !== "string") return [];
+  const ids = new Set();
+  if (/^\(?\/\//.test(sel.trim())) {
+    for (const m of sel.matchAll(/@data-testid=['"]([a-z0-9-]+)['"]/g)) ids.add(m[1]);
+  } else {
+    for (const m of sel.matchAll(/(^|[\s(,>+~])@([a-z0-9-]+)/g)) ids.add(m[2]);
+    for (const m of sel.matchAll(/\[data-testid=['"]([a-z0-9-]+)['"]\]/g)) ids.add(m[1]);
+  }
+  return [...ids];
+}
+
+function collectSourceTestIds(srcDir) {
+  const exact = new Set();
+  const patterns = [];
+  const suffixes = new Set();
+  const walk = (dir) => {
+    for (const e of readdirSync(dir, { withFileTypes: true })) {
+      const p = path.join(dir, e.name);
+      if (e.isDirectory()) walk(p);
+      else if (/\.(ts|tsx)$/.test(e.name) && !/\.test\.tsx?$/.test(e.name)) {
+        const text = readFileSync(p, "utf8");
+        for (const m of text.matchAll(/['"]([a-z0-9-]+)['"]/g)) exact.add(m[1]);
+        for (const m of text.matchAll(/data-testid=\{`([^`]+)`\}/g)) {
+          const tpl = m[1];
+          const suf = /^\$\{[^}]+\}(-[a-z0-9-]+)$/.exec(tpl);
+          if (suf) {
+            suffixes.add(suf[1]);
+            continue;
+          }
+          // Replace `${...}` holes with a single identifier segment so `hero-${name}-${val}` matches
+          // `hero-country-nl` without matching unrelated two-part ids like `hero-countries`.
+          const reSrc = tpl
+            .split(/\$\{[^}]+\}/)
+            .map((part) => part.replace(/[.+^${}()|[\]\\]/g, "\\$&"))
+            .join("[a-z0-9_]+");
+          patterns.push(new RegExp(`^${reSrc}$`));
+        }
+      }
+    }
+  };
+  walk(srcDir);
+  return {
+    has(id) {
+      if (exact.has(id)) return true;
+      for (const s of suffixes) if (id.endsWith(s) && exact.has(id.slice(0, -s.length))) return true;
+      return patterns.some((re) => re.test(id));
+    },
+  };
+}
+
 /** Validates the map; returns a list of problems (empty = fine). */
-export function checkMap(map) {
+export function checkMap(map, srcDir = path.join(WEB, "src")) {
   const problems = [];
   const ids = new Set();
   const STEP = new Set(["goto", "click", "fill", "select", "follow", "wait"]);
   const EXP = new Set(["count", "visible", "text", "attr", "url", "lang"]);
+  const srcTestIds = srcDir && existsSync(srcDir) ? collectSourceTestIds(srcDir) : null;
+  const checkSel = (at, sel) => {
+    if (!srcTestIds) return;
+    for (const id of testIdsInSelector(sel)) {
+      if (!srcTestIds.has(id)) problems.push(`${at}: testid "@${id}" has no match in apps/web/src`);
+    }
+  };
   for (const [i, f] of (map?.features ?? []).entries()) {
     const at = `features[${i}] ${f?.id ?? "?"}`;
     if (typeof f?.id !== "string" || !/^[a-z0-9-]+$/.test(f.id)) problems.push(`${at}: id must be kebab-case`);
@@ -86,6 +145,10 @@ export function checkMap(map) {
     for (const s of f?.steps ?? []) {
       const k = Object.keys(s ?? {});
       if (k.length !== 1 || !STEP.has(k[0])) problems.push(`${at}: unknown step ${JSON.stringify(s)}`);
+      else if (k[0] !== "goto") {
+        const v = s[k[0]];
+        checkSel(at, Array.isArray(v) ? v[0] : v);
+      }
     }
     if (!Array.isArray(f?.expect) || !f.expect.length) problems.push(`${at}: needs at least one expectation`);
     for (const e of f?.expect ?? []) {
@@ -96,6 +159,7 @@ export function checkMap(map) {
       if (kind === "count" && e.eq === undefined && e.min === undefined && e.max === undefined) problems.push(`${at}: count needs eq, min or max`);
       if (kind === "text" && e.contains === undefined && e.match === undefined) problems.push(`${at}: text needs contains or match`);
       if (kind === "attr" && (typeof e.name !== "string" || typeof e.match !== "string")) problems.push(`${at}: attr needs name and match`);
+      if (kind && ["count", "visible", "text", "attr"].includes(kind)) checkSel(at, e[kind]);
     }
   }
   return problems;

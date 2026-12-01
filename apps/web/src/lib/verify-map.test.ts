@@ -50,6 +50,30 @@ describe("feature map", () => {
     expect(problems.join("\n")).toMatch(/what \+ why/);
     expect(problems.join("\n")).toMatch(/count needs eq, min or max/);
   });
+
+  it("fails when a feature-map testid has no match in apps/web/src (T-179, A-37 S9)", () => {
+    const stale = checkMap({
+      features: [
+        {
+          id: "stale-row",
+          title: "Stale selector",
+          triggers: ["src/components/Hero.tsx"],
+          steps: [{ goto: "/nl/en" }, { follow: "@hero-countries a" }, { click: "@ghost-input" }],
+          expect: [
+            { visible: "(//*[@data-testid='removed-widget'])[1]", what: "w", why: "y" },
+            { visible: "@hero-brands-input", what: "w", why: "y" },
+            { visible: "@hero-country-nl", what: "w", why: "y" },
+            { visible: "@hero-budget-30000", what: "w", why: "y" },
+          ],
+        },
+      ],
+    });
+    expect(stale).toEqual([
+      'features[0] stale-row: testid "@hero-countries" has no match in apps/web/src',
+      'features[0] stale-row: testid "@ghost-input" has no match in apps/web/src',
+      'features[0] stale-row: testid "@removed-widget" has no match in apps/web/src',
+    ]);
+  });
 });
 
 describe("globToRegExp", () => {
