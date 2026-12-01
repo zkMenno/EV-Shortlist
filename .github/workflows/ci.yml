@@ -29,6 +29,7 @@ jobs:
       schema: ${{ steps.check.outputs.schema }}
       pipeline: ${{ steps.check.outputs.pipeline }}
       data: ${{ steps.data.outputs.data }}
+      release_or_qa: ${{ steps.data.outputs.release_or_qa }}
       notes: ${{ steps.data.outputs.notes }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -63,7 +64,13 @@ jobs:
           if [ -z "$base" ] || [ "$base" = "0000000000000000000000000000000000000000" ] \
              || ! git cat-file -e "$base^{commit}" 2>/dev/null; then
             echo "notes=false" >> "$GITHUB_OUTPUT"
-            if [ -f pipeline/pyproject.toml ]; then echo "data=true" >> "$GITHUB_OUTPUT"; else echo "data=false" >> "$GITHUB_OUTPUT"; fi
+            if [ -f pipeline/pyproject.toml ]; then
+              echo "data=true" >> "$GITHUB_OUTPUT"
+              echo "release_or_qa=true" >> "$GITHUB_OUTPUT"
+            else
+              echo "data=false" >> "$GITHUB_OUTPUT"
+              echo "release_or_qa=false" >> "$GITHUB_OUTPUT"
+            fi
             exit 0
           fi
           files=$(git diff --name-only --no-renames "$base" HEAD)
@@ -81,6 +88,11 @@ jobs:
             echo "data=true" >> "$GITHUB_OUTPUT"
           else
             echo "data=false" >> "$GITHUB_OUTPUT"
+          fi
+          if [ -f pipeline/pyproject.toml ] && printf '%s\n' "$files" | grep -qE '^pipeline/.*/(release|qa)/'; then
+            echo "release_or_qa=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "release_or_qa=false" >> "$GITHUB_OUTPUT"
           fi
 
   repo-checks:
@@ -234,6 +246,9 @@ jobs:
       - run: uv run ruff check .
       - run: uv run ruff format --check .
       - run: uv run pytest
+      - name: Real-release tests on a freshly rebuilt scratch release (T-181 retro, G-78)
+        if: needs.detect.outputs.release_or_qa == 'true'
+        run: uv run ev release scratch-test
 
   # Data QA (T-057): seed / variant / taxonomy validators, then the blocking release QA
   # (provenance completeness, licence gate) re-run on the COMMITTED release. Staging is
