@@ -184,6 +184,25 @@ describe("release scores (Decision 065)", () => {
     expect(reasons(s).map((x) => x.id)).toEqual(["dc-speed", "winter-range"]);
     expect(s.adjustments).toEqual([{ id: "newest-version", points: 4 }]);
   });
+  it("rural penalty points align with shortlist_rules.yaml and pipeline (road-tripper -16, daily-driver/runabout -8; T-188)", () => {
+    const rtRural = resolveProfile({ role: "only", trips: "often", charge: "home", area: "countryside", keep8: false, km: null, back: false })!;
+    const ddRural = resolveProfile({ role: "only", trips: "never", charge: "home", area: "countryside", keep8: false, km: null, back: false })!;
+    const raRural = resolveProfile({ role: "second", trips: null, charge: "home", area: "countryside", keep8: false, km: null, back: false })!;
+    expect(scoreFor(scored(row("a"), "road-tripper.rural", 55, "consider", ["penalty:too-big-for-b-roads", "penalty:older-version"]), rtRural)!.adjustments).toEqual([
+      { id: "too-big-for-b-roads", points: -16 },
+      { id: "older-version", points: -6 },
+    ]);
+    expect(scoreFor(scored(row("a"), "daily-driver.rural", 55, "consider", ["penalty:too-big-for-b-roads"]), ddRural)!.adjustments).toEqual([
+      { id: "too-big-for-b-roads", points: -8 },
+    ]);
+    expect(scoreFor(scored(row("a"), "runabout.rural", 55, "consider", ["penalty:too-big-for-b-roads"]), raRural)!.adjustments).toEqual([
+      { id: "too-big-for-b-roads", points: -8 },
+    ]);
+    // Outside rural, applies_with: "rural" must not resolve to -16.
+    expect(scoreFor(scored(row("a"), "road-tripper", 55, "consider", ["penalty:older-version"]), roadTripper)!.adjustments).toEqual([
+      { id: "older-version", points: -6 },
+    ]);
+  });
   it("Nerd factors: release 0..1 values with rule weights; unknown stays null", () => {
     const vid = fixtureRows.find((r) => releaseScores.variants.get(r.variant_id)!.unknown["road-tripper"]?.includes("one-pedal"))!;
     const s = scoreFor(vid, roadTripper)!;

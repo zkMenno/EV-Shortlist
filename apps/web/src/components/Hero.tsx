@@ -214,6 +214,8 @@ export function Hero(props: HeroProps) {
   const locale = localeFor(props.lang);
   const level = useLevel();
   const [hero, setHero] = useState<HeroState>(props.initial);
+  // Keyboard arrow keys move the country radio selection before Enter confirms (T-188).
+  const [countryPick, setCountryPick] = useState<CountrySlug>(props.country);
   const [rows, setRows] = useState<ExploreRow[] | null>(null);
   const [copied, setCopied] = useState(false);
   // The loan settings box renders only when opened (one LoanBox per page until then).
@@ -490,7 +492,15 @@ export function Hero(props: HeroProps) {
       {/* The release scores have no keep-8-years combination yet (T-069 combos), so the box is
           remembered but can't change the order: say so rather than pretend (Decision 065). */}
       {a.keep8 ? <p className="text-xs text-slate-700" data-testid="hero-keep8-note">{t("hero.keep8.pending")}</p> : null}
-      <Refine filters={hero.filters} onChange={setFilters} makes={props.makes} nowYear={props.nowYear} t={t} open={refineOpen} />
+      <Refine
+        filters={hero.filters}
+        onChange={setFilters}
+        makes={props.makes}
+        nowYear={props.nowYear}
+        t={t}
+        open={refineOpen}
+        allCarsHref={`${props.base}/cars${allCarsQuery ? `?${allCarsQuery}` : ""}`}
+      />
     </details>
   );
 
@@ -513,8 +523,8 @@ export function Hero(props: HeroProps) {
               help={t("hero.ask.country.help")}
               columns={2}
               tiles={COUNTRY_SLUGS.map((slug) => ({ value: slug, label: t(`hero.country.${slug}` as MsgKey) }))}
-              value={props.country}
-              onPick={() => undefined}
+              value={countryPick}
+              onPick={setCountryPick}
               onAnswer={pickCountry}
             />
             <p className="mt-4 text-[15px] text-[var(--ink-2)]">{t("hero.ask.country.foot")}</p>
@@ -1030,6 +1040,7 @@ function Refine({
   nowYear,
   t,
   open,
+  allCarsHref,
 }: {
   filters: ExploreFilters;
   onChange: (f: ExploreFilters) => void;
@@ -1037,6 +1048,7 @@ function Refine({
   nowYear: number;
   t: T;
   open: boolean;
+  allCarsHref: string;
 }) {
   const set = (patch: Partial<ExploreFilters>) => onChange({ ...filters, ...patch });
   const toggle = (list: string[], v: string) => (list.includes(v) ? list.filter((x) => x !== v) : [...list, v].sort());
@@ -1129,7 +1141,7 @@ function Refine({
         <button type="button" onClick={() => onChange({ ...defaultFilters(), voltageClasses: filters.voltageClasses, chemistries: filters.chemistries, coolings: filters.coolings })} className="text-blue-800 underline underline-offset-2">
           {t("hero.refine.reset")}
         </button>
-        <a href="#explore" className="text-blue-800 underline underline-offset-2">
+        <a href={allCarsHref} className="text-blue-800 underline underline-offset-2" data-testid="hero-refine-more">
           {t("hero.refine.more")}
         </a>
       </div>

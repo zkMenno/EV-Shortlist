@@ -5,6 +5,7 @@ One named chat, the **coordinator**; every other chat is a throwaway batch chat 
 | Workstream | Purpose | Link | Since |
 |---|---|---|---|
 | COORDINATOR | **COORDINATOR (current)**: final launch GO walk & T-187 follow-up, T-188/T-189/T-190 wave, release 8 triage | Antigravity: COORDINATOR 2026-11-30 | 2026-11-30 |
+| batch: T-188 | WS2: pre-launch web rural penalty alignment, /cars sitemap, dead #explore link, 4 keyboard/a11y fixes & dead-code cleanup | Antigravity: batch T-188 (2026-12-01) | 2026-12-01 |
 | COORDINATOR (2026-11-27) | Coordinator (history): post-release-4 wave, A-37/A-38 triage, Ponytail workflow (#286–#288) | Antigravity: COORDINATOR 2026-11-27 | 2026-11-27 |
 | batch: T-185 | WS2: hero wizard asks the furthest place you want to reach without charging (one way / there and back), checked against real range | https://claude.ai/code/session_01JuyZEWPY4YV7EGcPWvQ7gG | 2026-11-29 |
 | batch: T-178 | WS3 + WS1: #259 review/merge, T-178 cited boot_l / range / DC fills for top-30 variants + Dacia Spring facelift row, release QA top-figures report, data release 6 + hero walk | https://claude.ai/code/session_01JuyZEUjAiXA98tMZKG6F8n | 2026-11-29 |

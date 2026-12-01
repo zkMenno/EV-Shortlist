@@ -5,8 +5,8 @@
 // keeps focus inside, and closes with the close button, Escape, Back (history entry pushed by the
 // hero), a swipe down on its top bar, a tap outside, or when the screen gets wider.
 import { useEffect, useRef, type ReactNode } from "react";
+import { trapTab } from "./focus-trap";
 
-const FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), summary, [tabindex]:not([tabindex="-1"])';
 /** Phone layout ends here (Tailwind `sm`). */
 export const SHEET_MAX = "(max-width: 39.98rem)";
 /** After the sheet closes, clicks are ignored this long (ms): a double tap's second tap. */
@@ -55,19 +55,7 @@ export function HeroSheet({
         closeFn.current();
         return;
       }
-      if (e.key !== "Tab" || !panelRef.current) return;
-      const items = [...panelRef.current.querySelectorAll<HTMLElement>(FOCUSABLE)].filter((el) => el.offsetParent !== null);
-      const first = items[0];
-      const last = items[items.length - 1];
-      if (!first || !last) return;
-      const inside = panelRef.current.contains(document.activeElement);
-      if (e.shiftKey && (document.activeElement === first || !inside)) {
-        e.preventDefault();
-        last.focus();
-      } else if (!e.shiftKey && (document.activeElement === last || !inside)) {
-        e.preventDefault();
-        first.focus();
-      }
+      if (panelRef.current) trapTab(e, panelRef.current);
     };
     document.addEventListener("keydown", onKey);
     const phone = window.matchMedia?.(SHEET_MAX);

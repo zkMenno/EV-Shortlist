@@ -14,12 +14,13 @@ import { RANKING_IDS } from "@/lib/rankings";
 import { visibleUsedRankings } from "@/lib/used-rankings";
 import { siteBase } from "@/lib/site-paths";
 
-/** Page paths below /{country}/{lang} ("" = Explore). */
+/** Page paths below /{country}/{lang} ("" = landing, "/cars" = catalogue). */
 export function pagePaths(cat: Catalogue): string[] {
   const rows = cat.rows();
   const visibleArticles = articles();
   return [
     "",
+    "/cars",
     // Parked features (Decision 051) are only listed when switched on.
     ...(parkedEnabled("rankings") ? ["/top", ...RANKING_IDS.map((l) => `/top/${l}`)] : []),
     "/about",

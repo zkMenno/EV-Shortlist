@@ -91,7 +91,6 @@ export default async function VariantPage({ params }: Props) {
           text={{
             favAdd: t("fav.add", { name }),
             favRemove: t("fav.remove", { name }),
-            compareAdd: t("compare.add"),
             compareFull: t("compare.full", { max: COMPARE_MAX }),
             compare: t("compare.add"),
           }}
