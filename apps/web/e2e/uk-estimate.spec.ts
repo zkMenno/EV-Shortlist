@@ -19,16 +19,16 @@ async function openTip(page: Page, button: Locator) {
   }).toPass({ timeout: 15_000 });
 }
 
-test("UK hero: converted bands carry the estimate label with a tooltip; Nerd shows the ECB rate and sources", async ({ page }) => {
+test("UK hero: converted bands carry the estimate label; Sources drawer shows the ECB rate and sources", async ({ page }) => {
   test.skip(!HAS_SCORES || !HAS_USED_PRICES, "needs a release with shortlist_scores.json and used_prices.json (release 5+)");
   await page.goto(HERO);
-  const label = page.getByTestId("hero-price-converted").first();
-  await expect(label).toContainText("Estimate from EU list price");
-  await openTip(page, label.getByRole("button"));
-  await page.goto(`${HERO}&level=nerd`);
-  const how = page.locator('[data-testid="hero-card"]').filter({ has: page.getByTestId("hero-price-converted") }).first().getByTestId("hero-price-how");
-  await expect(how).toContainText(/new list price £[\d,]+ \(converted from euros, see below\)/);
-  await expect(how).toContainText(/List price source: .+\. List price country: .+ \(in euros, its VAT swapped for UK VAT\), converted at the ECB \d{4} annual average rate of £0\.\d{4} per €\. Rate source: ECB .+, retrieved \d{4}-\d{2}-\d{2}\./);
+  const convertedCard = page.locator('[data-testid="hero-card"]').filter({ has: page.getByTestId("hero-price-converted") }).first();
+  await expect(convertedCard.getByTestId("hero-price-converted")).toContainText("Estimate from EU list price");
+  await convertedCard.getByTestId("sources-drawer-btn").click();
+  const drawer = page.getByTestId("sources-drawer");
+  await expect(drawer).toBeVisible();
+  await expect(drawer).toContainText(/converted at the ECB \d{4} annual average rate of £0\.\d{4} per €/);
+  await page.keyboard.press("Escape");
   // € pages never show it.
   await page.goto("/nl/en?role=main&trips=never&charge=home&budget=35000");
   await expect(page.getByTestId("hero-card").first()).toBeVisible();

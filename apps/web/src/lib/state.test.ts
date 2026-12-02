@@ -45,6 +45,7 @@ const full: ExploreState = {
     chemistries: ["lfp", "nmc"],
     coolings: ["liquid"],
     charge100: true,
+    heatPump: true,
     tripFit: true,
   },
   sort: "range",
@@ -71,6 +72,8 @@ describe("ExploreState URL (de)serialise", () => {
   it("uses short stable keys and -key for descending sort", () => {
     const p = toSearchParams(full);
     expect(p.get("price")).toBe("40000");
+    expect(p.get("voltage")).toBe("800v");
+    expect(p.get("hp")).toBe("1");
     expect(p.get("sort")).toBe("-range");
     expect(p.get("view")).toBe("cards");
     expect(p.get("era")).toBe("pre-2018,2018-20");
@@ -158,7 +161,7 @@ describe("sort cycle and counters", () => {
   });
   it("counts active filters", () => {
     expect(activeFilterCount(defaultState().filters)).toBe(0);
-    expect(activeFilterCount(full.filters)).toBe(28);
+    expect(activeFilterCount(full.filters)).toBe(29);
   });
 });
 

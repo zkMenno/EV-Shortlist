@@ -5,8 +5,6 @@ import { siteBase } from "@/lib/site-paths";
 import { ChargingLinks } from "@/components/ChargingLinks";
 import Link from "next/link";
 import { Hero } from "@/components/Hero";
-import { ParallaxScene } from "@/components/parallax/ParallaxScene";
-import { canal, highway } from "@/components/parallax/scenes.generated";
 import { showable } from "@/components/PriceBand";
 import { COUNTRIES, isCountrySlug, isServed } from "@/config/countries";
 import { getClientDict, getT } from "@/i18n";
@@ -14,7 +12,7 @@ import { clientCatalogueKey, getCatalogue } from "@/lib/catalogue";
 import { chargingLinks } from "@/lib/charging-links";
 import { sourceMeta, toExploreRow } from "@/lib/explore-data";
 import { financeProfile } from "@/lib/finance-profiles";
-import { heroFromSearchParams } from "@/lib/hero-state";
+import { effectiveHero, heroFromSearchParams } from "@/lib/hero-state";
 import { article, articleTitle } from "@/lib/learn";
 import { LISTING_SITES } from "@/lib/listings";
 import { rankHero, resolveProfile, type UsedBands } from "@/lib/shortlist";
@@ -56,10 +54,10 @@ export default async function ExplorePage({ params, searchParams }: Props) {
   const scores = cat.shortlistScores();
   const hasScores = scores !== null;
   const all = cat.rows().map((r) => toExploreRow(r, used, scores));
-  // Hero (T-080): answers come from the URL.
+  // T-191: Live-first Finder — rank real cars immediately on first load from URL or liveDefaults.
   const hero = heroFromSearchParams(sp);
-  const profile = resolveProfile(hero.answers);
-  // Hero (T-080): ranked on the server from the URL, re-ranked in the browser on every change.
+  const eff = effectiveHero(hero, cfg.currency);
+  const profile = resolveProfile(eff.answers);
   const usedBands: UsedBands = {};
   for (const b of cat.usedPrices()) {
     if (b.country !== cfg.code || !showable(b, cfg.currency)) continue;
@@ -70,7 +68,7 @@ export default async function ExplorePage({ params, searchParams }: Props) {
     ? rankHero(all, profile, {
         country: cfg.code,
         cond: hero.cond,
-        budget: hero.budget,
+        budget: eff.budget,
         filters: hero.filters,
         presetsOff: hero.presetsOff,
         usedBands,
@@ -84,21 +82,20 @@ export default async function ExplorePage({ params, searchParams }: Props) {
   const heroTerms = Object.fromEntries(
     [
       "real-range", "loan", "apr", "loan-term", "deposit", "total-cost-over-term", "used-price", "new-price",
-      // T-100 (WS3): hero and profile picker terms; ⓘ shows once the release carries them.
       "shortlist", "road-tripper", "daily-driver", "runabout", "kerbside-charger", "home-area", "keep-8-years", "budget", "real-winter-range",
     ].map((id) => [id, tax.terms[id]]),
   );
-  // Launch /learn pages linked from the hero (Decision 051), only those that exist.
   const learnLinks = ["winter-range", "charging-2026", "batteries-health", "batteries", "battery-health", "chemistries"]
     .map((slug) => article(slug))
     .filter((a): a is NonNullable<typeof a> => !!a)
     .slice(0, 3)
     .map((a) => ({ slug: a.slug, title: articleTitle(a, lang), href: `${siteBase(country, lang)}/learn/${a.slug}` }));
   const dataUrl = `/data/catalogue-${clientCatalogueKey(cat)}.json`;
-  // T-146: row thumbnails. Only what a row needs (small src + credit), for generations whose photo
-  // files are on disk; the rest keep today's layout.
   const photos = Object.fromEntries(
-    Object.entries(generationPhotos(cat.generations())).map(([id, p]) => [id, { src: p.src, credit: p.credit, pageUrl: p.pageUrl, licence: p.licence }]),
+    Object.entries(generationPhotos(cat.generations())).map(([id, p]) => [
+      id,
+      { src: p.src, srcSet: p.srcSet, credit: p.credit, pageUrl: p.pageUrl, licence: p.licence },
+    ]),
   );
 
   return (
@@ -126,7 +123,6 @@ export default async function ExplorePage({ params, searchParams }: Props) {
         learnLinks={learnLinks}
         photos={photos}
       />
-      {/* T-131: popular used EVs (editorial list, data/editorial/popular_used.yaml), hidden on the results. */}
       <PopularUsed
         cards={popularUsedCards(all, cfg.code)}
         base={siteBase(country, lang)}
@@ -141,24 +137,20 @@ export default async function ExplorePage({ params, searchParams }: Props) {
         termText={{ about: t("term.about"), learnMore: t("term.learnMore") }}
         winterTerm={tax.terms["real-winter-range"]}
       />
-      {/* T-130: the full list moved to the catalogue page; the landing links there. */}
-      <section aria-labelledby="all-cars-title" className="evs-allcars mt-12 rounded-lg border border-slate-300 bg-white p-6" data-testid="show-all-cars">
-        <h2 id="all-cars-title" className="text-xl font-bold tracking-tight">
+      <section aria-labelledby="all-cars-title" className="evs-allcars mt-12 rounded-2xl border border-[var(--line)] bg-[var(--surface)] p-6" data-testid="show-all-cars">
+        <h2 id="all-cars-title" className="text-xl font-bold tracking-[-0.02em]">
           {t("landing.allCars.title")}
         </h2>
-        <p className="mt-2 text-slate-800">{t("landing.allCars.body", { n: all.length })}</p>
+        <p className="mt-2 text-[var(--ink-2)]">{t("landing.allCars.body", { n: all.length })}</p>
         <Link
           href={`${siteBase(country, lang)}/cars`}
-          className="mt-4 inline-flex min-h-11 items-center rounded-md bg-blue-800 px-4 py-2 font-semibold text-white hover:bg-blue-950"
+          className="mt-4 inline-flex min-h-11 items-center rounded-lg bg-[var(--action)] px-4 py-2 font-semibold text-[var(--on-action)] hover:bg-[var(--action-hover)]"
           data-testid="show-all-cars-link"
         >
           {t("landing.allCars.button")}
         </Link>
       </section>
-      {/* Wide illustration bands with horizontal parallax (UX, Menno 2026-11-17): decorative, no text. */}
-      <ParallaxScene scene={highway} className="mt-12" testId="band-highway" />
       <ChargingLinks links={chargingLinks(country, { lang })} t={t} statsHref={`${siteBase(country, lang)}/charging`} />
-      <ParallaxScene scene={canal} className="mt-12" testId="band-canal" />
     </>
   );
 }

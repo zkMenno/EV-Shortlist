@@ -3,26 +3,18 @@
 // Shift+Tab wrap, and VariantActions aria-disabled when compare tray is full.
 import { expect, test } from "@playwright/test";
 
-test("Hero country AnswerTiles: Arrow key moves selection, Enter navigates to chosen country", async ({ page }) => {
-  await page.goto("/nl/en");
-  await expect(page.getByTestId("hero-q-country")).toBeVisible();
-  const nl = page.getByTestId("hero-country-nl");
-  await expect(nl).toBeChecked();
-  await nl.focus();
-  await page.keyboard.press("ArrowRight");
-  // Selection moves without navigating yet.
-  await expect(page).toHaveURL(/\/nl\/en(\?|$)/);
-  const checkedVal = await page.locator('input[name="hero-country"]:checked').getAttribute("value");
-  expect(checkedVal).not.toBe("nl");
-  await page.keyboard.press("Enter");
-  await expect(page).toHaveURL(new RegExp(`/${checkedVal}/en\\?`));
+test("Finder country switcher navigates to chosen country and keeps query params", async ({ page }) => {
+  await page.goto("/nl/en?km=300&budget=25000");
+  const select = page.getByTestId("finder-country");
+  await expect(select).toHaveValue("nl");
+  await select.selectOption("fr");
+  await expect(page).toHaveURL(/\/fr\/en\?.*km=300/);
+  await expect(page).toHaveURL(/budget=25000/);
 });
 
-test("Hero refine 'more filters' link points to /{country}/{lang}/cars, not dead #explore", async ({ page }) => {
-  await page.goto("/nl/en?role=only&trips=monthly&charge=home&area=town&budget=30000");
-  const details = page.getByTestId("hero-refine").first();
-  await details.locator("summary").click();
-  const more = details.getByTestId("hero-refine-more");
+test("Finder 'All EVs' link points to /{country}/{lang}/cars, not dead #explore", async ({ page }) => {
+  await page.goto("/nl/en");
+  const more = page.getByTestId("finder-browse-all");
   await expect(more).toBeVisible();
   const href = await more.getAttribute("href");
   expect(href).toMatch(/^\/nl\/en\/cars(\?|$)/);

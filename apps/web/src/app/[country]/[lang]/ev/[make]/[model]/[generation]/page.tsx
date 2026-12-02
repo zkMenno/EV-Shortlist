@@ -6,7 +6,7 @@ import { notFound } from "next/navigation";
 import { ChargingLinks } from "@/components/ChargingLinks";
 import { abrpLink, chargingLinks } from "@/lib/charging-links";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
-import { CarFigure, photoText } from "@/components/CarPhoto";
+import { CarDecisionHero } from "../../../_components/CarDecisionHero";
 import { generationPhoto } from "@/lib/photos";
 import { LevelNum } from "@/components/LevelGate";
 import { LevelSwitch } from "@/components/LevelSwitch";
@@ -98,16 +98,7 @@ export default async function GenerationPage({ params }: Props) {
         <YearsBadge ctx={ctx} status={g.years} yearStart={g.yearStart} yearEnd={g.yearEnd} />
         {first.segment ? <span>· {t(`segment.${first.segment}`)}</span> : first.body ? <span>· {t(`body.${first.body}`)}</span> : null}
       </p>
-      <div className="mt-4 max-w-xl">
-        <CarFigure
-          photo={photo}
-          alt={fullName}
-          text={photoText(t, ctx.termText)}
-          sizes="(min-width: 40rem) 36rem, 100vw"
-          eager
-          testId="gen-photo"
-        />
-      </div>
+      <CarDecisionHero ctx={ctx} row={first} photo={photo} alt={fullName} testId="gen-photo" />
 
       <section aria-labelledby="key-facts" className="mt-6">
         <div className="flex flex-wrap items-center justify-between gap-2">

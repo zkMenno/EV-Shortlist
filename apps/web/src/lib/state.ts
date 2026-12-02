@@ -68,6 +68,8 @@ export interface ExploreFilters {
   chemistries: string[];
   coolings: string[];
   charge100: boolean;
+  /** T-191: heat pump available (standard or option). URL `hp=1`. */
+  heatPump: boolean;
   /**
    * Trip fit (T-036): only cars that do my trips in winter. The trip itself stays in the browser
    * (TRIP_KEY); the URL carries only this on/off flag, never a place. Ignored without a trip.
@@ -131,13 +133,13 @@ const NUM_PARAM: Record<NumericFilter, string> = {
 
 const ID_RE = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 const LIST_PARAM = {
-  voltageClasses: "volt",
+  voltageClasses: "voltage",
   chemistries: "chem",
   coolings: "cool",
   makes: "make",
   excludeMakes: "xmake",
 } as const;
-const FLAG_PARAM = { fast400: "fast400", charge100: "c100", tripFit: "trip" } as const;
+const FLAG_PARAM = { fast400: "fast400", charge100: "c100", heatPump: "hp", tripFit: "trip" } as const;
 type ListFilter = keyof typeof LIST_PARAM;
 type FlagFilter = keyof typeof FLAG_PARAM;
 
@@ -177,6 +179,7 @@ export function defaultFilters(): ExploreFilters {
     chemistries: [],
     coolings: [],
     charge100: false,
+    heatPump: false,
     tripFit: false,
   };
 }
@@ -229,7 +232,10 @@ export function fromSearchParams(src: ParamSource): ExploreState {
     }
   }
   if (getParam(src, "view") === "cards") s.view = "cards";
-  for (const k of Object.keys(LIST_PARAM) as ListFilter[]) s.filters[k] = ids(getParam(src, LIST_PARAM[k]));
+  for (const k of Object.keys(LIST_PARAM) as ListFilter[]) {
+    const raw = k === "voltageClasses" ? (getParam(src, "voltage") ?? getParam(src, "volt")) : getParam(src, LIST_PARAM[k]);
+    s.filters[k] = ids(raw);
+  }
   for (const k of Object.keys(FLAG_PARAM) as FlagFilter[]) s.filters[k] = getParam(src, FLAG_PARAM[k]) === "1";
   const level = getParam(src, "level");
   if ((LEVELS as readonly string[]).includes(level ?? "")) s.level = level as Level;
@@ -322,6 +328,7 @@ export function activeFilterCount(f: ExploreFilters): number {
     (f.excludeMakes.length ? 1 : 0) +
     (f.fast400 ? 1 : 0) +
     (f.charge100 ? 1 : 0) +
+    (f.heatPump ? 1 : 0) +
     (f.tripFit ? 1 : 0)
   );
 }
@@ -331,6 +338,7 @@ export const EXPLORE_PARAM_KEYS: readonly string[] = [
   ...Object.values(NUM_PARAM),
   ...Object.values(LIST_PARAM),
   ...Object.values(FLAG_PARAM),
+  "volt",
   "era",
   "seg",
   "body",

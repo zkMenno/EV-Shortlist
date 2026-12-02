@@ -86,6 +86,7 @@ export function applyFilters(rows: ExploreRow[], f: ExploreFilters, country: Cou
   if (f.excludeMakes.length) checks.push((r) => !f.excludeMakes.includes(r.make_id));
   if (f.fast400) checks.push((r) => r.fast_on_400v === true && hasDcData(r));
   if (f.charge100) checks.push((r) => r.charge_100_daily === true);
+  if (f.heatPump) checks.push((r) => r.heat_pump === "standard" || r.heat_pump === "option");
   if (f.eras.length) checks.push((r) => f.eras.includes(r.era));
   if (f.segments.length) checks.push((r) => r.segment !== undefined && f.segments.includes(r.segment));
   if (f.bodies.length) checks.push((r) => r.body !== undefined && f.bodies.includes(r.body));
@@ -185,6 +186,7 @@ export const FILTER_GROUPS = [
   ["chemistries"],
   ["coolings"],
   ["charge100"],
+  ["heatPump"],
   ["tripFit"],
 ] as const satisfies readonly (readonly (keyof ExploreFilters)[])[];
 export type FilterGroup = (typeof FILTER_GROUPS)[number][0];

@@ -42,7 +42,7 @@ describe("i18n", () => {
     for (const l of ["nl", "de", "fr", "es", "it"] as const) {
       expect(getDict(l)["staff.review.title"]).toBe(en["staff.review.title"]);
     }
-    expect(getT("nl")("nav.explore")).toBe("Verkennen");
+    expect(getT("nl")("nav.explore")).toBe("Vind mijn EV");
     // Every language returns a full dictionary.
     for (const l of LANGS) expect(Object.keys(getDict(l))).toHaveLength(Object.keys(en).length);
   });
@@ -106,7 +106,7 @@ describe("i18n", () => {
 
   it("the client dictionary drops server-only keys and keeps the rest", () => {
     const d = getClientDict("nl");
-    expect(d["nav.explore"]).toBe("Verkennen");
+    expect(d["nav.explore"]).toBe("Vind mijn EV");
     expect(d["compare.add"]).toBe(getDict("nl")["compare.add"]);
     expect(Object.keys(d).some((k) => SERVER_ONLY_PREFIXES.some((p) => k.startsWith(p)))).toBe(false);
   });

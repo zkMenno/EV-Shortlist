@@ -581,6 +581,7 @@ function groupLabel(g: FilterGroup, f: ExploreFilters, c: Ctx): string {
     case "chemistries": return list(t("filters.chemistry"), f.chemistries.map((v) => named(c.names.chem, v, c)));
     case "coolings": return list(t("filters.cooling"), f.coolings.map((v) => named(c.names.cool, v, c)));
     case "charge100": return t("filters.charge100");
+    case "heatPump": return t("filters.heatPump");
     case "tripFit": return t("trip.filter");
   }
 }
@@ -1174,6 +1175,10 @@ function FiltersPanel({
               <TermInfo term={tax.terms["dc-km-20min"]} base={ctx.base} text={ctx.termText} />
             </span>
           </Group>
+          <Group title={t("filters.voltage")} open testId="fg-voltage">
+            <Chips legend={t("filters.voltage")} legendHidden termId="voltage-class" options={tax.voltageClasses.map((v) => ({ value: v.id, label: v.label }))} selected={f.voltageClasses} onChange={(voltageClasses) => onChange({ voltageClasses })} ctx={ctx} />
+            <Flag id="f-heatPump" termId="heat-pump" label={t("filters.heatPump")} checked={f.heatPump} onChange={(heatPump) => onChange({ heatPump })} ctx={ctx} />
+          </Group>
           <Group title={t("filters.years")} open testId="fg-years">
             <div className="grid grid-cols-2 gap-2">
               <NumberFilter id="yearMin" termId="model-years" plain label={t("hero.refine.yearFrom")} value={f.yearMin} onChange={(v) => onChange({ yearMin: v })} ctx={ctx} />
@@ -1197,7 +1202,6 @@ function FiltersPanel({
             {more ? (
               <>
                 <Chips legend={t("filters.segment")} termId="segment" options={SEGMENTS.map((s) => ({ value: s, label: t(`segment.${s}` as MsgKey) }))} selected={f.segments} onChange={(segments) => onChange({ segments })} ctx={ctx} />
-                <Chips legend={t("filters.voltage")} termId="voltage-class" options={tax.voltageClasses.map((v) => ({ value: v.id, label: v.label }))} selected={f.voltageClasses} onChange={(voltageClasses) => onChange({ voltageClasses })} ctx={ctx} />
                 <Chips
                   legend={t("filters.chemistry")}
                   termId="chemistry"
@@ -1755,11 +1759,25 @@ function GenerationCard({ card: g, ctx: c, countryName }: { card: GenCard; ctx: 
         sizes="(min-width: 80rem) 22rem, (min-width: 40rem) 45vw, 100vw"
         card
       />
-      {r.pop_rank ? (
-        <p className="w-fit rounded-full border border-slate-500 bg-[var(--surface)] px-2 py-0.5 text-xs font-semibold" data-testid="popular-tag">
-          {t("card.popular", { n: r.pop_rank })}
-        </p>
-      ) : null}
+      <div className="flex flex-wrap items-center gap-1.5">
+        {r.pop_rank ? (
+          <p className="w-fit rounded-full border border-[var(--line-strong)] bg-[var(--surface)] px-2 py-0.5 text-xs font-semibold" data-testid="popular-tag">
+            {t("card.popular", { n: r.pop_rank })}
+          </p>
+        ) : null}
+        {r.voltage_class_id && r.voltage_class_id !== "not-disclosed" ? (
+          <span
+            className={`w-fit rounded-full px-2 py-0.5 text-xs font-bold tabular-nums ${
+              r.voltage_class_id === "800v"
+                ? "bg-[var(--action)] text-[var(--on-action)]"
+                : "border border-[var(--line)] bg-[var(--surface-sunk)] text-[var(--ink-2)]"
+            }`}
+            data-testid="explore-voltage-badge"
+          >
+            {r.voltage_class_id.toUpperCase()}
+          </span>
+        ) : null}
+      </div>
       {r.pop_rank && level === "nerd" ? (
         <p className="text-xs text-slate-700" data-testid="popular-nerd">
           {t("card.popular.nerd", { score: r.pop ?? "—", date: c.popAsOf ?? "—" })}

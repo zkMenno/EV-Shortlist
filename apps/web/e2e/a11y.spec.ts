@@ -39,11 +39,11 @@ const ALL_PAGES: { name: string; path: string; ready: (p: Page) => Promise<void>
   // T-180: the "Closest at your budget" group (road-tripper NL €15k: fewer than 5 pass on release 5).
   { name: "hero-closest", path: "/nl/en?role=only&trips=monthly&charge=home&budget=15000", ready: async (p) => void (await expect(p.getByTestId(HAS_SCORES ? "hero-closest" : "hero-no-scores").first()).toBeVisible()) },
   { name: "hero-closest-360", width: 360, path: "/nl/en?role=only&trips=monthly&charge=home&budget=15000&level=nerd", ready: async (p) => void (await expect(p.getByTestId(HAS_SCORES ? "hero-closest" : "hero-no-scores").first()).toBeVisible()) },
-  // T-132: one question per screen (answer tiles, progress road, trail, budget step), phone + desktop.
-  { name: "hero-q-country-360", width: 360, path: "/nl/en", ready: async (p) => void (await expect(p.getByTestId("hero-q-country")).toBeVisible()) },
-  { name: "hero-q-use-360", width: 360, path: "/nl/en?q=use&area=town&km=150&back=1", ready: async (p) => void (await expect(p.getByTestId("hero-q-use")).toBeVisible()) },
-  { name: "hero-q-charge", path: "/nl/en?q=charge&role=main&trips=few_a_year", ready: async (p) => void (await expect(p.getByTestId("hero-q-charge")).toBeVisible()) },
-  { name: "hero-q-budget-360", width: 360, path: "/nl/en?q=budget&role=only&trips=monthly&charge=home&area=town&budget=25000", ready: async (p) => void (await expect(p.getByTestId("hero-show")).toBeVisible()) },
+  // T-191: live-first 3-step Finder (desktop + 360 px mobile, France + 300 km + €25k Mégane, 800V filter).
+  { name: "hero-live-default", path: "/nl/en", ready: async (p) => void (await expect(p.getByTestId(HAS_SCORES ? "hero-card" : "hero-no-scores").first()).toBeVisible()) },
+  { name: "hero-live-360", width: 360, path: "/nl/en", ready: async (p) => void (await expect(p.getByTestId(HAS_SCORES ? "hero-card" : "hero-no-scores").first()).toBeVisible()) },
+  { name: "hero-fr-300km-25k", path: "/fr/en?km=300&budget=25000", ready: async (p) => void (await expect(p.getByTestId(HAS_SCORES ? "hero-card" : "hero-no-scores").first()).toBeVisible()) },
+  { name: "hero-800v-360", width: 360, path: "/nl/en?voltage=800v", ready: async (p) => void (await expect(p.getByTestId("finder-filter-bar")).toBeVisible()) },
   // T-119: Spain and Italy in their own language (Decision 066); same no-scores switch as above.
   { name: "hero-es", path: "/es/en?role=second&budget=20000", ready: async (p) => void (await expect(p.getByTestId(HAS_SCORES ? "hero-card" : "hero-no-scores").first()).toBeVisible()) },
   { name: "hero-it-360", width: 360, path: "/it/en?role=only&trips=monthly&budget=30000", ready: async (p) => void (await expect(p.getByTestId(HAS_SCORES ? "hero-card" : "hero-no-scores").first()).toBeVisible()) },
@@ -81,7 +81,7 @@ for (const theme of ["light", "dark"] as const) {
       if (pg.width) await page.setViewportSize({ width: pg.width, height: 800 });
       await page.goto(pg.path);
       await pg.ready(page);
-const results = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa", "best-practice"]).analyze();
+      const results = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa", "best-practice"]).analyze();
       const summary = results.violations.map((v) => ({
         id: v.id,
         impact: v.impact,
@@ -97,7 +97,7 @@ const results = await new AxeBuilder({ page }).withTags(["wcag2a", "wcag2aa", "w
   }
 }
 
-test("theme toggle: Night drive is remembered across reloads and pages", async ({ page }) => {
+test("theme toggle: Obsidian Graphite is remembered across reloads and pages", async ({ page }) => {
   await page.emulateMedia({ colorScheme: "light" });
   await page.goto("/nl/en");
   const toggle = page.getByTestId("theme-toggle");
@@ -106,22 +106,22 @@ test("theme toggle: Night drive is remembered across reloads and pages", async (
   await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
   await expect(toggle).toHaveAttribute("aria-pressed", "true");
   const bg = () => page.evaluate(() => getComputedStyle(document.body).backgroundColor);
-  expect(await bg()).toBe("rgb(17, 26, 43)");
+  expect(await bg()).toBe("rgb(14, 16, 19)");
   await page.reload();
   await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
   // Static page too (CSP: /theme-init.js is same-origin, not inline).
   await page.goto("/nl/en/learn/winter-range");
   await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
-  expect(await bg()).toBe("rgb(17, 26, 43)");
+  expect(await bg()).toBe("rgb(14, 16, 19)");
   await page.getByTestId("theme-toggle").click();
   await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
-  expect(await bg()).toBe("rgb(255, 255, 255)");
+  expect(await bg()).toBe("rgb(245, 244, 240)");
 });
 
 test("theme follows the system when nothing is stored", async ({ page }) => {
   await page.emulateMedia({ colorScheme: "dark" });
   await page.goto("/nl/en/about");
   await expect(page.locator("html")).not.toHaveAttribute("data-theme", /./);
-  expect(await page.evaluate(() => getComputedStyle(document.body).backgroundColor)).toBe("rgb(17, 26, 43)");
+  expect(await page.evaluate(() => getComputedStyle(document.body).backgroundColor)).toBe("rgb(14, 16, 19)");
   await expect(page.getByTestId("theme-toggle")).toHaveAttribute("aria-pressed", "true");
 });

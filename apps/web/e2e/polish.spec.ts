@@ -72,7 +72,7 @@ test("Explore empty state names the most restrictive filter and removes it", asy
   await expect(empty).toContainText(/No cars match: remove the “Min real range \(km\)” filter to see \d+/);
   await empty.getByTestId("explore-empty-remove").click();
   await expect(page).not.toHaveURL(/range=900/);
-  await expect(page).toHaveURL(/volt=800v/);
+  await expect(page).toHaveURL(/voltage=800v/);
   await expect(page.getByTestId("explore-row").first()).toBeVisible();
 });
 
