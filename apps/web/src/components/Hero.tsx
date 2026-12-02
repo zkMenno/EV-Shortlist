@@ -417,7 +417,7 @@ export function Hero(props: HeroProps) {
               >
                 {COUNTRY_SLUGS.map((slug) => (
                   <option key={slug} value={slug}>
-                    {COUNTRIES[slug].name} ({currencySymbol(COUNTRIES[slug].currency)})
+                    {COUNTRIES[slug].name}
                   </option>
                 ))}
               </select>
@@ -858,7 +858,12 @@ export function Hero(props: HeroProps) {
                       </p>
                       {price ? (
                         <p className="text-xs text-[var(--ink-3)] tabular-nums">
-                          {formatYears(price.yearFrom, price.yearTo, t("years.now"))}{price.estimate ? ` · ${t("num.estimate")}` : ""}
+                          {formatYears(price.yearFrom, price.yearTo, t("years.now"))}{price.estimate && !price.converted ? ` · ${t("num.estimate")}` : ""}
+                        </p>
+                      ) : null}
+                      {price?.converted ? (
+                        <p className="mt-0.5 text-[11px] font-medium text-[var(--ink-2)]" data-testid="hero-price-converted">
+                          {t("price.converted")}
                         </p>
                       ) : null}
                     </div>
@@ -914,19 +919,19 @@ export function Hero(props: HeroProps) {
                   </div>
 
                   {/* 1 plain-English verdict sentence */}
-                  <p className="mt-4 text-sm text-[var(--ink-2)]">
+                  <p className="mb-4 mt-4 text-sm text-[var(--ink-2)]">
                     {verdictText(pick, t)}
                   </p>
 
                   {/* Nerd mode inline score summary (when ?level=nerd) */}
                   {level === "nerd" ? (
-                    <p className="mt-2 text-xs tabular-nums text-[var(--ink-3)]" data-testid="hero-nerd">
+                    <p className="mb-3 text-xs tabular-nums text-[var(--ink-3)]" data-testid="hero-nerd">
                       Score {formatNumber(pick.result.score, locale, 1)}/100 · {pick.result.band} · Release {props.release}
                     </p>
                   ) : null}
 
                   {/* Clean action footer */}
-                  <div className="mt-auto flex flex-wrap items-center gap-2 border-t border-[var(--line)] pt-4 mt-4">
+                  <div className="mt-auto flex flex-wrap items-center gap-2 border-t border-[var(--line)] pt-4">
                     <button
                       type="button"
                       className="evs-cmp"

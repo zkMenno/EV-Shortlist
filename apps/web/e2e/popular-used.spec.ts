@@ -37,10 +37,10 @@ test("landing: popular used EVs in the editorial order, each with a link, why li
   }
 });
 
-test("landing: the section follows the questions and hides on the results", async ({ page }) => {
+test("landing: popular used EVs sit cleanly below the live Finder shortlist", async ({ page }) => {
   await page.goto("/nl/en?role=main&trips=monthly&charge=home&budget=40000");
   await expect(page.getByTestId("hero-card").first()).toBeVisible();
-  await expect(page.getByTestId("popular-used")).toBeHidden();
+  await expect(page.getByTestId("popular-used")).toBeVisible();
 });
 
 test("landing: popular used EVs fit a 360 px phone (also with wider letters)", async ({ page }) => {

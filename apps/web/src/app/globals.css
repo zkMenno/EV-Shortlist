@@ -147,8 +147,8 @@ body {
 .evs-thumb__img { display: block; width: 72px; height: 48px; object-fit: cover; border-radius: 8px; background: var(--surface-sunk); }
 .evs-thumb__credit { position: absolute; right: 2px; bottom: 2px; border-radius: 999px; background: var(--surface); }
 
-.evs-photo { position: relative; width: 100%; aspect-ratio: 16 / 10; overflow: hidden; border-radius: 10px; background: var(--surface-sunk); }
-.evs-photo--card { aspect-ratio: 16 / 10; }
+.evs-photo { position: relative; width: 100%; aspect-ratio: 3 / 2; overflow: hidden; border-radius: 10px; background: var(--surface-sunk); }
+.evs-photo--card { aspect-ratio: 16 / 9; }
 .evs-photo--hero { aspect-ratio: 21 / 9; max-height: 420px; border-radius: 14px; }
 @media (max-width: 640px) {
   .evs-photo--hero { aspect-ratio: 16 / 10; }

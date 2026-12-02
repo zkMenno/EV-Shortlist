@@ -32,12 +32,16 @@ export function SourcesDrawer({ pick, photo, currency, locale, level, release, s
 
   useEffect(() => {
     if (!pick) return;
+    const prev = document.activeElement instanceof HTMLElement ? document.activeElement : null;
     closeRef.current?.focus();
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") onClose();
     };
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      prev?.focus();
+    };
   }, [pick, onClose]);
 
   if (!pick) return null;

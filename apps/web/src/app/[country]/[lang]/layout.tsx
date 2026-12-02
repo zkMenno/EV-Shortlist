@@ -69,7 +69,7 @@ export default async function SiteLayout({ children, params }: Props) {
             offers={Object.fromEntries(cfg.served.map((l) => [l, getDict(l)["banner.lang.offer"]]))}
           />
         ) : null}
-        <header className="sticky top-0 z-30 border-b border-[var(--line)] bg-[var(--surface)]/95 backdrop-blur print:hidden">
+        <header className="border-b border-[var(--line)] bg-[var(--surface)] print:hidden">
           <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-x-6 gap-y-2 px-4 py-3">
             <Link href={base} className="inline-flex items-center gap-2 text-lg font-bold tracking-[-0.03em] text-[var(--ink)]">
               <span aria-hidden="true" className="inline-block h-2.5 w-2.5 rounded-full bg-[var(--action)]" />

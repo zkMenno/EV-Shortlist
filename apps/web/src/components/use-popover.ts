@@ -69,12 +69,18 @@ export function usePopover() {
         btn.current?.focus();
       }
     };
-    window.addEventListener("scroll", close, { capture: true, passive: true });
+    let scrollBound = false;
+    const raf = requestAnimationFrame(() => {
+      place();
+      window.addEventListener("scroll", close, { capture: true, passive: true });
+      scrollBound = true;
+    });
     window.addEventListener("resize", close);
     document.addEventListener("pointerdown", onDown);
     document.addEventListener("keydown", onKey, true);
     return () => {
-      window.removeEventListener("scroll", close, { capture: true });
+      cancelAnimationFrame(raf);
+      if (scrollBound) window.removeEventListener("scroll", close, { capture: true });
       window.removeEventListener("resize", close);
       document.removeEventListener("pointerdown", onDown);
       document.removeEventListener("keydown", onKey, true);

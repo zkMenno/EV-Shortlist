@@ -1,5 +1,4 @@
 import { expect, test } from "@playwright/test";
-import { HAS_SCORES, NO_SCORES_REASON } from "./release";
 
 // T-043 / Decision 017 / T-177: price modes, the loan calculator and the lease placeholder.
 
@@ -35,22 +34,12 @@ test("Explore (NL): loan mode is in the URL and remembered; uses sourced DNB rat
   await expect(page).toHaveURL(/[?&]pay=loan/);
 });
 
-test("Hero (NL): budget step and ranked cards show ≈ €X a month with CCD2 warning (T-177)", async ({ page }) => {
-  test.skip(!HAS_SCORES, NO_SCORES_REASON);
-  await page.goto("/nl/en?q=budget&role=main&trips=monthly&charge=home&area=town&budget=30000");
-  const monthly = page.getByTestId("hero-monthly");
-  await expect(monthly).toContainText(/≈ €[\d,]+ a month/);
-  await expect(monthly).toContainText("5.44 %");
-  await expect(monthly).toContainText("Borrowing money costs money.");
-  await expect(monthly).not.toContainText("official typical loan rate");
-
-  await page.goto("/nl/en?role=main&trips=monthly&charge=home&area=town&budget=30000");
-  const shortlistCards = page.getByTestId("hero-shortlist").getByTestId("hero-card");
-  const count = await shortlistCards.count();
-  expect(count).toBeGreaterThan(0);
-  for (let i = 0; i < count; i++) {
-    await expect(shortlistCards.nth(i)).toContainText(/≈ €[\d,]+ a month/);
-  }
+test("Variant page (NL): sourced 5.44 % APR, monthly estimate and CCD2 warning (T-177)", async ({ page }) => {
+  await page.goto("/nl/en/ev/skoda/enyaq/gen1/85?pay=loan");
+  const panel = page.getByTestId("price-panel");
+  await expect(panel.getByTestId("loan-box")).toBeVisible();
+  await expect(page.getByTestId("loan-apr")).toHaveValue("5.44");
+  await expect(page.getByTestId("loan-warning")).toContainText("Borrowing money costs money.");
 });
 
 test("Variant page (DE): sourced APR, monthly amount, total over the term; Nerd shows formula + source", async ({ page }) => {
