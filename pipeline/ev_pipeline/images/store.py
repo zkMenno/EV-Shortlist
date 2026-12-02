@@ -316,10 +316,11 @@ def fetch_originals(
                     if ctype in {"binary/octet-stream", "application/octet-stream"}:
                         from PIL import Image, UnidentifiedImageError
 
+                        Image.MAX_IMAGE_PIXELS = MAX_PIXELS
                         try:
                             with Image.open(io.BytesIO(body)) as probe:
                                 fmt = (probe.format or "").upper()
-                        except UnidentifiedImageError:
+                        except (UnidentifiedImageError, OSError, Image.DecompressionBombError):
                             fmt = ""
                         if fmt in {"JPEG", "PNG", "WEBP"}:
                             ctype = f"image/{fmt.lower()}"

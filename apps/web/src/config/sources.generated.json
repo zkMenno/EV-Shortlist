@@ -214,7 +214,7 @@
   },
   "maker-press-photos": {
     "name": "Maker press photos",
-    "licence": "press terms per maker (data/images/press-terms.yaml; only verdict 'allowed' is used)",
+    "licence": "editorial-press (website-only editorial use, Decision 100) or press terms per maker",
     "status": "active",
     "owner": "various OEMs"
   },
