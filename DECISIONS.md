@@ -10,12 +10,12 @@ Engineering decisions for this repo, in a light ADR (Architectural Decision Reco
 
 | Block | Owner |
 |---|---|
-| 001–039, 050–051, 062–069, 080–098 | WS0 / COORDINATOR |
+| 001–039, 050–051, 062–069, 080–101 | WS0 / COORDINATOR |
 | 040–049 | WS1 pipeline |
 | 052–056 | WS2 web (052–054 went to the Dependabot fix chat) |
 | 057–061 | WS3 curation |
 | 070–079 | WS4 infra, WS5 growth, UX (ask WS0 for a sub-range) |
-| 099–119 | spare; ask COORDINATOR |
+| 102–119 | spare; ask COORDINATOR |
 
 
 ---
@@ -1126,6 +1126,46 @@ Engineering decisions for this repo, in a light ADR (Architectural Decision Reco
 
 **Decision:** Refine Decision 069: when a variant has its own `basis == "year"` list price in the same currency and the generation-scope sample band's median exceeds that list price, skip the generation-scope band so the variant falls back to its own depreciation-model estimate. Record skipped rows in `out.log["generation_bands_above_own_list_price"]`. Variant-level sample bands (`scope: variant`) are unaffected and still win.
 
-**Consequences:** Implemented in **T-181** (PR #301 `f4094a3`, `pipeline/ev_pipeline/used_price.py`). Prevents dearer trims in a mixed generation sample from pushing a base trim's shown used price above its own new list price, while keeping generation bands everywhere they are plausible. Reversible by removing the list-price guard in `used_price.py`.
+**Consequences:** Implemented in **T-181** (PR #301 `f4094a3`, `pipeline/ev_pipeline/derive/used_price.py`). Prevents dearer trims in a mixed generation sample from pushing a base trim's shown used price above its own new list price, while keeping generation bands everywhere they are plausible. Reversible by removing the list-price guard in `used_price.py`.
+
+## Decision 099: Nordic Automotive Editorial web redesign, live 3-step UX & 400V/800V filter (T-191)
+
+**Status:** Accepted (Menno, 2026-12-01, chat)
+**Date:** 2026-12-01
+
+**Context:** After A-39 passed technical QA (`GO`), Menno reviewed `staging.evshortlist.com` as a real buyer and found the current UI visually weak and clunky: cartoon road/highway/canal illustrations, yellow highlight box around top 5, tiny street-parked thumbnails buried in metadata disclaimers, a 5-screen blind questionnaire before seeing cars, and zero photos on car detail pages. He also asked for a **400V vs 800V** battery architecture filter and approved the interactive **Nordic Automotive Editorial** redesign prototype (`ev_shortlist_redesign.html`).
+
+**Decision:**
+- Replace the utility/cartoon look with **Nordic Automotive Editorial** styling (warm alabaster / obsidian graphite surfaces, crisp geometric grotesk typography with `tabular-nums`, hairline dividers, single cobalt accent, zero cartoons, zero yellow highlight boxes).
+- Replace the 5-screen blind questionnaire with a **live-updating 3-step split-screen Finder** (1. Country & Budget, 2. Furthest trip + One way / Return, 3. Charging + **400V / 800V** architecture filter), plus a **"Missing a car you like?"** lookup and **"Just outside your filters"** explanation.
+- Upgrade car cards to clean full-bleed `16:10` photo framing with proportional Winter range / 20-min DC / Boot bars and tuck full provenance/licences into a clean slide-over drawer (preserving 100% traceability without card clutter). Add a studio hero photo banner + 4 KPI tiles to car detail pages.
+- Add **400V vs 800V** (`voltage_class_id`) filtering in both the Finder and `/cars` Explore.
+
+**Consequences:** Implemented in **T-191** (WS2) alongside **T-192** (OEM pressroom photos) and **T-193** (Top-30 EV Database sanity check + 400V/800V backfill). Decision 051 parked feature flags and Decision 082 non-English i18n strings remain untouched. Reversible via git revert.
+
+## Decision 100: Official OEM pressroom / brand photos on the website, excluded from CC BY open data (supersedes Decisions 081/083 for website display)
+
+**Status:** Accepted (Menno, 2026-12-01, chat — legal trade-off flagged & accepted)
+**Date:** 2026-12-01
+
+**Context:** Decisions 081/083 restricted car photos to CC BY / CC0 Wikimedia Commons files. In practice, many Wikimedia photos are amateur car-park snapshots that hurt product credibility compared to EV Database. Menno explicitly approved switching website car photos to official **OEM pressroom / brand studio photos** after being informed of the editorial-use copyright nuance.
+
+**Decision:** Allow official OEM pressroom / brand media-kit photos (`licence: "editorial-press"`, `site_only: true`, credit `© <Brand> Press`) for website display, superseding Decisions 081/083 for site display only. Keep `editorial-press` photos **strictly out of the CC BY 4.0 open-data download (`open/`)**, enforced by a blocking QA check and unit test (Data rule 3). Existing verified CC BY / CC0 photos remain valid fallback for long-tail generations.
+
+**Consequences:** Implemented in **T-192** (WS3 + WS1). Website gains studio-grade brand photography while `open/` remains 100% CC BY 4.0 clean. Reversible by removing `editorial-press` entries and falling back to CC BY / CC0 photos.
+
+## Decision 101: Hero trip distance filters by mild real range (+10% buffer) with winter-stop pill (refines Decision 095)
+
+**Status:** Accepted (Menno, 2026-12-01, chat)
+**Date:** 2026-12-01
+
+**Context:** Decision 095 converted a visitor's trip distance into a hard mild-range floor of `trip ÷ (0.8 × 0.9)` (assuming −10 °C deep winter on every trip). For **France + 300 km + €25k**, this set a hard **420 km** mild-range cutoff and silently hid the **Renault Mégane E-Tech EV60** (461 km WLTP, 378 km real mild range, €20.7k–€26.4k FR), even though it easily covers 300 km in normal French weather.
+
+**Decision:** Refine Decision 095:
+- Default hard range filter uses **mild real range `≥ trip ÷ 0.9`** (rounded up to 10 km; e.g. `300 km` → `340 km`), keeping cars like Renault Mégane E-Tech EV60 (`378 km` mild) visible.
+- When a matching car's winter (−10 °C) range is below the trip distance, show an honest pill (*"1 short stop in winter"*).
+- Provide an optional **"Even in freezing winter"** toggle (`&winter=1`) that applies the strict winter-range cutoff (`winter_range_km ≥ trip ÷ 0.9` or `real_range_km ≥ trip ÷ (0.8 × 0.9)`).
+
+**Consequences:** Implemented in **T-191** (WS2, `apps/web/src/lib/shortlist.ts`) with a permanent regression test for **France + 300 km + €25k → Renault Mégane E-Tech EV60**. Reversible by toggling the default back to strict winter.
 
 <!-- Agentic Scaffold v0.5.0 | https://github.com/montymerlin/agentic-scaffold-plugin -->

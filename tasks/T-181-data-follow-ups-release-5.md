@@ -1,6 +1,6 @@
 # T-181 Data follow-ups from release 5 + release-test check
 Role: builder   Lane: WS1 (pipeline) + WS3 (data/manual)   Wave: launch (before public launch; not blocking the QA re-check)
-Status: review (Antigravity: batch T-181 (2026-11-30); code #301 + gate #302 merged 2026-12-01; staging data release held for DONE T-186 PR-280)
+Status: done (Antigravity: batch T-181 + batch release-8 T-181; PR #301 `f4094a3`, #302 `2c90504`, #308 `61dc784`, #307 `5a2e1bf`, Data release 8 #285 `4f9f90b`, 2026-12-01)
 
 ## Goal
 Release 5 leftovers fixed, and release-shape code tested on a real release before it merges.
@@ -12,7 +12,7 @@ Release 5 leftovers fixed, and release-shape code tested on a real release befor
 - [x] Model Y Juniper LR RWD NL counted band above list price: fix the cause (sample mix, trim) or cap with a QA warning.
 - [x] EEA fetch failure in run 46185194827 (release 5 used release 4's cache): root cause; QA warns when a source falls back to cache.
 - [x] Retro (A-37 data batch): a PR touching `pipeline/**/release/**` or `qa/**` runs the real-release tests against a scratch release rebuilt from the staging release; `merge_ready.sh` treats `CHATS.md` as log-only (G-59). Both are gate changes: their own gate PR (G-06, G-72 order in the PR).
-- [ ] Data release to staging; fresh review; `Verified:` on every commit.
+- [x] Data release to staging; fresh review; `Verified:` on every commit.
 
 ## Out of scope
 T-178 data fills (they ship in release 6); web display of citations (T-139 done).
@@ -45,9 +45,12 @@ INBOX 2026-11-28 22:10 UTC follow-ups + retro; T-139, T-173 notes.
   - Tesla boot figures: confirmed Tesla Europe publishes only SAE/ISO liquid volume (no VDA figures); kept `confidence: low`.
 - **A-38 & T-187 nit:** Cited `boot_l: 401` for all 3 `hyundai-ioniq-6-gen1` variants (`t181-follow-ups.yaml`); fixed Audi RS e-tron GT performance URL (`t145-cited-maker-facts.yaml` → `audi.com/en/media-releases/...` HTTP 200); added advisory `--check-links` to `ev manual check` (off-CI, never called in tests; live run flagged follow-up dead/blocked links for WS3: VW newsroom ID.3 45 kWh page 404, Ford fromtheroad E-Tourneo Courier 404/403, Kia press SSL hostname mismatch); updated `data/images/tools/check_templates.py` to reuse `#293` balanced parser.
 - **Retro prep (code PR half):** Added `EV_TEST_RELEASE_DIR` override to `tests/test_real_release.py` and `ev release scratch-test` in `commands/releases.py`. `scripts/merge_ready.py` already lists `CHATS.md` in `LOG_FILES` (G-59). Gate PR #302 wired `ev release scratch-test` into `.github/workflows/ci.yml` on `pipeline/**/release/**` or `pipeline/**/qa/**` changes (G-78) and updated `docs/process/rules.md` (G-55 `<nowiki/>`, G-66 N-1 fetch).
-- **Remaining:** trigger `gh workflow run data-refresh.yml` on `main` (replacing open PR #285) once `DONE T-186 PR-280` lands, then mark T-181 `done`. Non-blocking follow-ups queued for post-launch/next WS1+WS3 pass: 3 `--check-links` URLs (VW ID.3 45 kWh 404, Ford E-Tourneo Courier 404/403, Kia press SSL mismatch) + 3 #301 review nits (`check_links` client ownership, `variants.py` EEA connect timeout, no-op unpack in `test_t181_follow_ups.py`).
+- **Data release 8 shipped:** PR #308 (`61dc784`, 429/5xx retry + `_diff_only`), gate PR #307 (`5a2e1bf`, 9 verified release-8 approval entries), and Data release 8 PR #285 (`4f9f90b`, `Images` `46763449511` green on staging).
 
 ## Review
 - PR #301 (fresh independent reviewer, 2026-12-01, `4dd751b`, `#issuecomment-7313987179`): `PASS WITH NITS` (merged `f4094a3`, CI `46661279306` green, `merge_ready` READY).
-- PR #302 (fresh independent reviewer, 2026-12-01, `d9f6cb0`, `#issuecomment-7313768377`): `PASS` (merged `2c90504`, CI `46665786462` green, `merge_ready` READY; gate-only G-78 + G-55/G-66).
+- PR #302 (fresh independent reviewer, 2026-12-01, `1beded2` before `origin/main` merge `d9f6cb0`, `#issuecomment-7313768377`): `PASS` (merged `2c90504`, CI `46665786462` green, `merge_ready` READY; gate-only G-78 + G-55/G-66).
+- PR #308 (fresh independent reviewer, 2026-12-01, `fba6943`, `#issuecomment-7326544956`): `PASS WITH NITS` (merged `61dc784`, CI `46747845617` green, `merge_ready` READY).
+- PR #307 (fresh independent reviewer, 2026-12-01, `8f1cf7d`, `#issuecomment-7326835656`): `PASS` (merged `5a2e1bf`, CI `46751072674` green, `merge_ready` READY; gate-only).
+- PR #285 Data release 8 (fresh independent reviewer, 2026-12-01, `a257c12`, `#issuecomment-7328324387`): `PASS` (merged `4f9f90b`, CI `46761238725` green, `Images` `46763449511` green).
 
