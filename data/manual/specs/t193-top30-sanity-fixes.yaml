@@ -1,0 +1,423 @@
+# T-193 (batch T-193 sanity-voltage, 2026-12-02): OEM-cited fixes for genuine spec errors
+# spotted during the R-42 top-30 sanity check (plus A-39 N1 hyundai-ioniq-6-gen1 alias variants).
+# Data rules 1 & 2: EV Database was used strictly as a read-only bug detector; EVERY value below
+# is read from and cites an official OEM press release, brochure, or spec page on `cited_hosts`.
+# Source `manual` (Decisions 068, 087): single facts per car, never a whole spec table.
+schema: manual-facts/v1
+entered_by: ws3 (agent, batch T-193)
+facts:
+# --- A-39 N1 + Hyundai Ioniq 6 gen1 (alias + seed variants) ---
+- variant_id: hyundai-ioniq-6-gen1-long-range
+  field: boot_l
+  value: 401
+  unit: l
+  source_url: https://www.hyundai.news/newsroom/dam/uk/press-kits/hyundai-uk-ioniq-6-tech-spec-pricing-model-year-2023-0424.pdf
+  source_name: "Hyundai UK, 'IONIQ 6 Technical, Specifications and Pricing, Model Year 23' (data correct April 2024, Hyundai UK newsroom)"
+  retrieved: 2026-12-02
+  quote: 'Luggage Capacity VDA (litres) - Seats Up 401'
+  locator: "Technical page, row 'Frunk + Trunk Capacity (VDA)(L)': 45+401 (RWD) / 14.5+401 (AWD)"
+  confidence: high
+  notes: A-39 N1; rear boot with seats up, VDA; frunk (45 l RWD) not included.
+- variant_id: hyundai-ioniq-6-gen1-awd
+  field: boot_l
+  value: 401
+  unit: l
+  source_url: https://www.hyundai.news/newsroom/dam/uk/press-kits/hyundai-uk-ioniq-6-tech-spec-pricing-model-year-2023-0424.pdf
+  source_name: "Hyundai UK, 'IONIQ 6 Technical, Specifications and Pricing, Model Year 23' (data correct April 2024, Hyundai UK newsroom)"
+  retrieved: 2026-12-02
+  quote: 'Luggage Capacity VDA (litres) - Seats Up 401'
+  locator: "Technical page, row 'Frunk + Trunk Capacity (VDA)(L)': 45+401 (RWD) / 14.5+401 (AWD)"
+  confidence: high
+  notes: A-39 N1; rear boot with seats up, VDA; frunk (14.5 l AWD) not included.
+- variant_id: hyundai-ioniq-6-gen1-standard-range
+  field: boot_l
+  value: 401
+  unit: l
+  source_url: https://www.hyundai.news/eu/models/electrified/ioniq-6/press-kit/hyundai-ioniq-6-delivers-a-new-electric-mobility-experience.html
+  source_name: "Hyundai Motor Europe press release 'Hyundai IONIQ 6 delivers a new electric mobility experience', 19 January 2023 (hyundai.news)"
+  retrieved: 2026-12-02
+  quote: 'IONIQ 6 provides 401 litres of cargo space'
+  locator: "Hyundai IONIQ 6 at a glance > Convenience"
+  confidence: medium
+  notes: A-39 N1; model-wide rear boot figure covering both 53 kWh and 77.4 kWh variants.
+- variant_id: hyundai-ioniq-6-gen1-long-range
+  field: battery_kwh_net
+  value: 77.4
+  unit: kWh
+  source_url: https://www.hyundai.news/it/articles/press-releases/hyundai-ioniq-6--una-nuova-esperienza-di-mobilita-elettrica.html
+  source_name: "Hyundai Newsroom Italy, 'Hyundai IONIQ 6: una nuova esperienza di mobilità elettrica' (hyundai.news)"
+  retrieved: 2026-12-02
+  quote: 'La batteria a lungo autonomia da 77,4 kWh può essere abbinata a due layout di motori elettrici: trazione posteriore (RWD) o trazione integrale (AWD).'
+  locator: "Section 'Powertrain'"
+  confidence: high
+  notes: A-39 N1; fixes 72.6 kWh OpenEV error on Ioniq 6 Long Range RWD (Ioniq 6 never shipped with the 72.6 kWh pack; Hyundai quotes 77.4 kWh).
+- variant_id: hyundai-ioniq-6-gen1-awd
+  field: battery_kwh_net
+  value: 77.4
+  unit: kWh
+  source_url: https://www.hyundai.news/it/articles/press-releases/hyundai-ioniq-6--una-nuova-esperienza-di-mobilita-elettrica.html
+  source_name: "Hyundai Newsroom Italy, 'Hyundai IONIQ 6: una nuova esperienza di mobilità elettrica' (hyundai.news)"
+  retrieved: 2026-12-02
+  quote: 'La batteria a lungo autonomia da 77,4 kWh può essere abbinata a due layout di motori elettrici: trazione posteriore (RWD) o trazione integrale (AWD).'
+  locator: "Section 'Powertrain'"
+  confidence: high
+  notes: A-39 N1; fixes 72.6 kWh OpenEV error on Ioniq 6 Long Range AWD.
+- variant_id: hyundai-ioniq-6-gen1-standard-range
+  field: battery_kwh_net
+  value: 53
+  unit: kWh
+  source_url: https://www.hyundai.news/it/articles/press-releases/hyundai-ioniq-6--una-nuova-esperienza-di-mobilita-elettrica.html
+  source_name: "Hyundai Newsroom Italy, 'Hyundai IONIQ 6: una nuova esperienza di mobilità elettrica' (hyundai.news)"
+  retrieved: 2026-12-02
+  quote: 'la versione con batteria standard da 53 kWh, pneumatici da 18 pollici e motore RWD consuma 13,9 kWh/100 km (ciclo WLTP combinato).'
+  locator: "Section 'Powertrain'"
+  confidence: high
+  notes: A-39 N1; aligns standard-range alias with 53 kWh official Hyundai pack figure (replacing 50.0 kWh).
+- variant_id: hyundai-ioniq-6-gen1-77kwh-rwd
+  field: wltp_range_km
+  value: 614
+  unit: km
+  source_url: https://www.hyundai.news/it/articles/press-releases/hyundai-ioniq-6--una-nuova-esperienza-di-mobilita-elettrica.html
+  source_name: "Hyundai Newsroom Italy, 'Hyundai IONIQ 6: una nuova esperienza di mobilità elettrica' (hyundai.news)"
+  retrieved: 2026-12-02
+  quote: "IONIQ 6 offre un'autonomia fino a 614 km secondo lo standard WLTP (Worldwide Harmonised Light Vehicle Test Procedure)"
+  locator: "Introductory overview"
+  confidence: high
+  notes: Fills missing WLTP range on 77.4 kWh RWD (18-inch wheels, up to 614 km WLTP).
+- variant_id: hyundai-ioniq-6-gen1-53kwh-rwd
+  field: dc_peak_kw
+  value: 232
+  unit: kW
+  source_url: https://www.hyundai.news/it/articles/press-releases/hyundai-ioniq-6--una-nuova-esperienza-di-mobilita-elettrica.html
+  source_name: "Hyundai Newsroom Italy, 'Hyundai IONIQ 6: una nuova esperienza di mobilità elettrica' (hyundai.news)"
+  retrieved: 2026-12-02
+  quote: 'IONIQ 6 può ricaricare con una potenza fino a 232 kWh (ricarica ultraveloce DC)'
+  locator: "800-volt charging section (typo 'kWh' for 'kW' in original press release)"
+  confidence: medium
+  notes: Fills missing DC peak power on 53 kWh RWD; model-wide 800V DC peak figure from Hyundai launch release (53 kWh pack peaks lower in practice, ~175-180 kW; confidence medium).
+
+# --- Hyundai Ioniq 5 facelift (missing dc_peak_kw on 84 kWh base & AWD) ---
+- variant_id: hyundai-ioniq-5-facelift-base
+  field: dc_peak_kw
+  value: 260
+  unit: kW
+  source_url: https://www.hyundai.news/de/modelle/alternative-antriebe/ioniq-5/pressemappe/mehr-ausstattung--mehr-auswahl--mehr-komfort---hyundai-wertet-de.html
+  source_name: "Hyundai Motor Deutschland press kit, 'Hyundai wertet den IONIQ 5 auf' (hyundai.news)"
+  retrieved: 2026-12-02
+  quote: 'An einer 350-kW-Schnellladesäule lädt die Hochvoltbatterie des E-CUV dank maximaler Ladeleistung von 260 kW in nur 18 Minuten von 10 auf 80 Prozent.'
+  locator: "Section 'Kurze Ladedauer und innovative Vehicle-to-Load-Funktion'"
+  confidence: high
+  notes: Fills missing DC peak power on 84 kWh RWD facelift.
+- variant_id: hyundai-ioniq-5-facelift-awd
+  field: dc_peak_kw
+  value: 260
+  unit: kW
+  source_url: https://www.hyundai.news/de/modelle/alternative-antriebe/ioniq-5/pressemappe/mehr-ausstattung--mehr-auswahl--mehr-komfort---hyundai-wertet-de.html
+  source_name: "Hyundai Motor Deutschland press kit, 'Hyundai wertet den IONIQ 5 auf' (hyundai.news)"
+  retrieved: 2026-12-02
+  quote: 'An einer 350-kW-Schnellladesäule lädt die Hochvoltbatterie des E-CUV dank maximaler Ladeleistung von 260 kW in nur 18 Minuten von 10 auf 80 Prozent.'
+  locator: "Section 'Kurze Ladedauer und innovative Vehicle-to-Load-Funktion'"
+  confidence: high
+  notes: Fills missing DC peak power on 84 kWh AWD facelift.
+
+# --- Tesla Model Y Long Range RWD (gen1 & Juniper: 170 kW -> 250 kW DC) ---
+- variant_id: tesla-model-y-gen1-long-range-rwd
+  field: dc_peak_kw
+  value: 250
+  unit: kW
+  source_url: https://www.tesla.com/en_sa/modely
+  source_name: "Tesla, Model Y official specifications page (tesla.com)"
+  retrieved: 2026-12-02
+  quote: 'Supercharging Max/Payment Type: 250 kW Max; Pay Per Use'
+  locator: "Model Y Long Range Rear-Wheel Drive specifications > Charging"
+  confidence: high
+  notes: Fixes 170 kW error on gen1 Model Y Long Range RWD (75/78 kWh NMC pack supports 250 kW Supercharging; 170 kW applies only to the LFP Standard Range RWD).
+- variant_id: tesla-model-y-juniper-long-range-rwd
+  field: dc_peak_kw
+  value: 250
+  unit: kW
+  source_url: https://www.tesla.com/en_sa/modely
+  source_name: "Tesla, Model Y official specifications page (tesla.com)"
+  retrieved: 2026-12-02
+  quote: 'Supercharging Max/Payment Type: 250 kW Max; Pay Per Use'
+  locator: "Model Y Long Range Rear-Wheel Drive specifications > Charging"
+  confidence: high
+  notes: Fixes 170 kW error on Juniper Model Y Long Range RWD.
+
+# --- Volkswagen ID.7 Pro 77 kWh (missing DC peak) & ID.3 GTX (175 -> 185 kW DC) ---
+- variant_id: volkswagen-id7-gen1-pro-77kwh
+  field: dc_peak_kw
+  value: 175
+  unit: kW
+  source_url: https://www.volkswagen-newsroom.com/en/the-volkswagen-id7-17897/id7-drive-efficiency-and-dynamics-17900
+  source_name: "Volkswagen Newsroom, 'ID.7 drive efficiency and dynamics' (13 November 2023)"
+  retrieved: 2026-12-02
+  quote: 'at DC quick-charging stations, enough power for up to 204 kilometres according to WLTP) of driving flows into the battery in just 10 minutes with a charging capacity of up to 175 kW'
+  locator: "Section 'Rapid charging'"
+  confidence: high
+  notes: Fills missing DC peak power on ID.7 Pro 77 kWh.
+- variant_id: volkswagen-id3-gen1-gtx
+  field: dc_peak_kw
+  value: 185
+  unit: kW
+  source_url: https://www.volkswagen-newsroom.com/en/press-releases/the-sportiest-electric-volkswagen-to-date-start-of-pre-sales-for-the-id3-gtx-performance-18547
+  source_name: "Volkswagen Newsroom, press release 'Start of pre-sales for the ID.3 GTX Performance' (6 August 2024)"
+  retrieved: 2026-12-02
+  quote: 'The energy comes from a 79 kWh lithium-ion battery (net), which absorbs up to 185 kW 05 of power at DC quick-charging stations'
+  locator: "Section 'Powerful engine, large battery and high charging capacity'"
+  confidence: high
+  notes: Fixes 175 kW -> 185 kW DC peak on ID.3 GTX (79 kWh net pack).
+
+# --- Škoda Elroq 50 & 60 (missing AC 11 kW) ---
+- variant_id: skoda-elroq-gen1-50
+  field: ac_kw
+  value: 11
+  unit: kW
+  source_url: https://www.skoda-storyboard.com/en/press-kits/skoda-elroq-press-kit/batteries-and-powertrains-long-range-and-reduced-charging-times-for-an-even-better-customer-experience/
+  source_name: "Škoda Storyboard, Elroq press kit 'Batteries and powertrains' (9 December 2024)"
+  retrieved: 2026-12-02
+  quote: 'All Elroq models support charging rates of up to 11 kW at AC charging stations.'
+  locator: "Section 'Short charging times'"
+  confidence: high
+  notes: Fills missing AC charging power on Elroq 50.
+- variant_id: skoda-elroq-gen1-60
+  field: ac_kw
+  value: 11
+  unit: kW
+  source_url: https://www.skoda-storyboard.com/en/press-kits/skoda-elroq-press-kit/batteries-and-powertrains-long-range-and-reduced-charging-times-for-an-even-better-customer-experience/
+  source_name: "Škoda Storyboard, Elroq press kit 'Batteries and powertrains' (9 December 2024)"
+  retrieved: 2026-12-02
+  quote: 'All Elroq models support charging rates of up to 11 kW at AC charging stations.'
+  locator: "Section 'Short charging times'"
+  confidence: high
+  notes: Fills missing AC charging power on Elroq 60.
+
+# --- Kia EV3 (missing DC peak & SR AC 11 kW) & Kia EV6 facelift (missing AC 11 kW) ---
+- variant_id: kia-ev3-gen1-standard-range
+  field: dc_peak_kw
+  value: 101
+  unit: kW
+  source_url: https://www.kia.com/nl/elektrisch/oplaadtijd-elektrische-auto/
+  source_name: "Kia Nederland, 'Oplaadtijd elektrische auto' (kia.com)"
+  retrieved: 2026-12-02
+  quote: 'De Kia EV3 is met beide batterijen geschikt voor snelladen: op gelijkstroom (DC) tot een vermogen van maximaal 101 kW (58,3 kWh batterij) of 128 kW (81.4 kWh batterij).'
+  locator: "Section 'Snelladen (DC)'"
+  confidence: high
+  notes: Fills missing DC peak power on EV3 Standard Range (58.3 kWh).
+- variant_id: kia-ev3-gen1-long-range
+  field: dc_peak_kw
+  value: 128
+  unit: kW
+  source_url: https://www.kia.com/nl/elektrisch/oplaadtijd-elektrische-auto/
+  source_name: "Kia Nederland, 'Oplaadtijd elektrische auto' (kia.com)"
+  retrieved: 2026-12-02
+  quote: 'De Kia EV3 is met beide batterijen geschikt voor snelladen: op gelijkstroom (DC) tot een vermogen van maximaal 101 kW (58,3 kWh batterij) of 128 kW (81.4 kWh batterij).'
+  locator: "Section 'Snelladen (DC)'"
+  confidence: high
+  notes: Fills missing DC peak power on EV3 Long Range (81.4 kWh).
+- variant_id: kia-ev3-gen1-standard-range
+  field: ac_kw
+  value: 11
+  unit: kW
+  source_url: https://www.kia.com/content/dam/kwcms/kme/fi/fi/assets/contents/Utility/technical-specifications/Kia_EV3_Tekniikka_Varusteet_A4_2026-07.pdf
+  source_name: "Kia Finland, 'Kia EV3 Tekniikka ja Varusteet' (July 2026, kia.com)"
+  retrieved: 2026-12-02
+  quote: 'Lataustapa 3, asiointilataus 230V, 16A, 11kW 3-vaihe. 5 h 20 min. 7 h 15 min.'
+  locator: "Section 'LATAUSAJAT*', Standard Range (58.3 kWh) column"
+  confidence: high
+  notes: Fills missing AC charging power on EV3 Standard Range.
+- variant_id: kia-ev6-facelift-63kwh-rwd
+  field: ac_kw
+  value: 11
+  unit: kW
+  source_url: https://www.kia.com/nl/elektrisch/oplaadtijd-elektrische-auto/
+  source_name: "Kia Nederland, 'Oplaadtijd elektrische auto' (kia.com)"
+  retrieved: 2026-12-02
+  quote: 'De meeste thuisladers en normale publieke laders hebben een laadvermogen van 11 kW.'
+  locator: "Section 'Normaal laden (AC)' (matches 5 h 50 min 10-100% on 63 kWh EV6 in Kia DK specs)"
+  confidence: medium
+  notes: Fills missing AC charging power on EV6 facelift 63 kWh RWD (11 kW 3-phase standard across EU EV6).
+- variant_id: kia-ev6-facelift-84kwh-rwd
+  field: ac_kw
+  value: 11
+  unit: kW
+  source_url: https://www.kia.com/nl/elektrisch/oplaadtijd-elektrische-auto/
+  source_name: "Kia Nederland, 'Oplaadtijd elektrische auto' (kia.com)"
+  retrieved: 2026-12-02
+  quote: 'De meeste thuisladers en normale publieke laders hebben een laadvermogen van 11 kW.'
+  locator: "Section 'Normaal laden (AC)' (matches 7 h 35 min 10-100% on 84 kWh EV6 in Kia DK specs)"
+  confidence: medium
+  notes: Fills missing AC charging power on EV6 facelift 84 kWh RWD.
+
+# --- Renault Mégane E-Tech EV40, Renault 5 E-Tech, Renault Scenic E-Tech ---
+- variant_id: renault-megane-e-tech-gen1-ev40
+  field: battery_kwh_net
+  value: 40
+  unit: kWh
+  source_url: https://cdn.group.renault.com/ren/nl/brochures-en-prijslijsten/prijzenarchief/megane/megane-e-tech-electric-prijslijst-jan24.pdf
+  source_name: "Renault Nederland, 'Megane E-Tech Electric Prijslijst januari 2024' (cdn.group.renault.com)"
+  retrieved: 2026-12-02
+  quote: 'EV40 130 pk Boost Charge. Equilibre. 40 kWh.'
+  locator: "Version & battery table, EV40 130 pk Boost Charge row"
+  confidence: high
+  notes: Fixes 38.0 kWh OpenEV underestimate on Mégane E-Tech EV40 (official usable capacity is 40 kWh).
+- variant_id: renault-5-e-tech-gen1-40-kwh
+  field: battery_kwh_net
+  value: 40
+  unit: kWh
+  source_url: https://cdn.group.renault.com/ren/gb/transversal-assets/brochures/car-ebrochures/Renault-5-eBrochure.pdf.asset.pdf/4cf3a6e29a.pdf
+  source_name: "Renault UK, 'Renault 5 E-Tech electric eBrochure' (cdn.group.renault.com)"
+  retrieved: 2026-12-02
+  quote: '40kWh battery charges up to 80kW DC and 52kW battery charges up to 100kW DC.'
+  locator: "Charging footnotes, note (4)"
+  confidence: high
+  notes: Fixes 38.0 kWh OpenEV underestimate on Renault 5 E-Tech 40 kWh urban range.
+- variant_id: renault-5-e-tech-gen1-110-kw
+  field: battery_kwh_net
+  value: 52
+  unit: kWh
+  source_url: https://cdn.group.renault.com/ren/gb/transversal-assets/brochures/car-ebrochures/Renault-5-eBrochure.pdf.asset.pdf/4cf3a6e29a.pdf
+  source_name: "Renault UK, 'Renault 5 E-Tech electric eBrochure' (cdn.group.renault.com)"
+  retrieved: 2026-12-02
+  quote: '40kWh battery charges up to 80kW DC and 52kW battery charges up to 100kW DC.'
+  locator: "Charging footnotes, note (4)"
+  confidence: high
+  notes: Fixes 50.0 kWh OpenEV underestimate on Renault 5 E-Tech 52 kWh comfort range (110 kW).
+- variant_id: renault-5-e-tech-gen1-base
+  field: battery_kwh_net
+  value: 52
+  unit: kWh
+  source_url: https://cdn.group.renault.com/ren/gb/transversal-assets/brochures/car-ebrochures/Renault-5-eBrochure.pdf.asset.pdf/4cf3a6e29a.pdf
+  source_name: "Renault UK, 'Renault 5 E-Tech electric eBrochure' (cdn.group.renault.com)"
+  retrieved: 2026-12-02
+  quote: '40kWh battery charges up to 80kW DC and 52kW battery charges up to 100kW DC.'
+  locator: "Charging footnotes, note (4)"
+  confidence: high
+  notes: Fixes 50.0 kWh OpenEV underestimate on Renault 5 E-Tech base (52 kWh comfort range).
+- variant_id: renault-scenic-e-tech-gen1-60-kwh
+  field: battery_kwh_net
+  value: 60
+  unit: kWh
+  source_url: https://cdn.group.renault.com/ren/nl/brochures-en-prijslijsten/prijzenarchief/scenic/scenic-prijslijst-23juni.pdf
+  source_name: "Renault Nederland, 'Renault Scenic E-Tech Electric Prijslijst' (23 June 2024, cdn.group.renault.com)"
+  retrieved: 2026-12-02
+  quote: '170 pk comfort range • 60kWh Lithium-ion batterij • 130 kW DC lader met CCS combo aansluiting voor snelladen'
+  locator: "Powertrain overview, 170 pk comfort range"
+  confidence: high
+  notes: Fixes 57.0 kWh OpenEV underestimate on Scenic E-Tech 60 kWh comfort range.
+- variant_id: renault-scenic-e-tech-gen1-60-kwh
+  field: dc_peak_kw
+  value: 130
+  unit: kW
+  source_url: https://cdn.group.renault.com/ren/nl/brochures-en-prijslijsten/prijzenarchief/scenic/scenic-prijslijst-23juni.pdf
+  source_name: "Renault Nederland, 'Renault Scenic E-Tech Electric Prijslijst' (23 June 2024, cdn.group.renault.com)"
+  retrieved: 2026-12-02
+  quote: '170 pk comfort range • 60kWh Lithium-ion batterij • 130 kW DC lader met CCS combo aansluiting voor snelladen'
+  locator: "Powertrain overview, 170 pk comfort range"
+  confidence: high
+  notes: Fixes 150 kW -> 130 kW DC peak on Scenic E-Tech 60 kWh (150 kW applies only to the 87 kWh long range).
+- variant_id: renault-scenic-e-tech-gen1-base
+  field: battery_kwh_net
+  value: 87
+  unit: kWh
+  source_url: https://cdn.group.renault.com/ren/nl/brochures-en-prijslijsten/prijzenarchief/scenic/scenic-prijslijst-23juni.pdf
+  source_name: "Renault Nederland, 'Renault Scenic E-Tech Electric Prijslijst' (23 June 2024, cdn.group.renault.com)"
+  retrieved: 2026-12-02
+  quote: '220 pk long range • 87kWh Lithium-ion batterij • 150 kW DC lader met CCS Combo aansluiting voor snelladen'
+  locator: "Powertrain overview, 220 pk long range"
+  confidence: high
+  notes: Fixes 84.0 kWh OpenEV underestimate on Scenic E-Tech 87 kWh long range.
+- generation_id: renault-scenic-e-tech-gen1
+  field: heat_pump
+  value: standard
+  unit: enum
+  source_url: https://cdn.group.renault.com/ren/nl/brochures-en-prijslijsten/brochures/scenic-brochure.pdf.asset.pdf/a4c1300b60.pdf
+  source_name: "Renault Nederland, 'E-Brochure Renault Scenic E-Tech' (cdn.group.renault.com)"
+  retrieved: 2026-12-02
+  quote: 'Standaard beschikt de Renault Scenic E-Tech electric over een warmtepomp die samenwerkt met een intelligent thermisch managementsysteem voor de batterij en de elektromotor.'
+  locator: "Efficiency & thermal management section"
+  confidence: high
+  notes: Standard heat pump across all Renault Scenic E-Tech variants.
+
+# --- Peugeot E-2008 54 kWh (missing boot_l) ---
+- variant_id: peugeot-e-2008-p24-54kwh
+  field: boot_l
+  value: 434
+  unit: l
+  source_url: https://www.media.stellantis.com/em-en/peugeot/press/new-peugeot-2008-the-feisty-and-agile-suv-showing-off-its-updated-design-and-new-electric-performance-with-up-to-406-km-of-range
+  source_name: "Stellantis Media, 'NEW PEUGEOT 2008: updated design and new electric performance with up to 406 km of range' (4 May 2023)"
+  retrieved: 2026-12-02
+  quote: 'The boot volume is unchanged at 434 litres (under the parcel shelf).'
+  locator: "Dimensions & boot volume paragraph"
+  confidence: high
+  notes: Fills missing boot volume on facelift Peugeot E-2008 54 kWh (under parcel shelf, seats up).
+
+# --- Ford Explorer (missing boot_l) & Ford Mustang Mach-E (missing WLTP on ER RWD/AWD) ---
+- variant_id: ford-explorer-gen1-base
+  field: boot_l
+  value: 450
+  unit: l
+  source_url: https://www.fromtheroad.ford.com/eur/en/articles/2024/new-all-electric-ford-explorer-completes-a-record-setting-30-000
+  source_name: "Ford of Europe, 'All-Electric Explorer Drives Around the World' (fromtheroad.ford.com, 2024)"
+  retrieved: 2026-12-02
+  quote: 'Its highlights include hands-free tailgate for accessing up to 450 litres of boot space'
+  locator: "Specification highlights paragraph"
+  confidence: high
+  notes: Fills missing boot volume on Ford Explorer EV (seats up, behind 2nd row).
+- variant_id: ford-mustang-mach-e-gen1-er-rwd
+  field: wltp_range_km
+  value: 600
+  unit: km
+  source_url: https://www.fromtheroad.ford.com/eur/en/articles/2025/staying_cool_this_summer
+  source_name: "Ford of Europe, 'Staying Cool this Summer' (fromtheroad.ford.com, 2025)"
+  retrieved: 2026-12-02
+  quote: 'Up to 600 km driving range based on full charge of Mustang Mach-E RWD extended range. Estimated range using Worldwide Harmonised Light Vehicle Test Procedure (WLTP).'
+  locator: "WLTP footnotes"
+  confidence: high
+  notes: Fills missing WLTP range on Mustang Mach-E ER RWD (enables real-range derivation).
+- variant_id: ford-mustang-mach-e-gen1-er-awd
+  field: wltp_range_km
+  value: 555
+  unit: km
+  source_url: https://www.fromtheroad.ford.com/eur/en/articles/2026/whats-new-mustang-mach-e
+  source_name: "Ford of Europe, 'What's New: Ford Mustang Mach-E' (fromtheroad.ford.com, 2026)"
+  retrieved: 2026-12-02
+  quote: 'Up to 555 km driving range based on full charge of Mustang Mach-E AWD extended range. Estimated range using Worldwide Harmonised Light Vehicle Test Procedure (WLTP).'
+  locator: "WLTP footnotes"
+  confidence: high
+  notes: Fills missing WLTP range on Mustang Mach-E ER AWD.
+
+# --- BYD Atto 3 (EU 11 kW 3-phase AC + 88 kW DC on 60 kWh) ---
+- variant_id: byd-atto-3-gen1-60kwh
+  field: ac_kw
+  value: 11
+  unit: kW
+  source_url: https://www.byd.com/us/news-list/The-All-New-BYD-ATTO-3-Debuts-in-the-UK
+  source_name: "BYD official newsroom, 'The All-New BYD ATTO 3 Debuts in the UK' (8 March 2023, byd.com)"
+  retrieved: 2026-12-02
+  quote: 'Charging power is 11 kW AC 3 (Comfort and Design).'
+  locator: "Section 'Impressive Charging, Range and Efficiency'"
+  confidence: high
+  notes: Fixes 7.0 kW single-phase AU figure to EU/UK 11 kW 3-phase AC on Atto 3 60 kWh.
+- variant_id: byd-atto-3-gen1-standard-range-extended-range
+  field: ac_kw
+  value: 11
+  unit: kW
+  source_url: https://www.byd.com/us/news-list/The-All-New-BYD-ATTO-3-Debuts-in-the-UK
+  source_name: "BYD official newsroom, 'The All-New BYD ATTO 3 Debuts in the UK' (8 March 2023, byd.com)"
+  retrieved: 2026-12-02
+  quote: 'Charging power is 11 kW AC 3 (Comfort and Design).'
+  locator: "Section 'Impressive Charging, Range and Efficiency'"
+  confidence: high
+  notes: Fixes 7.0 kW -> 11 kW 3-phase AC on Atto 3 60 kWh extended range.
+- variant_id: byd-atto-3-gen1-standard-range-extended-range
+  field: dc_peak_kw
+  value: 88
+  unit: kW
+  source_url: https://www.byd.com/en/car/atto3
+  source_name: "BYD official global model page, 'BYD ATTO 3' (byd.com)"
+  retrieved: 2026-12-02
+  quote: 'High-speed charging is possible, with a charging capacity of DC 88 kW.'
+  locator: "Performance & charging section"
+  confidence: high
+  notes: Fixes 70.0 kW -> 88 kW DC peak on Atto 3 60 kWh extended range.

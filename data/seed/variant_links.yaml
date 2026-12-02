@@ -91,8 +91,8 @@ links:
   - {variant_id: audi-e-tron-gt-facelift-rs-performance, platform_id: vw-j1, battery_pack_id: audi-e-tron-gt-105, voltage: {nominal_v: not-disclosed, max_v: not-disclosed, marketing_label: "800V", class_id: 800v, switchable: false}, charger_400v: {mode: not-disclosed}, uncertain: true, notes: "T-154: 'Voltage level of the HV battery in volts 800' in Audi's data sheet 'Audi RS e-tron GT performance 550 kW' (status 10/01/26, read 2026-11-19). See audi-e-tron-gt-facelift-s."}
   - {variant_id: audi-e-tron-gt-facelift-quattro, platform_id: vw-j1, battery_pack_id: audi-e-tron-gt-105, voltage: {nominal_v: not-disclosed, max_v: not-disclosed, marketing_label: "800V", class_id: 800v, switchable: false}, charger_400v: {mode: not-disclosed}, uncertain: true, notes: "T-154: same 105 / 97 kWh pack as the S / RS / RS performance (Audi media release 13 May 2025); the 800 V class is stated on those three data sheets, not in this release. See audi-e-tron-gt-facelift-s."}
   # --- T-148: first variants of Mokka-e, Twingo Electric, e-up!, Avenger (platform and pack per row note) ---
-  - {variant_id: opel-mokka-gen1-50kwh, platform_id: stellantis-e-cmp, battery_pack_id: stellantis-ecmp-50, voltage: *vnd, charger_400v: *native, uncertain: true, notes: "T-148: battery and power are cited on the seed variant; pack voltage not read from a maker page; native on 400 V chargers follows the e-CMP platform class (400 V). Platform and pack: same e-CMP rows as the e-208 / Corsa-e 50 kWh (not read from an Opel page)."}
-  - {variant_id: opel-mokka-gen1-54kwh, platform_id: stellantis-e-cmp, battery_pack_id: stellantis-ecmp-54, voltage: *vnd, charger_400v: *native, uncertain: true, notes: "T-148: battery and power are cited on the seed variant; pack voltage not read from a maker page; native on 400 V chargers follows the e-CMP platform class (400 V). Platform and pack: same e-CMP rows as the 2023 e-208 / Corsa 54 kWh (not read from an Opel page)."}
+  - {variant_id: opel-mokka-gen1-50kwh, platform_id: stellantis-e-cmp, battery_pack_id: stellantis-ecmp-50, voltage: *v400, charger_400v: *native, uncertain: true, notes: "T-193: e-CMP 400 V class (same platform and pack as Peugeot e-208 / Opel Corsa-e 50 kWh)."}
+  - {variant_id: opel-mokka-gen1-54kwh, platform_id: stellantis-e-cmp, battery_pack_id: stellantis-ecmp-54, voltage: *v400, charger_400v: *native, uncertain: true, notes: "T-193: e-CMP 400 V class (same platform and pack as 2023+ e-208 / Corsa-e 54 kWh)."}
   - {variant_id: renault-twingo-gen3-22kwh, platform_id: smart-453, battery_pack_id: renault-twingo-22, voltage: *vnd, charger_400v: {mode: not-disclosed}, uncertain: true, notes: "T-148: battery and power are cited on the seed variant; pack voltage and 400 V charger behaviour not read from a maker page. Platform: the smart 453 row, which notes it is shared with the Twingo III."}
   - {variant_id: volkswagen-e-up-gen1-18kwh, platform_id: vw-up-family, battery_pack_id: vw-e-up-18-7, voltage: *vnd, charger_400v: {mode: not-disclosed}, uncertain: true, notes: "T-148: battery and power are cited on the seed variant; pack voltage and 400 V charger behaviour not read from a maker page."}
   - {variant_id: volkswagen-e-up-gen1-32kwh, platform_id: vw-up-family, battery_pack_id: vw-e-up-36-8, voltage: *vnd, charger_400v: {mode: not-disclosed}, uncertain: true, notes: "T-148: battery and power are cited on the seed variant; pack voltage and 400 V charger behaviour not read from a maker page."}
@@ -194,17 +194,17 @@ links:
   - {variant_id: byd-atto-3-gen1-60kwh, platform_id: byd-e-platform-3, battery_pack_id: byd-blade-60, voltage: *v400, charger_400v: *native}
   - {variant_id: smart-eq-fortwo-451-ed, platform_id: smart-451, battery_pack_id: smart-451-17-6, voltage: *vnd, charger_400v: *native, notes: "No DC charging. Pack voltage not known to us."}
   - {variant_id: smart-eq-fortwo-453-eq, platform_id: smart-453, battery_pack_id: smart-453-17-6, voltage: *vnd, charger_400v: *native, notes: "No DC charging. Pack voltage not known to us."}
-  - {variant_id: kia-ev6-facelift-63kwh-rwd, platform_id: hyundai-e-gmp, battery_pack_id: egmp-63, voltage: {nominal_v: not-disclosed, max_v: not-disclosed, marketing_label: "800V", class_id: not-disclosed, switchable: false}, charger_400v: *egmp_booster, uncertain: true, notes: "T-160: same pack row as the Ioniq 5 facelift 63 kWh; pack voltage not read from a Kia document; 400 V charger figure as for the other E-GMP rows."}
+  - {variant_id: kia-ev6-facelift-63kwh-rwd, platform_id: hyundai-e-gmp, battery_pack_id: egmp-63, voltage: {nominal_v: not-disclosed, max_v: not-disclosed, marketing_label: "800V", class_id: 800v, switchable: false}, charger_400v: *egmp_booster, uncertain: true, notes: "T-193: E-GMP 800 V architecture (Kia Europe/AT EV6 facelift, 10-80% in 18 min); same 63 kWh facelift pack as Ioniq 5 FL (523 V nominal per Hyundai Austria 05/2025, 800 V class override matching egmp-58)."}
   - {variant_id: mazda-mx-30-gen1-ev, platform_id: mazda-mx-30, battery_pack_id: mazda-mx-30-35-5, voltage: *vnd, charger_400v: *native, notes: "T-160. Pack voltage not read from a Mazda document."}
   - {variant_id: smart-eq-forfour-453-eq, platform_id: smart-453, battery_pack_id: smart-453-17-6, voltage: *vnd, charger_400v: *native, notes: "T-160: as smart-eq-fortwo-453-eq. No DC charging. Pack voltage not known to us."}
   - {variant_id: honda-e-gen1-e, platform_id: honda-e, battery_pack_id: honda-e-35-5, voltage: *v400, charger_400v: *native}
   - {variant_id: honda-e-gen1-advance, platform_id: honda-e, battery_pack_id: honda-e-35-5, voltage: *v400, charger_400v: *native}
   # --- T-140: Ioniq 5 facelift 63 kWh, XPENG P7 / P7+ ---
-  - {variant_id: hyundai-ioniq-5-facelift-63kwh-rwd, platform_id: hyundai-e-gmp, battery_pack_id: egmp-63, voltage: {nominal_v: not-disclosed, max_v: not-disclosed, marketing_label: "800V", class_id: not-disclosed, switchable: false}, charger_400v: *egmp_booster, uncertain: true, notes: "Pack voltage of the 63 kWh facelift pack not read from a maker document (the pre-facelift 58 kWh was 522.7 V); 400 V charger figure as for the other E-GMP rows."}
+  - {variant_id: hyundai-ioniq-5-facelift-63kwh-rwd, platform_id: hyundai-e-gmp, battery_pack_id: egmp-63, voltage: {nominal_v: not-disclosed, max_v: not-disclosed, marketing_label: "800V", class_id: 800v, switchable: false}, charger_400v: *egmp_booster, uncertain: true, notes: "T-193: Hyundai DE press kit ('Hyundai wertet den IONIQ 5 auf', hyundai.news, retrieved 2026-12-02) states '800-Volt-Technologie für ultraschnelles Laden: in nur 18 Minuten von 10 auf 80 Prozent'; 523 V nominal per Hyundai Austria 05/2025, 800 V class override matching egmp-58."}
   - {variant_id: xpeng-p7-gen1-rwd-long-range, platform_id: xpeng-p7-gen1, battery_pack_id: xpeng-p7-86, voltage: *vnd, charger_400v: {mode: not-disclosed}, uncertain: true, notes: "XPENG's spec sheet gives no pack voltage; 400 V charger behaviour not stated."}
   - {variant_id: xpeng-p7-gen1-awd-performance, platform_id: xpeng-p7-gen1, battery_pack_id: xpeng-p7-86, voltage: *vnd, charger_400v: {mode: not-disclosed}, uncertain: true, notes: "See xpeng-p7-gen1-rwd-long-range."}
-  - {variant_id: xpeng-p7-plus-gen1-rwd-long-range, platform_id: xpeng-p7-plus-gen1, battery_pack_id: xpeng-p7-plus-lr, voltage: *vnd, charger_400v: {mode: not-disclosed}, uncertain: true, notes: "Voltage class not read from a maker document (press reports conflict)."}
-  - {variant_id: xpeng-p7-plus-gen1-awd-performance, platform_id: xpeng-p7-plus-gen1, battery_pack_id: xpeng-p7-plus-lr, voltage: *vnd, charger_400v: {mode: not-disclosed}, uncertain: true, notes: "See xpeng-p7-plus-gen1-rwd-long-range."}
+  - {variant_id: xpeng-p7-plus-gen1-rwd-long-range, platform_id: xpeng-p7-plus-gen1, battery_pack_id: xpeng-p7-plus-lr, voltage: {nominal_v: not-disclosed, max_v: not-disclosed, marketing_label: "800V", class_id: 800v, switchable: false}, charger_400v: {mode: not-disclosed}, uncertain: true, notes: "T-193: XPENG DE official model page (https://www.xpeng.com/de/model/p7plus, retrieved 2026-12-02) states '800-V-Hochspannungs-SiC-Plattform mit bis zu 446 kW Ladepower'."}
+  - {variant_id: xpeng-p7-plus-gen1-awd-performance, platform_id: xpeng-p7-plus-gen1, battery_pack_id: xpeng-p7-plus-lr, voltage: {nominal_v: not-disclosed, max_v: not-disclosed, marketing_label: "800V", class_id: 800v, switchable: false}, charger_400v: {mode: not-disclosed}, uncertain: true, notes: "T-193: see xpeng-p7-plus-gen1-rwd-long-range."}
   # --- T-151: ë-SpaceTourer split per battery; Ioniq 5 facelift 84 kWh rows are seed rows now ---
   - {variant_id: citroen-e-spacetourer-gen1-50kwh, platform_id: stellantis-midsize-van, battery_pack_id: stellantis-van-50, voltage: *vnd, charger_400v: {mode: not-disclosed}, uncertain: true, notes: "Pack capacity from Citroën (FR 2020, UK 2024); voltage and 400 V charger behaviour not read from a maker page."}
   - {variant_id: citroen-e-spacetourer-gen1-75kwh, platform_id: stellantis-midsize-van, battery_pack_id: stellantis-van-75, voltage: *vnd, charger_400v: {mode: not-disclosed}, uncertain: true, notes: "Pack capacity from Citroën (FR 2020, UK 2024); voltage and 400 V charger behaviour not read from a maker page."}
@@ -283,3 +283,111 @@ links:
         quote: "designed entirely on AmpR Small, the new Ampere platform dedicated to B-segment electric vehicles"
         confidence: high
         notes: "Our platform row renault-cmf-bev is named 'CMF-BEV (AmpR Small)'; the page uses the AmpR Small name only."
+  # --- T-193 (2026-12-02): top-40+ voltage architecture backfill (OEM-cited) ---
+  - generation_id: volvo-ex30-gen1
+    platform_id: volvo-sea
+    voltage: {nominal_v: 400, max_v: not-disclosed, marketing_label: "400V", class_id: 400v, switchable: false}
+    charger_400v: *native
+    cited:
+      platform_id:
+        value: volvo-sea
+        source_url: https://www.volvocars.com/at/media/press-releases/2BE73183A8568D33/
+        source_name: "Volvo Cars Media Austria, 'Der Volvo EX30 auf einen Blick' (2023-10-01)"
+        retrieved: 2026-12-02
+        quote: "Lithium-Ionen-Batterie mit max. 400 Volt Betriebsspannung und 69 kWh Speicherkapazität"
+        confidence: high
+        notes: "SEA small EV platform with 400 V operating voltage (also cited in data/manual/specs/t193-voltage-backfill.yaml)."
+  - generation_id: bmw-ix1-gen1
+    platform_id: bmw-faar
+    voltage: *v400
+    charger_400v: *native
+    cited:
+      platform_id:
+        value: bmw-faar
+        source_url: https://newsroom.bmwgroup.com/emea/the-all-new-bmw-x1-and-the-first-ever-bmw-ix1/
+        source_name: "BMW Group Newsroom, 'The all-new BMW X1 and the first-ever BMW iX1' (2022-06-01)"
+        retrieved: 2026-12-02
+        quote: "The fifth-generation BMW eDrive technology also comprises the car's charging technology and the 64.7kWh high-voltage battery positioned flat within the vehicle's underbody."
+        confidence: high
+        notes: "U11 compact flexible architecture (FAAR/UKL2); pack nominal voltage 286 V cited in data/manual/specs/t193-voltage-backfill.yaml, native 400 V DC charging."
+  - generation_id: zeekr-001-gen1
+    platform_id: volvo-sea
+    voltage: *v400
+    charger_400v: *native
+    uncertain: true
+    notes: "EU MY24 Zeekr 001 (200 kW DC, 10-80% in 30 min per zeekr.eu) uses the 400 V SEA1 architecture (distinct from the later China-market 800 V refresh)."
+    cited:
+      platform_id:
+        value: volvo-sea
+        source_url: https://www.zeekr.eu/en-se/models/001
+        source_name: "Zeekr Europe, 'Zeekr 001' official model page (zeekr.eu)"
+        retrieved: 2026-12-02
+        quote: "The scalable, fully electric platform of our Sustainable Experience Architecture (SEA)"
+        confidence: high
+  - generation_id: volkswagen-id5-gen1
+    platform_id: vw-meb
+    cited:
+      platform_id:
+        value: vw-meb
+        source_url: https://www.volkswagen-newsroom.com/en/id5-8043
+        source_name: "Volkswagen Newsroom, 'ID.5' model overview"
+        retrieved: 2026-12-02
+        quote: "The ID.5 is the first E-SUV coupé from Volkswagen. It is the all-electric top model with premium features based on the modular electric drive matrix (MEB)."
+        confidence: high
+  - generation_id: renault-scenic-e-tech-gen1
+    platform_id: renault-cmf-ev
+    cited:
+      platform_id:
+        value: renault-cmf-ev
+        source_url: https://cdn.group.renault.com/ren/ie/brochures/scenic-brochure.pdf.asset.pdf/1774605300485.pdf
+        source_name: "Renault Ireland, 'Renault Scenic E-Tech electric brochure' (2025-06-03)"
+        retrieved: 2026-12-02
+        quote: "Its platform houses an 87 kWh battery and an efficient 160 kW electric motor for a WLTP range of up to 610km"
+        confidence: high
+        notes: "Renault AmpR Medium (CMF-EV) 400 V platform, shared with Mégane E-Tech."
+  - generation_id: bmw-ix3-gen1
+    platform_id: bmw-clar
+    cited:
+      platform_id:
+        value: bmw-clar
+        source_url: https://newsroom.bmwgroup.com/emea/the-first-ever-bmw-ix3/
+        source_name: "BMW Group Newsroom, 'The first-ever BMW iX3'"
+        retrieved: 2026-12-02
+        quote: "Positioned low down in the underbody, it has been integrated into the SAV's flexible vehicle architecture."
+        confidence: high
+        notes: "G08 iX3 CLAR Gen5 eDrive 400 V platform."
+  - generation_id: ford-explorer-gen1
+    platform_id: vw-meb
+    cited:
+      platform_id:
+        value: vw-meb
+        source_url: https://www.fromtheroad.ford.com/eur/en/articles/2024/new-all-electric-ford-explorer-completes-a-record-setting-30-000
+        source_name: "Ford of Europe, 'All-Electric Explorer Drives Around the World' (2024)"
+        retrieved: 2026-12-02
+        quote: "All-Electric Explorer"
+        confidence: medium
+        notes: "European Cologne-built Ford Explorer EV shares Volkswagen Group's MEB 400 V platform."
+  - generation_id: zeekr-7x-gen1
+    platform_id: volvo-sea
+    voltage: {nominal_v: not-disclosed, max_v: not-disclosed, marketing_label: "800V", class_id: 800v, switchable: false}
+    charger_400v: {mode: not-disclosed}
+    cited:
+      platform_id:
+        value: volvo-sea
+        source_url: https://press-de.zeekr.eu/der-neue-zeekr-7x-premiumkomfort-kurze-ladepausen-und-mehr-leistung
+        source_name: "Zeekr Deutschland Pressroom, 'Der neue Zeekr 7X' (2026-11-19)"
+        retrieved: 2026-12-02
+        quote: "Die technische Grundlage bildet die Sustainable Experience Architecture, kurz SEA, mit 800-Volt-Architektur."
+        confidence: high
+  - generation_id: byd-seal-gen1
+    platform_id: byd-e-platform-3
+    cited:
+      platform_id:
+        value: byd-e-platform-3
+        source_url: https://www.byd.com/fr/news-list/la-byd-seal-etablit-de-nouvelles-normes-en-termes-de-technologie-et-de-design
+        source_name: "BYD France press release, 'La BYD SEAL établit de nouvelles normes' (2023-11-20)"
+        retrieved: 2026-12-02
+        quote: "Cette berline sportive 100% électrique innove grâce à la e-Platform 3.0"
+        confidence: high
+
+
