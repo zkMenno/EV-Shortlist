@@ -69,31 +69,32 @@ export default async function SiteLayout({ children, params }: Props) {
             offers={Object.fromEntries(cfg.served.map((l) => [l, getDict(l)["banner.lang.offer"]]))}
           />
         ) : null}
-        <header className="border-b border-slate-300 bg-white print:hidden">
+        <header className="sticky top-0 z-30 border-b border-[var(--line)] bg-[var(--surface)]/95 backdrop-blur print:hidden">
           <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-x-6 gap-y-2 px-4 py-3">
-            <Link href={base} className="text-lg font-bold tracking-tight">
+            <Link href={base} className="inline-flex items-center gap-2 text-lg font-bold tracking-[-0.03em] text-[var(--ink)]">
+              <span aria-hidden="true" className="inline-block h-2.5 w-2.5 rounded-full bg-[var(--action)]" />
               {siteName}
             </Link>
-            <nav aria-label={t("nav.main")} className="flex gap-4 text-sm">
-              <Link href={base} className="font-medium hover:underline">
+            <nav aria-label={t("nav.main")} className="flex flex-wrap items-center gap-x-5 gap-y-1 text-sm">
+              <Link href={base} className="min-h-11 inline-flex items-center font-medium text-[var(--ink)] hover:text-[var(--action)]">
                 {t("nav.explore")}
               </Link>
-              <Link href={`${base}/cars`} className="font-medium hover:underline">
+              <Link href={`${base}/cars`} className="min-h-11 inline-flex items-center font-medium text-[var(--ink)] hover:text-[var(--action)]">
                 {t("nav.allCars")}
               </Link>
+              <Link href={`${base}/compare`} className="min-h-11 inline-flex items-center font-medium text-[var(--ink)] hover:text-[var(--action)]">
+                {t("nav.compare")}
+              </Link>
               {parkedEnabled("rankings") ? (
-                <Link href={`${base}/top`} className="font-medium hover:underline">
+                <Link href={`${base}/top`} className="min-h-11 inline-flex items-center font-medium text-[var(--ink-2)] hover:text-[var(--ink)]">
                   {t("nav.rankings")}
                 </Link>
               ) : null}
-              <Link href={`${base}/compare`} className="font-medium hover:underline">
-                {t("nav.compare")}
-              </Link>
-              <Link href={`${base}/learn`} className="font-medium hover:underline">
+              <Link href={`${base}/learn`} className="min-h-11 inline-flex items-center font-medium text-[var(--ink-2)] hover:text-[var(--ink)]">
                 {t("nav.learn")}
               </Link>
             </nav>
-            <div className="ml-auto flex flex-wrap items-center gap-3">
+            <div className="ml-auto flex flex-wrap items-center gap-2.5">
               <CountrySwitcher
                 country={country}
                 label={t("header.country")}

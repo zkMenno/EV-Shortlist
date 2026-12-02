@@ -80,6 +80,7 @@ const filtersArb: fc.Arbitrary<ExploreFilters> = fc
     coolings: idList,
     fast400: fc.boolean(),
     charge100: fc.boolean(),
+    heatPump: fc.boolean(),
     tripFit: fc.boolean(),
   })
   .map(({ nums, ...rest }) => {
@@ -109,20 +110,25 @@ const answersArb: fc.Arbitrary<Answers> = fc
     keep8: fc.boolean(),
     km: fc.option(fc.integer({ min: 1, max: 1000 }), { nil: null }),
     back: fc.boolean(),
+    strictWinter: fc.boolean(),
   })
   // A second car never asks about long trips, so the URL never carries them; "back" needs a distance.
   .map((a) => (a.role === "second" ? { ...a, trips: null } : a))
   .map((a) => (a.km === null ? { ...a, back: false } : a));
 
-const heroArb: fc.Arbitrary<HeroState> = fc.record({
-  // T-132: "results" is never written (it is the default screen for a full profile).
-  step: fc.option(fc.constantFrom(...HERO_STEPS.filter((st) => st !== "results")), { nil: null }),
-  answers: answersArb,
-  budget: fc.option(fc.integer({ min: 1, max: BUDGET_MAX }), { nil: null }),
-  cond: fc.constantFrom(...CONDITIONS),
-  presetsOff: subsetInOrder(PRESET_FIELDS).map((a) => [...a].sort()),
-  filters: filtersArb.map((f) => ({ ...f, tripFit: false })), // trip fit is parked (Decision 051)
-});
+const heroArb: fc.Arbitrary<HeroState> = fc
+  .record({
+    // T-132: "results" is never written (it is the default screen for a full profile).
+    step: fc.option(fc.constantFrom(...HERO_STEPS.filter((st) => st !== "results")), { nil: null }),
+    answers: answersArb,
+    budget: fc.option(fc.integer({ min: 1, max: BUDGET_MAX }), { nil: null }),
+    cond: fc.constantFrom(...CONDITIONS),
+    presetsOff: subsetInOrder(PRESET_FIELDS).map((a) => [...a].sort()),
+    filters: filtersArb.map((f) => ({ ...f, tripFit: false })), // trip fit is parked (Decision 051)
+    sort: fc.constantFrom("match" as const, "price" as const, "winter" as const, "dc" as const),
+  })
+  // Decision 101: &winter=1 is Hero's strictWinter toggle, not a 1 km Explore winterMin filter.
+  .map((h) => (h.answers.strictWinter || h.filters.winterMin === 1 ? { ...h, filters: { ...h.filters, winterMin: null } } : h));
 
 /** Every complete picker answer set → its profile. */
 const PROFILES: ResolvedProfile[] = [];

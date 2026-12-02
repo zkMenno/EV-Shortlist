@@ -118,18 +118,19 @@ export interface Answers {
   km: number | null;
   /** …and back again without charging there (the need doubles). */
   back: boolean;
+  /** T-191 (Decision 101): strict freezing-winter (-10 °C) range cutoff; default false uses mild real range. */
+  strictWinter?: boolean;
 }
 
-export const EMPTY_ANSWERS: Answers = { role: null, trips: null, charge: null, area: null, keep8: false, km: null, back: false };
+export const EMPTY_ANSWERS: Answers = { role: null, trips: null, charge: null, area: null, keep8: false, km: null, back: false, strictWinter: false };
 
-// ── Trip distance (T-185) ───────────────────────────────────────────────────────────────────
+// ── Trip distance (T-185, Decision 101) ─────────────────────────────────────────────────────
 
 /** Longest one-way distance we accept (a URL or the field); more is clamped. */
 export const MAX_TRIP_KM = 1000;
 /**
  * Winter range as a share of the real (mixed) range: the rules file's own rule of thumb
  * ("300+ km real range (about 240+ in winter)", shortlist_rules.yaml road-tripper preset).
- * PROVISIONAL until the T-033 consumption matrix ships; then the release's winter figure decides.
  */
 export const WINTER_SHARE = 0.8;
 /** Arrive with about 10 % left (the trip-fit arrival buffer, consumption-matrix fixture). */
@@ -143,9 +144,26 @@ export function tripNeedKm(a: Pick<Answers, "km" | "back">): number | null {
   return Math.min(a.km, MAX_TRIP_KM) * (a.back ? 2 : 1);
 }
 
-/** The real-range floor that does `needKm` in winter with the arrival buffer, rounded up to 10 km. */
-export function tripRangeMin(needKm: number): number {
-  return Math.ceil(needKm / (WINTER_SHARE * (1 - ARRIVAL_BUFFER)) / 10) * 10;
+/**
+ * Decision 101: default hard range floor uses mild real range >= ceil((needKm / 0.9) / 10) * 10
+ * (e.g. 300 km -> 340 km), so cars like Renault Mégane E-Tech EV60 (378 km mild) stay visible.
+ * When `strictWinter` is true ("Even in freezing winter"), applies the winter cutoff (needKm / (0.8 * 0.9)).
+ */
+export function tripRangeMin(needKm: number, strictWinter = false): number {
+  const denom = strictWinter ? WINTER_SHARE * (1 - ARRIVAL_BUFFER) : 1 - ARRIVAL_BUFFER;
+  return Math.ceil(needKm / denom / 10) * 10;
+}
+
+/** Decision 101: true when a car covers the trip in mild weather but its winter (-10 °C) range is below the trip. */
+export function needsWinterStop(row: Pick<ExploreRow, "real_range_winter_km" | "real_range_km">, tripKm: number | null): boolean {
+  if (tripKm === null || !(tripKm > 0)) return false;
+  const winter =
+    typeof row.real_range_winter_km === "number"
+      ? row.real_range_winter_km
+      : typeof row.real_range_km === "number"
+        ? Math.round(row.real_range_km * WINTER_SHARE)
+        : null;
+  return winter !== null && winter < tripKm;
 }
 
 /** Long trips are not asked for a second car (picker skip_if). */
@@ -166,6 +184,8 @@ export interface ResolvedProfile {
   addons: RuleAddon[];
   /** T-185: km the visitor wants to do on one charge (null = not asked). Sets a real-range must-have. */
   tripKm: number | null;
+  /** T-191 (Decision 101): strict winter range cutoff when true. */
+  strictWinter?: boolean;
 }
 
 function matches(picker: Record<string, string[]>, a: Answers): boolean {
@@ -188,7 +208,7 @@ export function resolveProfile(a: Answers, rules: ShortlistRules = RULES): Resol
   const layer = rules.profiles.find((p) => p.layer && matches(p.picker, a)) ?? null;
   const modifier = rules.modifiers.find((m) => matches(m.picker, a)) ?? null;
   const addons = a.keep8 ? rules.addons.filter((x) => x.id === "keep-8-years") : [];
-  return { base, layer, modifier, addons, tripKm: tripNeedKm(a) };
+  return { base, layer, modifier, addons, tripKm: tripNeedKm(a), strictWinter: Boolean(a.strictWinter) };
 }
 
 // ── Filter presets ("Set by your profile") ──────────────────────────────────────────────────
@@ -215,9 +235,9 @@ export function presetsFor(rp: ResolvedProfile): ActivePreset[] {
       else if (dir === "min" ? (pre.min ?? 0) > (out[i]!.min ?? 0) : (pre.max ?? Infinity) < (out[i]!.max ?? Infinity)) out[i] = next;
     }
   }
-  // T-185: the trip the visitor named, when it asks more range than the profile does.
+  // T-185 / Decision 101: the trip the visitor named, when it asks more range than the profile does.
   if (rp.tripKm) {
-    const min = tripRangeMin(rp.tripKm);
+    const min = tripRangeMin(rp.tripKm, Boolean(rp.strictWinter));
     const i = out.findIndex((o) => o.field === "real_range_km" && o.min !== undefined);
     const trip: ActivePreset = { field: "real_range_km", min, why: {}, from: "trip", tripKm: rp.tripKm };
     if (i < 0) out.push(trip);
@@ -978,4 +998,79 @@ export interface Reason {
 export function reasons(result: PickScore, max = 2): Reason[] {
   const plus = result.reasons.filter((r) => r.startsWith("+")).slice(0, max).map((r) => ({ id: r.slice(1) }));
   return plus;
+}
+
+// ── "Missing a car?" instant lookup diagnosis (T-191) ───────────────────────────────────────
+
+export type FilterOutReason =
+  | { kind: "budget"; price: number; budget: number }
+  | { kind: "range"; have: number | null; need: number; strictWinter: boolean }
+  | { kind: "voltage"; want: string[]; have: string | null }
+  | { kind: "body"; want: string[]; have: string | null }
+  | { kind: "boot"; have: number | null; need: number }
+  | { kind: "heatPump" }
+  | { kind: "preset"; field: PresetField; have: number | null; need: number; dir: "min" | "max" }
+  | { kind: "gate" }
+  | { kind: "belowTop" };
+
+export type CarDiagnosis =
+  | { status: "in-shortlist"; rank: number | null; row: ExploreRow }
+  | { status: "filtered-out"; row: ExploreRow; reasons: FilterOutReason[] };
+
+/** Explain why any catalogue variant is or isn't in the current Finder shortlist. */
+export function diagnoseCar(
+  row: ExploreRow,
+  rp: ResolvedProfile,
+  q: HeroQuery,
+  result: HeroResult,
+  opts: { ownerEras?: Readonly<Record<string, OwnerVerdict>> } = {},
+  rules: ShortlistRules = RULES,
+): CarDiagnosis {
+  const hit = result.picks.find((p) => p.row.variant_id === row.variant_id || p.row.model_id === row.model_id);
+  if (hit) return { status: "in-shortlist", rank: hit.rank, row: hit.row };
+
+  const out: FilterOutReason[] = [];
+  const f = q.filters;
+  if (f.voltageClasses.length && (!row.voltage_class_id || !f.voltageClasses.includes(row.voltage_class_id))) {
+    out.push({ kind: "voltage", want: f.voltageClasses, have: row.voltage_class_id ?? null });
+  }
+  if (f.bodies.length && (!row.body || !f.bodies.includes(row.body))) {
+    out.push({ kind: "body", want: f.bodies, have: row.body ?? null });
+  }
+  if (f.bootMin !== null && (typeof row.boot_l !== "number" || row.boot_l < f.bootMin)) {
+    out.push({ kind: "boot", have: row.boot_l ?? null, need: f.bootMin });
+  }
+  if (f.heatPump && row.heat_pump !== "standard" && row.heat_pump !== "option") {
+    out.push({ kind: "heatPump" });
+  }
+
+  const presets = presetsFor(rp).filter((p) => !q.presetsOff.includes(p.field));
+  for (const p of presets) {
+    if (presetCheck(row, p) === "pass") continue;
+    const dir = p.min !== undefined ? "min" : "max";
+    const need = (dir === "min" ? p.min : p.max) ?? 0;
+    const have = fieldValue(row, p.field);
+    if (p.field === "real_range_km" && dir === "min") {
+      out.push({ kind: "range", have, need, strictWinter: Boolean(rp.strictWinter) });
+    } else {
+      out.push({ kind: "preset", field: p.field, have, need, dir });
+    }
+  }
+
+  if (q.budget !== null) {
+    const pf = priceFit(row, { ...q, yearMin: f.yearMin, yearMax: f.yearMax });
+    if (pf.status === "over") {
+      const any = priceFit(row, { ...q, budget: null, yearMin: f.yearMin, yearMax: f.yearMax });
+      out.push({ kind: "budget", price: any.fit?.amount ?? q.budget, budget: q.budget });
+    }
+  }
+
+  const eras = opts.ownerEras ?? OWNER_ERAS;
+  const sc = scoreFor(row, rp, rules);
+  if (sc?.band === "ruled-out" || eras[row.generation_id] === "ruled_out") {
+    out.push({ kind: "gate" });
+  }
+
+  if (!out.length) out.push({ kind: "belowTop" });
+  return { status: "filtered-out", row, reasons: out };
 }

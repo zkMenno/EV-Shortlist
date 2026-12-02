@@ -21,253 +21,86 @@ defaults:
   always_all: [package.json, ../../pnpm-lock.yaml, next.config.ts, src/proxy.ts, src/lib/csp.ts, src/lib/catalogue.ts, src/lib/format.ts, src/i18n/t.ts, src/components/Num.tsx, src/components/Term.tsx, "src/app/[[]country]/[[]lang]/layout.tsx"]
 
 features:
-  # ── Hero (T-080, launch scope §1) ───────────────────────────────────────────────────────────
+  # ── Hero (T-191 live 3-step Nordic Editorial Finder, Decisions 099 & 101) ─────────────────────
   - id: hero-road-tripper
-    title: "Hero: road-tripper with a budget gets a ranked top 10"
-    triggers: [src/components/Hero.tsx, src/lib/shortlist.ts, src/lib/hero-state.ts, src/lib/filters.ts, src/config/shortlist-rules.generated.json, "src/app/[[]country]/[[]lang]/page.tsx", src/lib/finance*.ts, src/i18n/*.json]
+    title: "Hero: live-first 3-step Finder shows ranked EVs immediately and updates budget in URL"
+    triggers: [src/components/Hero.tsx, src/components/SourcesDrawer.tsx, src/lib/shortlist.ts, src/lib/hero-state.ts, src/lib/filters.ts, src/config/shortlist-rules.generated.json, "src/app/[[]country]/[[]lang]/page.tsx", src/i18n/*.json]
     steps:
-      # T-132: the budget is its own question (q=budget); "Show my top 10" opens the results.
-      - goto: /nl/en?q=budget&role=only&trips=monthly&charge=home&area=town
-      - click: "@hero-budget-30000"
-      - click: "@hero-show"
+      - goto: /nl/en
+      - wait: "@hero-card"
+      - click: "@budget-pill-25000"
       - wait: "@hero-card"
     expect:
-      # T-138 (WS0 rule, A-36 B1 / A-37 M1): an unknown must-have counts as not met, so the top 10 can be
-      # shorter. The left-out note is checked in e2e/hero.spec.ts, not here: it depends on release gaps.
       - count: "@hero-card"
+        min: 1
         max: 10
-        what: at most 10 cars
-        why: the top 10 holds more than ten cars
-      - count: '@hero-card[data-variant="dacia-spring-gen1-facelift-65"]'
-        eq: 0
-        what: no car without range, fast-charging and boot figures among the picks
-        why: a car we know nothing about is a road-tripper pick (A-36 B1, A-37 M1)
-      - count: "@hero-card"
-        min: 1
-        what: at least one ranked car
-        why: the hero shows nothing for a common answer set
-      - count: "@hero-shortlist @hero-card"
-        min: 1
-        max: 5
-        what: the "Your shortlist" block (top 5)
-        why: the first five aren't marked as the shortlist
-      - text: "@hero-profile"
-        contains: Road-tripper
-        what: the profile name
-        why: the picker answers don't map to the road-tripper profile
-      - text: "@hero-summary"
-        contains: "up to €30,000"
-        what: the budget in the profile summary above the results
-        why: the budget picked on the budget question didn't reach the results
-      - visible: "@hero-why"
-        what: the 'why it ranks here' line
-        why: cards don't explain their rank
-      - attr: "@hero-listings"
+        what: 1 to 10 live-ranked EV cards on first load
+        why: the live Finder shows no cars or exceeds 10
+      - visible: "@finder-steps"
+        what: the 3-step live Finder panel
+        why: the 3-step Finder controls are missing
+      - visible: "@finder-filter-bar"
+        what: the horizontal filter bar (400V/800V, body, boot, heat pump, sort)
+        why: the filter bar is missing
+      - attr: "@card-see-listings"
         name: href
         match: "^https://"
         what: the 'See listings' link
         why: the first card has no working link out to a marketplace
-      - url: "budget=30000"
+      - url: "budget=25000"
         what: the budget in the address bar
-        why: state is not in the URL, so the link can't be shared (design principle 3)
+        why: state is not in the URL, so the link can't be shared
 
-  - id: hero-budget-question
-    title: "Hero: the budget question shows quick picks and a monthly estimate"
-    triggers: [src/components/Hero.tsx, src/components/HeroSteps.tsx, src/lib/hero-state.ts, src/lib/finance*.ts, src/i18n/*.json]
+  - id: hero-fr-megane
+    title: "Decision 101: France + 300 km + €25k includes Renault Mégane E-Tech EV60 with winter-stop pill"
+    triggers: [src/components/Hero.tsx, src/lib/shortlist.ts, src/lib/hero-state.ts]
     steps:
-      - goto: /nl/en?q=budget&role=only&trips=monthly&charge=home&area=town
-      - click: "@hero-budget-30000"
-    expect:
-      - attr: "@hero-road [aria-current=step]"
-        name: aria-current
-        match: "^step$"
-        what: the progress road marks the current stop
-        why: the visitor can't see where they are in the questions
-      - text: "@hero-stepline"
-        contains: "Step 3 of 3"
-        what: the step line above the question
-        why: the budget question doesn't say it's the last one
-      - text: "@hero-monthly"
-        match: "≈ .+ a month|official typical loan rate"
-        what: the monthly estimate under the budget
-        why: the loan estimate (or its 'no rate' note) is missing
-      - text: "@hero-trail"
-        contains: Road-tripper
-        what: the answers so far, collapsed into the profile name
-        why: the answer trail lost the driving answers
-      - url: "q=budget"
-        what: the question in the address bar
-        why: the back button and shared links can't return to this question
-
-  - id: hero-daily-driver
-    title: "Hero: daily driver"
-    triggers: [src/components/Hero.tsx, src/lib/shortlist.ts, src/config/shortlist-rules.generated.json]
-    steps:
-      - goto: /nl/en?role=main&trips=never&charge=home
+      - goto: /fr/en?km=300&budget=25000
       - wait: "@hero-card"
     expect:
-      - text: "@hero-profile"
-        contains: Daily driver
-        what: the profile name
-        why: "'main car, never long trips' should be the daily-driver profile"
-      - count: "@hero-card"
-        eq: 10
+      - text: "@trip-floor-readout"
+        contains: "340 km"
+        what: mild real-range floor of 340 km for a 300 km trip
+        why: Decision 101 mild range floor is not applied
+      - visible: '@hero-card[data-variant-id="renault-megane-e-tech-gen1-ev60"]'
         on: release
-        what: the top 10 cars
-        why: the daily-driver presets or gates dropped too many cars
-      - count: "@hero-card"
-        min: 1
-        what: at least one ranked car
-        why: the hero shows nothing for this profile
+        what: Renault Mégane E-Tech EV60 in the France 300 km €25k shortlist
+        why: Decision 101 regression — Mégane EV60 was hidden
+      - visible: '@hero-card[data-variant-id="renault-megane-e-tech-gen1-ev60"] @winter-stop-pill'
+        on: release
+        what: honest winter-stop pill on Mégane EV60
+        why: cars below winter range must carry the honest winter-stop pill
 
-  - id: hero-runabout-picker
-    title: "Hero: tapping through the questions as a second car builds the runabout profile"
-    triggers: [src/components/Hero.tsx, src/components/HeroSteps.tsx, src/lib/shortlist.ts, src/lib/hero-state.ts]
+  - id: hero-voltage-filter
+    title: "Hero: 400V/800V architecture filter lives in horizontal filter bar and persists &voltage=800v"
+    triggers: [src/components/Hero.tsx, src/lib/state.ts, src/lib/filters.ts]
     steps:
-      # T-132 + T-183: one question per screen, 2 + 2 + 1 (where you live, what the car is for, charging, budget).
       - goto: /nl/en
-      - click: "label:has(@hero-country-nl)"
-      - click: "label:has(@hero-area-town)"
-      - click: "@hero-second"
-      - click: "@hero-trip-next"
-      - click: "label:has(@hero-charge-home)"
-      - click: "@hero-show"
+      - click: "@budget-pill-nocap"
+      - click: "@filter-voltage-800v"
       - wait: "@hero-card"
     expect:
-      - text: "@hero-profile"
-        contains: Runabout
-        what: the profile name after the profile questions
-        why: tapping an answer doesn't update the profile
-      - url: "role=second"
-        what: the answer in the address bar
-        why: picker answers are not saved in the URL
-      - count: "@hero-card"
-        min: 1
-        what: ranked cars
-        why: the hero doesn't re-rank in the browser after a tap
+      - url: "voltage=800v"
+        what: "&voltage=800v in the URL"
+        why: voltage architecture filter is not persisted in URL
+      - text: "@card-voltage-badge"
+        contains: "800V"
+        what: 800V architecture badge on filtered cards
+        why: 800V filter did not narrow to 800V cars
 
-  - id: hero-kerbside
-    title: "Hero: no charger at home adds the kerbside layer"
-    triggers: [src/components/Hero.tsx, src/lib/shortlist.ts, src/config/shortlist-rules.generated.json]
-    steps:
-      - goto: /nl/en?role=only&trips=often&charge=public_only&area=city
-      - wait: "@hero-card"
-    expect:
-      - text: "@hero-profile"
-        match: "Road-tripper · no charger at home"
-        what: the stacked profile name
-        why: the kerbside layer doesn't stack on the base profile
-      - count: "@hero-card"
-        min: 1
-        what: ranked cars
-        why: the kerbside presets dropped every car
-
-  - id: hero-brand-picker
-    title: "Hero: pick brands by typing, then remove one"
-    triggers: [src/components/Hero.tsx, src/components/BrandPicker.tsx]
-    steps:
-      - goto: /nl/en?role=only&trips=monthly&charge=home&area=town
-      - click: "@hero-refine summary"
-      - wait: "@hero-brands-input"
-      - fill: ["@hero-brands-input", "tes"]
-      - wait: "@hero-brands-list"
-      - click: "role=option[name=\"Tesla\"]"
-    expect:
-      - visible: "@hero-brands >> role=button[name=\"Remove Tesla\"]"
-        what: a "Tesla ×" chip under "Only these brands"
-        why: picking a brand in the list doesn't select it, or the chip to undo it is missing
-      - url: "make=tesla"
-        what: the brand in the page address
-        why: the brand choice is lost on reload or share (filters live in the URL)
-
-  # T-146: the results layout (T-132 parts 1 + 2): rows, "Also worth a look", the answers sidebar, Show all cars.
-  - id: hero-results
-    title: "Hero results: shortlist rows, 'Also worth a look', the answers sidebar and Show all cars"
-    triggers: [src/components/Hero.tsx, src/components/HeroSteps.tsx, src/lib/hero-state.ts, src/lib/shortlist.ts, "src/app/[[]country]/[[]lang]/page.tsx", src/i18n/en.json]
-    steps:
-      # T-138: release 4 has at most 5 priced NL road-trippers with range, DC and boot all known, so this
-      # layout flow uses the runabout (10 picks), which still has "Also worth a look".
-      - goto: /nl/en?role=second&charge=home&area=city&budget=25000
-      - wait: "@hero-shortlist @hero-card"
-    expect:
-      - count: "@hero-shortlist @hero-card"
-        min: 1
-        max: 5
-        what: the "Your shortlist" rows (up to five priced cars)
-        why: the results don't show a shortlist for a common answer set
-      - text: "@hero-more"
-        contains: Also worth a look
-        on: release
-        what: the "Also worth a look" rows after the shortlist
-        why: cars six to ten are missing or unlabelled
-      - visible: "@hero-more @hero-why"
-        on: release
-        what: the one-line reason on "Also worth a look" rows
-        why: rows 6 to 10 don't say why they rank there (A-37 S6)
-      - attr: "@hero-more @hero-listings"
-        name: href
-        match: "^https://"
-        on: release
-        what: the 'See listings' link on "Also worth a look" rows
-        why: rows 6 to 10 have no link out to a marketplace (A-37 S6)
-      - visible: "@hero-side"
-        what: the answers sidebar beside the results
-        why: the visitor can't see what the ranking is based on
-      - text: "@hero-answers"
-        contains: A second car
-        what: every answer listed in the sidebar
-        why: the sidebar doesn't say what the visitor picked
-      - visible: "@hero-answer-use"
-        what: a change button next to each answer
-        why: changing one answer means starting over
-      - attr: "@hero-all-cars-link"
-        name: href
-        match: "/nl/en/cars\\?.*role=second.*sort=-suggested"
-        what: the Show all cars link under the results
-        why: the full list loses the answers or the suggested order
   - id: hero-closest
-    title: "Hero: fewer than 5 cars pass, so the closest cars follow, each saying what it misses (T-180)"
+    title: "Hero: when fewer than 5 cars pass, 'Just outside your filters' shows near misses"
     triggers: [src/components/Hero.tsx, src/lib/shortlist.ts, src/i18n/*.json]
     steps:
-      # Release 5: the NL road-tripper at €15k has fewer than 5 cars meeting DC, range and boot.
       - goto: /nl/en?role=only&trips=monthly&charge=home&budget=15000
-      - wait: "@hero-results"
+      - wait: "@hero-closest"
     expect:
       - text: "@hero-closest"
-        contains: Closest at your budget
+        contains: Just outside your filters
         on: release
-        what: a separate "Closest at your budget" group below the passing cars
-        why: a thin result looks empty instead of showing honest near-misses
-      - count: "@hero-closest-card"
-        min: 1
-        max: 5
-        on: release
-        what: the closest cars, up to five cards in all
-        why: the near-misses are missing or overfill the list
-      - text: "@hero-closest-misses >> nth=0"
-        match: "^Misses: .*(you asked|not known yet)"
-        on: release
-        what: what the closest car misses and by how much
-        why: the visitor can't tell why this car is only "closest"
-  - id: hero-results-edit
-    title: "Hero results: a change button in the answers sidebar opens that question"
-    triggers: [src/components/Hero.tsx, src/components/HeroSteps.tsx, src/lib/hero-state.ts]
-    steps:
-      - goto: /nl/en?role=main&trips=monthly&charge=home&budget=25000
-      - wait: "@hero-answer-use"
-      - click: "@hero-answer-use"
-      - wait: "@hero-q-use"
-    expect:
-      - url: "q=use"
-        what: the use question in the address bar
-        why: Back won't return to the results (every question is a history entry, T-132)
-      - visible: "@hero-q-use"
-        what: the what-is-this-car-for question
-        why: the change button doesn't lead to the answer it names
-      - text: "@hero-stepline"
-        match: "\\d"
-        what: the step line on the question
-        why: the visitor loses track of where they are in the questions
+        what: a 'Just outside your filters' block below the passing cars
+        why: a thin result looks like a dead end instead of showing near misses
+
   - id: hero-nerd
     title: "Hero: Nerd level shows how the score is built"
     triggers: [src/components/Hero.tsx, src/lib/shortlist.ts, src/lib/use-level.ts]
@@ -277,8 +110,8 @@ features:
     expect:
       - text: "@hero-nerd"
         match: "Score \\d"
-        what: the score table on the first card
-        why: Nerd mode hides the factors behind the ranking (simple by default, nerdy on demand)
+        what: the score summary on the first card
+        why: Nerd mode hides the score behind the ranking
 
   # ── Explore (the full list under the hero) ──────────────────────────────────────────────────
   - id: explore-filter-url

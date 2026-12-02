@@ -82,6 +82,9 @@ export function answered(step: HeroStep, a: Answers): boolean {
   return true;
 }
 
+export const HERO_SORTS = ["match", "price", "winter", "dc"] as const;
+export type HeroSort = (typeof HERO_SORTS)[number];
+
 export interface HeroState {
   /** Explicit step from the URL; null = work it out from the answers (heroStep). */
   step: HeroStep | null;
@@ -90,9 +93,11 @@ export interface HeroState {
   cond: Condition;
   presetsOff: PresetField[];
   filters: ExploreFilters;
+  /** T-191: Finder sort order (default "match" = release shortlist score). */
+  sort?: HeroSort;
 }
 
-export const HERO_PARAM_KEYS = ["q", "role", "trips", "km", "back", "charge", "area", "k8", "budget", "cond", "pxoff"] as const;
+export const HERO_PARAM_KEYS = ["q", "role", "trips", "km", "back", "winter", "charge", "area", "k8", "budget", "cond", "pxoff", "hsort"] as const;
 
 type ParamSource = URLSearchParams | Record<string, string | string[] | undefined>;
 
@@ -110,7 +115,60 @@ function oneOf<T extends string>(all: readonly T[], v: string | undefined): T | 
 export const BUDGET_MAX = 500_000;
 
 export function defaultHeroState(): HeroState {
-  return { step: null, answers: { ...EMPTY_ANSWERS }, budget: null, cond: "any", presetsOff: [], filters: defaultFilters() };
+  return { step: null, answers: { ...EMPTY_ANSWERS }, budget: null, cond: "any", presetsOff: [], filters: defaultFilters(), sort: "match" };
+}
+
+/**
+ * T-191: Live-first default starting state so real cars render immediately on first paint
+ * without forcing a blind 5-screen wizard. Used only when the visitor has not set URL params yet.
+ */
+export function liveDefaults(currency: "EUR" | "GBP"): { answers: Answers; budget: number } {
+  return {
+    answers: {
+      role: "main",
+      trips: "few_a_year",
+      charge: "home",
+      area: "town",
+      keep8: false,
+      km: 250,
+      back: false,
+      strictWinter: false,
+    },
+    budget: currency === "GBP" ? 20000 : 25000,
+  };
+}
+
+/** Whether the URL explicitly carries any Finder answer or filter. */
+export function hasExplicitHeroInput(s: HeroState): boolean {
+  const a = s.answers;
+  return (
+    a.role !== null ||
+    a.trips !== null ||
+    a.charge !== null ||
+    a.area !== null ||
+    a.km !== null ||
+    Boolean(a.strictWinter) ||
+    s.budget !== null ||
+    s.cond !== "any" ||
+    s.presetsOff.length > 0
+  );
+}
+
+/** Effective answers + budget for live ranking (fills in liveDefaults when URL has no explicit answers). */
+export function effectiveHero(s: HeroState, currency: "EUR" | "GBP"): { answers: Answers; budget: number | null } {
+  if (hasExplicitHeroInput(s)) {
+    const a = { ...s.answers };
+    // Ensure a complete profile even for partial URLs like ?km=300&budget=25000
+    if (a.role === null) a.role = "main";
+    if (a.role !== "second" && a.trips === null) {
+      const need = tripNeedKm(a);
+      a.trips = need !== null && need <= DAILY_TRIP_KM ? "never" : "few_a_year";
+    }
+    if (a.charge === null) a.charge = "home";
+    if (a.area === null) a.area = "town";
+    return { answers: a, budget: s.budget };
+  }
+  return liveDefaults(currency);
 }
 
 /** Parse; unknown or invalid values are dropped, never thrown. */
@@ -118,6 +176,7 @@ export function heroFromSearchParams(src: ParamSource): HeroState {
   const s = defaultHeroState();
   const q = get(src, "q");
   s.step = oneOf(HERO_STEPS, q) ?? (q !== undefined ? (LEGACY_STEPS[q] ?? null) : null);
+  const strictWinter = get(src, "winter") === "1";
   s.answers = {
     role: oneOf(ROLES, get(src, "role")),
     trips: oneOf(TRIPS, get(src, "trips")),
@@ -126,6 +185,7 @@ export function heroFromSearchParams(src: ParamSource): HeroState {
     keep8: get(src, "k8") === "1",
     km: null,
     back: get(src, "back") === "1",
+    strictWinter,
   };
   const km = Number(get(src, "km"));
   if (get(src, "km") && Number.isFinite(km) && Math.round(km) > 0) s.answers.km = Math.min(Math.round(km), MAX_TRIP_KM);
@@ -133,12 +193,15 @@ export function heroFromSearchParams(src: ParamSource): HeroState {
   const b = Number(get(src, "budget"));
   s.budget = get(src, "budget") && Number.isFinite(b) && b > 0 && b <= BUDGET_MAX ? Math.round(b) : null;
   s.cond = oneOf(CONDITIONS, get(src, "cond")) ?? "any";
+  s.sort = oneOf(HERO_SORTS, get(src, "hsort")) ?? "match";
   s.presetsOff = (get(src, "pxoff") ?? "")
     .split(",")
     .filter((x): x is PresetField => (PRESET_FIELDS as readonly string[]).includes(x))
     .filter((x, i, a) => a.indexOf(x) === i)
     .sort();
   s.filters = fromSearchParams(src).filters;
+  // Decision 101: &winter=1 is the Hero's strict-winter toggle, not Explore's 1 km winterMin filter.
+  if (strictWinter && s.filters.winterMin === 1) s.filters.winterMin = null;
   // Trip fit is parked (Decision 051); the hero never carries it.
   s.filters.tripFit = false;
   return s;
@@ -155,9 +218,11 @@ export function heroOwnParams(s: HeroState): URLSearchParams {
   if (a.area) p.set("area", a.area);
   if (a.km !== null) p.set("km", String(a.km));
   if (a.km !== null && a.back) p.set("back", "1");
+  if (a.strictWinter) p.set("winter", "1");
   if (a.keep8) p.set("k8", "1");
   if (s.budget !== null) p.set("budget", String(s.budget));
   if (s.cond !== "any") p.set("cond", s.cond);
+  if (s.sort && s.sort !== "match") p.set("hsort", s.sort);
   if (s.presetsOff.length) p.set("pxoff", [...s.presetsOff].sort().join(","));
   return p;
 }
@@ -165,7 +230,10 @@ export function heroOwnParams(s: HeroState): URLSearchParams {
 /** Hero params + the refine filters as Explore writes them. */
 export function heroToSearchParams(s: HeroState): URLSearchParams {
   const p = heroOwnParams(s);
-  toSearchParams({ ...defaultState(), filters: s.filters }).forEach((v, k) => p.set(k, v));
+  toSearchParams({ ...defaultState(), filters: s.filters }).forEach((v, k) => {
+    if (k === "winter" && s.answers.strictWinter) return;
+    p.set(k, v);
+  });
   return p;
 }
 

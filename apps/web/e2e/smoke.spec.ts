@@ -96,7 +96,7 @@ test("Explore rows link to variant pages; header links to All cars, Rankings and
   if (process.env.E2E_PARKED === "1") await expect(nav.getByRole("link", { name: "Rankings" })).toHaveAttribute("href", "/nl/en/top");
   else await expect(nav.getByRole("link", { name: "Rankings" })).toHaveCount(0);
   await expect(nav.getByRole("link", { name: "Compare", exact: true })).toHaveAttribute("href", "/nl/en/compare");
-  await expect(nav.getByRole("link", { name: "All cars" })).toHaveAttribute("href", "/nl/en/cars");
+  await expect(nav.getByRole("link", { name: "All EVs" })).toHaveAttribute("href", "/nl/en/cars");
 
   const first = page.getByTestId("explore-row").first().getByRole("rowheader").getByRole("link");
   const href = await first.getAttribute("href");

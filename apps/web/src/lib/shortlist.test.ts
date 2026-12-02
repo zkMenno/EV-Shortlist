@@ -8,10 +8,13 @@ import fixtureScores from "../fixtures/shortlist-scores.sample.json";
 import { loadRules, OUT_FILE, serialize } from "../../scripts/shortlist-rules.mjs";
 import { toExploreRow, type ExploreRow } from "./explore-data";
 import { parseShortlistScores } from "./release-scores";
+import { getCatalogue } from "./catalogue";
 import {
   ageRange,
   comboKey,
+  diagnoseCar,
   isComplete,
+  needsWinterStop,
   presetCheck,
   presetsFor,
   priceFit,
@@ -861,21 +864,27 @@ describe("budget rule (Decision 064)", async () => {
 });
 
 
-// T-185: the furthest place without charging becomes a real-range must-have.
-describe("trip distance must-have (T-185)", () => {
-  it("needs the trip in winter with a 10 % arrival buffer, rounded up to 10 km", () => {
+// T-185 & Decision 101 (T-191): the furthest place without charging becomes a real-range must-have.
+describe("trip distance must-have (T-185, Decision 101)", () => {
+  it("uses mild real range (+10% buffer) by default, and winter cutoff only when strictWinter is true", () => {
     expect(tripNeedKm({ km: 150, back: false })).toBe(150);
     expect(tripNeedKm({ km: 150, back: true })).toBe(300);
     expect(tripNeedKm({ km: null, back: true })).toBe(null);
-    expect(tripRangeMin(300)).toBe(420); // 300 / (0.8 × 0.9) = 416.7 → 420
-    expect(tripRangeMin(100)).toBe(140);
+    // Decision 101: default mild floor = ceil((trip / 0.9) / 10) * 10
+    expect(tripRangeMin(300)).toBe(340); // 300 / 0.9 = 333.3 → 340
+    expect(tripRangeMin(100)).toBe(120); // 100 / 0.9 = 111.1 → 120
+    // Strict winter ("Even in freezing winter"): ceil((trip / (0.8 × 0.9)) / 10) * 10
+    expect(tripRangeMin(300, true)).toBe(420); // 300 / 0.72 = 416.7 → 420
+    expect(tripRangeMin(100, true)).toBe(140);
   });
 
   it("replaces the profile's range floor only when it asks more", () => {
     const long = resolveProfile(A({ role: "only", trips: "monthly", charge: "home", area: "town", km: 150, back: true }))!;
     const range = presetsFor(long).filter((p) => p.field === "real_range_km");
     expect(range).toHaveLength(1);
-    expect(range[0]).toMatchObject({ min: 420, from: "trip", tripKm: 300 });
+    expect(range[0]).toMatchObject({ min: 340, from: "trip", tripKm: 300 });
+    const strict = resolveProfile(A({ role: "only", trips: "monthly", charge: "home", area: "town", km: 150, back: true, strictWinter: true }))!;
+    expect(presetsFor(strict).find((p) => p.field === "real_range_km")).toMatchObject({ min: 420, from: "trip", tripKm: 300 });
     const short = resolveProfile(A({ role: "only", trips: "monthly", charge: "home", area: "town", km: 50 }))!;
     expect(presetsFor(short).find((p) => p.field === "real_range_km")).toMatchObject({ min: 300, from: "road-tripper" });
   });
@@ -886,6 +895,26 @@ describe("trip distance must-have (T-185)", () => {
     const p = presetsFor(rp).find((x) => x.from === "trip")!;
     expect(presetCheck(row("t1", { real_range_km: need - 10 }), p)).toBe("fail");
     expect(presetCheck(row("t2", { real_range_km: need }), p)).toBe("pass");
+  });
+
+  it("Decision 101 regression: France + 300 km + €25k includes Renault Mégane E-Tech EV60 with winter-stop pill", () => {
+    const cat = getCatalogue();
+    const scores = cat.shortlistScores();
+    const used = cat.variantUsedPrices();
+    const all = cat.rows().map((r) => toExploreRow(r, used, scores));
+    const megane = all.find((r) => r.variant_id === "renault-megane-e-tech-gen1-ev60");
+    if (!megane || !scores) return; // dev fixture fallback has no Mégane or release scores
+    const rp = resolveProfile(A({ role: "main", trips: "few_a_year", charge: "home", area: "town", km: 300, back: false, strictWinter: false }))!;
+    const res = rankHero(all, rp, { country: "FR", cond: "any", budget: 25000, filters: defaultFilters(), presetsOff: [], nowYear: 2026 }, { hasScores: true });
+    expect(res.picks.some((p) => p.row.variant_id === "renault-megane-e-tech-gen1-ev60")).toBe(true);
+    expect(needsWinterStop(megane, 300)).toBe(true);
+    // Strict winter mode excludes it and diagnoseCar explains why
+    const rpStrict = resolveProfile(A({ role: "main", trips: "few_a_year", charge: "home", area: "town", km: 300, back: false, strictWinter: true }))!;
+    const resStrict = rankHero(all, rpStrict, { country: "FR", cond: "any", budget: 25000, filters: defaultFilters(), presetsOff: [], nowYear: 2026 }, { hasScores: true });
+    expect(resStrict.picks.some((p) => p.row.variant_id === "renault-megane-e-tech-gen1-ev60")).toBe(false);
+    const diag = diagnoseCar(megane, rpStrict, { country: "FR", cond: "any", budget: 25000, filters: defaultFilters(), presetsOff: [], nowYear: 2026 }, resStrict);
+    expect(diag.status).toBe("filtered-out");
+    if (diag.status === "filtered-out") expect(diag.reasons.some((r) => r.kind === "range" && r.strictWinter)).toBe(true);
   });
 });
 

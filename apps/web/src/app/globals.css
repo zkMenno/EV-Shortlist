@@ -1,5 +1,5 @@
 @import "tailwindcss";
-/* Design tokens for both themes (Day trip / Night drive), generated from docs/design/tokens.json. */
+/* Design tokens for both themes (Nordic Daylight / Obsidian Graphite), generated from docs/design/tokens.json. */
 @import "./tokens.generated.css";
 
 /*
@@ -7,7 +7,6 @@
  * palette variables, so pointing them at the design tokens makes every existing class follow the
  * theme without touching components. Unlayered, so it wins over Tailwind's @layer theme defaults.
  * New code should prefer the tokens directly (bg-[var(--surface)], text-[var(--ink-2)], …).
- * "white" is the surface colour, so text-white on a dark fill flips with the fill.
  */
 :root {
   --color-white: var(--surface);
@@ -40,14 +39,15 @@
   --color-red-900: var(--danger);
 }
 
-/* Brand fonts (src/app/fonts.ts): Atkinson Hyperlegible for text and numbers, Bitter for headings.
-   The system stack stays as the fallback (and covers pages before the font arrives). */
+/* Nordic Automotive Editorial typography (Decision 099): crisp neo-grotesk sans for display & body,
+   tight -0.03em display tracking, tabular-nums on figures. Self-hosted fonts (src/app/fonts.ts). */
 html {
   font-family: var(--font-text, ui-sans-serif), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 }
 
 :where(h1, h2, h3) {
-  font-family: var(--font-display, Georgia), Georgia, serif;
+  font-family: var(--font-text, ui-sans-serif), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  letter-spacing: -0.03em;
 }
 
 body {
@@ -70,191 +70,181 @@ body {
   }
 }
 
-/* Home-hero scenes (UX design v6): one of day / night shows, following the theme (Decision 022). */
-.evs-scene { display: block; width: 100%; height: auto; border-radius: var(--radius-lg, 12px); }
-/* Parallax scenes (ParallaxScene.tsx). The flat SVG is the base; layers stack on top and drift.
-   Layer images are oversized along their drift axis so the SVGs' bleed (drawn outside the
-   viewBox) fills the gaps: portrait scenes keep their width scale, wide bands their height scale. */
-.evs-parallax { position: relative; overflow: hidden; isolation: isolate; border-radius: var(--radius-lg, 12px); }
-.evs-parallax--y { aspect-ratio: 390 / 460; }
-.evs-parallax--x { height: clamp(300px, 38vw, 460px); }
-.evs-parallax__mode { position: absolute; inset: 0; }
-.evs-parallax__flat { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.evs-parallax__layer { position: absolute; max-width: none; will-change: transform; }
-.evs-parallax--y .evs-parallax__layer { left: 0; width: 100%; top: -25%; height: 150%; }
-.evs-parallax--x .evs-parallax__layer { top: 0; height: 100%; left: -100%; width: 300%; }
-@media (prefers-reduced-motion: reduce) { .evs-parallax__layer { transform: none !important; } }
-
-.evs-scene--night { display: none; }
-:root[data-theme="dark"] .evs-scene--day { display: none; }
-:root[data-theme="dark"] .evs-scene--night { display: block; }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .evs-scene--day { display: none; }
-  :root:not([data-theme="light"]) .evs-scene--night { display: block; }
+/* ── Nordic Editorial range slider ────────────────────────────────────────────────────────── */
+.evs-range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--line);
+  cursor: pointer;
+}
+.evs-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--action);
+  border: 2.5px solid var(--surface);
+  box-shadow: 0 1px 4px rgba(17, 19, 24, 0.25);
+  cursor: pointer;
+}
+.evs-range::-moz-range-thumb {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--action);
+  border: 2.5px solid var(--surface);
+  box-shadow: 0 1px 4px rgba(17, 19, 24, 0.25);
+  cursor: pointer;
 }
 
-/* Solarpunk travel-map texture (UX design system, docs/design/components/bundle.css: evs-tex base + map variants, copied
-   verbatim; re-copy when UX changes it). Used on the home hero with evs-tex--no-sun (it has its own scene). */
-.evs-tex { position: relative; isolation: isolate; }
-.evs-tex::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; }
-/* Solarpunk travel map (Menno 2026-11-15, v2): the default for every plain coloured background. Map-style texture mixed in subtly:
-   ::before = paper grain + faint map folds over the whole surface; ::after = contour lines + map grid at the edge(s), never behind text;
-   the element's own background = a corner sun, a small compass rose, and a strip of hatched hills along the bottom (no routes, no dotted lines).
-   evs-tex--map: left-aligned content. evs-tex--map-frame: centred content. evs-tex--no-sun: the block has its own illustration (hero, empty state).
-   The class reserves bottom padding for the hills and side padding for the sun so nothing runs behind text (WCAG AA hard rule). */
-.evs-tex--map::before, .evs-tex--map-frame::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.09 0 0 0 0 0.14 0 0 0 0 0.23 0 0 0 0.11 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E"); }
-[data-theme="dark"] .evs-tex--map::before, [data-theme="dark"] .evs-tex--map-frame::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.93 0 0 0 0 0.95 0 0 0 0 0.98 0 0 0 0.07 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E"); }
-.evs-tex--map::after, .evs-tex--map-frame::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='160'%3E%3Cg fill='none' stroke='%2316233A' stroke-opacity='0.22' stroke-width='1.3'%3E%3Cpath d='M-10 24 C 50 6 100 40 160 18 S 240 10 260 24'/%3E%3Cpath d='M-10 52 C 50 34 100 68 160 46 S 240 38 260 52'/%3E%3Cpath d='M-10 80 C 50 62 100 96 160 74 S 240 66 260 80'/%3E%3Cpath d='M-10 108 C 50 90 100 124 160 102 S 240 94 260 108'/%3E%3Cpath d='M-10 136 C 50 118 100 152 160 130 S 240 122 260 136'/%3E%3C/g%3E%3C/svg%3E"), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48'%3E%3Cpath d='M0 .5H48M.5 0V48' stroke='%2316233A' stroke-opacity='0.1' stroke-dasharray='2 4'/%3E%3Cpath d='M-3 .5h6M.5 -3v6' stroke='%2316233A' stroke-opacity='0.22'/%3E%3C/svg%3E"); background-size: 240px 160px, 48px 48px; }
-[data-theme="dark"] .evs-tex--map::after, [data-theme="dark"] .evs-tex--map-frame::after { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='160'%3E%3Cg fill='none' stroke='%23EEF3F9' stroke-opacity='0.18' stroke-width='1.3'%3E%3Cpath d='M-10 24 C 50 6 100 40 160 18 S 240 10 260 24'/%3E%3Cpath d='M-10 52 C 50 34 100 68 160 46 S 240 38 260 52'/%3E%3Cpath d='M-10 80 C 50 62 100 96 160 74 S 240 66 260 80'/%3E%3Cpath d='M-10 108 C 50 90 100 124 160 102 S 240 94 260 108'/%3E%3Cpath d='M-10 136 C 50 118 100 152 160 130 S 240 122 260 136'/%3E%3C/g%3E%3C/svg%3E"), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48'%3E%3Cpath d='M0 .5H48M.5 0V48' stroke='%23EEF3F9' stroke-opacity='0.1' stroke-dasharray='2 4'/%3E%3Cpath d='M-3 .5h6M.5 -3v6' stroke='%23EEF3F9' stroke-opacity='0.22'/%3E%3C/svg%3E"); }
-.evs-tex--map::after { -webkit-mask-image: linear-gradient(90deg, transparent calc(100% - 112px), #000 calc(100% - 40px)); mask-image: linear-gradient(90deg, transparent calc(100% - 112px), #000 calc(100% - 40px)); }
-.evs-tex--map-frame::after { -webkit-mask-image: linear-gradient(90deg, #000 0 24px, transparent 96px calc(100% - 96px), #000 calc(100% - 24px)); mask-image: linear-gradient(90deg, #000 0 24px, transparent 96px calc(100% - 96px), #000 calc(100% - 24px)); }
-.evs-tex--map, .evs-tex--map-frame { --evs-tex-sun: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80'%3E%3Cg stroke='%2316233A' stroke-opacity='.5' stroke-width='2' stroke-linecap='round'%3E%3Cline x1='60.0' y1='50.0' x2='60.0' y2='58.0'/%3E%3Cline x1='47.3' y1='47.2' x2='43.9' y2='54.4'/%3E%3Cline x1='37.0' y1='39.3' x2='30.9' y2='44.4'/%3E%3Cline x1='31.0' y1='27.8' x2='23.3' y2='29.8'/%3E%3C/g%3E%3Ccircle cx='60' cy='20' r='22' fill='%23FFD166' stroke='%2316233A' stroke-opacity='.6' stroke-width='1.6'/%3E%3C/svg%3E"); --evs-tex-compass: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='56' viewBox='0 0 44 56'%3E%3Cg fill='none' stroke='%2316233A' stroke-opacity='.45' stroke-width='1.3' stroke-linejoin='round'%3E%3Ccircle cx='22' cy='34' r='15'/%3E%3Cpath d='M22 15 L26 34 L22 53 L18 34Z'/%3E%3Cpath d='M3 34 L22 30 L41 34 L22 38Z' stroke-opacity='.3'/%3E%3C/g%3E%3Cpath d='M22 15 L26 34 L18 34Z' fill='%2316233A' fill-opacity='.35'/%3E%3Ctext x='22' y='10' font-family='Georgia,serif' font-size='10' font-weight='700' text-anchor='middle' fill='%2316233A' fill-opacity='.55'%3EN%3C/text%3E%3C/svg%3E"); --evs-tex-hills: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1200' height='64' viewBox='0 0 1200 64' preserveAspectRatio='none'%3E%3Cdefs%3E%3Cpattern id='h' width='10' height='10' patternUnits='userSpaceOnUse'%3E%3Cpath d='M1 9 L6 4' stroke='%2316233A' stroke-opacity='.16' stroke-width='1.2' stroke-linecap='round'/%3E%3C/pattern%3E%3C/defs%3E%3Cpath d='M0 34 Q150 6 300 28 T600 24 T900 30 T1200 20 V64 H0Z' fill='%23DDEFD3' stroke='%2316233A' stroke-opacity='.5' stroke-width='1.5' vector-effect='non-scaling-stroke'/%3E%3Cpath d='M0 34 Q150 6 300 28 T600 24 T900 30 T1200 20 V64 H0Z' fill='url(%23h)'/%3E%3Cpath d='M0 50 Q200 30 400 46 T800 44 T1200 40 V64 H0Z' fill='%23C7E4B8' stroke='%2316233A' stroke-opacity='.5' stroke-width='1.5' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
-  background-image: var(--evs-tex-sun), var(--evs-tex-compass), var(--evs-tex-hills); background-repeat: no-repeat; background-position: right top, right 20px bottom 64px, left bottom; background-size: 80px 80px, 33px 42px, 100% 56px; padding-bottom: 88px; }
-[data-theme="dark"] .evs-tex--map, [data-theme="dark"] .evs-tex--map-frame { --evs-tex-sun: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80'%3E%3Cg stroke='%23EEF3F9' stroke-opacity='.5' stroke-width='2' stroke-linecap='round'%3E%3Cline x1='60.0' y1='50.0' x2='60.0' y2='58.0'/%3E%3Cline x1='47.3' y1='47.2' x2='43.9' y2='54.4'/%3E%3Cline x1='37.0' y1='39.3' x2='30.9' y2='44.4'/%3E%3Cline x1='31.0' y1='27.8' x2='23.3' y2='29.8'/%3E%3C/g%3E%3Ccircle cx='60' cy='20' r='22' fill='%23FFD166' stroke='%23EEF3F9' stroke-opacity='.6' stroke-width='1.6'/%3E%3C/svg%3E"); --evs-tex-compass: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='56' viewBox='0 0 44 56'%3E%3Cg fill='none' stroke='%23EEF3F9' stroke-opacity='.45' stroke-width='1.3' stroke-linejoin='round'%3E%3Ccircle cx='22' cy='34' r='15'/%3E%3Cpath d='M22 15 L26 34 L22 53 L18 34Z'/%3E%3Cpath d='M3 34 L22 30 L41 34 L22 38Z' stroke-opacity='.3'/%3E%3C/g%3E%3Cpath d='M22 15 L26 34 L18 34Z' fill='%23EEF3F9' fill-opacity='.35'/%3E%3Ctext x='22' y='10' font-family='Georgia,serif' font-size='10' font-weight='700' text-anchor='middle' fill='%23EEF3F9' fill-opacity='.55'%3EN%3C/text%3E%3C/svg%3E"); --evs-tex-hills: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1200' height='64' viewBox='0 0 1200 64' preserveAspectRatio='none'%3E%3Cdefs%3E%3Cpattern id='h' width='10' height='10' patternUnits='userSpaceOnUse'%3E%3Cpath d='M1 9 L6 4' stroke='%23EEF3F9' stroke-opacity='.16' stroke-width='1.2' stroke-linecap='round'/%3E%3C/pattern%3E%3C/defs%3E%3Cpath d='M0 34 Q150 6 300 28 T600 24 T900 30 T1200 20 V64 H0Z' fill='%231F3324' stroke='%23EEF3F9' stroke-opacity='.5' stroke-width='1.5' vector-effect='non-scaling-stroke'/%3E%3Cpath d='M0 34 Q150 6 300 28 T600 24 T900 30 T1200 20 V64 H0Z' fill='url(%23h)'/%3E%3Cpath d='M0 50 Q200 30 400 46 T800 44 T1200 40 V64 H0Z' fill='%232F5A33' stroke='%23EEF3F9' stroke-opacity='.5' stroke-width='1.5' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E"); }
-.evs-tex--no-sun, [data-theme="dark"] .evs-tex--no-sun { --evs-tex-sun: none; }
-.evs-tex--map:not(.evs-tex--no-sun) { padding-right: 104px; }
-.evs-tex--map-frame:not(.evs-tex--no-sun) { padding-left: 104px; padding-right: 104px; }
-@media (max-width: 760px) {
-  .evs-tex--map::after, .evs-tex--map-frame::after { -webkit-mask-image: linear-gradient(90deg, transparent calc(100% - 48px), #000 calc(100% - 8px)); mask-image: linear-gradient(90deg, transparent calc(100% - 48px), #000 calc(100% - 8px)); }
-  .evs-tex--map, .evs-tex--map-frame { --evs-tex-compass: none; background-size: 64px 64px, 0 0, 100% 44px; padding-bottom: 68px; }
-  .evs-tex--map:not(.evs-tex--no-sun) { padding-right: 80px; }
-  .evs-tex--map-frame:not(.evs-tex--no-sun) { padding-left: 80px; padding-right: 80px; }
+/* ── Segmented controls & pills ───────────────────────────────────────────────────────────── */
+.evs-seg {
+  display: inline-grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  padding: 3px;
+  gap: 2px;
+  background: var(--surface-sunk);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+.evs-seg--two {
+  grid-template-columns: repeat(2, 1fr);
+}
+.evs-seg button,
+.evs-seg label {
+  min-height: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 8px;
+  border-radius: 7px;
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--ink-2);
+  cursor: pointer;
+  text-align: center;
+  border: 1px solid transparent;
+}
+.evs-seg button[aria-pressed="true"],
+.evs-seg label:has(input:checked) {
+  background: var(--surface);
+  color: var(--ink);
+  border-color: var(--line);
+  box-shadow: var(--shadow-sticker);
+}
+.evs-seg label:has(input:focus-visible) {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
 }
 
-/* ── Hero questions (T-132, docs/design/components/{ProgressRoad,AnswerTile}/README.md, frames staging-r1/t132-*) ── */
-.evs-road { display: grid; grid-template-columns: 1fr 1fr 1fr auto; align-items: start; position: relative; margin: 0; padding: 0; list-style: none; }
-.evs-road::before { content: ""; position: absolute; left: 15px; right: 15px; top: 13px; height: 4px; border-radius: 4px; background: repeating-linear-gradient(90deg, var(--line-strong) 0 8px, transparent 8px 14px); }
-.evs-road__done { position: absolute; left: 15px; top: 12px; height: 6px; border-radius: 6px; background: var(--sky); }
-.evs-road__stop { position: relative; display: grid; justify-items: center; gap: 4px; font-size: 14px; line-height: 18px; color: var(--ink-2); text-align: center; }
-.evs-road__stop:first-child { justify-items: start; text-align: left; }
-.evs-road__stop:last-child { justify-items: end; text-align: right; }
-.evs-road__dot { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: var(--surface); border: 2.5px solid var(--line-strong); font-weight: 700; font-size: 14px; line-height: 1; color: var(--ink-2); }
-.evs-road__stop--done .evs-road__dot { border-color: var(--ink); }
-.evs-road__stop--done .evs-road__dot svg { width: 22px; height: 22px; }
-.evs-road__stop--now { color: var(--ink); font-weight: 700; }
-.evs-road__stop--now .evs-road__dot { border: 3px solid var(--ink); background: var(--sunflower); color: var(--on-sunflower); }
-.evs-road__dot svg.evs-flag { width: 18px; height: 18px; }
-
-.evs-trail { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
-.evs-trail__pill { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 4px 12px 4px 14px; border-radius: 999px; background: var(--surface); border: 1.5px solid var(--line-strong); font-size: 15px; line-height: 20px; color: var(--ink); cursor: pointer; }
-.evs-trail__pill svg { width: 16px; height: 16px; color: var(--link); flex: none; }
-.evs-trail__pill:hover { border-color: var(--ink); }
-
-.evs-q__count { font-size: 15px; line-height: 22px; color: var(--ink-2); }
-.evs-q__title { font-family: var(--font-display); font-weight: 700; font-size: 26px; line-height: 32px; letter-spacing: -0.3px; margin: 4px 0; }
-.evs-q__help { color: var(--ink-2); font-size: 16px; line-height: 24px; }
-.evs-q__step { animation: evs-q-in 250ms ease-out; }
-@keyframes evs-q-in { from { opacity: 0; transform: translateX(24px); } to { opacity: 1; transform: none; } }
-@media (prefers-reduced-motion: reduce) { .evs-q__step { animation: none; } }
-
-.evs-opts { display: grid; gap: 10px; margin-top: 16px; }
-/* Two columns where a country name fits next to its tick (≥ ~380 px phones and up); one below that, never split a word. */
-.evs-opts--two { grid-template-columns: repeat(auto-fill, minmax(min(100%, 9.25rem), 1fr)); }
-.evs-opt { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 28px; gap: 2px 14px; align-items: center; min-height: 64px; padding: 12px 16px; border-radius: 10px; background: var(--surface); border: 2px solid var(--line-strong); box-shadow: var(--shadow-sticker); cursor: pointer; color: var(--ink); }
-.evs-opts--two .evs-opt { min-height: 56px; padding: 10px 10px 10px 12px; gap: 2px 6px; grid-template-columns: minmax(0, 1fr) 24px; }
-.evs-opts--two .evs-opt b { font-size: 17px; }
-.evs-opts--two .evs-opt svg { width: 24px; height: 24px; }
-.evs-opt:hover { border-color: var(--ink); }
-.evs-opt b { display: block; font-size: 18px; line-height: 24px; }
-.evs-opt small { display: block; font-size: 15px; line-height: 21px; color: var(--ink-2); }
-.evs-opt svg { width: 28px; height: 28px; justify-self: end; }
-.evs-opt:has(input:checked) { border-color: var(--ink); background: var(--paper-sea); box-shadow: inset 0 0 0 1.5px var(--ink), var(--shadow-sticker); }
-.evs-opt:has(input:focus-visible) { outline: 3px solid var(--focus); outline-offset: 2px; }
-.evs-opt .evs-opt__on { display: none; }
-.evs-opt:has(input:checked) .evs-opt__on { display: block; }
-.evs-opt:has(input:checked) .evs-opt__off { display: none; }
-
-.evs-qnav { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 18px; }
-.evs-lnk { display: inline-flex; align-items: center; gap: 4px; min-height: 44px; color: var(--link); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; background: none; border: 0; padding: 0; cursor: pointer; font-size: inherit; }
-.evs-lnk svg { width: 20px; height: 20px; }
-
-.evs-money { display: flex; align-items: center; gap: 8px; margin-top: 14px; border: 2px solid var(--ink); border-radius: 10px; background: var(--surface); padding: 6px 14px; min-height: 60px; }
-.evs-money:focus-within { outline: 3px solid var(--focus); outline-offset: 2px; }
-.evs-money span { font-weight: 700; font-size: 24px; line-height: 1; color: var(--ink-2); }
-.evs-money input { border: 0; outline: 0; background: transparent; font-weight: 700; font-size: 28px; line-height: 1; color: var(--ink); width: 100%; min-width: 0; font-variant-numeric: tabular-nums; }
-.evs-quick { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px; }
-.evs-qb { min-height: 48px; border-radius: 10px; border: 2px solid var(--line-strong); background: var(--surface); font-weight: 700; font-size: 16px; line-height: 1.1; color: var(--ink); cursor: pointer; padding: 4px; font-variant-numeric: tabular-nums; }
-.evs-qb:hover { border-color: var(--ink); }
-.evs-qb[aria-pressed="true"] { border-color: var(--ink); background: var(--paper-sea); box-shadow: inset 0 -4px 0 var(--sunflower); }
-.evs-month { margin-top: 12px; background: var(--sunflower-tint); border-radius: 10px; padding: 10px 12px; font-size: 15px; line-height: 21px; color: var(--ink); }
-.evs-seg { display: grid; grid-template-columns: repeat(3, 1fr); padding: 4px; gap: 4px; background: var(--surface-sunk); border: 1.5px solid var(--line); border-radius: 10px; margin-top: 8px; }
-.evs-seg--two { grid-template-columns: repeat(2, 1fr); }
-.evs-seg label { min-height: 44px; display: grid; place-items: center; border-radius: 8px; font-weight: 700; font-size: 15px; color: var(--ink-2); cursor: pointer; }
-.evs-seg label:has(input:checked) { background: var(--surface); color: var(--ink); box-shadow: inset 0 -3px 0 var(--sunflower), var(--shadow-sticker); }
-.evs-seg label:has(input:focus-visible) { outline: 3px solid var(--focus); outline-offset: 2px; }
-.evs-cta { display: flex; width: 100%; align-items: center; justify-content: center; margin-top: 20px; min-height: 56px; border-radius: 10px; background: var(--action); color: var(--on-action); font-weight: 700; font-size: 18px; border: 0; cursor: pointer; box-shadow: var(--shadow-sticker); }
-.evs-cta:hover:not([aria-disabled="true"]) { background: var(--action-hover); }
-.evs-cta[aria-disabled="true"] { opacity: 0.5; cursor: not-allowed; }
-@media (prefers-reduced-motion: no-preference) {
-  .evs-cta { transition: transform 160ms cubic-bezier(0.23, 1, 0.32, 1), background-color 150ms ease; }
-  .evs-cta:active { transform: scale(0.97); }
-}
-/* T-183: the budget step's button stays on screen; it docks at the bottom while the panel runs past the fold. */
-.evs-cta-dock { position: sticky; bottom: 0; z-index: 5; margin: 16px -4px 0; padding: 8px 4px calc(8px + env(safe-area-inset-bottom)); background: linear-gradient(to bottom, transparent, var(--surface) 12px); }
-.evs-cta-dock .evs-cta { margin-top: 0; }
-.evs-month--note { margin-top: 16px; font-size: 14px; line-height: 20px; }
-/* Review N1: never dock over the budget box while the visitor types in it; short screens get tighter spacing
-   (tap targets stay 44 px) so the button fits without docking, wider letters (G-44) included. */
-.evs-q__step:has(.evs-money:focus-within) .evs-cta-dock { position: static; }
-@media (max-height: 700px) {
-  .evs-q__title { font-size: 22px; line-height: 28px; }
-  .evs-money { min-height: 52px; margin-top: 10px; }
-  .evs-qb { min-height: 44px; }
-  .evs-quick { gap: 6px; margin-top: 8px; }
-  .evs-cta-dock { margin-top: 12px; }
-  /* The road already shows where you are: on the budget step the trail and step line give way to the inputs. */
-  [data-step="budget"] .evs-trail { display: none; }
-  [data-step="budget"] .evs-q__count { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-}
-
-/* ── T-132 part 2: hero results rows (frames t132-m4 phone / t132-d2 desktop) ───────────────── */
-/* Shortlist row: phone = rank, car, compare on top; facts; why; details. Desktop = one aligned row
-   per car under a column head (#, car, price, winter range, in 20 min, why, compare). */
-.evs-srow { display: grid; grid-template-columns: 2rem minmax(0, 1fr) 2.75rem; grid-template-areas: "rank car act" "facts facts facts" "why why why" "more more more" "nerd nerd nerd"; gap: 6px 12px; align-items: start; }
-.evs-srow--card { background: var(--surface); border: 1.5px solid var(--line); border-radius: 12px; /* radius-md (tokens.json; radii aren't in tokens.generated.css yet) */ padding: 12px; }
-.evs-srow--head { display: none; }
-/* T-146: a row's car photo, fixed 3:2 so the row never jumps while it loads; the credit ⓘ sits inside its corner (outside it would crowd the name link below: axe target-size). */
+/* ── Studio car photos & 16:10 stage (Decision 099) ───────────────────────────────────────── */
 .evs-thumb { position: relative; flex: none; width: 72px; height: 48px; }
 .evs-thumb__img { display: block; width: 72px; height: 48px; object-fit: cover; border-radius: 8px; background: var(--surface-sunk); }
 .evs-thumb__credit { position: absolute; right: 2px; bottom: 2px; border-radius: 999px; background: var(--surface); }
-/* T-135: card and page photos, fixed 3:2 (no layout shift); a neutral placeholder keeps the shape when there is none. */
-.evs-photo { position: relative; width: 100%; aspect-ratio: 3 / 2; overflow: hidden; border-radius: 10px; background: var(--surface-sunk); }
-.evs-photo--card { aspect-ratio: 16 / 9; }
+
+.evs-photo { position: relative; width: 100%; aspect-ratio: 16 / 10; overflow: hidden; border-radius: 10px; background: var(--surface-sunk); }
+.evs-photo--card { aspect-ratio: 16 / 10; }
+.evs-photo--hero { aspect-ratio: 21 / 9; max-height: 420px; border-radius: 14px; }
+@media (max-width: 640px) {
+  .evs-photo--hero { aspect-ratio: 16 / 10; }
+}
 .evs-photo__img { display: block; width: 100%; height: 100%; object-fit: cover; }
-.evs-photo--none { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; color: var(--ink-2); border: 1.5px dashed var(--line); }
-.evs-photo__icon { width: 64px; height: 32px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.evs-photo--none { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; color: var(--ink-3); border: 1px dashed var(--line); }
+.evs-photo__icon { width: 64px; height: 32px; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
 .evs-photo__none { font-size: 13px; }
-.evs-photo__credit { margin-top: 4px; font-size: 12px; line-height: 16px; color: var(--ink-2); overflow-wrap: anywhere; }
+.evs-photo__credit { margin-top: 4px; font-size: 12px; line-height: 16px; color: var(--ink-3); overflow-wrap: anywhere; }
 .evs-photo__credit a { color: inherit; }
-.evs-srow__facts { grid-area: facts; display: flex; flex-wrap: wrap; gap: 2px 16px; font-size: 15px; }
-@media (min-width: 64rem) {
-  .evs-srow { grid-template-columns: 2.25rem minmax(0, 1.5fr) 7.5rem 6.5rem 6.5rem minmax(0, 1.4fr) 2.75rem; grid-template-areas: "rank car price winter dc why act" ". more more more more more ." "nerd nerd nerd nerd nerd nerd nerd"; column-gap: 16px; align-items: center; }
-  .evs-srow--head { display: grid; padding: 12px 14px 4px; font-size: 13px; font-weight: 700; color: var(--ink-2); }
-  .evs-srow__facts { display: contents; }
-  .evs-srow__facts > *, .evs-srow--head > :nth-child(n + 3):nth-child(-n + 5) { text-align: right; }
+
+/* ── Proportional horizontal metric bars (3-second scannable cards) ───────────────────────── */
+.evs-bar {
+  width: 100%;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--surface-sunk);
+  overflow: hidden;
 }
-.evs-rank { display: inline-flex; height: 28px; min-width: 28px; align-items: center; justify-content: center; border-radius: 999px; background: var(--ink); color: var(--surface); font-size: 14px; font-weight: 700; padding: 0 6px; }
-.evs-cmp { display: inline-flex; width: 44px; height: 44px; align-items: center; justify-content: center; border-radius: 10px; border: 2px solid var(--line-strong); background: var(--surface); color: var(--ink); font-size: 22px; font-weight: 700; line-height: 1; cursor: pointer; }
-.evs-cmp[aria-pressed="true"] { border-color: var(--ink); background: var(--sunflower-tint); }
-.evs-cmp[aria-disabled="true"] { opacity: 0.6; cursor: not-allowed; }
-/* "Also worth a look" and no-price rows (T-179): compact layout — phones put price + winter on their
-   own line so the name keeps its width at 360 px (also with wider letters), then reason + See listings below. */
-.evs-lrow { display: grid; grid-template-columns: 1.75rem auto minmax(0, 1fr) 2.75rem; grid-template-areas: "rank car car act" ". price winter winter" ". why why why"; gap: 4px 12px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 15px; }
-@media (min-width: 640px) {
-  .evs-lrow { grid-template-columns: 1.75rem minmax(0, 1fr) auto auto 2.75rem; grid-template-areas: "rank car price winter act" ". why why why ."; }
+.evs-bar__fill {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--action);
 }
-.evs-lrow__rank { font-weight: 700; color: var(--ink-2); }
-/* T-180: closest cars carry no place number, so no rank column. Phones: name and compare on top,
-   price and winter range on their own line, what it misses below (the name keeps the full width). */
-.evs-lrow--closest { grid-template-columns: auto minmax(0, 1fr) 2.75rem; grid-template-areas: "car car act" "price winter winter" "miss miss miss" "gate gate gate"; }
-@media (min-width: 640px) {
-  .evs-lrow--closest { grid-template-columns: minmax(0, 1fr) auto auto 2.75rem; grid-template-areas: "car price winter act" "miss miss miss miss" "gate gate gate gate"; }
+.evs-bar__fill--emerald {
+  background: var(--meadow);
 }
-.evs-lrow .evs-rank { background: none; color: var(--ink-2); padding: 0; min-width: 0; height: auto; }
-.evs-btn-out { display: inline-flex; min-height: 44px; align-items: center; gap: 6px; border: 2px solid var(--ink); border-radius: 10px; padding: 8px 16px; font-weight: 700; color: var(--ink); background: var(--surface); text-decoration: none; }
-.evs-btn-out:hover { background: var(--paper-sea); }
-/* On the results the hero ends with its own "Show all cars" box (with the answers): hide the
-   landing's plain one below it, so there is one, also when the step changes without a reload. */
-.evs-hero[data-step="results"] ~ .evs-allcars { display: none; }
-/* T-131: the landing's "Popular used EVs" belongs to the questions, not to a shortlist. */
-.evs-hero[data-step="results"] ~ .evs-popular { display: none; }
+.evs-bar__fill--ink {
+  background: var(--ink-2);
+}
+
+/* ── Compare toggle & outline buttons ─────────────────────────────────────────────────────── */
+.evs-cmp {
+  display: inline-flex;
+  min-width: 44px;
+  height: 44px;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border-radius: 10px;
+  border: 1.5px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0 12px;
+}
+.evs-cmp:hover:not([aria-disabled="true"]) {
+  border-color: var(--ink);
+}
+.evs-cmp[aria-pressed="true"] {
+  border-color: var(--action);
+  background: color-mix(in srgb, var(--action) 12%, var(--surface));
+  color: var(--action);
+}
+.evs-cmp[aria-disabled="true"] {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.evs-btn-out {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 6px;
+  border: 1.5px solid var(--line-strong);
+  border-radius: 10px;
+  padding: 8px 16px;
+  font-weight: 600;
+  color: var(--ink);
+  background: var(--surface);
+  text-decoration: none;
+}
+.evs-btn-out:hover {
+  border-color: var(--ink);
+  background: var(--surface-sunk);
+}
+
+/* ── Slide-over provenance drawer ─────────────────────────────────────────────────────────── */
+.evs-drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background: rgba(14, 16, 19, 0.5);
+  display: flex;
+  justify-content: flex-end;
+}
+.evs-drawer {
+  width: min(100%, 28rem);
+  height: 100%;
+  overflow-y: auto;
+  background: var(--surface);
+  color: var(--ink);
+  border-left: 1px solid var(--line);
+  box-shadow: var(--shadow-lift);
+  padding: 24px;
+}

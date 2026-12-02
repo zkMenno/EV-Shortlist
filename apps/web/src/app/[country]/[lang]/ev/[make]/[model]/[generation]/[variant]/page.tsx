@@ -23,6 +23,8 @@ import { COMPARE_MAX } from "@/lib/compare-store";
 import { formatYears } from "@/lib/format";
 import { seeListings } from "@/lib/listings";
 import { SPEC_FIELDS, SPEC_GROUPS, timelineOrder } from "@/lib/spec-diff";
+import { generationPhoto } from "@/lib/photos";
+import { CarDecisionHero } from "../../../../_components/CarDecisionHero";
 import { Registrations } from "../../../../_components/Registrations";
 import { FieldLabel, SpecValue } from "../../../../_components/SpecValue";
 import { VariantActions } from "../../../../_components/VariantActions";
@@ -59,6 +61,7 @@ export default async function VariantPage({ params }: Props) {
   const modelName = `${row.make_name} ${row.model_name}`;
   const name = `${modelName} ${row.variant_name}`;
   const gen = ctx.cat.generation(row.generation_id);
+  const photo = generationPhoto(gen);
   const siblings = timelineOrder(generationRows(all, make, model, generation)).filter((r) => r.variant_id !== row.variant_id);
 
   return (
@@ -74,12 +77,12 @@ export default async function VariantPage({ params }: Props) {
       />
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">{name}</h1>
-          <p className="mt-1 flex flex-wrap items-center gap-2 text-slate-800">
+          <h1 className="text-2xl font-bold tracking-[-0.03em] sm:text-3xl">{name}</h1>
+          <p className="mt-1 flex flex-wrap items-center gap-2 text-[var(--ink-2)]">
             <span>{row.generation_name}</span>
             <span className="tabular-nums">· {formatYears(row.year_start, row.year_end, t("years.now"))}</span>
             <YearsBadge ctx={ctx} status={yearsStatus(gen?.uncertain ?? !!row.generation_uncertain, gen?.years_corroboration)} yearStart={gen?.year_start ?? row.year_start} yearEnd={gen ? (gen.year_end ?? null) : (row.year_end ?? null)} />
-            <span className="rounded border border-slate-400 px-1 text-xs">
+            <span className="rounded border border-[var(--line-strong)] px-1.5 py-0.5 text-xs">
               {t("variant.quality", { tier: t(`tier.${row.quality_tier}`) })}
             </span>
             <TermInfo term={ctx.tax.terms["quality-tier"]} base={ctx.base} text={ctx.termText} />
@@ -97,6 +100,8 @@ export default async function VariantPage({ params }: Props) {
           }}
         />
       </div>
+
+      <CarDecisionHero ctx={ctx} row={row} photo={photo} alt={name} testId="variant-photo" />
 
       <div className="mt-8 flex flex-wrap items-center justify-between gap-2">
         <h2 className="text-xl font-semibold">{t("variant.specs")}</h2>
