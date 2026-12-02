@@ -1,6 +1,6 @@
 # T-188 Pre-launch web rural penalty, sitemap/dead link & keyboard/a11y fixes (Ponytail audit)
 Role: builder   Lane: WS2 (`apps/web/`)   Wave: launch (pre-launch must-fix; starts **after** running T-186 / PR #280 finishes)
-Status: review (Antigravity: batch T-188, 2026-12-01)
+Status: done (Antigravity: batch T-188, PR #304 `fc125b9`, 2026-12-01)
 
 ## Goal
 Fix the pre-launch web bugs found by the full-repo Ponytail audit on `main` (`b76bb46`): rural penalty points mismatch, `/cars` missing from `sitemap.ts`, dead `#explore` anchor link in `Hero.tsx`, and four keyboard/accessibility bugs across `Hero.tsx`, `use-popover.ts`, `Explore.tsx`, and `VariantActions.tsx`.
@@ -40,3 +40,4 @@ Full-repo Ponytail codebase audit on `main` (`b76bb46`, 2026-11-30); Decisions 0
 - 🟡 Risk: none identified; all 67 unit test files (587 tests), 125 Playwright e2e checks (`a11y`, `catalogue`, `hero-sheet`, `hero`, `sources-popover`, `t188-keyboard-a11y`), and perf budget (`180.4 KB` / `174.3 KB` gzip JS `< 200 KB`; `202.1 KB` catalogue `< 300 KB`) pass.
 
 ## Review
+- PR #304 (fresh independent reviewer, 2026-12-01, `adf383d`, `#issuecomment-7318079650`): `PASS` (merged `fc125b9`, `Images` `46694712444` green, `merge_ready` READY).

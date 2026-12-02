@@ -1,6 +1,6 @@
 # T-179 Hero results: cards 6–10, the count line, a stale feature-map row
 Role: builder   Lane: WS2 (apps/web Hero, e2e/feature-map.yaml)   Wave: launch (A-37 S6, S7, S9; should-fix)
-Status: doing (Antigravity: batch T-179, 2026-12-01)
+Status: done (Antigravity: batch T-179, PR #305 `746651f` + gate #306 `2e5ecf9`, 2026-12-01)
 
 ## Goal
 Every top-10 card explains itself and links out, the count line matches the list, and the feature map can pass.
@@ -27,3 +27,4 @@ Ranking rules (T-138).
 - PR #305 (`3b0455b`): Fresh independent review PASS — `R0–R3, D6, D8, D10: pass (3b0455b)` (https://github.com/zkMenno/EV-Shortlist/pull/305#issuecomment-7322803053).
 
 
+- PR #306 (`92b0eb4`, gate-only): Fresh independent review PASS — `R0–R3: pass` (`#issuecomment-7323183200`, merged `2e5ecf9`, `Images` `46728938148` green).

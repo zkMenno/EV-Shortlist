@@ -1,6 +1,6 @@
 # T-175 Car pages: Nerd level, used-price source and date, licence per number
 Role: builder   Lane: WS2 (apps/web/src/app/[country]/[lang]/ev, Num popover) (+ WS0 if `FieldProvenance` needs a retrieval date)   Wave: launch (A-37 S2, should-fix; A-36 S1)
-Status: review (Antigravity: batch T-175, 2026-12-01)
+Status: done (Antigravity: batch T-175, PR #309 `ccf7398`, 2026-12-01)
 
 ## Goal
 Every number on a car page traces to source, date and licence on demand, the way Explore and the hero already do.
@@ -26,3 +26,4 @@ Fixing wrong citations (T-139).
 - **Ponytail note:** 🟢 Reused `useLevel`/`LevelGate`/`LevelNum`, `curveDescription` in `price-how.ts`, and `usePopover` (with T-183 hover grace period). Skipped modifying `packages/schema` (WS0 lane) and skipped touching hero scoring.
 
 ## Review
+- PR #309 (fresh independent reviewer, 2026-12-01, `ed79ba0`, `#issuecomment-7326425635`): `PASS WITH NITS` (merged `ccf7398` after `origin/main` update `b37c4ed`, CI `46768367920` green, `Images` `46769883690` green).

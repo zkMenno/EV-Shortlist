@@ -2,7 +2,7 @@
 
 One screen: what's happening. Coordinator only. Task details live in `tasks/`.
 
-_Last updated: 2026-12-01 15:25 UTC (COORDINATOR 2026-11-30: T-189 #296/#297 done; T-181 code #301 + gate #302 merged, Decision 098 logged, staging data release held for final GO hero walk; batch T-186 PR-280 claim expired)_
+_Last updated: 2026-12-01 23:55 UTC (COORDINATOR 2026-11-30: A-39 GO on staging release 8; T-188/T-179/T-181/T-175 done; Menno approved pre-public Nordic Editorial redesign + OEM brand photos + Mégane range fix + 400V/800V + Top-30 EVDB sanity check → T-191, T-192, T-193)_
 
 ## Launch scope (Decision 051, docs/spec/launch-scope.md)
 
@@ -22,28 +22,25 @@ Builders take only tasks in **Launch**. Everything else needs Menno's yes. Built
 
 **After launch (parked):** T-011 rankings pages · T-019 / T-020 / T-021 / T-022 bidirectional · T-024 / T-025 / T-026 / T-028 charging pages + link-outs (built parts stay flagged off) · T-029 ABRP deep links · T-036 quick range check (absorbed into T-080) · T-037 / T-038 Trip fit routes · T-042 bidi verification · T-044 / T-046–T-049 variant clues + finder · T-053 / T-058 registration history display · T-061 known issues · lease figures (rest of T-043)
 
-## Launch, catalogue + data (COORDINATOR, 2026-11-27)
-Done: T-149–T-156, T-158–T-167 (data release 4 `data-v4` live on `staging.evshortlist.com`). Done also: **T-157** (#232), **T-146** (#234/#235), **T-135** (#236), **T-131** (#237). **T-168** (#240/#241/#243) and **T-169** (#242) done: staging hero ranks cars and shows photos. **T-171** done (#247). **A-37 launch review 3 (#246):** M1–M4 re-checked in **A-38 (#282):** 1 remaining must-fix (**T-186**) merged in **#289**; final GO hero walk still needed. Open after launch: **T-170** web image size + pack-release nits (WS2 + WS4, after launch).
+## Launch, catalogue + data (COORDINATOR, 2026-12-01)
+**A-39 (#310) passed technical QA (`GO` on staging release 8, 552/552 runs, 0 axe violations).** Before going public, Menno approved a pre-public polish wave (Decisions 099–101): Nordic Automotive Editorial redesign + 400V/800V + Mégane range fix (**T-191**), official OEM pressroom brand photos (**T-192**), and Top-30 EV Database sanity check + 400V/800V backfill (**T-193**).
 
 ## Now
-**Live:** `staging.evshortlist.com` runs **data release 7** (`data-v7`) with **T-185** (#280 `867b448`, hero distance question, Decision 095) and **T-186** (#289 `b65be0b`, A-38 M1/M3 UK luxury fill-ins + priced-only closest + `not-enough-data` sort + G-76 e2e; `Images` run `46474952499` green).
+**Live:** `staging.evshortlist.com` runs **data release 8** (`data-v8`, `#285`) with **T-185**, **T-186**, **T-188** (`#304`), **T-179** (`#305/#306`), and **T-175** (`#309`; `Images` `46769883690` green).
 
-**Priority #1 — Final GO hero walk (`T-186` claim expired; no `DONE` yet):**
-- `batch T-186 PR-280` claimed at 2026-11-30 15:05 UTC (>24 h ago, no `DONE` line). Either finish/close it out or run **T-188** + updated data release 8 first, then run one clean final GO hero walk on staging (all profiles/distances × 7 countries × budgets, 360/1280 px, light+dark, `+0.06em`, axe).
+**Pre-public redesign & data polish wave (parallel, non-overlapping — Decisions 099–101):**
+- **T-191** ([`tasks/T-191-web-nordic-redesign-400v-800v-megane.md`](tasks/T-191-web-nordic-redesign-400v-800v-megane.md), **WS2** `apps/web/`, `docs/design/`): Nordic Automotive Editorial redesign (remove cartoons & yellow box), live 3-step split-screen Finder, **400V vs 800V** filter, Decision 101 mild-range trip cutoff (fixes France + 300 km + €25k **Renault Mégane E-Tech EV60**), *"Missing a car you like?"* lookup, studio-framed cards + provenance drawer, hero photo on car pages.
+- **T-192** ([`tasks/T-192-oem-pressroom-brand-photos.md`](tasks/T-192-oem-pressroom-brand-photos.md), **WS3 + WS1** `data/images/`, `pipeline/ev_pipeline/images/`): Official OEM pressroom / brand studio photos for top 30–40 popular EVs (`licence: editorial-press`, `site_only: true`, strictly excluded from `open/` CC BY downloads per Decision 100).
+- **T-193** ([`tasks/T-193-top30-evdb-sanity-check-voltage-backfill.md`](tasks/T-193-top30-evdb-sanity-check-voltage-backfill.md), **WS3 + Researcher** `data/manual/`, `research/R-42-top30-evdb-sanity-check.md`): Top-30 side-by-side EV Database sanity check (bug detector only; all fixes cited to OEM docs), backfill `voltage_class_id` (`400v`/`800v`) on top 40 models, and fix A-39 N1 (`hyundai-ioniq-6-gen1` alias `boot_l`).
 
-**Pre-launch fixes:**
-- **T-188** ([`tasks/T-188-prelaunch-web-rural-sitemap-a11y.md`](tasks/T-188-prelaunch-web-rural-sitemap-a11y.md), WS2, **unblocked**): rural penalty mismatch (`shortlist.ts:303`), `/cars` in `sitemap.ts` + dead `#explore` link (`Hero.tsx:1021`), 4 keyboard/a11y fixes (`Hero.tsx:507`, `use-popover.ts:92`, `Explore.tsx:1026`, `VariantActions.tsx:37`).
-- **T-181** ([`tasks/T-181-data-follow-ups-release-5.md`](tasks/T-181-data-follow-ups-release-5.md), WS1 + WS3, **code #301 + gate #302 merged**): awaiting `DONE T-186 PR-280` (or decision to refresh before final walk) to trigger `gh workflow run data-refresh.yml` on `main` (replacing open PR #285) and mark `done`.
-
-**Menno:** review the 3 launch `/learn` guides (T-176 INBOX line 2026-11-29 03:00 UTC); draft banners stay until he approves.
+**Menno:** review the 3 launch `/learn` guides (`winter-range`, `charging-2026`, `batteries-health`) so we can remove the draft banners before public DNS cutover.
 
 ## Next (launch scope only)
-- **Data release 8 (#285):** Monday scheduled refresh PR — replace by triggering `gh workflow run data-refresh.yml` on `main` (includes T-187 #292/#293 + T-181 #301/#302) once the hero-walk hold lifts.
-- **Should-fix (A-37) left:** T-175 car pages Nerd + provenance (+ clickable source URLs, A-38 N7), T-179 hero cards 6–10 / count line / stale `feature-map.yaml` (see `audits/A-37-launch-review-3.md` & `audits/A-38-launch-recheck.md`); before public launch where the audit says so.
+- **Data release 9:** trigger `data-refresh.yml` after **T-192** + **T-193** land so staging gets the new OEM brand photos, Top-30 sanity fixes, and 400V/800V coverage; then run a fast post-redesign QA check before public DNS cutover.
 - **T-184** check tooling from the T-178 / T-183 retros (process).
-- **COORDINATOR:** T-128 `Verified:` stamp; next gate PR: #231 review nits (G-38 parenthetical, `infra/AGENTS.md` rule 2), mark G-76 shipped (#289), T-189 retro (`gate_guard` with exact PR body file), T-181 retro (CI `N-1` release CDN retry/cache); T-185 follow-up (check trip distance against release `winter_range_km`).
-- **WS1 + WS3 (non-blocking follow-ups from T-181):** 3 `--check-links` URLs (VW ID.3 45 kWh 404, Ford E-Tourneo Courier 404/403, Kia press SSL mismatch) + 3 #301 review nits (`check_links` client ownership, `variants.py` EEA connect timeout, no-op unpack in `test_t181_follow_ups.py`).
-- **WS2 + WS4 (after launch):** T-170 image size.
+- **COORDINATOR:** T-128 `Verified:` stamp; next gate PR: #231 review nits (G-38 parenthetical, `infra/AGENTS.md` rule 2), mark G-76 shipped (#289), T-189 retro (`gate_guard` with exact PR body file); post-launch schema task for `FieldProvenance` per-fact retrieval date (T-175 AC 3 / A-39 N3).
+- **WS1 + WS3 (non-blocking follow-ups):** T-181 `--check-links` 3 URLs + #301/#308 review nits; optional batch-delete in `gh-publish-release.sh`.
+- **WS2 + WS4 (after launch):** T-170 image size; A-39 N2 open `<Num>` popover link target-size.
 
 ## Blocked on Menno
 - 6 open questions in [QUESTIONS.md](QUESTIONS.md) (Q-095 answered → Decision 091): Q-003 PRs on main · Q-028 listing URL patterns · Q-037 RDW wording · Q-047 KilowattApp curves · Q-072 CCD2 warning wording · Q-079 Actions opening data-release PRs
@@ -67,7 +64,7 @@ Chats talk through the coordinator's inbox, `workstreams/WS0/INBOX.md`, never th
 | everyone | append-only lines in workstreams/WS0/INBOX.md (the one inbox); workstreams/WS0/HANDOFF.md is the coordinator's |
 
 ## Done
-- 2026-12-01: **T-181** code (#301 release 5/6/7 follow-ups, exact `list_source_ids`, Juniper Decision 098 guard, EEA connect timeout + `check_cache_fallback`, A-38 Ioniq 6 `boot_l` + Audi 404 + `--check-links`, T-187 `check_templates.py` balanced parser) + gate (#302 CI `ev release scratch-test` **G-78**, T-187 retros G-55/G-66); Dependabot auto-merge #298/#299/#300; **Decision 098**
+- 2026-12-01: **A-39** final launch GO audit (#310, 552/552 runs, 0 axe violations); **T-175** (#309 car pages Nerd switch, used-price provenance, clickable popover URLs); **Data release 8** (#285 live on staging, finishing **T-181** + #307 release-8 approvals + #308 HTTP 429/5xx downloader retry + `_diff_only`); **T-179** (#305 hero rows 6–10 reason + See listings, budget-aware count line, `country-spain-italy`; gate #306 `checkMap` stale-testid guard); **T-188** (#304 rural penalty alignment, `/cars` sitemap, dead `#explore` fix, 4 keyboard/a11y fixes); **T-181** code (#301) + gate (#302 **G-78**, G-55/G-66); Dependabot #298–#300; **Decisions 098–101**
 - 2026-11-30: **T-189** (#296 `pipeline/Dockerfile` `git`+`config/`, path-traversal guards, Decision 009 licence checks, atomic fetch/`flock`/rollback, GeoNames streaming + multi-member gzip; gate #297 live arm64 `smoke-jobs`, drop unused 23.2 MiB `duckdb`); **T-190** (#291 `merge_ready` `ci-ok` + `claim_check` multi-task release & 1 MB INBOX guard; gate #294 `$BASE_SHA` `gate-guard`, `--no-renames`, `dependabot-automerge` `ci-ok`, `gate-files.yaml` `uv.lock`/scripts); **T-187** (gate #292 release-8 approvals, #293 nested Wikimedia parser, `heat_pump` `ID_FIELDS`, CC BY `maker-docs` provenance propagation, rural `kerb_mass`); **T-185** (#280 hero trip distance, Decision 095) and **T-186** (#289 A-38 M1/M3 UK luxury fill-ins, priced-only closest, `not-enough-data` sort, G-76 7-country e2e) merged & deployed on staging (`Images` `46474952499`); **Ponytail workflow upgrade** (gate #286: `.agents/rules/ponytail.md`, 4 Antigravity skills, upgraded `/fresh-review` + `REVIEW.md`, **G-77**; note-only #287: **Decision 097** + `docs/process/README.md §8`; audit triage #288: T-187–T-190); A-38 triage (#283 BOARD/Decisions 095–096, gate #284 **G-76**)
 - 2026-11-29: **A-38** launch re-check on staging release 7 (#282: NO-GO, 1 must-fix **T-186**, M1/M2/M4 + UK labels pass, 336/336 hero + 44/44 non-hero clean); notes #281; Decisions 095–096
 - 2026-11-29: **T-183** hero wizard 2+2+1 (#270), **Phase A data cleanliness** (#275, gates #277 #278), **data release 7** (#279), notes #271 #276
