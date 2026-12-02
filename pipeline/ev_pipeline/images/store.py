@@ -310,10 +310,23 @@ def fetch_originals(
                         f"429 from {r.url.host}, retry-after {r.headers.get('retry-after', '?')} s"
                     )
                 r.raise_for_status()
-                ctype = r.headers.get("content-type", "").split(";")[0].strip()
-                if not ctype.startswith("image/"):
-                    raise ValueError(f"not an image ({ctype or 'no content type'})")
+                ctype = r.headers.get("content-type", "").split(";")[0].strip().lower()
                 body = r.content
+                if not ctype.startswith("image/"):
+                    if ctype in {"binary/octet-stream", "application/octet-stream"}:
+                        from PIL import Image, UnidentifiedImageError
+
+                        try:
+                            with Image.open(io.BytesIO(body)) as probe:
+                                fmt = (probe.format or "").upper()
+                        except UnidentifiedImageError:
+                            fmt = ""
+                        if fmt in {"JPEG", "PNG", "WEBP"}:
+                            ctype = f"image/{fmt.lower()}"
+                        else:
+                            raise ValueError(f"not an image ({ctype or 'no content type'})")
+                    else:
+                        raise ValueError(f"not an image ({ctype or 'no content type'})")
             except RateLimited as e:
                 # stop: everything not yet fetched waits for the next run
                 for rest in photos[photos.index(ph) :]:

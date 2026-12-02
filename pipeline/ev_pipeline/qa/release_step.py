@@ -167,8 +167,20 @@ def finish_release(
             msg += "\n" + "\n".join(summary_md(doc.get("release_diff") or None)[:40])
         raise ReleaseError(msg)
     doc["open_data"] = write_open_bundle(catalogue, registry, out_dir, registration_order(data_dir))
+    from ev_pipeline.qa.checks import check_open_licence_separation
     from ev_pipeline.qa.source_ids import attribution_gaps
 
+    sep = check_open_licence_separation(out_dir / "open", catalogue)
+    doc["checks"][sep.id] = sep.to_dict()
+    if sep.status == "fail":
+        doc["status"] = "fail"
+        doc["blocking_failures"] = [*doc.get("blocking_failures", []), sep.id]
+        review = data_dir / "review"
+        review.mkdir(parents=True, exist_ok=True)
+        (review / "qa.json").write_text(json.dumps(doc, indent=1) + "\n", encoding="utf-8")
+        (review / "qa.md").write_text(_qa_md(doc), encoding="utf-8")
+        shutil.rmtree(out_dir, ignore_errors=True)
+        raise ReleaseError(f"release QA failed (blocking): {sep.id}: {sep.summary}")
     gaps = attribution_gaps(out_dir / "open")  # T-139 (A-37 S8): every CSV source credited
     if gaps:
         shutil.rmtree(out_dir, ignore_errors=True)

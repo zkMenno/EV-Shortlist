@@ -7,7 +7,12 @@ import json
 from pathlib import Path
 from typing import Any
 
-from ev_pipeline.images.photos import licence_allowed, template_matches
+from ev_pipeline.images.photos import (
+    EDITORIAL_CREDIT_RE,
+    EDITORIAL_PRESS_LICENCE,
+    licence_allowed,
+    template_matches,
+)
 from ev_pipeline.images.store import IMAGES_DIR
 from ev_pipeline.qa.checks import Check
 
@@ -73,14 +78,21 @@ def image_problems(catalogue: dict[str, Any], release_dir: Path | None = None) -
         if img is None:
             continue
         gid = g.get("id", "?")
-        if not licence_allowed(str(img.get("source")), str(img.get("licence"))):
+        source = str(img.get("source"))
+        licence = str(img.get("licence"))
+        credit = str(img.get("credit") or "").strip()
+        if not licence_allowed(source, licence):
             out.append(
                 f"{gid}: licence {img.get('licence')!r} not allowed for {img.get('source')!r}"
             )
         if template_rule_applies(catalogue) and (why := _template_problem(gid, img)):
             out.append(why)
-        if not str(img.get("credit") or "").strip():
+        if not credit:
             out.append(f"{gid}: no credit line")
+        elif licence == EDITORIAL_PRESS_LICENCE and not EDITORIAL_CREDIT_RE.match(credit):
+            out.append(f"{gid}: editorial-press credit {credit!r} must match '© <Brand> Press'")
+        if licence == EDITORIAL_PRESS_LICENCE and not str(img.get("make_id") or "").strip():
+            out.append(f"{gid}: editorial-press photo missing make_id")
         if not img.get("page_url") or not img.get("retrieved_at"):
             out.append(f"{gid}: source URL or retrieval date missing")
         files = img.get("files") or []
@@ -100,7 +112,10 @@ def check_images(catalogue: dict[str, Any], release_dir: Path | None = None) -> 
     problems = image_problems(catalogue, release_dir)
     return Check(
         id="images",
-        title="Car photos: licence, file-page template, credit, stored files (Decisions 081, 083)",
+        title=(
+            "Car photos: licence, file-page template, credit, stored files "
+            "(Decisions 081, 083, 100)"
+        ),
         blocking=True,
         status="fail" if problems else "pass",
         summary=(f"{len(problems)} problem(s) in {n} photo(s)" if problems else f"{n} photo(s) ok"),

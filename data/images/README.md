@@ -8,17 +8,21 @@ Car photos: one per generation (Decision 081, T-133). Owner: WS3. WS1 downloads 
 | `photos.yaml` | Per generation: chosen photo, page URL, file URL, licence (SPDX-style), author, credit line, retrieval date (T-134 contract) |
 | `tools/` | How the Commons photos were found: search, rules, contact sheets, choices |
 
-## Coverage (2026-11-17)
+## Coverage (2026-12-02, T-192 / Decision 100)
 
 | | Generations | Share |
 |---|---|---|
 | Seed generations (all, 35 makes) | 122 | 100 % |
 | With a photo | **120** | **98 %** |
-| from maker press | 0 | 0 % (no maker's terms allow our use: 13 not allowed, 22 unclear) |
-| from Wikimedia Commons | 120 | 98 % |
-| Missing | 2 | `volvo-ex50-gen1`, `xpeng-l05-gen1` (not on sale yet; no Commons photo) |
+| from maker press (`editorial-press`, top popular EVs) | **38** | **31 %** |
+| from Wikimedia Commons (long tail) | **82** | **67 %** |
+| Missing | 2 | `volvo-ex50-gen1`, `xpeng-l05-gen1` (not on sale yet; no photo) |
 
-Licences (2026-11-18): CC BY-SA 4.0 (80), CC BY 2.0 (12), CC BY 4.0 (11), CC BY 3.0 (6), CC BY-SA 3.0 (5), CC0 (3), CC BY-SA 3.0 DE (2), public domain `PD-self` (1).
+## How the OEM pressroom photos were chosen (T-192, Decision 100)
+
+1. For the top popular European EVs in `config/popularity.yaml`, we sourced clean official 3/4 exterior studio or press shots directly from OEM pressrooms and official brand media kits (`source: press`, `licence: editorial-press`, `site_only: true`, `usage_scope: website-editorial-only`, credit `© <Brand> Press`).
+2. Every candidate was downloaded with the pipeline's `USER_AGENT` and visually inspected on contact sheets to reject stage/event photos, billboards, badges, crops, or wrong generations.
+3. Existing verified Wikimedia Commons photos remain untouched for the long tail.
 
 ## How the Commons photos were chosen
 
@@ -32,5 +36,5 @@ Rebuild offline: `python3 -I data/images/tools/build_photos.py` uses the committ
 ## Rules
 
 - Never hotlink: WS1 downloads `file_url` once into our storage (T-134). Nothing here is downloaded into git (data rule 4).
-- CC BY-SA photos keep their licence and are excluded from the CC BY open-data download (data rule 3).
-- A maker's press photos are used only when `press-terms.yaml` says `allowed` (written permission or terms that name our use). Asking a press office is an email in Menno's name: draft only.
+- **Hard licence separation (Data rule 3, Decision 100):** `editorial-press` OEM photos (`site_only: true`, `usage_scope: website-editorial-only`) and CC BY-SA photos are strictly excluded from the CC BY 4.0 open-data download (`open/`), enforced by a blocking QA check and unit tests.
+- Official OEM pressroom photos carry `licence: editorial-press`, `make_id`, `source_url`, `retrieved_at`, and credit `© <Brand> Press` (Decision 100). All other `press` licences still require `press-terms.yaml` `verdict: allowed`.

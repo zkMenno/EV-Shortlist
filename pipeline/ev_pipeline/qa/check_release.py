@@ -21,7 +21,13 @@ from typing import Any
 import pyarrow.parquet as pq
 
 from ev_pipeline.images.qa import check_images
-from ev_pipeline.qa.checks import Check, check_licence_gate, check_provenance, impossible_values
+from ev_pipeline.qa.checks import (
+    Check,
+    check_licence_gate,
+    check_open_licence_separation,
+    check_provenance,
+    impossible_values,
+)
 from ev_pipeline.release.gate import load_registry
 
 REQUIRED_FILES = ("catalogue.json", "facts.parquet")
@@ -100,6 +106,8 @@ def check_release(release_dir: Path, data_dir: Path) -> dict[str, Any]:
         check_licence_gate(catalogue, facts, registry, charging),
         check_images(catalogue, release_dir),
     ]
+    if (release_dir / "open").is_dir():
+        checks.append(check_open_licence_separation(release_dir / "open", catalogue))
     # T-123: the committed release against N-1 under today's approved_changes.yaml.
     from ev_pipeline.release.differ import release_diff_check
 

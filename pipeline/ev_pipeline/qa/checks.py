@@ -34,6 +34,7 @@ from __future__ import annotations
 import math
 from collections import Counter, defaultdict
 from dataclasses import asdict, dataclass, field
+from pathlib import Path
 from typing import Any
 
 from ev_pipeline.merge.policy import Policies
@@ -697,4 +698,96 @@ def check_cache_fallback(refresh: dict[str, Any] | None) -> Check:
         "pass",
         "all refreshed sources live (0 cache fallbacks)",
         {"sources": []},
+    )
+
+
+_IMAGE_SUFFIXES = frozenset({".webp", ".jpg", ".jpeg", ".png", ".avif", ".gif"})
+_FORBIDDEN_OPEN_COLUMNS = frozenset(
+    {"image", "image_url", "images", "photo", "photo_url", "file_url"}
+)
+_FORBIDDEN_OPEN_TOKENS = ("editorial-press", "maker-press-photos", "website-editorial-only")
+
+
+def check_open_licence_separation(open_dir: Path, catalogue: dict[str, Any] | None = None) -> Check:
+    """Data rule 3 / Decision 100 (T-192): blocking QA check proving zero editorial-press
+    (or any car photo) files, URLs, or attribution rows leak into the CC BY 4.0 `open/` bundle."""
+    import csv
+    import json
+
+    errors: list[str] = []
+    if not open_dir.is_dir():
+        errors.append(f"open data folder missing: {open_dir}")
+    else:
+        for p in sorted(open_dir.rglob("*")):
+            rel = p.relative_to(open_dir).as_posix()
+            if p.is_dir() and p.name == "images":
+                errors.append(f"forbidden images/ directory inside open/: {rel}")
+            elif p.is_file() and p.suffix.lower() in _IMAGE_SUFFIXES:
+                errors.append(f"image file leaked into open/: {rel}")
+
+        editorial_urls: set[str] = set()
+        editorial_paths: set[str] = set()
+        for g in (catalogue or {}).get("generations") or []:
+            img = g.get("image")
+            if isinstance(img, dict) and img.get("licence") == "editorial-press":
+                for k in ("file_url", "page_url"):
+                    if img.get(k):
+                        editorial_urls.add(str(img[k]))
+                for f in img.get("files") or []:
+                    if isinstance(f, dict) and f.get("path"):
+                        editorial_paths.add(str(f["path"]))
+
+        csv_path = open_dir / "variants.csv"
+        if csv_path.is_file():
+            csv_text = csv_path.read_text(encoding="utf-8")
+            header = next(csv.reader(csv_text.splitlines()), [])
+            bad_cols = sorted(c for c in header if c.lower() in _FORBIDDEN_OPEN_COLUMNS)
+            if bad_cols:
+                errors.append(f"variants.csv carries forbidden image column(s): {bad_cols}")
+            for tok in _FORBIDDEN_OPEN_TOKENS:
+                if tok in csv_text:
+                    errors.append(f"variants.csv contains forbidden token {tok!r}")
+            for needle in sorted(editorial_urls | editorial_paths):
+                if needle in csv_text:
+                    errors.append(f"variants.csv leaks editorial-press asset {needle!r}")
+
+        json_path = open_dir / "variants.json"
+        if json_path.is_file():
+            json_text = json_path.read_text(encoding="utf-8")
+            for tok in _FORBIDDEN_OPEN_TOKENS:
+                if tok in json_text:
+                    errors.append(f"variants.json contains forbidden token {tok!r}")
+            for needle in sorted(editorial_urls | editorial_paths):
+                if needle in json_text:
+                    errors.append(f"variants.json leaks editorial-press asset {needle!r}")
+            try:
+                doc = json.loads(json_text)
+            except ValueError as e:
+                errors.append(f"variants.json unreadable: {e}")
+            else:
+                for sid in ("maker-press-photos", "wikimedia-commons"):
+                    if sid in (doc.get("sources") or []):
+                        errors.append(f"variants.json sources lists photo source {sid!r}")
+                for row in doc.get("rows") or []:
+                    if isinstance(row, dict):
+                        bad_keys = sorted(k for k in row if k.lower() in _FORBIDDEN_OPEN_COLUMNS)
+                        if bad_keys:
+                            errors.append(f"variants.json row carries forbidden key(s): {bad_keys}")
+                            break
+
+        attr_path = open_dir / "ATTRIBUTION.md"
+        if attr_path.is_file():
+            for line in attr_path.read_text(encoding="utf-8").splitlines():
+                if line.startswith("|") and (
+                    "`maker-press-photos`" in line or "editorial-press" in line
+                ):
+                    errors.append(f"ATTRIBUTION.md table lists editorial-press source: {line[:80]}")
+
+    return Check(
+        "open_licence_separation",
+        "Open data CC BY 4.0 separation (Data rule 3, Decision 100)",
+        True,
+        "fail" if errors else "pass",
+        f"{len(errors)} leak(s) in open/" if errors else "0 editorial-press/photo leaks in open/",
+        {"errors": _capped(errors), "error_count": len(errors)},
     )
