@@ -1,0 +1,47 @@
+# T-193 (batch T-193 sanity-voltage, 2026-12-02): OEM-cited nominal/operating pack voltage
+# facts to backfill `voltage_class_id` across the top 40+ popular generations so the T-191
+# 400V/800V filter covers >= 95% of popular EVs (paired with platform/class links in
+# data/seed/variant_links.yaml for models where OEMs publish architecture class rather than
+# an exact nominal volt figure).
+# Source `manual` (Decisions 068, 087): single facts per car, never a whole spec table.
+schema: manual-facts/v1
+entered_by: ws3 (agent, batch T-193)
+facts:
+# --- Volvo EX30 (rank 17, 4 variants): 400 V operating voltage ---
+- generation_id: volvo-ex30-gen1
+  field: voltage_nominal_v
+  value: 400
+  unit: V
+  source_url: https://www.volvocars.com/at/media/press-releases/2BE73183A8568D33/
+  source_name: "Volvo Cars Media Austria, 'Der Volvo EX30 auf einen Blick' (1 October 2023, volvocars.com)"
+  retrieved: 2026-12-02
+  quote: 'Lithium-Ionen-Batterie mit max. 400 Volt Betriebsspannung und 69 kWh Speicherkapazität'
+  locator: "Powertrain technical summary (Single Motor Extended Range & Twin Motor Performance AWD)"
+  confidence: high
+  notes: 400 V class electrical architecture across all EX30 gen1 variants; derives voltage_class_id=400v.
+
+# --- BMW iX1 xDrive30 (rank 24, 1 variant): 286 V nominal (400V-class override in variant_links.yaml) ---
+- variant_id: bmw-ix1-gen1-xdrive30
+  field: voltage_nominal_v
+  value: 286
+  unit: V
+  source_url: https://newsroom.bmwgroup.com/apac/the-first-ever-bmw-ix1-and-bmw-x1-m35i-xdrive-now-available-in-singapore/
+  source_name: "BMW Group Newsroom APAC, 'The first-ever BMW iX1 and BMW X1 M35i xDrive specifications' (newsroom.bmwgroup.com)"
+  retrieved: 2026-12-02
+  quote: 'Battery technology: Lithium-ion. Installation location: Underbody. Voltage: 286 V. Battery capacity: 64.8 kWh.'
+  locator: "Section 2 'The first-ever BMW iX1 ... specifications'"
+  confidence: high
+  notes: Same U11 64.7/64.8 kWh Gen5 pack across iX1 eDrive20 and xDrive30; variant_links.yaml pairs this with class_id=400v override (below 300 V taxonomy floor, native 400 V DC charging).
+
+# --- Zeekr 7X (rank 49, 4 variants): 800 V architecture ---
+- generation_id: zeekr-7x-gen1
+  field: voltage_nominal_v
+  value: 800
+  unit: V
+  source_url: https://www.zeekr.eu/en-lu/models/7x
+  source_name: "Zeekr Europe, 'Zeekr 7X' official model page (zeekr.eu)"
+  retrieved: 2026-12-02
+  quote: 'An advanced 800-volt electrical system means the Zeekr 7X can be charged from 10% to 80% capacity in up to 10.5 minutes, when using a DC charger.'
+  locator: "Charging & electrical architecture section"
+  confidence: medium
+  notes: 800 V electrical architecture (system class voltage, not cell-level nominal); derives voltage_class_id=800v.
