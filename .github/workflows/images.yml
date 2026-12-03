@@ -268,7 +268,7 @@ jobs:
                 const fail = (m) => { console.log("::error::" + m); process.exit(1); };
                 const html = await (await fetch(base + "/nl/en?role=main&trips=monthly&charge=home&budget=40000")).text();
                 if (html.includes("data-testid=\"hero-no-scores\"")) fail("hero says ranking not available: shortlist_scores.json is missing from the image");
-                if (!html.includes("data-testid=\"hero-shortlist\"")) fail("hero shows no shortlist rows");
+                if (!html.includes("data-testid=\"hero-card\"")) fail("hero shows no shortlist rows");
                 const photo = /\/photos\/[a-z0-9-]+\.webp/.exec(html)?.[0];
                 if (!photo) fail("hero shows no photo: <release>/images/ is missing from the image");
                 const r = await fetch(base + photo);
