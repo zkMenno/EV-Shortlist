@@ -367,8 +367,10 @@ def attribution_md(catalogue: dict[str, Any], registry: Registry, b: Bundle) -> 
         "",
         f"This dataset is published by {brand_name()} under CC BY 4.0 (see LICENSE). It is"
         " built from the sources below; each keeps its own licence and credit. Only sources"
-        " that passed our licence gate are included. Data under ODbL (e.g. OpenStreetMap) is"
-        " never included. Values from `seed-manual` are hand-entered and unchecked.",
+        " that passed our licence gate are included. Data under ODbL (e.g. OpenStreetMap) and"
+        " website car photos (including OEM editorial-press photos, Decision 100) are"
+        " strictly excluded from this CC BY 4.0 download. Values from `seed-manual` are"
+        " hand-entered and unchecked.",
         "",
         "| Source | Owner | Licence | Credit |",
         "|---|---|---|---|",

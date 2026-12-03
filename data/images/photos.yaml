@@ -1,55 +1,67 @@
 schema: images-photos/v1
 notes:
-- 'One photo per generation (Decisions 081, 083). Source order: maker press (only makers ''allowed'' in press-terms.yaml;
-  none today), then Wikimedia Commons CC BY / CC BY-SA, or CC0 / worldwide public domain with the template read from the file
-  page (licence_template).'
-- 'Chosen by data/images/tools (search + rules), then checked by eye on contact sheets. Never hotlink: WS1 downloads file_url
-  once into our storage (T-134).'
-- Photos keep their own licence and stay out of the CC BY open-data download (data rule 3).
+- 'One photo per generation (Decisions 081, 083, 100). Top popular EVs use official OEM pressroom/media-kit photos (source:
+  press, licence: editorial-press, site_only: true, usage_scope: website-editorial-only, credit ''© <Brand> Press''); long
+  tail uses Wikimedia Commons CC BY / CC BY-SA, or CC0 / worldwide public domain with the template read from the file page
+  (licence_template).'
+- 'Every photo was checked by eye on contact sheets. Never hotlink: WS1 downloads file_url once into our storage (T-134).'
+- Photos keep their own licence and stay strictly out of the CC BY open-data download (data rule 3, Decision 100).
 missing:
 - volvo-ex50-gen1
 - xpeng-l05-gen1
 photos:
 - generation_id: tesla-model-3-gen1
-  source: commons
-  page_url: https://commons.wikimedia.org/wiki/File:2019_Tesla_Model_3_Long_Range_Dual_Motor_in_Red_Multi-Coat,_front_left,_2021-05-30.jpg
-  file_url: https://upload.wikimedia.org/wikipedia/commons/3/3c/2019_Tesla_Model_3_Long_Range_Dual_Motor_in_Red_Multi-Coat%2C_front_left%2C_2021-05-30.jpg
-  licence: CC-BY-SA-4.0
-  author: Elise240SX
-  credit: Elise240SX, CC BY-SA 4.0, via Wikimedia Commons
-  retrieved_at: '2026-11-17'
-  width: 3036
-  height: 1637
+  source: press
+  make_id: tesla
+  source_url: https://www.tesla.com/en_gb/tesla-gallery
+  page_url: https://www.tesla.com/en_gb/tesla-gallery
+  file_url: https://digitalassets.tesla.com/tesla-contents/image/upload/f_auto,q_auto/Homepage-Model-3-Desktop-NA.jpg
+  licence: editorial-press
+  site_only: true
+  usage_scope: website-editorial-only
+  credit: © Tesla Press
+  retrieved_at: '2026-12-02'
+  width: 2880
+  height: 1800
 - generation_id: tesla-model-3-highland
-  source: commons
-  page_url: https://commons.wikimedia.org/wiki/File:2024_Tesla_Model_3_Highland_Performance_AWD.jpg
-  file_url: https://upload.wikimedia.org/wikipedia/commons/3/3c/2024_Tesla_Model_3_Highland_Performance_AWD.jpg
-  licence: CC-BY-SA-4.0
-  author: Chanokchon
-  credit: Chanokchon, CC BY-SA 4.0, via Wikimedia Commons
-  retrieved_at: '2026-11-17'
-  width: 4608
-  height: 2592
+  source: press
+  make_id: tesla
+  source_url: https://www.tesla.com/en_gb/tesla-gallery
+  page_url: https://www.tesla.com/en_gb/tesla-gallery
+  file_url: https://digitalassets.tesla.com/tesla-contents/image/upload/f_auto,q_auto/Model-3-Main-Hero-Desktop-LHD.jpg
+  licence: editorial-press
+  site_only: true
+  usage_scope: website-editorial-only
+  credit: © Tesla Press
+  retrieved_at: '2026-12-02'
+  width: 2880
+  height: 1800
 - generation_id: tesla-model-y-gen1
-  source: commons
-  page_url: https://commons.wikimedia.org/wiki/File:2020_Tesla_Model_Y,_front_5.16.21.jpg
-  file_url: https://upload.wikimedia.org/wikipedia/commons/b/b0/2020_Tesla_Model_Y%2C_front_5.16.21.jpg
-  licence: CC-BY-SA-4.0
-  author: Kevauto
-  credit: Kevauto, CC BY-SA 4.0, via Wikimedia Commons
-  retrieved_at: '2026-11-17'
-  width: 4300
-  height: 2478
+  source: press
+  make_id: tesla
+  source_url: https://www.tesla.com/en_gb/tesla-gallery
+  page_url: https://www.tesla.com/en_gb/tesla-gallery
+  file_url: https://digitalassets.tesla.com/tesla-contents/image/upload/f_auto,q_auto/Homepage-Model-Y-Desktop-Global.png
+  licence: editorial-press
+  site_only: true
+  usage_scope: website-editorial-only
+  credit: © Tesla Press
+  retrieved_at: '2026-12-02'
+  width: 2880
+  height: 1800
 - generation_id: tesla-model-y-juniper
-  source: commons
-  page_url: https://commons.wikimedia.org/wiki/File:2025_Tesla_Model_Y_Juniper_Long_Range_AWD.jpg
-  file_url: https://upload.wikimedia.org/wikipedia/commons/a/a0/2025_Tesla_Model_Y_Juniper_Long_Range_AWD.jpg
-  licence: CC-BY-SA-4.0
-  author: Chanokchon
-  credit: Chanokchon, CC BY-SA 4.0, via Wikimedia Commons
-  retrieved_at: '2026-11-17'
-  width: 4608
-  height: 2592
+  source: press
+  make_id: tesla
+  source_url: https://www.tesla.com/en_gb/tesla-gallery
+  page_url: https://www.tesla.com/en_gb/tesla-gallery
+  file_url: https://digitalassets.tesla.com/tesla-contents/image/upload/f_auto,q_auto/Model-Y-2-Hero-Desktop.jpg
+  licence: editorial-press
+  site_only: true
+  usage_scope: website-editorial-only
+  credit: © Tesla Press
+  retrieved_at: '2026-12-02'
+  width: 3454
+  height: 1880
 - generation_id: tesla-model-s-gen1
   source: commons
   page_url: https://commons.wikimedia.org/wiki/File:2015_Tesla_Model_S_60_hatchback_(25658214562)_(cropped).jpg
@@ -101,38 +113,44 @@ photos:
   width: 1908
   height: 1568
 - generation_id: renault-megane-e-tech-gen1
-  source: commons
-  page_url: https://commons.wikimedia.org/wiki/File:2022_Renault_Megane_E-Tech_Launch_Edition_-_60kWh_(220PS)_Electric_-_Shadow_Grey_-_05-2024,_Front.jpg
-  file_url: https://upload.wikimedia.org/wikipedia/commons/1/1b/2022_Renault_Megane_E-Tech_Launch_Edition_-_60kWh_%28220PS%29_Electric_-_Shadow_Grey_-_05-2024%2C_Front.jpg
-  licence: CC-BY-4.0
-  author: Harvey Bold
-  credit: Harvey Bold, CC BY 4.0, via Wikimedia Commons
-  retrieved_at: '2026-11-17'
-  width: 4451
-  height: 2514
+  source: press
+  make_id: renault
+  source_url: https://media.renault.com/world-premiere-all-new-renault-megane-e-tech-100-electric-36825/?lang=eng
+  page_url: https://media.renault.com/world-premiere-all-new-renault-megane-e-tech-100-electric-36825/?lang=eng
+  file_url: https://media.renault.com/wp-content/uploads/2024/01/1fce7b71c768c383085d09d1492de6f6-l.jpg
+  licence: editorial-press
+  site_only: true
+  usage_scope: website-editorial-only
+  credit: © Renault Press
+  retrieved_at: '2026-12-02'
+  width: 2000
+  height: 1333
 - generation_id: renault-5-e-tech-gen1
-  source: commons
-  page_url: https://commons.wikimedia.org/wiki/File:Renault_5_E-Tech_(2025)_(54712533273).jpg
-  file_url: https://upload.wikimedia.org/wikipedia/commons/f/f6/Renault_5_E-Tech_%282025%29_%2854712533273%29.jpg
-  licence: CC0-1.0
-  author: Charles from Port Chester, New York
-  credit: Charles from Port Chester, New York (CC0), via Wikimedia Commons
-  retrieved_at: '2026-11-17'
-  width: 5855
-  height: 3877
-  licence_template: cc-zero
-  licence_checked_at: '2026-11-18'
-  licence_checked_on: file page
+  source: press
+  make_id: renault
+  source_url: https://media.renault.com/renault-5-e-tech-electric-the-electric-renaulutionary-pop-icon/?lang=eng
+  page_url: https://media.renault.com/renault-5-e-tech-electric-the-electric-renaulutionary-pop-icon/?lang=eng
+  file_url: https://media.renault.com/wp-content/uploads/2024/02/fa5f32a3be16b18840de985bc0c3f311-l.jpg
+  licence: editorial-press
+  site_only: true
+  usage_scope: website-editorial-only
+  credit: © Renault Press
+  retrieved_at: '2026-12-02'
+  width: 2000
+  height: 1470
 - generation_id: renault-scenic-e-tech-gen1
-  source: commons
-  page_url: https://commons.wikimedia.org/wiki/File:Renault_Scenic_E-Tech,_BAS_24,_Brussels_(P1170249-RR).jpg
-  file_url: https://upload.wikimedia.org/wikipedia/commons/e/e5/Renault_Scenic_E-Tech%2C_BAS_24%2C_Brussels_%28P1170249-RR%29.jpg
-  licence: CC-BY-SA-4.0
-  author: Matti Blume
-  credit: Matti Blume, CC BY-SA 4.0, via Wikimedia Commons
-  retrieved_at: '2026-11-17'
-  width: 4608
-  height: 3456
+  source: press
+  make_id: renault
+  source_url: https://media.renault.com/scenic-e-tech-electric-upgraded-for-improved-comfort-connectivity-and-electric-performance/?lang=eng
+  page_url: https://media.renault.com/scenic-e-tech-electric-upgraded-for-improved-comfort-connectivity-and-electric-performance/?lang=eng
+  file_url: https://media.renault.com/wp-content/uploads/2026/08/5e466059b10b174dc181338ac2e5bcfe-l.jpg
+  licence: editorial-press
+  site_only: true
+  usage_scope: website-editorial-only
+  credit: © Renault Press
+  retrieved_at: '2026-12-02'
+  width: 2000
+  height: 1333
 - generation_id: renault-4-e-tech-gen1
   source: commons
   page_url: https://commons.wikimedia.org/wiki/File:Renault-4-E-Tech-electric-2025-rouge-carmin-01-byRundvald.jpg
@@ -154,15 +172,18 @@ photos:
   width: 3671
   height: 1823
 - generation_id: nissan-leaf-ze1
-  source: commons
-  page_url: https://commons.wikimedia.org/wiki/File:2019_Nissan_Leaf_ZE1_(20190722).jpg
-  file_url: https://upload.wikimedia.org/wikipedia/commons/a/a9/2019_Nissan_Leaf_ZE1_%2820190722%29.jpg
-  licence: CC-BY-SA-4.0
-  author: オーバードライブ83
-  credit: オーバードライブ83, CC BY-SA 4.0, via Wikimedia Commons
-  retrieved_at: '2026-11-17'
-  width: 4973
-  height: 2617
+  source: press
+  make_id: nissan
+  source_url: https://europe.nissannews.com/en-GB/releases/nissan-leaf-gets-a-new-glow-for-2022-with-sharp-design-and-advanced-tech
+  page_url: https://europe.nissannews.com/en-GB/releases/nissan-leaf-gets-a-new-glow-for-2022-with-sharp-design-and-advanced-tech
+  file_url: https://europe.nissannews.com/images/magic/nr2+s3:%2F%2F%2Fphotos%2F7cf615c64bf355f2c95393f67a9d25b8eee83fc9%2Fsource.jpg/fitin(1920,1280)/dev-mode.jpg
+  licence: editorial-press
+  site_only: true
+  usage_scope: website-editorial-only
+  credit: © Nissan Press
+  retrieved_at: '2026-12-02'
+  width: 1920
+  height: 1280
 - generation_id: nissan-leaf-gen3
   source: commons
   page_url: https://commons.wikimedia.org/wiki/File:2026_Nissan_Leaf_B7_G.jpg
@@ -207,35 +228,44 @@ photos:
   width: 4147
   height: 2678
 - generation_id: volkswagen-id3-gen1
-  source: commons
-  page_url: https://commons.wikimedia.org/wiki/File:2020_Volkswagen_ID.3_1st_Front.jpg
-  file_url: https://upload.wikimedia.org/wikipedia/commons/2/22/2020_Volkswagen_ID.3_1st_Front.jpg
-  licence: CC-BY-SA-4.0
-  author: Vauxford
-  credit: Vauxford, CC BY-SA 4.0, via Wikimedia Commons
-  retrieved_at: '2026-11-17'
-  width: 4594
-  height: 2640
+  source: press
+  make_id: volkswagen
+  source_url: https://www.volkswagen-newsroom.com/en/id3-4984
+  page_url: https://www.volkswagen-newsroom.com/en/id3-4984
+  file_url: https://uploads.vw-mms.de/system/production/images/vwn/037/076/images/13651e78c96e2234c3daecbfec68e12f7a8c3f44/DB2021AU00549_web_1600.jpg?1649157743
+  licence: editorial-press
+  site_only: true
+  usage_scope: website-editorial-only
+  credit: © Volkswagen Press
+  retrieved_at: '2026-12-02'
+  width: 1600
+  height: 1067
 - generation_id: volkswagen-id4-gen1
-  source: commons
-  page_url: https://commons.wikimedia.org/wiki/File:2020_Volkswagen_ID.4_Pro_(Netherlands)_front_view.jpg
-  file_url: https://upload.wikimedia.org/wikipedia/commons/0/02/2020_Volkswagen_ID.4_Pro_%28Netherlands%29_front_view.jpg
-  licence: CC-BY-2.0
-  author: Dennis Elzinga
-  credit: Dennis Elzinga, CC BY 2.0, via Wikimedia Commons
-  retrieved_at: '2026-11-17'
-  width: 4484
-  height: 2523
+  source: press
+  make_id: volkswagen
+  source_url: https://www.volkswagen-newsroom.com/en/the-new-id4-and-id5-17756
+  page_url: https://www.volkswagen-newsroom.com/en/the-new-id4-and-id5-17756
+  file_url: https://uploads.vw-mms.de/system/production/images/vwn/080/259/images/60349082749b674fabed0397a0b4d1a413872646/DB2023AU00849_web_1600.jpg?1736336577
+  licence: editorial-press
+  site_only: true
+  usage_scope: website-editorial-only
+  credit: © Volkswagen Press
+  retrieved_at: '2026-12-02'
+  width: 1600
+  height: 1025
 - generation_id: volkswagen-id7-gen1
-  source: commons
-  page_url: https://commons.wikimedia.org/wiki/File:2023_Volkswagen_ID.7_Pro_S_Tourer_front_view.png
-  file_url: https://upload.wikimedia.org/wikipedia/commons/c/c1/2023_Volkswagen_ID.7_Pro_S_Tourer_front_view.png
-  licence: CC-BY-3.0
-  author: Ubi-testet
-  credit: Ubi-testet, CC BY 3.0, via Wikimedia Commons
-  retrieved_at: '2026-11-17'
-  width: 3016
-  height: 1696
+  source: press
+  make_id: volkswagen
+  source_url: https://www.volkswagen-newsroom.com/en/id7-15406
+  page_url: https://www.volkswagen-newsroom.com/en/id7-15406
+  file_url: https://uploads.vw-mms.de/system/production/images/vwn/082/770/images/fd6358577294f249851add9d53cb3d4b2bed593f/DB2024AU01454_web_1600.jpg?1724314239
+  licence: editorial-press
+  site_only: true
+  usage_scope: website-editorial-only
+  credit: © Volkswagen Press
+  retrieved_at: '2026-12-02'
+  width: 1600
+  height: 1067
 - generation_id: volkswagen-id-buzz-gen1
   source: commons
   page_url: https://commons.wikimedia.org/wiki/File:2022_Volkswagen_ID.Buzz_Life_-_77kWh_(204PS)_Electric_-_Bay_Leaf_Green_-_01-2024,_Front.jpg
@@ -247,15 +277,18 @@ photos:
   width: 4155
   height: 2582
 - generation_id: volkswagen-id5-gen1
-  source: commons
-  page_url: https://commons.wikimedia.org/wiki/File:2025_Volkswagen_ID.5_GTX_front.jpg
-  file_url: https://upload.wikimedia.org/wikipedia/commons/d/db/2025_Volkswagen_ID.5_GTX_front.jpg
-  licence: CC-BY-SA-4.0
-  author: LuvsMG481
-  credit: LuvsMG481, CC BY-SA 4.0, via Wikimedia Commons
-  retrieved_at: '2026-11-17'
-  width: 5765
-  height: 2952
+  source: press
+  make_id: volkswagen
+  source_url: https://www.volkswagen-newsroom.com/en/the-new-id4-and-id5-17756
+  page_url: https://www.volkswagen-newsroom.com/en/the-new-id4-and-id5-17756
+  file_url: https://uploads.vw-mms.de/system/production/images/vwn/080/252/images/8dda4f3fa233150ce5573ae1e48d8bcbf3dce534/DB2023AU00854_web_1600.jpg?1696939062
+  licence: editorial-press
+  site_only: true
+  usage_scope: website-editorial-only
+  credit: © Volkswagen Press
+  retrieved_at: '2026-12-02'
+  width: 1600
+  height: 1046
 - generation_id: hyundai-ioniq-electric-gen1
   source: commons
   page_url: https://commons.wikimedia.org/wiki/File:2019_Hyundai_Ioniq_Electric.jpg
@@ -267,55 +300,70 @@ photos:
   width: 4608
   height: 3456
 - generation_id: hyundai-kona-electric-os
-  source: commons
-  page_url: https://commons.wikimedia.org/wiki/File:2023_Hyundai_Kona_Electric_Preferred_in_Cyber_Grey,_Front_Right,_08-14-2022.jpg
-  file_url: https://upload.wikimedia.org/wikipedia/commons/3/39/2023_Hyundai_Kona_Electric_Preferred_in_Cyber_Grey%2C_Front_Right%2C_08-14-2022.jpg
-  licence: CC-BY-SA-4.0
-  author: Elise240SX
-  credit: Elise240SX, CC BY-SA 4.0, via Wikimedia Commons
-  retrieved_at: '2026-11-17'
-  width: 3338
-  height: 2138
+  source: press
+  make_id: hyundai
+  source_url: https://www.hyundai.news/uk/press-kit-archive/kona-electric-2020.html
+  page_url: https://www.hyundai.news/uk/press-kit-archive/kona-electric-2020.html
+  file_url: https://www.hyundai.news/newsroom/dam/eu/uk/20200403_kona_electric/hyundai-kona-electric-0420-05.jpg
+  licence: editorial-press
+  site_only: true
+  usage_scope: website-editorial-only
+  credit: © Hyundai Press
+  retrieved_at: '2026-12-02'
+  width: 4928
+  height: 3280
 - generation_id: hyundai-kona-electric-sx2
-  source: commons
-  page_url: https://commons.wikimedia.org/wiki/File:2023_Hyundai_Kona_Electric.jpg
-  file_url: https://upload.wikimedia.org/wikipedia/commons/e/e6/2023_Hyundai_Kona_Electric.jpg
-  licence: CC-BY-2.0
-  author: Rutger van der Maar
-  credit: Rutger van der Maar, CC BY 2.0, via Wikimedia Commons
-  retrieved_at: '2026-11-17'
-  width: 2005
-  height: 1245
+  source: press
+  make_id: hyundai
+  source_url: https://www.hyundai.news/eu/models/electrified/kona-electric/images.html
+  page_url: https://www.hyundai.news/eu/models/electrified/kona-electric/images.html
+  file_url: https://www.hyundai.news/newsroom/dam/eu/models/20240116_all_new_kona_electric_n_line/hyundai-all-new-kona-electric-n-line-0124-01.jpg
+  licence: editorial-press
+  site_only: true
+  usage_scope: website-editorial-only
+  credit: © Hyundai Press
+  retrieved_at: '2026-12-02'
+  width: 3840
+  height: 2160
 - generation_id: hyundai-ioniq-5-gen1
-  source: commons
-  page_url: https://commons.wikimedia.org/wiki/File:2023_Hyundai_Ioniq_5_Signature_Front.jpg
-  file_url: https://upload.wikimedia.org/wikipedia/commons/f/ff/2023_Hyundai_Ioniq_5_Signature_Front.jpg
-  licence: CC-BY-SA-4.0
-  author: Mocarey15
-  credit: Mocarey15, CC BY-SA 4.0, via Wikimedia Commons
-  retrieved_at: '2026-11-17'
-  width: 4160
-  height: 2340
+  source: press
+  make_id: hyundai
+  source_url: https://www.hyundai.news/eu/models/electrified/ioniq-5/images.html
+  page_url: https://www.hyundai.news/eu/models/electrified/ioniq-5/images.html
+  file_url: https://www.hyundai.news/newsroom/dam/eu/models/20210223_ioniq_5_launch/hyundai-ioniq-5-launch-01.jpg
+  licence: editorial-press
+  site_only: true
+  usage_scope: website-editorial-only
+  credit: © Hyundai Press
+  retrieved_at: '2026-12-02'
+  width: 3508
+  height: 2480
 - generation_id: hyundai-ioniq-5-facelift
-  source: commons
-  page_url: https://commons.wikimedia.org/wiki/File:Hyundai_IONIQ_5_in_New_Orleans_June_2025_-_2.jpg
-  file_url: https://upload.wikimedia.org/wikipedia/commons/d/d8/Hyundai_IONIQ_5_in_New_Orleans_June_2025_-_2.jpg
-  licence: CC-BY-SA-4.0
-  author: Infrogmation
-  credit: Infrogmation, CC BY-SA 4.0, via Wikimedia Commons
-  retrieved_at: '2026-11-17'
-  width: 5184
-  height: 3888
+  source: press
+  make_id: hyundai
+  source_url: https://www.hyundai.news/eu/models/electrified/ioniq-5/images.html
+  page_url: https://www.hyundai.news/eu/models/electrified/ioniq-5/images.html
+  file_url: https://www.hyundai.news/newsroom/dam/eu/models/20240611_ioniq_5_ioniq_5_n_line/hyundai-ioniq-5-exterior-gravity-gold-matte-0624-07.jpg
+  licence: editorial-press
+  site_only: true
+  usage_scope: website-editorial-only
+  credit: © Hyundai Press
+  retrieved_at: '2026-12-02'
+  width: 3840
+  height: 2160
 - generation_id: hyundai-ioniq-6-gen1
-  source: commons
-  page_url: https://commons.wikimedia.org/wiki/File:2025_Hyundai_IONIQ_6_Preferred_Long_Range_AWD_in_Ultimate_Red,_front_left,_2026-04-12.jpg
-  file_url: https://upload.wikimedia.org/wikipedia/commons/b/b9/2025_Hyundai_IONIQ_6_Preferred_Long_Range_AWD_in_Ultimate_Red%2C_front_left%2C_2026-04-12.jpg
-  licence: CC-BY-SA-4.0
-  author: Elise240SX
-  credit: Elise240SX, CC BY-SA 4.0, via Wikimedia Commons
-  retrieved_at: '2026-11-17'
-  width: 5254
-  height: 2906
+  source: press
+  make_id: hyundai
+  source_url: https://www.hyundai.news/eu/models/electrified/ioniq-6/images.html
+  page_url: https://www.hyundai.news/eu/models/electrified/ioniq-6/images.html
+  file_url: https://www.hyundai.news/newsroom/dam/eu/models/20220714_ioniq_6_key_visuals/hyundai-ioniq-6-kv-exterior-01.jpg
+  licence: editorial-press
+  site_only: true
+  usage_scope: website-editorial-only
+  credit: © Hyundai Press
+  retrieved_at: '2026-12-02'
+  width: 9216
+  height: 6144
 - generation_id: hyundai-inster-gen1
   source: commons
   page_url: https://commons.wikimedia.org/wiki/File:2025_Hyundai_Inster_in_Norway_(3).jpg
@@ -360,35 +408,44 @@ photos:
   licence_checked_at: '2026-11-18'
   licence_checked_on: file page
 - generation_id: kia-niro-ev-de
-  source: commons
-  page_url: https://commons.wikimedia.org/wiki/File:Kia_e-Niro_(front).jpg
-  file_url: https://upload.wikimedia.org/wikipedia/commons/f/f4/Kia_e-Niro_%28front%29.jpg
-  licence: CC-BY-SA-4.0
-  author: Fiver, der Hellseher
-  credit: Fiver, der Hellseher, CC BY-SA 4.0, via Wikimedia Commons
-  retrieved_at: '2026-11-17'
-  width: 5152
-  height: 3864
+  source: press
+  make_id: kia
+  source_url: https://press.kia.com/es/es/home/notas-de-prensa/press-kits/2019/kia-e-niro.html
+  page_url: https://press.kia.com/es/es/home/notas-de-prensa/press-kits/2019/kia-e-niro.html
+  file_url: https://press.kia.com/content/dam/kiapress/ES/mediagallery/KiaE-Niro/KIA%20E-NIRO%201.jpg
+  licence: editorial-press
+  site_only: true
+  usage_scope: website-editorial-only
+  credit: © Kia Press
+  retrieved_at: '2026-12-02'
+  width: 1600
+  height: 1067
 - generation_id: kia-niro-ev-sg2
-  source: commons
-  page_url: https://commons.wikimedia.org/wiki/File:2024_Kia_Niro_EV_Wave,_Electrify_Expo_Orlando.jpg
-  file_url: https://upload.wikimedia.org/wikipedia/commons/8/80/2024_Kia_Niro_EV_Wave%2C_Electrify_Expo_Orlando.jpg
-  licence: CC-BY-4.0
-  author: Pokemonprime
-  credit: Pokemonprime, CC BY 4.0, via Wikimedia Commons
-  retrieved_at: '2026-11-17'
-  width: 4032
-  height: 3024
+  source: press
+  make_id: kia
+  source_url: https://press.kia.com/fr/fr/home/press-releases/2023/kia-france-et-son-reseau-offrent-une-prime-a-l-electrique-de-5-000-euros-sur-la-gamme-Niro-EV.html
+  page_url: https://press.kia.com/fr/fr/home/press-releases/2023/kia-france-et-son-reseau-offrent-une-prime-a-l-electrique-de-5-000-euros-sur-la-gamme-Niro-EV.html
+  file_url: https://press.kia.com/content/dam/kiapress/FR/Communiques_de_presse_fr/2023/kia-france-et-son-reseau-offrent-une-prime-%C3%A0-l-electrique-de-5-000-euros-sur-la-gamme-niro-ev/Kia-Niro-EV.jpg
+  licence: editorial-press
+  site_only: true
+  usage_scope: website-editorial-only
+  credit: © Kia Press
+  retrieved_at: '2026-12-02'
+  width: 1200
+  height: 900
 - generation_id: kia-ev6-gen1
-  source: commons
-  page_url: https://commons.wikimedia.org/wiki/File:2022_Kia_EV6_front.jpg
-  file_url: https://upload.wikimedia.org/wikipedia/commons/7/7e/2022_Kia_EV6_front.jpg
-  licence: CC-BY-SA-4.0
-  author: DestinationFearFan
-  credit: DestinationFearFan, CC BY-SA 4.0, via Wikimedia Commons
-  retrieved_at: '2026-11-17'
-  width: 3502
-  height: 2756
+  source: press
+  make_id: kia
+  source_url: https://press.kia.com/fr/fr/home/models/ev6/ev6.html
+  page_url: https://press.kia.com/fr/fr/home/models/ev6/ev6.html
+  file_url: https://press.kia.com/content/dam/kiapress/FR/Modeles/ev6/my23/004_KIA_EV6-3600x2400.jpg
+  licence: editorial-press
+  site_only: true
+  usage_scope: website-editorial-only
+  credit: © Kia Press
+  retrieved_at: '2026-12-02'
+  width: 3600
+  height: 2399
 - generation_id: kia-ev6-facelift
   source: commons
   page_url: https://commons.wikimedia.org/wiki/File:2025_Kia_EV6_GT_IAA_2025_DSC_2508.jpg
@@ -400,15 +457,18 @@ photos:
   width: 4743
   height: 2806
 - generation_id: kia-ev3-gen1
-  source: commons
-  page_url: https://commons.wikimedia.org/wiki/File:Kia_EV3_Auto_Zuerich_2024_DSC_6374.jpg
-  file_url: https://upload.wikimedia.org/wikipedia/commons/e/e2/Kia_EV3_Auto_Zuerich_2024_DSC_6374.jpg
-  licence: CC-BY-SA-4.0
-  author: Alexander-93
-  credit: Alexander-93, CC BY-SA 4.0, via Wikimedia Commons
-  retrieved_at: '2026-11-17'
-  width: 4712
-  height: 2782
+  source: press
+  make_id: kia
+  source_url: https://press.kia.com/fr/fr/home/press-releases/2024/kia-ev3-elu-crossover-de-l-annee-lors-des-topgear-com-awards-2024.html
+  page_url: https://press.kia.com/fr/fr/home/press-releases/2024/kia-ev3-elu-crossover-de-l-annee-lors-des-topgear-com-awards-2024.html
+  file_url: https://press.kia.com/content/dam/kiapress/FR/Communiques_de_presse_fr/2024/kia-ev3-elu-crossover-de-l-annee-lors-des-topgear-com-awards-2024/Kia-EV3-gtline-aventurine-green-dynamic-digital-1920x1080.jpg
+  licence: editorial-press
+  site_only: true
+  usage_scope: website-editorial-only
+  credit: © Kia Press
+  retrieved_at: '2026-12-02'
+  width: 1920
+  height: 1080
 - generation_id: kia-ev4-gen1
   source: commons
   page_url: https://commons.wikimedia.org/wiki/File:2026_Kia_EV4,_front_NYIAS_2025.jpg
@@ -430,15 +490,18 @@ photos:
   width: 3648
   height: 2484
 - generation_id: bmw-i4-g26
-  source: commons
-  page_url: https://commons.wikimedia.org/wiki/File:2022_BMW_I4_M50.jpg
-  file_url: https://upload.wikimedia.org/wikipedia/commons/4/4c/2022_BMW_I4_M50.jpg
-  licence: CC-BY-SA-4.0
-  author: Calreyn88
-  credit: Calreyn88, CC BY-SA 4.0, via Wikimedia Commons
-  retrieved_at: '2026-11-17'
-  width: 3605
-  height: 1926
+  source: press
+  make_id: bmw
+  source_url: https://www.press.bmwgroup.com/ireland/photo/compilation/T0441364EN/the-new-bmw-i4-and-the-new-bmw-4-series-gran-coup%C3%A9?language=en
+  page_url: https://www.press.bmwgroup.com/ireland/photo/compilation/T0441364EN/the-new-bmw-i4-and-the-new-bmw-4-series-gran-coup%C3%A9?language=en
+  file_url: https://content.presspage.com/uploads/3240/0eaefa4e-5599-4b6e-bb15-c1c435573a9a/1920_P90546601_highRes_the-new-bmw-i4-04-20.jpg
+  licence: editorial-press
+  site_only: true
+  usage_scope: website-editorial-only
+  credit: © BMW Press
+  retrieved_at: '2026-12-02'
+  width: 1920
+  height: 1280
 - generation_id: bmw-ix1-gen1
   source: commons
   page_url: https://commons.wikimedia.org/wiki/File:2023-04_BMW_iX1_U11_front_view.jpg
@@ -490,25 +553,31 @@ photos:
   width: 4926
   height: 2944
 - generation_id: peugeot-e-208-p21
-  source: commons
-  page_url: https://commons.wikimedia.org/wiki/File:2024_Peugeot_e-208_E-Style_EV_-_50kWh_(136PS)_Electric_-_Agueda_Yellow_-_06-2024,_Front.jpg
-  file_url: https://upload.wikimedia.org/wikipedia/commons/3/36/2024_Peugeot_e-208_E-Style_EV_-_50kWh_%28136PS%29_Electric_-_Agueda_Yellow_-_06-2024%2C_Front.jpg
-  licence: CC-BY-4.0
-  author: Harvey Bold
-  credit: Harvey Bold, CC BY 4.0, via Wikimedia Commons
-  retrieved_at: '2026-11-17'
-  width: 4519
-  height: 2493
+  source: press
+  make_id: peugeot
+  source_url: https://www.media.stellantis.com/em-en/peugeot/press/peugeot-extends-the-electric-range-of-the-peugeot-e-208-offering-433-km-the-best-range-in-its-segment-reinforcing-its-best-seller-status
+  page_url: https://www.media.stellantis.com/em-en/peugeot/press/peugeot-extends-the-electric-range-of-the-peugeot-e-208-offering-433-km-the-best-range-in-its-segment-reinforcing-its-best-seller-status
+  file_url: https://www.media.stellantis.com/cache/c/f/0/d/4/cf0d4a9390bd56271bc2621b5d4e1c200147edae.jpeg
+  licence: editorial-press
+  site_only: true
+  usage_scope: website-editorial-only
+  credit: © Peugeot Press
+  retrieved_at: '2026-12-02'
+  width: 1200
+  height: 740
 - generation_id: peugeot-e-2008-p24
-  source: commons
-  page_url: https://commons.wikimedia.org/wiki/File:2020_Peugeot_e-2008_GT_Line.jpg
-  file_url: https://upload.wikimedia.org/wikipedia/commons/2/20/2020_Peugeot_e-2008_GT_Line.jpg
-  licence: CC-BY-SA-4.0
-  author: Vauxford
-  credit: Vauxford, CC BY-SA 4.0, via Wikimedia Commons
-  retrieved_at: '2026-11-17'
-  width: 4053
-  height: 2290
+  source: press
+  make_id: peugeot
+  source_url: https://www.media.stellantis.com/em-en/peugeot/press/new-peugeot-2008-the-feisty-and-agile-suv-showing-off-its-updated-design-and-new-electric-performance-with-up-to-406-km-of-range
+  page_url: https://www.media.stellantis.com/em-en/peugeot/press/new-peugeot-2008-the-feisty-and-agile-suv-showing-off-its-updated-design-and-new-electric-performance-with-up-to-406-km-of-range
+  file_url: https://www.media.stellantis.com/cache/a/2/c/6/1/a2c61dc2d8d98f441282a833881f60cd65a55a51.jpeg
+  licence: editorial-press
+  site_only: true
+  usage_scope: website-editorial-only
+  credit: © Peugeot Press
+  retrieved_at: '2026-12-02'
+  width: 1200
+  height: 740
 - generation_id: peugeot-e-308-gen1
   source: commons
   page_url: https://commons.wikimedia.org/wiki/File:2023_Peugeot_e-308_Hatchback_GT_in_Obsession_Blue_(Front).png
@@ -523,15 +592,18 @@ photos:
   licence_checked_at: '2026-11-18'
   licence_checked_on: file page
 - generation_id: opel-corsa-e-f
-  source: commons
-  page_url: https://commons.wikimedia.org/wiki/File:2023_Opel_Corsa-e.jpg
-  file_url: https://upload.wikimedia.org/wikipedia/commons/2/22/2023_Opel_Corsa-e.jpg
-  licence: CC-BY-SA-4.0
-  author: Ssu
-  credit: Ssu, CC BY-SA 4.0, via Wikimedia Commons
-  retrieved_at: '2026-11-17'
-  width: 4629
-  height: 3472
+  source: press
+  make_id: opel
+  source_url: https://www.media.stellantis.com/em-en/opel/press/available-to-order-now-opel-corsa-electric-with-even-more-range
+  page_url: https://www.media.stellantis.com/em-en/opel/press/available-to-order-now-opel-corsa-electric-with-even-more-range
+  file_url: https://www.media.stellantis.com/cache/7/1/e/8/7/71e87d2bc6a53ab3b25f733c1c4680541ac3d385.jpeg
+  licence: editorial-press
+  site_only: true
+  usage_scope: website-editorial-only
+  credit: © Opel Press
+  retrieved_at: '2026-12-02'
+  width: 1200
+  height: 740
 - generation_id: opel-mokka-gen1
   source: commons
   page_url: https://commons.wikimedia.org/wiki/File:2021_Opel_Mokka-e_front_view.jpg
@@ -593,45 +665,57 @@ photos:
   width: 3452
   height: 2316
 - generation_id: skoda-enyaq-gen1
-  source: commons
-  page_url: https://commons.wikimedia.org/wiki/File:2021_Skoda_Enyaq_IV_80_Loft_Front.jpg
-  file_url: https://upload.wikimedia.org/wikipedia/commons/e/e3/2021_Skoda_Enyaq_IV_80_Loft_Front.jpg
-  licence: CC-BY-SA-4.0
-  author: Vauxford
-  credit: Vauxford, CC BY-SA 4.0, via Wikimedia Commons
-  retrieved_at: '2026-11-17'
-  width: 3016
-  height: 1574
+  source: press
+  make_id: skoda
+  source_url: https://www.skoda-storyboard.com/en/press-kits/enyaq-world-premiere/images/
+  page_url: https://www.skoda-storyboard.com/en/press-kits/enyaq-world-premiere/images/
+  file_url: https://cdn.skoda-storyboard.com/2020/08/ENYAQ_iV_041-1920x1280.jpg
+  licence: editorial-press
+  site_only: true
+  usage_scope: website-editorial-only
+  credit: © Škoda Press
+  retrieved_at: '2026-12-02'
+  width: 1920
+  height: 1280
 - generation_id: skoda-elroq-gen1
-  source: commons
-  page_url: https://commons.wikimedia.org/wiki/File:Skoda_Elroq_-_front_view.jpg
-  file_url: https://upload.wikimedia.org/wikipedia/commons/0/04/Skoda_Elroq_-_front_view.jpg
-  licence: CC-BY-SA-4.0
-  author: Ssu
-  credit: Ssu, CC BY-SA 4.0, via Wikimedia Commons
-  retrieved_at: '2026-11-17'
-  width: 3321
-  height: 2491
+  source: press
+  make_id: skoda
+  source_url: https://www.skoda-storyboard.com/en/press-kits/skoda-elroq-press-kit/exterior-skoda-elroq-becomes-first-production-model-to-adopt-new-modern-solid-design-language/
+  page_url: https://www.skoda-storyboard.com/en/press-kits/skoda-elroq-press-kit/exterior-skoda-elroq-becomes-first-production-model-to-adopt-new-modern-solid-design-language/
+  file_url: https://cdn.skoda-storyboard.com/2024/11/62_Skoda_Elroq_e0b1f12d-1920x1281.jpg
+  licence: editorial-press
+  site_only: true
+  usage_scope: website-editorial-only
+  credit: © Škoda Press
+  retrieved_at: '2026-12-02'
+  width: 1920
+  height: 1281
 - generation_id: mg-mg4-gen1
-  source: commons
-  page_url: https://commons.wikimedia.org/wiki/File:2026_MG4_EV_(first_generation)_IMG_6946.jpg
-  file_url: https://upload.wikimedia.org/wikipedia/commons/d/d7/2026_MG4_EV_%28first_generation%29_IMG_6946.jpg
-  licence: CC-BY-SA-4.0
-  author: Alexander Migl
-  credit: Alexander Migl, CC BY-SA 4.0, via Wikimedia Commons
-  retrieved_at: '2026-11-17'
-  width: 5065
-  height: 2874
+  source: press
+  make_id: mg
+  source_url: https://news.mgmotor.eu/image-bank/mg4-electric/
+  page_url: https://news.mgmotor.eu/image-bank/mg4-electric/
+  file_url: https://news.mgmotor.eu/wp-content/uploads/2022/08/MG.003_1.OUTDOOR-PR-FINAL-1600x900.jpg
+  licence: editorial-press
+  site_only: true
+  usage_scope: website-editorial-only
+  credit: © MG Press
+  retrieved_at: '2026-12-02'
+  width: 1600
+  height: 900
 - generation_id: mg-zs-ev-gen1
-  source: commons
-  page_url: https://commons.wikimedia.org/wiki/File:2023_MG_ZS_EV_AZS1_Essence_front.jpg
-  file_url: https://upload.wikimedia.org/wikipedia/commons/6/6a/2023_MG_ZS_EV_AZS1_Essence_front.jpg
-  licence: CC-BY-SA-4.0
-  author: LuvsMG481
-  credit: LuvsMG481, CC BY-SA 4.0, via Wikimedia Commons
-  retrieved_at: '2026-11-17'
-  width: 5696
-  height: 2875
+  source: press
+  make_id: mg
+  source_url: https://news.mgmotor.eu/image-bank/mg-zs-ev/
+  page_url: https://news.mgmotor.eu/image-bank/mg-zs-ev/
+  file_url: https://news.mgmotor.eu/wp-content/uploads/2021/01/MG-ZS-EV-dynamic-1600x900.jpg
+  licence: editorial-press
+  site_only: true
+  usage_scope: website-editorial-only
+  credit: © MG Press
+  retrieved_at: '2026-12-02'
+  width: 1600
+  height: 900
 - generation_id: mg-mg5-gen1
   source: commons
   page_url: https://commons.wikimedia.org/wiki/File:MG5-front-right.jpg
@@ -673,35 +757,44 @@ photos:
   width: 4608
   height: 2592
 - generation_id: polestar-2-gen1
-  source: commons
-  page_url: https://commons.wikimedia.org/wiki/File:2022_Polestar_2_in_Thunder,_Front_Right,_08-04-2022.jpg
-  file_url: https://upload.wikimedia.org/wikipedia/commons/f/f4/2022_Polestar_2_in_Thunder%2C_Front_Right%2C_08-04-2022.jpg
-  licence: CC-BY-SA-4.0
-  author: Elise240SX
-  credit: Elise240SX, CC BY-SA 4.0, via Wikimedia Commons
-  retrieved_at: '2026-11-17'
-  width: 3910
-  height: 2083
+  source: press
+  make_id: polestar
+  source_url: https://www.polestar.com/uk/polestar-2/
+  page_url: https://www.polestar.com/uk/polestar-2/
+  file_url: https://www.polestar.com/dato-assets/94392/1736775615-og-polestar-2-26-overview-seo.png
+  licence: editorial-press
+  site_only: true
+  usage_scope: website-editorial-only
+  credit: © Polestar Press
+  retrieved_at: '2026-12-02'
+  width: 1200
+  height: 630
 - generation_id: polestar-4-gen1
-  source: commons
-  page_url: https://commons.wikimedia.org/wiki/File:2023_Polestar_4_Plus_2.jpg
-  file_url: https://upload.wikimedia.org/wikipedia/commons/4/43/2023_Polestar_4_Plus_2.jpg
-  licence: CC-BY-SA-4.0
-  author: Calreyn88
-  credit: Calreyn88, CC BY-SA 4.0, via Wikimedia Commons
-  retrieved_at: '2026-11-17'
-  width: 12682
-  height: 9216
+  source: press
+  make_id: polestar
+  source_url: https://media.polestar.com/releases/477?lang=ww_WW
+  page_url: https://media.polestar.com/releases/477?lang=ww_WW
+  file_url: https://media.polestar.com/assets/images/medium/2660-666115-1-5.jpg
+  licence: editorial-press
+  site_only: true
+  usage_scope: website-editorial-only
+  credit: © Polestar Press
+  retrieved_at: '2026-12-02'
+  width: 3500
+  height: 1969
 - generation_id: audi-e-tron-ge
-  source: commons
-  page_url: https://commons.wikimedia.org/wiki/File:2020_Audi_e-Tron_Sportback_S_Line_55_Quattro_Front.jpg
-  file_url: https://upload.wikimedia.org/wikipedia/commons/6/66/2020_Audi_e-Tron_Sportback_S_Line_55_Quattro_Front.jpg
-  licence: CC-BY-SA-4.0
-  author: Vauxford
-  credit: Vauxford, CC BY-SA 4.0, via Wikimedia Commons
-  retrieved_at: '2026-11-17'
-  width: 4308
-  height: 2413
+  source: press
+  make_id: audi
+  source_url: https://www.audi-mediacenter.com/en/photos/album/audi-e-tron-sportback-2019-1553
+  page_url: https://www.audi-mediacenter.com/en/photos/album/audi-e-tron-sportback-2019-1553
+  file_url: https://uploads.audi.com/system/production/media/90873/images/8d768a1031e40c35282df1342ae41451679d69f9/A202201_large.jpg?1698422438
+  licence: editorial-press
+  site_only: true
+  usage_scope: website-editorial-only
+  credit: © Audi Press
+  retrieved_at: '2026-12-02'
+  width: 4961
+  height: 3307
 - generation_id: audi-e-tron-q8
   source: commons
   page_url: https://commons.wikimedia.org/wiki/File:Audi_Q8_e-tron_Sportback_(2024)_(53625424826).jpg
@@ -713,15 +806,18 @@ photos:
   width: 4454
   height: 3373
 - generation_id: audi-q4-e-tron-gen1
-  source: commons
-  page_url: https://commons.wikimedia.org/wiki/File:2021_Audi_Q4_e-tron_(Bulgaria)_front_view.png
-  file_url: https://upload.wikimedia.org/wikipedia/commons/6/62/2021_Audi_Q4_e-tron_%28Bulgaria%29_front_view.png
-  licence: CC-BY-3.0
-  author: ClubS1Video
-  credit: ClubS1Video, CC BY 3.0, via Wikimedia Commons
-  retrieved_at: '2026-11-17'
-  width: 1920
-  height: 1203
+  source: press
+  make_id: audi
+  source_url: https://www.audi-mediacenter.com/en/photos/album/audi-q4-e-tron-2312
+  page_url: https://www.audi-mediacenter.com/en/photos/album/audi-q4-e-tron-2312
+  file_url: https://uploads.audi.com/system/production/media/127084/images/5b3e11497ec91ba107efd545494f87615c98c6e0/A250049_large.jpg?1739197473
+  licence: editorial-press
+  site_only: true
+  usage_scope: website-editorial-only
+  credit: © Audi Press
+  retrieved_at: '2026-12-02'
+  width: 4961
+  height: 3307
 - generation_id: audi-q6-e-tron-gen1
   source: commons
   page_url: https://commons.wikimedia.org/wiki/File:2026_Audi_Q6_e-Tron_Sportback_front.jpg
@@ -753,15 +849,18 @@ photos:
   width: 3500
   height: 2339
 - generation_id: mercedes-eqa-h243
-  source: commons
-  page_url: https://commons.wikimedia.org/wiki/File:2021_Mercedes-Benz_EQA_250_AMG_Line_-_66kWh_(190PS)_Electric_-_Mountain_Grey_-_02-2024,_Front.jpg
-  file_url: https://upload.wikimedia.org/wikipedia/commons/9/9d/2021_Mercedes-Benz_EQA_250_AMG_Line_-_66kWh_%28190PS%29_Electric_-_Mountain_Grey_-_02-2024%2C_Front.jpg
-  licence: CC-BY-4.0
-  author: Harvey Bold
-  credit: Harvey Bold, CC BY 4.0, via Wikimedia Commons
-  retrieved_at: '2026-11-17'
-  width: 4250
-  height: 2901
+  source: press
+  make_id: mercedes
+  source_url: https://mercedes-benz-media.co.uk/models/mercedes-eq-suv-eqa
+  page_url: https://mercedes-benz-media.co.uk/models/mercedes-eq-suv-eqa
+  file_url: https://mercedes-benz-media.co.uk/assets/images/original/45278-MercedesEQA2500077.jpg
+  licence: editorial-press
+  site_only: true
+  usage_scope: website-editorial-only
+  credit: © Mercedes-Benz Press
+  retrieved_at: '2026-12-02'
+  width: 7763
+  height: 5175
 - generation_id: mercedes-eqc-n293
   source: commons
   page_url: https://commons.wikimedia.org/wiki/File:2019_Mercedes-Benz_EQC_400_Sport_4MATIC.jpg
@@ -883,15 +982,18 @@ photos:
   width: 4608
   height: 2592
 - generation_id: cupra-born-gen1
-  source: commons
-  page_url: https://commons.wikimedia.org/wiki/File:2023_Cupra_Born_V1_EV_-_58kWh_(203PS)_Electric_-_Glacial_White_-_07-2024,_Front.jpg
-  file_url: https://upload.wikimedia.org/wikipedia/commons/b/bb/2023_Cupra_Born_V1_EV_-_58kWh_%28203PS%29_Electric_-_Glacial_White_-_07-2024%2C_Front.jpg
-  licence: CC-BY-4.0
-  author: Harvey Bold
-  credit: Harvey Bold, CC BY 4.0, via Wikimedia Commons
-  retrieved_at: '2026-11-17'
-  width: 4513
-  height: 2498
+  source: press
+  make_id: cupra
+  source_url: https://www.cupraofficial.com/cars/born
+  page_url: https://www.cupraofficial.com/cars/born
+  file_url: https://www.cupra.com/content/dam/public/cupra-website/cars/born-2026/hero/fallback-image/BORN_01_Hero_desktop_0100.jpg
+  licence: editorial-press
+  site_only: true
+  usage_scope: website-editorial-only
+  credit: © CUPRA Press
+  retrieved_at: '2026-12-02'
+  width: 1920
+  height: 1080
 - generation_id: cupra-tavascan-gen1
   source: commons
   page_url: https://commons.wikimedia.org/wiki/File:2024_Cupra_Tavascan_VZ1_EV_4Drive.jpg
@@ -902,10 +1004,6 @@ photos:
   retrieved_at: '2026-11-17'
   width: 3380
   height: 2278
-# T-156: the file page's only licence tag is the user template {{User:VulcanSphere/CC-BY-photos}};
-# that template's wikitext (read 2026-11-19, action=raw) is {{self|attribution=© {{U|VulcanSphere}}
-# / Wikimedia Commons / CC BY 4.0|cc-by-4.0}}, so the file is CC BY 4.0 and the credit follows the
-# author's own attribution line. The pipeline skips its own template read when this entry carries one.
 - generation_id: byd-atto-3-gen1
   source: commons
   page_url: https://commons.wikimedia.org/wiki/File:2024_BYD_Atto_3_(SC2E)_in_South_Tangerang_looking_from_front.jpg
@@ -930,35 +1028,44 @@ photos:
   width: 5470
   height: 2701
 - generation_id: volvo-xc40-recharge-gen1
-  source: commons
-  page_url: https://commons.wikimedia.org/wiki/File:2021_Volvo_XC40_Recharge_Twin_EV_AWD.jpg
-  file_url: https://upload.wikimedia.org/wikipedia/commons/9/96/2021_Volvo_XC40_Recharge_Twin_EV_AWD.jpg
-  licence: CC-BY-SA-4.0
-  author: Calreyn88
-  credit: Calreyn88, CC BY-SA 4.0, via Wikimedia Commons
-  retrieved_at: '2026-11-17'
-  width: 2206
-  height: 1374
+  source: press
+  make_id: volvo
+  source_url: https://news.cision.com/pt/volvo-car-brasil/i/xc40-recharge-pure-electric-p8-sage-green---exterior-static,c26145226
+  page_url: https://news.cision.com/pt/volvo-car-brasil/i/xc40-recharge-pure-electric-p8-sage-green---exterior-static,c26145226
+  file_url: https://mb.cision.com/Public/23605/4171898/b80cf716d5b666fb_org.jpeg
+  licence: editorial-press
+  site_only: true
+  usage_scope: website-editorial-only
+  credit: © Volvo Press
+  retrieved_at: '2026-12-02'
+  width: 5100
+  height: 3400
 - generation_id: volvo-xc40-recharge-ex40
-  source: commons
-  page_url: https://commons.wikimedia.org/wiki/File:2024_Volvo_EX40_Ultra_Twin_Motor_Black_Edition.jpg
-  file_url: https://upload.wikimedia.org/wikipedia/commons/5/54/2024_Volvo_EX40_Ultra_Twin_Motor_Black_Edition.jpg
-  licence: CC-BY-SA-4.0
-  author: Chanokchon
-  credit: Chanokchon, CC BY-SA 4.0, via Wikimedia Commons
-  retrieved_at: '2026-11-17'
-  width: 4608
-  height: 3456
+  source: press
+  make_id: volvo
+  source_url: https://news.cision.com/volvo-car-ab--publ-/i/the-new-volvo-ex40-exterior-3qfront2,c3569551
+  page_url: https://news.cision.com/volvo-car-ab--publ-/i/the-new-volvo-ex40-exterior-3qfront2,c3569551
+  file_url: https://mb.cision.com/Public/20685/4403760/9f3518854052abcc_org.jpg
+  licence: editorial-press
+  site_only: true
+  usage_scope: website-editorial-only
+  credit: © Volvo Press
+  retrieved_at: '2026-12-02'
+  width: 7680
+  height: 5760
 - generation_id: volvo-ex30-gen1
-  source: commons
-  page_url: https://commons.wikimedia.org/wiki/File:2024_Volvo_EX30_Front.jpg
-  file_url: https://upload.wikimedia.org/wikipedia/commons/7/71/2024_Volvo_EX30_Front.jpg
-  licence: CC-BY-SA-4.0
-  author: Vauxford
-  credit: Vauxford, CC BY-SA 4.0, via Wikimedia Commons
-  retrieved_at: '2026-11-17'
-  width: 3948
-  height: 2524
+  source: press
+  make_id: volvo
+  source_url: https://news.cision.com/volvo-cars-global/r/small-yet-mighty--say-hello-to-the-fully-electric-volvo-ex30-small-suv-,c4201285
+  page_url: https://news.cision.com/volvo-cars-global/r/small-yet-mighty--say-hello-to-the-fully-electric-volvo-ex30-small-suv-,c4201285
+  file_url: https://mb.cision.com/Public/23602/4201285/9d58266fdca5661c_org.jpeg
+  licence: editorial-press
+  site_only: true
+  usage_scope: website-editorial-only
+  credit: © Volvo Press
+  retrieved_at: '2026-12-02'
+  width: 4533
+  height: 3400
 - generation_id: volvo-ec40-c40
   source: commons
   page_url: https://commons.wikimedia.org/wiki/File:2024_Volvo_C40_P8_Recharge_Twin_AWD_in_Crystal_White,_front_left,_06-21-2024.jpg

@@ -40,6 +40,11 @@ PRESS_TERMS_FILE = Path("images") / "press-terms.yaml"
 
 SOURCES = ("commons", "press")
 PRESS_LICENCE = "press-terms"
+EDITORIAL_PRESS_LICENCE = "editorial-press"
+"""Decision 100: website-only OEM pressroom studio/press photos; excluded from CC BY open/."""
+PRESS_LICENCES = (PRESS_LICENCE, EDITORIAL_PRESS_LICENCE)
+EDITORIAL_USAGE_SCOPE = "website-editorial-only"
+EDITORIAL_CREDIT_RE = re.compile(r"^© .+ Press$")
 COMMONS_LICENCE = re.compile(r"^CC-BY(-SA)?-(4\.0|(2\.0|2\.5|3\.0)(-[A-Z]{2})?)$")
 """Decision 081: Commons photos are CC BY or CC BY-SA only (no NC, no ND, no GFDL-only).
 Versions 2.0-3.0 also exist as country ports (e.g. CC-BY-SA-3.0-DE); 4.0 has none."""
@@ -81,6 +86,11 @@ class Photo:
     # photos get theirs from `ev images fetch` (store.read_templates).
     licence_template: str | None = None
     licence_checked_at: date | None = None
+    # Decision 100 / T-192: kept in data/images/photos.yaml and on Photo, NOT emitted in
+    # field() because packages/schema GenerationImage has extra="forbid".
+    site_only: bool = False
+    usage_scope: str | None = None
+    source_url: str | None = None
 
     def field(self) -> dict[str, Any]:
         """The release field without `files` (added once the sizes exist)."""
@@ -112,7 +122,7 @@ class PhotoProblem:
 def licence_allowed(source: str, licence: str) -> bool:
     if source == "commons":
         return bool(COMMONS_LICENCE.match(licence)) or licence in COMMONS_FREE_LICENCES
-    return source == "press" and licence == PRESS_LICENCE
+    return source == "press" and licence in PRESS_LICENCES
 
 
 def normalise_template(template: str) -> str:
@@ -256,6 +266,23 @@ def allowed_makers(terms_doc: dict[str, Any] | None) -> set[str]:
     return out
 
 
+def _editorial_press_problem(raw: dict[str, Any], credit: str) -> str:
+    """'' when an editorial-press entry carries all Decision 100 site-only provenance fields."""
+    if raw.get("site_only") is not True:
+        return "editorial-press photo must set site_only: true (Decision 100)"
+    if raw.get("usage_scope") != EDITORIAL_USAGE_SCOPE:
+        return (
+            f"editorial-press photo must set usage_scope: {EDITORIAL_USAGE_SCOPE!r} (Decision 100)"
+        )
+    if not _https(raw.get("source_url")):
+        return "editorial-press photo requires an https source_url (official OEM pressroom)"
+    if not str(raw.get("make_id") or "").strip():
+        return "editorial-press photo requires make_id (Decision 100)"
+    if not EDITORIAL_CREDIT_RE.match(credit):
+        return "editorial-press photo credit must match '© <Brand> Press' (Decision 100)"
+    return ""
+
+
 def parse_photos(
     doc: dict[str, Any] | None,
     terms_doc: dict[str, Any] | None,
@@ -286,11 +313,15 @@ def parse_photos(
         credit = str(raw.get("credit") or "").strip()
         retrieved = _date(raw.get("retrieved_at"))
         make_id = raw.get("make_id")
+        is_editorial = source == "press" and licence == EDITORIAL_PRESS_LICENCE
+        page_url = raw.get("page_url") or (raw.get("source_url") if is_editorial else None)
         if source not in SOURCES:
             bad(f"source must be one of {SOURCES}")
         elif not licence_allowed(source, licence):
-            bad(f"licence {licence!r} not allowed for {source} photos (Decisions 081, 083)")
-        elif licence in COMMONS_FREE_LICENCES and (why := _free_licence_problem(raw, today)):
+            bad(f"licence {licence!r} not allowed for {source} photos (Decisions 081, 083, 100)")
+        elif (licence in COMMONS_FREE_LICENCES and (why := _free_licence_problem(raw, today))) or (
+            is_editorial and (why := _editorial_press_problem(raw, credit))
+        ):
             bad(why)
         elif raw.get("licence_template") and not template_matches(
             licence, str(raw["licence_template"])
@@ -298,11 +329,11 @@ def parse_photos(
             bad(f"licence_template {raw['licence_template']!r} does not grant {licence} (T-149)")
         elif not credit:
             bad("empty credit line")
-        elif not _https(raw.get("page_url")) or not _https(raw.get("file_url")):
+        elif not _https(page_url) or not _https(raw.get("file_url")):
             bad("page_url and file_url must be https URLs")
         elif retrieved is None or retrieved > today:
             bad("retrieved_at missing, not a date or in the future")
-        elif source == "press" and make_id not in makers:
+        elif source == "press" and licence == PRESS_LICENCE and make_id not in makers:
             bad(f"press terms for {make_id!r} are not 'allowed' in press-terms.yaml")
         else:
             seen.add(gid)
@@ -310,7 +341,7 @@ def parse_photos(
                 Photo(
                     generation_id=gid,
                     source=str(source),
-                    page_url=str(raw["page_url"]),
+                    page_url=str(page_url),
                     file_url=str(raw["file_url"]),
                     licence=licence,
                     author=(str(raw["author"]).strip() or None) if raw.get("author") else None,
@@ -321,6 +352,9 @@ def parse_photos(
                     if raw.get("licence_template")
                     else None,
                     licence_checked_at=_date(raw.get("licence_checked_at")),
+                    site_only=bool(raw.get("site_only")) or is_editorial,
+                    usage_scope=str(raw["usage_scope"]) if raw.get("usage_scope") else None,
+                    source_url=str(raw["source_url"]) if raw.get("source_url") else None,
                 )
             )
     return photos, problems
