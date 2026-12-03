@@ -91,6 +91,12 @@ platforms:
     nominal_v: not-disclosed
     voltage_class_id: 400v
     notes: "Multi-energy rear-drive platform used for the i4 (G26) and iX3/i5/i7. Not the dedicated Neue Klasse platform."
+  - id: bmw-faar
+    name: "FAAR / UKL2 (compact flexible architecture)"
+    owner: BMW Group
+    nominal_v: not-disclosed
+    voltage_class_id: 400v
+    notes: "T-193: BMW compact front/all-wheel-drive flexible architecture used by the U11 iX1 and U10 iX2 (Gen5 eDrive, 286 V nominal pack, native 400 V DC charging)."
   - id: mini-ukl
     name: "UKL1 (Mini Cooper SE F56)"
     owner: BMW Group
@@ -275,5 +281,5 @@ platforms:
     name: "XPENG P7+ platform"
     owner: XPENG
     nominal_v: not-disclosed
-    voltage_class_id: not-disclosed
-    notes: "T-140. P7+ (Europe from 2026). Press reports conflict on 400 V vs 800 V; no maker document read, so not-disclosed."
+    voltage_class_id: 800v
+    notes: "T-193: XPENG DE official model page (https://www.xpeng.com/de/model/p7plus, retrieved 2026-12-02) states '800-V-Hochspannungs-SiC-Plattform mit bis zu 446 kW Ladepower'."
