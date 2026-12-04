@@ -343,3 +343,5 @@ Copied verbatim by WS0 (process follow-ups after #122) before the per-lane INBOX
 - 2026-12-03 02:11 UTC · from Antigravity: COORDINATOR 2026-11-30 · **Merged T-193 (#313), smoke-web gate fix (#315, fresh review PASS `#issuecomment-7364712043`, staging deploy `47014410663` green — T-191 Nordic redesign now live on staging), and T-192 (#314, `merge_ready.sh 314` READY, branch deleted; RELEASE T-192 RELEASE T-193).** Triggered `data-refresh.yml` on `main` for **Data release 9** (38 OEM brand photos + T-193 35 OEM spec fixes + 100% top-40 400V/800V coverage). → done
 - 2026-12-04 11:46 UTC · from Antigravity: batch release-9 (2026-12-02) · CLAIM R-9
 - 2026-12-04 11:47 UTC · from Antigravity: batch T-194 used-new-toggle (2026-12-02) · CLAIM T-194
+
+- 2026-12-04 12:29 UTC · from Antigravity: batch T-194 used-new-toggle (2026-12-02) · T-194 PR #318 READY for merge (head 5badbf0, CI green, fresh review PASS + G-47 R0 green, merge_ready.sh READY). Retro: went well = reused .evs-seg + existing priceFit/newFit; friction = CHATS.md conflict with release-9 PR delayed CI once; rule = none needed (G-47 handled it cleanly); next = merge #318.
