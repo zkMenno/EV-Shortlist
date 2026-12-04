@@ -76,14 +76,20 @@ test("landing: 'How we pick these' explains this list's points, credits say they
   await expect(how).toContainText("On a tie: more registration points, then the newer generation");
   await expect(page.getByTestId("popular-used-intro")).toContainText("the site owner's own picks");
   for (const why of await page.getByTestId("popular-why").allInnerTexts()) expect(why).not.toMatch(/\bthe owner\b/);
-  const caption = page.getByTestId("popular-used").getByTestId("photo-caption").first();
-  await expect(caption.getByRole("link").first()).toHaveAccessibleName(/\(opens in a new tab\)$/);
-  await expect(caption.getByTestId("photo-licence")).toHaveAttribute("href", /^https:\/\/creativecommons\.org\/(licenses|publicdomain)\//);
+  const captions = page.getByTestId("popular-used").getByTestId("photo-caption");
+  const firstLink = captions.first().getByRole("link").first();
+  await expect(firstLink).toHaveAccessibleName(/\(opens in a new tab\)$/);
+  await expect(firstLink).toHaveAttribute("href", /^https:\/\//);
   // T-171: no two landing cards share a heading (Kia Niro EV gen 1 + gen 2 are told apart).
   const titles = await page.getByTestId("popular-card").locator("h3").allInnerTexts();
   expect(new Set(titles).size, titles.join(" | ")).toBe(titles.length);
-  // T-171: "Licence terms" never wraps.
-  await expect(caption.getByTestId("photo-licence")).toHaveCSS("white-space", "nowrap");
+  // T-169 / T-171 / Decision 100 (T-192): CC-licensed photos link to the CC deed and never wrap;
+  // OEM pressroom photos (`editorial-press`) link directly to the pressroom page with no CC deed.
+  const deeds = page.getByTestId("popular-used").getByTestId("photo-licence");
+  for (let i = 0; i < (await deeds.count()); i++) {
+    await expect(deeds.nth(i)).toHaveAttribute("href", /^https:\/\/creativecommons\.org\/(licenses|publicdomain)\//);
+    await expect(deeds.nth(i)).toHaveCSS("white-space", "nowrap");
+  }
   // Years once: a generation name that holds years gets no second "· 2021–2024".
   for (const line of await page.getByTestId("popular-card").locator("h3 + p").allInnerTexts()) {
     expect(line.match(/\b(19|20)\d{2}\b/g)?.length ?? 0, line).toBeLessThanOrEqual(2);
