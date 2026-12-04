@@ -926,3 +926,90 @@ approved:
     field: "price_new.NL.amount"
     change: cleared
   - {<<: *r8_e3008_lr, file: used_prices.json, field: "*", change: removed}
+  # T-193 (PR #313, Decision 068 / R-42): 35 OEM-cited top-30 spec fixes in
+  # data/manual/specs/t193-top30-sanity-fixes.yaml + 400V/800V voltage backfill in
+  # data/manual/specs/t193-voltage-backfill.yaml, data/seed/variant_links.yaml, and
+  # data/seed/platforms.yaml (top-40 coverage 87.2% -> 100.0%).
+  # Measured in data-refresh run 47017692839 (213 non-towns blocking lines: 40 catalogue.json +
+  # 173 shortlist_scores.json; all covered below).
+  - &t193_specs
+    release: 9
+    file: catalogue.json
+    approved_by: "PR #313 (T-193, Decision 068)"
+    reason: "T-193 (R-42 top-30 EVDB sanity check, PR #313): OEM-cited spec fixes in data/manual/specs/t193-top30-sanity-fixes.yaml replace wrong release-8 values: BYD Atto 3 AC 7 -> 11 kW and SR/ER DC 70 -> 88 kW; Ford Mustang Mach-E ER AWD consumption 21.0 -> 18.4 kWh/100km (motorway 27.3 -> 23.9, real_range_km 379.6 -> 432.9, DC km follow); Hyundai Ioniq 6 AWD/LR 72.6 -> 77.4 kWh and SR 50 -> 53 kWh; Renault 5 E-Tech 50 -> 52 / 38 -> 40 kWh; Renault Megane EV40 38 -> 40 kWh; Renault Scenic 60 kWh 57 -> 60 kWh and DC 150 -> 130 kW, Base 84 -> 87 kWh; Tesla Model Y gen1 & Juniper LR RWD DC 170 -> 250 kW. Measured in data-refresh run 47017692839 (40 catalogue.json blocking lines)."
+    id: byd-atto-3-gen1-60kwh
+    field: ac_kw
+    change: changed
+  - {<<: *t193_specs, id: byd-atto-3-gen1-standard-range-extended-range, field: ac_kw}
+  - {<<: *t193_specs, id: byd-atto-3-gen1-standard-range-extended-range, field: "dc_*"}
+  - {<<: *t193_specs, id: ford-mustang-mach-e-gen1-er-awd, field: "consumption_*"}
+  - {<<: *t193_specs, id: ford-mustang-mach-e-gen1-er-awd, field: "dc_km_per_*"}
+  - {<<: *t193_specs, id: ford-mustang-mach-e-gen1-er-awd, field: real_range_km}
+  - {<<: *t193_specs, id: hyundai-ioniq-6-gen1-awd, field: battery_kwh_net}
+  - {<<: *t193_specs, id: hyundai-ioniq-6-gen1-long-range, field: battery_kwh_net}
+  - {<<: *t193_specs, id: hyundai-ioniq-6-gen1-standard-range, field: battery_kwh_net}
+  - {<<: *t193_specs, id: renault-5-e-tech-gen1-110-kw, field: battery_kwh_net}
+  - {<<: *t193_specs, id: renault-5-e-tech-gen1-40-kwh, field: battery_kwh_net}
+  - {<<: *t193_specs, id: renault-5-e-tech-gen1-base, field: battery_kwh_net}
+  - {<<: *t193_specs, id: renault-megane-e-tech-gen1-ev40, field: battery_kwh_net}
+  - {<<: *t193_specs, id: renault-scenic-e-tech-gen1-60-kwh, field: battery_kwh_net}
+  - {<<: *t193_specs, id: renault-scenic-e-tech-gen1-60-kwh, field: "dc_*"}
+  - {<<: *t193_specs, id: renault-scenic-e-tech-gen1-base, field: battery_kwh_net}
+  - {<<: *t193_specs, id: tesla-model-y-gen1-long-range-rwd, field: "dc_*"}
+  - {<<: *t193_specs, id: tesla-model-y-juniper-long-range-rwd, field: "dc_*"}
+  - &t193_scores_specs
+    release: 9
+    file: shortlist_scores.json
+    approved_by: "PR #313 (T-193, Decision 068)"
+    reason: "T-193 (PR #313): OEM-cited spec fixes and gap fills in data/manual/specs/t193-top30-sanity-fixes.yaml (AC/DC speed, usable battery kWh, WLTP range on Mach-E ER RWD and Ioniq 6 77 kWh RWD, boot_l on Ioniq 6 / e-2008 / Explorer, heat_pump on Scenic, plus voltage backfill on shared rows) move shortlist scores/bands on these 23 variants (124 blocking lines in data-refresh run 47017692839)."
+    id: ford-mustang-mach-e-gen1-er-rwd
+    field: "scores.*"
+    change: changed
+  - {<<: *t193_scores_specs, id: hyundai-ioniq-6-gen1-77kwh-rwd}
+  - {<<: *t193_scores_specs, id: tesla-model-y-gen1-long-range-rwd}
+  - {<<: *t193_scores_specs, id: tesla-model-y-juniper-long-range-rwd}
+  - {<<: *t193_scores_specs, id: byd-atto-3-gen1-60kwh, field: "scores.*.band"}
+  - {<<: *t193_scores_specs, id: byd-atto-3-gen1-standard-range-extended-range, field: "scores.*.band"}
+  - {<<: *t193_scores_specs, id: ford-explorer-gen1-base, field: "scores.*.band"}
+  - {<<: *t193_scores_specs, id: hyundai-ioniq-6-gen1-53kwh-rwd, field: "scores.*.band"}
+  - {<<: *t193_scores_specs, id: hyundai-ioniq-6-gen1-awd, field: "scores.*.band"}
+  - {<<: *t193_scores_specs, id: hyundai-ioniq-6-gen1-long-range, field: "scores.*.band"}
+  - {<<: *t193_scores_specs, id: hyundai-ioniq-6-gen1-standard-range, field: "scores.*.band"}
+  - {<<: *t193_scores_specs, id: kia-ev3-gen1-long-range, field: "scores.*.band"}
+  - {<<: *t193_scores_specs, id: kia-ev3-gen1-standard-range, field: "scores.*.band"}
+  - {<<: *t193_scores_specs, id: kia-ev6-facelift-63kwh-rwd, field: "scores.*.band"}
+  - {<<: *t193_scores_specs, id: kia-ev6-facelift-84kwh-rwd, field: "scores.*.band"}
+  - {<<: *t193_scores_specs, id: peugeot-e-2008-p24-54kwh, field: "scores.*.band"}
+  - {<<: *t193_scores_specs, id: renault-5-e-tech-gen1-110-kw, field: "scores.*.band"}
+  - {<<: *t193_scores_specs, id: renault-5-e-tech-gen1-40-kwh, field: "scores.*.band"}
+  - {<<: *t193_scores_specs, id: renault-5-e-tech-gen1-base, field: "scores.*.band"}
+  - {<<: *t193_scores_specs, id: renault-scenic-e-tech-gen1-60-kwh, field: "scores.*.band"}
+  - {<<: *t193_scores_specs, id: renault-scenic-e-tech-gen1-base, field: "scores.*.band"}
+  - {<<: *t193_scores_specs, id: skoda-elroq-gen1-50, field: "scores.*.band"}
+  - {<<: *t193_scores_specs, id: skoda-elroq-gen1-60, field: "scores.*.band"}
+  - &t193_scores_voltage
+    release: 9
+    file: shortlist_scores.json
+    approved_by: "PR #313 (T-193 400V/800V voltage backfill)"
+    reason: "T-193 (PR #313): 400V/800V voltage backfill in data/manual/specs/t193-voltage-backfill.yaml, data/seed/variant_links.yaml, and data/seed/platforms.yaml populates voltage_class_id and fast_on_400v (or charger_400v_mode: not-disclosed on 800V Zeekr 7X / Ioniq 5 FL 63 kWh), updating the fast-on-400v shortlist factor and crossing band thresholds on these 19 variants (49 blocking lines in data-refresh run 47017692839)."
+    id: bmw-ix1-gen1-xdrive30
+    field: "scores.*.band"
+    change: changed
+  - {<<: *t193_scores_voltage, id: bmw-ix3-gen1-ix3}
+  - {<<: *t193_scores_voltage, id: byd-seal-gen1-dynamic}
+  - {<<: *t193_scores_voltage, id: byd-seal-gen1-performance}
+  - {<<: *t193_scores_voltage, id: byd-seal-gen1-premium}
+  - {<<: *t193_scores_voltage, id: byd-seal-gen1-standard}
+  - {<<: *t193_scores_voltage, id: byd-seal-gen1-standard-performance}
+  - {<<: *t193_scores_voltage, id: hyundai-ioniq-5-facelift-63kwh-rwd}
+  - {<<: *t193_scores_voltage, id: volkswagen-id5-gen1-gtx}
+  - {<<: *t193_scores_voltage, id: volkswagen-id5-gen1-pro}
+  - {<<: *t193_scores_voltage, id: volvo-ex30-gen1-69-kwh}
+  - {<<: *t193_scores_voltage, id: volvo-ex30-gen1-base}
+  - {<<: *t193_scores_voltage, id: volvo-ex30-gen1-twin-motor}
+  - {<<: *t193_scores_voltage, id: volvo-ex30-gen1-twin-motor-performance}
+  - {<<: *t193_scores_voltage, id: zeekr-001-gen1-140-kwh-extended-range}
+  - {<<: *t193_scores_voltage, id: zeekr-001-gen1-140-kwh-extended-range-2024}
+  - {<<: *t193_scores_voltage, id: zeekr-001-gen1-base}
+  - {<<: *t193_scores_voltage, id: zeekr-7x-gen1-100-kwh-extended-range}
+  - {<<: *t193_scores_voltage, id: zeekr-7x-gen1-all-wheel-drive-extended-range-all-wheel-drive-100-kwh}

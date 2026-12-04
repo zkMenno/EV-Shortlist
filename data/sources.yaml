@@ -144,8 +144,8 @@ sources:
      terms: "Primary climate source (Decision 036). CC BY 4.0 since 2025-07-02 (CDS licence field, R-27). Credit 'Contains modified Copernicus Climate Change Service information [year]' + EC/ECMWF disclaimer + DOI 10.24381/cds.e9c9c792. Needs a CDS API key (server env, via WS4, Q-093); loader stubbed until then."}
   - {id: geonames, name: GeoNames cities, owner: GeoNames, licence: CC-BY-4.0, access: bulk, cadence: monthly, status: active, hosts: [download.geonames.org],
      terms: "Town list for climate normals (Decision 036). Readme checked 2026-11-15 (R-27); commercial use allowed. Credit 'GeoNames (geonames.org), CC BY 4.0'. Coordinates rounded."}
-  - {id: meteostat, name: Meteostat climate normals, owner: Meteostat, licence: CC-BY-4.0, access: bulk, cadence: yearly, status: active, hosts: [bulk.meteostat.net, dev.meteostat.net],
-     terms: "Second climate source (Decision 036). Licence page checked 2026-11-15 (R-27): CC BY 4.0, not NC. Credit Meteostat and the original provider. Normals are monthly means only."}
+  - {id: meteostat, name: Meteostat climate normals, owner: Meteostat, licence: CC-BY-4.0, access: bulk, cadence: yearly, status: active, hosts: [bulk.meteostat.net, dev.meteostat.net, meteostat.net],
+     terms: "Second climate source (Decision 036). Licence page checked 2026-11-15 (R-27) and 2026-12-04 (dev.meteostat.net/license -> meteostat.net/docs/license): CC BY 4.0, not NC. Credit Meteostat and the original provider. Normals are monthly means only."}
   - {id: eobs, name: E-OBS gridded observations, owner: ECA&D / KNMI, licence: none (non-commercial only), access: bulk, cadence: yearly, status: blocked,
      terms: "Non-commercial research and education only (R-27); skipped (Decision 036)."}
   - {id: gisco-lau, name: "Eurostat GISCO LAU / NUTS / cities", owner: Eurostat / EuroGeographics, licence: none (non-commercial only), access: bulk, cadence: yearly, status: blocked,

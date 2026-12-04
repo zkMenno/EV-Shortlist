@@ -32,4 +32,4 @@ Add a clean segmented **Used | New** toggle in Step 1 of the live 3-step Finder 
 - 🟢 Skipped adding new CSS or changing `/cars` Explore filters (reused `.evs-seg.evs-seg--two` and existing `priceFit` new-price logic). Note: `ES` currently has 0 `on_sale_new` rows with `price_new` in release 8 (falls back cleanly to "No new price" / unpriced fill-ins).
 
 ## Review
-_Pending fresh independent review._
+- Fresh Antigravity reviewer, 2026-12-04, head `c6c18a8`: R1–R3, D6–D8, D10, D13: pass; R0: fail/pending (`CHATS.md` merge conflict with `origin/main` prevented CI from running on `c6c18a8` — merge `origin/main`, resolve `CHATS.md`, push, and get green CI on new head; per G-47 code review stands if code/test/i18n files stay byte-identical). Connected-code sweep (G-77): 0 must-fix findings (1 non-blocking nit on `Hero.tsx` top-edge widen-budget label). PR comment: https://github.com/zkMenno/EV-Shortlist/pull/318#issuecomment-7411263079.
