@@ -1,6 +1,6 @@
 // T-132: one question per screen; the step lives in the URL (`q`).
 import { describe, expect, it } from "vitest";
-import { answersForCarUse, answersForTrip, defaultHeroState, heroFromSearchParams, heroOwnParams, heroStep, nextStep, prevStep, roadStop, stopQuestion, CAR_USES, carUseOf, type HeroState } from "./hero-state";
+import { adjustBudgetForCondition, answersForCarUse, answersForTrip, budgetRangeFor, defaultHeroState, heroFromSearchParams, heroOwnParams, heroStep, nextStep, prevStep, roadStop, stopQuestion, CAR_USES, carUseOf, type HeroState } from "./hero-state";
 import { EMPTY_ANSWERS, resolveProfile, type Answers } from "./shortlist";
 
 const st = (answers: Partial<Answers>, extra: Partial<HeroState> = {}): HeroState => ({
@@ -112,5 +112,48 @@ describe("trip distance question (T-185)", () => {
     const rp = resolveProfile({ ...EMPTY_ANSWERS, ...answersForTrip({ km: 150, back: true, second: false }, EMPTY_ANSWERS), charge: "home" })!;
     expect(rp.base.id).toBe("road-tripper");
     expect(rp.tripKm).toBe(300);
+  });
+});
+
+// T-194: Used / New toggle (Used default, &cond=new when New, omitted when Used) and dynamic budget ranges
+describe("Used / New toggle & dynamic budget ranges (T-194)", () => {
+  it("defaults to Used (omitted from URL) and serialises &cond=new only when New", () => {
+    expect(defaultHeroState().cond).toBe("used");
+    expect(heroFromSearchParams(new URLSearchParams("")).cond).toBe("used");
+    expect(heroOwnParams(defaultHeroState()).has("cond")).toBe(false);
+
+    const asNew = heroFromSearchParams(new URLSearchParams("cond=new&budget=40000"));
+    expect(asNew.cond).toBe("new");
+    expect(asNew.budget).toBe(40000);
+    expect(heroOwnParams(asNew).get("cond")).toBe("new");
+
+    const backToUsed = { ...asNew, cond: "used" as const };
+    expect(heroOwnParams(backToUsed).has("cond")).toBe(false);
+  });
+
+  it("switches quick-picks and slider bounds between Used and New", () => {
+    const used = budgetRangeFor("used");
+    expect(used.quick).toEqual([10_000, 15_000, 20_000, 25_000]);
+    expect(used.noCapLabelK).toBe(30);
+    expect([used.min, used.max]).toEqual([10_000, 60_000]);
+
+    const fresh = budgetRangeFor("new");
+    expect(fresh.quick).toEqual([25_000, 35_000, 45_000, 55_000]);
+    expect(fresh.noCapLabelK).toBe(65);
+    expect([fresh.min, fresh.max]).toEqual([20_000, 100_000]);
+  });
+
+  it("adjusts budget when switching Used <-> New without clobbering in-range budgets or no-cap", () => {
+    expect(adjustBudgetForCondition(25_000, "new", "EUR")).toBe(40_000);
+    expect(adjustBudgetForCondition(15_000, "new", "EUR")).toBe(40_000);
+    expect(adjustBudgetForCondition(20_000, "new", "GBP")).toBe(35_000);
+    expect(adjustBudgetForCondition(35_000, "new", "EUR")).toBe(35_000);
+    expect(adjustBudgetForCondition(55_000, "new", "EUR")).toBe(55_000);
+    expect(adjustBudgetForCondition(null, "new", "EUR")).toBeNull();
+
+    expect(adjustBudgetForCondition(40_000, "used", "EUR")).toBe(40_000);
+    expect(adjustBudgetForCondition(60_000, "used", "EUR")).toBeNull();
+    expect(adjustBudgetForCondition(80_000, "used", "EUR")).toBeNull();
+    expect(adjustBudgetForCondition(null, "used", "EUR")).toBeNull();
   });
 });

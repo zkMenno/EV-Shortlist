@@ -1096,5 +1096,13 @@
   "detail.watch.slowDc": "Slower rapid charging (+{km} km in 20 min)",
   "detail.watch.airCooled": "Air-cooled battery pack (slower back-to-back DC stops)",
   "detail.watch.noHeatPump": "No heat pump — higher winter cabin heating draw",
-  "detail.watch.smallBoot": "Compact boot ({l} L)"
+  "detail.watch.smallBoot": "Compact boot ({l} L)",
+  "finder.sub.new": "Autonomie réelle en hiver, recharge en 20 min et prix neufs en {country}. Mise à jour en direct.",
+  "finder.price.newList": "Prix neuf catalogue",
+  "finder.price.newNone": "Pas de prix neuf",
+  "finder.sources.priceNew": "Prix neuf catalogue",
+  "finder.sources.newListNote": "Prix catalogue constructeur pour ce pays.",
+  "finder.missing.reason.notNew": "N’est plus vendu neuf — passez en Occasion pour le voir.",
+  "finder.missing.reason.budgetNew": "Le prix neuf ({price}) dépasse votre budget de {budget}.",
+  "finder.verdict.fallbackNew": "Voiture électrique neuve équilibrée pour vos trajets et votre budget."
 }

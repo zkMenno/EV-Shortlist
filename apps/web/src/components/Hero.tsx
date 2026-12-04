@@ -18,7 +18,9 @@ import { publishAnswers, publishFilters } from "@/lib/filter-bus";
 import type { FinanceProfileView } from "@/lib/finance";
 import { formatMoney, formatNumber, formatYears, localeFor } from "@/lib/format";
 import {
+  adjustBudgetForCondition,
   answersForTrip,
+  budgetRangeFor,
   effectiveHero,
   heroFromSearchParams,
   heroToSearchParams,
@@ -73,8 +75,6 @@ export interface HeroProps {
   photos?: Record<string, PhotoRef>;
 }
 
-const SLIDER_BUDGET_MAX = 60000;
-const QUICK_BUDGETS = [10000, 15000, 20000, 25000] as const;
 const BOOT_STEPS = [350, 450, 550] as const;
 
 function pct(val: number | null | undefined, max: number): number {
@@ -86,9 +86,9 @@ function currencySymbol(c: Currency): string {
   return c === "GBP" ? "£" : "€";
 }
 
-function verdictText(pick: HeroPick, t: T): string {
+function verdictText(pick: HeroPick, t: T, isNew: boolean): string {
   const rs = reasons(pick.result, 2);
-  if (!rs.length) return t("finder.verdict.fallback");
+  if (!rs.length) return t(isNew ? "finder.verdict.fallbackNew" : "finder.verdict.fallback");
   const parts = rs.map((r) => {
     const key = `hero.reason.${r.id}` as MsgKey;
     const label = t(key);
@@ -97,8 +97,8 @@ function verdictText(pick: HeroPick, t: T): string {
   return parts.join(" · ");
 }
 
-function priceRangeLabel(price: PriceFit | null, currency: Currency, locale: string, t: T): string {
-  if (!price) return t("card.used.none");
+function priceRangeLabel(price: PriceFit | null, currency: Currency, locale: string, t: T, isNew = false): string {
+  if (!price) return t(isNew ? "finder.price.newNone" : "card.used.none");
   if (price.low !== null && price.high !== null && price.low !== price.high) {
     return `${formatMoney(price.low, currency, locale)} – ${formatMoney(price.high, currency, locale)}`;
   }
@@ -220,8 +220,20 @@ export function Hero(props: HeroProps) {
     setHero((prev) => fn(prev, effectiveHero(prev, props.currency)));
   };
 
+  const isNew = hero.cond === "new";
+  const budgetRange = budgetRangeFor(hero.cond);
+
   const setBudget = (val: number | null) => {
     updateHero((prev, cur) => ({ ...prev, answers: cur.answers, budget: val }));
+  };
+
+  const setCondition = (nextCond: "used" | "new") => {
+    updateHero((prev, cur) => ({
+      ...prev,
+      answers: cur.answers,
+      cond: nextCond,
+      budget: adjustBudgetForCondition(cur.budget, nextCond, props.currency),
+    }));
   };
 
   const setTrip = (km: number, back: boolean) => {
@@ -294,14 +306,18 @@ export function Hero(props: HeroProps) {
 
   const adjustFiltersForReasons = (reasonsList: FilterOutReason[]) => {
     updateHero((prev, cur) => {
+      let nextCond = prev.cond;
       let nextBudget = cur.budget;
       let nextAnswers = { ...cur.answers };
       let nextFilters = { ...prev.filters };
       let nextPresetsOff = [...prev.presetsOff];
       for (const r of reasonsList) {
-        if (r.kind === "budget") {
+        if (r.kind === "notNew") {
+          nextCond = "used";
+          nextBudget = adjustBudgetForCondition(nextBudget, "used", props.currency);
+        } else if (r.kind === "budget") {
           const bumped = Math.ceil(r.price / 1000) * 1000;
-          nextBudget = bumped >= SLIDER_BUDGET_MAX ? null : bumped;
+          nextBudget = bumped >= budgetRangeFor(nextCond).max ? null : bumped;
         } else if (r.kind === "range") {
           if (r.strictWinter) {
             nextAnswers.strictWinter = false;
@@ -323,14 +339,19 @@ export function Hero(props: HeroProps) {
           nextPresetsOff = [...new Set([...nextPresetsOff, r.field])];
         }
       }
-      return { ...prev, answers: nextAnswers, budget: nextBudget, filters: nextFilters, presetsOff: nextPresetsOff };
+      return { ...prev, cond: nextCond, answers: nextAnswers, budget: nextBudget, filters: nextFilters, presetsOff: nextPresetsOff };
     });
   };
 
   const renderReasonText = (r: FilterOutReason): string => {
     switch (r.kind) {
+      case "notNew":
+        return t("finder.missing.reason.notNew");
       case "budget":
-        return t("finder.missing.reason.budget", { price: formatMoney(r.price, props.currency, locale), budget: formatMoney(r.budget, props.currency, locale) });
+        return t(isNew ? "finder.missing.reason.budgetNew" : "finder.missing.reason.budget", {
+          price: formatMoney(r.price, props.currency, locale),
+          budget: formatMoney(r.budget, props.currency, locale),
+        });
       case "range":
         return t(r.strictWinter ? "finder.missing.reason.rangeStrict" : "finder.missing.reason.range", {
           need: formatNumber(r.need, locale, 0),
@@ -358,7 +379,8 @@ export function Hero(props: HeroProps) {
 
   const activeVoltage = hero.filters.voltageClasses.length === 1 ? hero.filters.voltageClasses[0] : "all";
   const topSite = props.listingSites[0];
-  const sliderBudgetVal = eff.budget === null ? SLIDER_BUDGET_MAX : Math.min(SLIDER_BUDGET_MAX, Math.max(10000, eff.budget));
+  const sliderBudgetVal =
+    eff.budget === null ? budgetRange.max : Math.min(budgetRange.max, Math.max(budgetRange.min, eff.budget));
   const tripVal = eff.answers.km ?? 250;
   const hasExtraFilters =
     hero.filters.voltageClasses.length > 0 ||
@@ -385,7 +407,7 @@ export function Hero(props: HeroProps) {
           {t("finder.heading")}
         </h1>
         <p className="mt-2 max-w-2xl text-base text-[var(--ink-2)]">
-          {t("finder.sub", { country: COUNTRIES[props.country].name })}
+          {t(isNew ? "finder.sub.new" : "finder.sub", { country: COUNTRIES[props.country].name })}
         </p>
       </div>
 
@@ -395,7 +417,7 @@ export function Hero(props: HeroProps) {
         data-testid="finder-steps"
       >
         <div className="grid gap-6 lg:grid-cols-3 lg:divide-x lg:divide-[var(--line)]">
-          {/* Step 1: Country & Budget */}
+          {/* Step 1: Country, Used/New & Budget */}
           <div className="min-w-0 space-y-3" data-testid="finder-step-budget">
             <div className="flex items-center justify-between gap-2">
               <label htmlFor={budgetId} className="text-xs font-semibold uppercase tracking-[0.06em] text-[var(--ink-3)]">
@@ -412,7 +434,7 @@ export function Hero(props: HeroProps) {
                 id={countryId}
                 value={props.country}
                 onChange={(e) => switchCountry(e.target.value as CountrySlug)}
-                className="min-h-11 max-w-full rounded-lg border border-[var(--line-strong)] bg-[var(--surface)] px-3 py-1.5 text-sm font-semibold text-[var(--ink)]"
+                className="min-h-11 max-w-full flex-1 rounded-lg border border-[var(--line-strong)] bg-[var(--surface)] px-3 py-1.5 text-sm font-semibold text-[var(--ink)]"
                 data-testid="finder-country"
               >
                 {COUNTRY_SLUGS.map((slug) => (
@@ -421,62 +443,81 @@ export function Hero(props: HeroProps) {
                   </option>
                 ))}
               </select>
-              <div className="flex flex-1 flex-wrap gap-1.5" role="group" aria-label={t("finder.budget.slider")}>
-                {QUICK_BUDGETS.map((amt) => {
-                  const active = eff.budget === amt;
-                  return (
-                    <button
-                      key={amt}
-                      type="button"
-                      aria-pressed={active}
-                      onClick={() => setBudget(amt)}
-                      className={`min-h-11 flex-1 rounded-lg border px-2 text-xs font-semibold tabular-nums transition-colors ${
-                        active
-                          ? "border-[var(--action)] bg-[var(--action)] text-[var(--on-action)]"
-                          : "border-[var(--line-strong)] bg-[var(--surface)] text-[var(--ink)] hover:border-[var(--ink)]"
-                      }`}
-                      data-testid={`budget-pill-${amt}`}
-                    >
-                      {sym}{amt / 1000}k
-                    </button>
-                  );
-                })}
+              <div className="evs-seg evs-seg--two shrink-0" role="group" aria-label={t("hero.cond.label")} data-testid="cond-toggle">
                 <button
                   type="button"
-                  aria-pressed={eff.budget === null}
-                  onClick={() => setBudget(null)}
-                  className={`min-h-11 flex-1 rounded-lg border px-2 text-xs font-semibold tabular-nums transition-colors ${
-                    eff.budget === null
-                      ? "border-[var(--action)] bg-[var(--action)] text-[var(--on-action)]"
-                      : "border-[var(--line-strong)] bg-[var(--surface)] text-[var(--ink)] hover:border-[var(--ink)]"
-                  }`}
-                  data-testid="budget-pill-nocap"
+                  aria-pressed={!isNew}
+                  onClick={() => setCondition("used")}
+                  data-testid="cond-used"
                 >
-                  {sym}30k+
+                  {t("hero.cond.used")}
+                </button>
+                <button
+                  type="button"
+                  aria-pressed={isNew}
+                  onClick={() => setCondition("new")}
+                  data-testid="cond-new"
+                >
+                  {t("hero.cond.new")}
                 </button>
               </div>
+            </div>
+
+            <div className="flex flex-wrap gap-1.5" role="group" aria-label={t("finder.budget.slider")}>
+              {budgetRange.quick.map((amt) => {
+                const active = eff.budget === amt;
+                return (
+                  <button
+                    key={amt}
+                    type="button"
+                    aria-pressed={active}
+                    onClick={() => setBudget(amt)}
+                    className={`min-h-11 flex-1 rounded-lg border px-2 text-xs font-semibold tabular-nums transition-colors ${
+                      active
+                        ? "border-[var(--action)] bg-[var(--action)] text-[var(--on-action)]"
+                        : "border-[var(--line-strong)] bg-[var(--surface)] text-[var(--ink)] hover:border-[var(--ink)]"
+                    }`}
+                    data-testid={`budget-pill-${amt}`}
+                  >
+                    {sym}{amt / 1000}k
+                  </button>
+                );
+              })}
+              <button
+                type="button"
+                aria-pressed={eff.budget === null}
+                onClick={() => setBudget(null)}
+                className={`min-h-11 flex-1 rounded-lg border px-2 text-xs font-semibold tabular-nums transition-colors ${
+                  eff.budget === null
+                    ? "border-[var(--action)] bg-[var(--action)] text-[var(--on-action)]"
+                    : "border-[var(--line-strong)] bg-[var(--surface)] text-[var(--ink)] hover:border-[var(--ink)]"
+                }`}
+                data-testid="budget-pill-nocap"
+              >
+                {sym}{budgetRange.noCapLabelK}k+
+              </button>
             </div>
 
             <div className="pt-1">
               <input
                 id={budgetId}
                 type="range"
-                min={10000}
-                max={SLIDER_BUDGET_MAX}
+                min={budgetRange.min}
+                max={budgetRange.max}
                 step={1000}
                 value={sliderBudgetVal}
                 aria-label={t("finder.budget.slider")}
                 onChange={(e) => {
                   const v = Number(e.target.value);
-                  setBudget(v >= SLIDER_BUDGET_MAX ? null : v);
+                  setBudget(v >= budgetRange.max ? null : v);
                 }}
                 className="evs-range"
                 data-testid="budget-slider"
               />
-              <div className="mt-1 flex justify-between text-[11px] tabular-nums text-[var(--ink-3)]">
-                <span>{sym}10k</span>
-                <span>{sym}35k</span>
-                <span>{sym}60k+ ({t("finder.budget.noCap")})</span>
+              <div className="mt-1 flex justify-between text-[11px] tabular-nums text-[var(--ink-3)]" data-testid="budget-slider-labels">
+                <span>{sym}{budgetRange.min / 1000}k</span>
+                <span>{sym}{budgetRange.mid / 1000}k</span>
+                <span>{sym}{budgetRange.max / 1000}k+ ({t("finder.budget.noCap")})</span>
               </div>
             </div>
           </div>
@@ -854,14 +895,20 @@ export function Hero(props: HeroProps) {
                     </div>
                     <div className="text-right">
                       <p className="text-lg font-bold tabular-nums text-[var(--ink)]" data-testid="card-price">
-                        {priceRangeLabel(price, props.currency, locale, t)}
+                        {priceRangeLabel(price, props.currency, locale, t, isNew)}
                       </p>
                       {price ? (
-                        <p className="text-xs text-[var(--ink-3)] tabular-nums">
-                          {formatYears(price.yearFrom, price.yearTo, t("years.now"))}{price.estimate && !price.converted ? ` · ${t("num.estimate")}` : ""}
-                        </p>
+                        price.kind === "new" ? (
+                          <p className="text-xs text-[var(--ink-3)]" data-testid="card-price-meta">
+                            {t("finder.price.newList")}
+                          </p>
+                        ) : (
+                          <p className="text-xs text-[var(--ink-3)] tabular-nums" data-testid="card-price-meta">
+                            {formatYears(price.yearFrom, price.yearTo, t("years.now"))}{price.estimate && !price.converted ? ` · ${t("num.estimate")}` : ""}
+                          </p>
+                        )
                       ) : null}
-                      {price?.converted ? (
+                      {price?.kind !== "new" && price?.converted ? (
                         <p className="mt-0.5 text-[11px] font-medium text-[var(--ink-2)]" data-testid="hero-price-converted">
                           {t("price.converted")}
                         </p>
@@ -920,7 +967,7 @@ export function Hero(props: HeroProps) {
 
                   {/* 1 plain-English verdict sentence */}
                   <p className="mb-4 mt-4 text-sm text-[var(--ink-2)]">
-                    {verdictText(pick, t)}
+                    {verdictText(pick, t, isNew)}
                   </p>
 
                   {/* Nerd mode inline score summary (when ?level=nerd) */}
@@ -993,10 +1040,13 @@ export function Hero(props: HeroProps) {
             {eff.budget !== null ? (
               <button
                 type="button"
-                onClick={() => setBudget(eff.budget! + 5000 >= SLIDER_BUDGET_MAX ? null : eff.budget! + 5000)}
+                onClick={() => {
+                  const step = isNew ? 10000 : 5000;
+                  setBudget(eff.budget! + step >= budgetRange.max ? null : eff.budget! + step);
+                }}
                 className="min-h-11 rounded-lg border border-[var(--line-strong)] bg-[var(--surface)] px-4 py-2 text-sm font-semibold text-[var(--ink)] hover:border-[var(--ink)]"
               >
-                {t("finder.justOutside.widenBudget", { amount: formatMoney(eff.budget + 5000, props.currency, locale) })}
+                {t("finder.justOutside.widenBudget", { amount: formatMoney(eff.budget + (isNew ? 10000 : 5000), props.currency, locale) })}
               </button>
             ) : null}
             {hasExtraFilters ? (
@@ -1057,7 +1107,7 @@ export function Hero(props: HeroProps) {
                       {name}
                     </Link>
                     <p className="text-xs text-[var(--ink-2)] tabular-nums">
-                      {priceRangeLabel(c.price, props.currency, locale, t)}
+                      {priceRangeLabel(c.price, props.currency, locale, t, isNew)}
                       {typeof c.row.real_range_winter_km === "number" ? ` · ${formatNumber(c.row.real_range_winter_km, locale, 0)} km winter` : ""}
                       {c.misses.length
                         ? ` · misses ${c.misses.map((m) => `${m.field.replace(/_/g, " ")} (${m.have ?? "—"} vs ${m.need})`).join(", ")}`
