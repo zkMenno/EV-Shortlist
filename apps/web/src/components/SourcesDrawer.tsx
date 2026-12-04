@@ -133,17 +133,21 @@ export function SourcesDrawer({ pick, photo, currency, locale, level, release, s
 
         {price ? (
           <section className="mt-5 border-t border-[var(--line)] pt-4">
-            <h3 className="text-sm font-semibold text-[var(--ink)]">{t("finder.sources.price")}</h3>
+            <h3 className="text-sm font-semibold text-[var(--ink)]">
+              {price.kind === "new" ? t("finder.sources.priceNew") : t("finder.sources.price")}
+            </h3>
             <p className="mt-1.5 text-sm font-semibold tabular-nums text-[var(--ink)]">
               {price.low !== null && price.high !== null
                 ? `${formatMoney(price.low, currency, locale)} – ${formatMoney(price.high, currency, locale)}`
                 : formatMoney(price.amount, currency, locale)}
               {" · "}
-              {formatYears(price.yearFrom, price.yearTo, t("years.now"))}
+              {price.kind === "new" ? t("hero.cond.new") : formatYears(price.yearFrom, price.yearTo, t("years.now"))}
             </p>
             <p className="mt-1 text-xs text-[var(--ink-2)]">
-              {priceHowText(price, t, locale, (n) => formatMoney(n, currency, locale), sources, currency) ??
-                (price.estimate ? t("num.estimate") : t("filters.used"))}
+              {price.kind === "new"
+                ? t("finder.sources.newListNote")
+                : (priceHowText(price, t, locale, (n) => formatMoney(n, currency, locale), sources, currency) ??
+                    (price.estimate ? t("num.estimate") : t("filters.used")))}
             </p>
           </section>
         ) : null}

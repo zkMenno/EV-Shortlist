@@ -1003,6 +1003,7 @@ export function reasons(result: PickScore, max = 2): Reason[] {
 // ── "Missing a car?" instant lookup diagnosis (T-191) ───────────────────────────────────────
 
 export type FilterOutReason =
+  | { kind: "notNew" }
   | { kind: "budget"; price: number; budget: number }
   | { kind: "range"; have: number | null; need: number; strictWinter: boolean }
   | { kind: "voltage"; want: string[]; have: string | null }
@@ -1030,6 +1031,9 @@ export function diagnoseCar(
   if (hit) return { status: "in-shortlist", rank: hit.rank, row: hit.row };
 
   const out: FilterOutReason[] = [];
+  if (q.cond === "new" && row.on_sale_new !== true) {
+    out.push({ kind: "notNew" });
+  }
   const f = q.filters;
   if (f.voltageClasses.length && (!row.voltage_class_id || !f.voltageClasses.includes(row.voltage_class_id))) {
     out.push({ kind: "voltage", want: f.voltageClasses, have: row.voltage_class_id ?? null });

@@ -114,8 +114,54 @@ function oneOf<T extends string>(all: readonly T[], v: string | undefined): T | 
 /** Highest budget we accept from a URL (anything above is treated as "no budget"). */
 export const BUDGET_MAX = 500_000;
 
+export interface BudgetRange {
+  min: number;
+  max: number;
+  mid: number;
+  quick: readonly [number, number, number, number];
+  noCapLabelK: number;
+  defaultBudget: { EUR: number; GBP: number };
+}
+
+/** T-194: Used EV budget controls — quick picks 10k, 15k, 20k, 25k, 30k+ and slider 10k–60k+ (no cap). */
+export const USED_BUDGET_RANGE: BudgetRange = {
+  min: 10_000,
+  max: 60_000,
+  mid: 35_000,
+  quick: [10_000, 15_000, 20_000, 25_000],
+  noCapLabelK: 30,
+  defaultBudget: { EUR: 25_000, GBP: 20_000 },
+};
+
+/** T-194: New EV budget controls — quick picks 25k, 35k, 45k, 55k, 65k+ and slider 20k–100k+ (no cap). */
+export const NEW_BUDGET_RANGE: BudgetRange = {
+  min: 20_000,
+  max: 100_000,
+  mid: 60_000,
+  quick: [25_000, 35_000, 45_000, 55_000],
+  noCapLabelK: 65,
+  defaultBudget: { EUR: 40_000, GBP: 35_000 },
+};
+
+/** Budget slider and quick-pick range for the active condition (T-194). */
+export function budgetRangeFor(cond: Condition): BudgetRange {
+  return cond === "new" ? NEW_BUDGET_RANGE : USED_BUDGET_RANGE;
+}
+
+/**
+ * Adjust the visitor's budget when switching between Used and New (T-194):
+ * - No cap (`null`) stays `null`.
+ * - Switching to New: bump budgets <= 25k (e.g. default €25k -> €40k, £20k -> £35k); keep budgets already > 25k.
+ * - Switching to Used: budgets >= 60k become no cap (`null`); smaller budgets stay as-is.
+ */
+export function adjustBudgetForCondition(budget: number | null, nextCond: Condition, currency: "EUR" | "GBP"): number | null {
+  if (budget === null) return null;
+  if (nextCond === "new") return budget <= 25_000 ? NEW_BUDGET_RANGE.defaultBudget[currency] : budget;
+  return budget >= USED_BUDGET_RANGE.max ? null : budget;
+}
+
 export function defaultHeroState(): HeroState {
-  return { step: null, answers: { ...EMPTY_ANSWERS }, budget: null, cond: "any", presetsOff: [], filters: defaultFilters(), sort: "match" };
+  return { step: null, answers: { ...EMPTY_ANSWERS }, budget: null, cond: "used", presetsOff: [], filters: defaultFilters(), sort: "match" };
 }
 
 /**
@@ -134,7 +180,7 @@ export function liveDefaults(currency: "EUR" | "GBP"): { answers: Answers; budge
       back: false,
       strictWinter: false,
     },
-    budget: currency === "GBP" ? 20000 : 25000,
+    budget: USED_BUDGET_RANGE.defaultBudget[currency],
   };
 }
 
@@ -149,7 +195,7 @@ export function hasExplicitHeroInput(s: HeroState): boolean {
     a.km !== null ||
     Boolean(a.strictWinter) ||
     s.budget !== null ||
-    s.cond !== "any" ||
+    s.cond !== "used" ||
     s.presetsOff.length > 0
   );
 }
@@ -192,7 +238,7 @@ export function heroFromSearchParams(src: ParamSource): HeroState {
   if (s.answers.km === null) s.answers.back = false;
   const b = Number(get(src, "budget"));
   s.budget = get(src, "budget") && Number.isFinite(b) && b > 0 && b <= BUDGET_MAX ? Math.round(b) : null;
-  s.cond = oneOf(CONDITIONS, get(src, "cond")) ?? "any";
+  s.cond = oneOf(CONDITIONS, get(src, "cond")) ?? "used";
   s.sort = oneOf(HERO_SORTS, get(src, "hsort")) ?? "match";
   s.presetsOff = (get(src, "pxoff") ?? "")
     .split(",")
@@ -221,7 +267,7 @@ export function heroOwnParams(s: HeroState): URLSearchParams {
   if (a.strictWinter) p.set("winter", "1");
   if (a.keep8) p.set("k8", "1");
   if (s.budget !== null) p.set("budget", String(s.budget));
-  if (s.cond !== "any") p.set("cond", s.cond);
+  if (s.cond !== "used") p.set("cond", s.cond);
   if (s.sort && s.sort !== "match") p.set("hsort", s.sort);
   if (s.presetsOff.length) p.set("pxoff", [...s.presetsOff].sort().join(","));
   return p;

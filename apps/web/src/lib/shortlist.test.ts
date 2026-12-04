@@ -964,3 +964,30 @@ describe("hero count breakdown: pricedTotal and fitDriving (T-179)", () => {
   });
 });
 
+describe("Used / New mode filtering & diagnosis (T-194)", () => {
+  const on = { hasScores: true, ownerEras: {} };
+  const ok = { dc_km_per_20min: 150, real_range_km: 400, boot_l: 450 };
+
+  it("in New mode, ranks only on_sale_new cars by price_new and diagnoses discontinued cars as notNew", () => {
+    const newCar = scored(
+      row("new-ev", { model_id: "new-ev", generation_id: "new-ev-g", ...ok, on_sale_new: true, price_new: { NL: { amount: 39000, currency: "EUR" } } }),
+      "road-tripper",
+      80,
+    );
+    const oldCar = scored(
+      row("old-ev", { model_id: "old-ev", generation_id: "old-ev-g", ...ok, on_sale_new: false, used_bands: { NL: [[2021, 18000, 20000, 22000, 0]] } }),
+      "road-tripper",
+      90,
+    );
+    const qNew = { country: "NL" as const, cond: "new" as const, budget: 40000, filters: defaultFilters(), presetsOff: [] as string[], nowYear: 2026 };
+    const res = rankHero([newCar, oldCar], roadTripper, qNew, on);
+    expect(res.picks.map((p) => p.row.variant_id)).toEqual(["new-ev"]);
+    expect(res.picks[0]?.price).toMatchObject({ kind: "new", basis: "new", amount: 39000 });
+
+    const diag = diagnoseCar(oldCar, roadTripper, qNew, res, { ownerEras: {} });
+    expect(diag.status).toBe("filtered-out");
+    if (diag.status === "filtered-out") expect(diag.reasons.some((r) => r.kind === "notNew")).toBe(true);
+  });
+});
+
+
