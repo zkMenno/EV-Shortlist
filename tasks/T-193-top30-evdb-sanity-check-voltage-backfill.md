@@ -1,6 +1,6 @@
 # T-193 Top-30 EV Database sanity-check audit & 400V/800V voltage backfill
 Role: builder   Lane: WS3 (`data/manual/`) + Researcher (`research/R-42-top30-evdb-sanity-check.md`)   Wave: launch (pre-public data quality, Menno 2026-12-01)
-Status: review (claimed by Antigravity: batch T-193 sanity-voltage, 2026-12-02)
+Status: done (Antigravity: batch T-193 sanity-voltage, PR #313 `c8005be`, published in Data release 9 #319 `6878daf`, 2026-12-04)
 
 ## Goal
 Run a systematic side-by-side sanity check of our **top 30 popular EV models/variants** against EV Database **purely as a bug detector** (never copying EV Database figures — Data rule 2), fix every real discrepancy by citing **official OEM spec sheets / press releases**, backfill missing `voltage_class_id` (`400v` / `800v`) across the top 40 popular models so the new 400V/800V filter (T-191) works reliably, and resolve A-39 nit N1 (`hyundai-ioniq-6-gen1` alias variant `boot_l` / duplicate IDs).
@@ -35,3 +35,4 @@ Menno request 2026-12-01; Data rules 1 & 2 in `AGENTS.md` (derived, not copied; 
 
 ## Review
 
+- PR #313 (fresh independent reviewer, 2026-12-02, `c313076`, `#issuecomment-7361849110`): `PASS` (merged `c8005be`, published in Data release 9 PR #319 `6878daf`).

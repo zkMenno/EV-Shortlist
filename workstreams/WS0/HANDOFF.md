@@ -1,4 +1,4 @@
-# COORDINATOR handoff (2026-12-01 15:30 UTC, Antigravity: COORDINATOR 2026-11-30)
+# COORDINATOR handoff (2026-12-07 21:50 UTC, Antigravity: COORDINATOR 2026-11-30)
 
 Note 2026-11-27 22:20: Both Claude and Antigravity hosts work: Claude uses CLAUDE.md + the Claude-era mechanics (no GraphQL, `workflow_dispatch` after push, PRs via `gh api`); Antigravity uses GEMINI.md.
 
@@ -9,26 +9,25 @@ Repo: **zkMenno/EV-Shortlist** (Antigravity local clone + `gh` CLI; GraphQL, nat
 ## How we work
 One named **COORDINATOR** conversation (started with `/start-coordinator`, retired via `/handoff` when context grows). Every other conversation is a throwaway builder batch (`/start-batch`: starts with `python3 scripts/claim_check.py --claim "<chat link>" <ids>`, works in its own git worktree per G-71, independent fresh review in a separate worktree before merge using `origin/main:REVIEW.md` + connected-code caller checks, `sh scripts/merge_ready.sh <pr>` READY as its own step right before merge). Menno: one screen, plain language, 🟢/🟡/🔴, exact paste text in code blocks. The COORDINATOR may merge its own docs / gate PRs after a fresh PASS.
 
-## State (verified 2026-12-01 15:30 UTC on `main` `90aa42b`)
-- **Staging deploy (`main` `b65be0b`):** **Data release 7 (`data-v7`, `latest = 7`)** is live, with **T-185** (#280 `867b448`, hero distance question, Decision 095) and **T-186** (#289 `b65be0b`, A-38 M1/M3 UK luxury fill-ins + priced-only closest + `not-enough-data` sort + G-76 e2e; `Images` `46474952499` green).
-  - **`batch T-186 PR-280 (2026-11-29)`** claimed at `2026-11-30 15:05 UTC` (>24 h ago) with no `DONE` INBOX line; `claim_check.py T-186` is now **FREE**.
-- **Completed 2026-11-30 – 2026-12-01:**
-  - **T-189 (WS4 + WS1 pre-nightly-jobs hardening):** code **#296** (`d8b172f`: `pipeline/Dockerfile` `git`+`config/`, path-traversal guards, Decision 009 licence checks, atomic fetch/`flock`/rollback, GeoNames streaming + multi-member gzip) + gate **#297** (`092f955`: live arm64 `smoke-jobs`, drop unused 23.2 MiB `duckdb`). Closed out in **#303**.
-  - **T-181 (WS1 + WS3 data follow-ups, code + gate):** code **#301** (`f4094a3`: exact `list_source_ids`, Juniper Decision 098 guard, EEA connect timeout + `check_cache_fallback`, A-38 Ioniq 6 `boot_l` + Audi 404 + `--check-links`, T-187 `check_templates.py` balanced parser) + gate **#302** (`2c90504`: CI `ev release scratch-test` **G-78**, T-187 retros G-55/G-66). Staging data release (`gh workflow run data-refresh.yml` replacing open PR #285) held for `DONE T-186 PR-280` (or decision to refresh before the final hero walk).
-  - **Dependabot auto-merge:** **#298**, **#299**, **#300** all auto-merged cleanly on 2026-12-01 under T-190's hardened `dependabot-automerge.yml`.
-  - **COORDINATOR closeout (#303 `90aa42b`, fresh review PASS WITH NITS `#issuecomment-7315979153`, CI `46678898532` green):** logged **Decision 098** (refines Decision 069), marked **T-189** `done`, recorded **T-181** #301/#302 reviews & ticked retro AC, refreshed `BOARD.md`.
-- **Running batches right now (`scripts/claim_check.py`):** none (`T-186`, `T-188`, `T-181`, `T-175`, `T-179`, `T-184` all **FREE**).
-- **Next free numbers:** Decisions up to **098** (`#303`) → next free **099** (spare block `099–119`). Tasks up to **T-190** (`#288`) → next free **T-191**. Rules up to **G-78** (`#302`) → next free **G-79**.
-- **Open PRs:** **#285** (`Data release 8`, Monday scheduled refresh, branch `data-release-8`) — replace via `gh workflow run data-refresh.yml` on `main` (carrying T-187 + T-181) once the hero-walk hold lifts.
-- **Unhandled INBOX items:** none (T-189 & T-181 processed in `#303`; T-186 claim expired >24 h).
+## State (verified 2026-12-07 21:50 UTC on `main` `bd0e60d`)
+- **Staging deploy:** `https://staging.evshortlist.com/health` reports **`{"status":"ok","release":9}`** (`Images` `47878989456` green with Release 9 + T-191–T-194; `47899976130` on `bd0e60d` hit `startup_failure`, re-triggered as `47927231982` to deploy `#321` audit fixes).
+- **Completed 2026-12-01 – 2026-12-07 (Redesign & Data release 9 wave):**
+  - **T-191 (WS2 Nordic Editorial redesign):** PR **#312** (`167fc93`, fresh review PASS `#issuecomment-7350716164`), gate **#315** (`smoke-web` `hero-card`, fresh review PASS `#issuecomment-7364712043`).
+  - **T-192 (WS3 + WS1 OEM pressroom photos, Decision 100):** PR **#314** (`567d6a4`, fresh review PASS `#issuecomment-7362176790`: 38 official OEM pressroom photos + blocking CC BY `open/` separation).
+  - **T-193 (WS3 Top-30 EVDB sanity check & 400V/800V backfill):** PR **#313** (`c8005be`, fresh review PASS `#issuecomment-7361849110`: `research/R-42`, 35 OEM-cited fixes incl. A-39 N1 Ioniq 6, top-40 `voltage_class_id` 87.2% → 100.0%).
+  - **Data release 9 (`data-v9`, `latest = 9`):** PR **#319** (`6878daf`, 0 blocking QA, 119 ok photos incl. 38 OEM press photos, 0 `open/` leaks, 30/30 × 7 used prices), plus **#316** (`meteostat.net` host), gate **#317** (60 release-9 approvals), **#320** (`editorial-press` e2e).
+  - **T-194 (WS2 Used/New toggle + dynamic budgets):** PR **#318** (`aafda8b`, fresh review PASS `#issuecomment-7411263079`, `Images` `47878989456` green).
+  - **Post-redesign Ponytail audit fixes:** PR **#321** (`0cbbb68`, fresh review PASS WITH NITS `#issuecomment-7493350013`: resolved all 10 findings from 2026-12-06 audit, −1,113 net lines, −1.1 MB unused SVGs, dropped unused `@ariakit/react`).
+- **Running batches right now (`scripts/claim_check.py`):** none (`A-40` **FREE**).
+- **Next free numbers:** Decisions up to **101** (`#311`) → next free **102** (`102–119` spare). Tasks up to **T-194** (`#318`) → next free **T-195**. Rules up to **G-78** (`#302`) → next free **G-79**. Research up to **R-42** (`#313`) → next free **R-43**. Audits up to **A-39** (`#310`) → next free **A-40**.
+- **Open PRs:** none.
 - **G-75 reminder:** before giving Menno any batch prompt, run `python3 scripts/claim_check.py <ids>` and check `CHATS.md` + open PRs + remote branches; every prompt starts with `python3 scripts/claim_check.py --claim "<chat link>" <ids>`.
 
 ## Next batch conversations
-1. **Priority #1 — WS2 pre-launch fixes: T-188 (`tasks/T-188-prelaunch-web-rural-sitemap-a11y.md`)** — `claim_check.py T-188` FREE. Land T-188 first (and trigger `gh workflow run data-refresh.yml` to replace #285 with release 8 carrying T-187 + T-181), then run **one** clean final GO hero walk on staging against the actual launch build (saves running two walks since `batch T-186 PR-280` stalled >24 h).
-2. **Data release 8 (`gh workflow run data-refresh.yml` replacing #285):** trigger on `main` once Menno confirms `batch T-186 PR-280` is not still mid-walk (or as soon as `DONE T-186 PR-280` lands), then review/merge and mark **T-181** `done`.
-3. **Final GO hero walk on staging:** after T-188 + release 8 deploy, run one fresh QA walk on staging (`all profiles/distances × 7 countries × budgets, 360/1280 px, light+dark, +0.06em, axe`) for public-launch **GO**.
-4. **Pre-public should-fixes (BOARD Next):** Menno's editorial OK on the 3 `/learn` draft guides (T-176); **T-175** (car pages Nerd/provenance + clickable source links), **T-179** (hero cards 6–10, count line, stale `feature-map.yaml`), **T-184** (check tooling from T-178/T-183 retros).
-5. **Next COORDINATOR gate PR:** mark G-76 shipped (#289), #231 review nits (G-38 parenthetical, `infra/AGENTS.md` rule 2), T-189 retro (`gate_guard` with exact PR body file), T-181 retro (CI `N-1` release CDN retry/cache); also fix 2 tiny non-blocking `#303` review nits (`DECISIONS.md` path `derive/used_price.py` and `T-181` #302 reviewed SHA `1beded2` before merge `d9f6cb0`) on next note-only PR.
+1. **Priority #1 — Fast post-redesign QA GO check (`A-40`) on live `staging.evshortlist.com`:** once `Images` `47927231982` (`#321`) finishes green, verify Release 9 + T-191–T-194 + `#321` live (38 OEM photos, France/300km/€25k Mégane + strict `&winter=1`, Used/New toggle + dynamic budgets, 400V/800V filter, SourcesDrawer focus trap & Sort, 360/1280 px light+dark `+0.06em` + axe 0 violations) → final public-launch **GO**.
+2. **Menno by hand (only remaining human step before public DNS cutover):** editorial OK on the 3 launch `/learn` guides (`winter-range`, `charging-2026`, `batteries-health`) to remove draft banners.
+3. **Next COORDINATOR gate PR (non-blocking):** mark G-76 shipped (#289), #231 review nits (G-38 parenthetical, `infra/AGENTS.md` rule 2), T-189 retro (`gate_guard` with exact PR body file), `#321` nit (`apps/web/AGENTS.md` Ariakit example).
+4. **Post-launch non-blocking nits:** `#321` nit (`Hero.tsx` `closest` field-name i18n), A-39 N2 (`<Num>` popover link target-size), A-39 N3 (`FieldProvenance` per-fact retrieval date), T-181 `--check-links` 3 URLs + #301/#308 nits, T-184 process tooling, T-170 image size.
 
 ## Parked / later
 - Post-release-4 catalogue/pipeline follow-ups from T-167: (a) WS3: 10 report-only G-62 `missing_input_flag_changes` vs pre-Decision-088 rel 3 (7 missing sibling `power_kw` on `audi-e-tron-ge-55`, `mercedes-eqa-h243-300-350-4matic`, `kia-ev6-gen1-gt`; 3 missing `dc_km_per_20min` incl. T-111 withheld Raven LR); (b) WS1 optional: small-volume RDW trims like MG4 XPower (`n=2 < MIN_SAMPLE=5` in `___7%` sample) cross-joining `rdw-tgk` codes for power/WLTP evidence on `narrow_full` price records.

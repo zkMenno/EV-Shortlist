@@ -1,6 +1,6 @@
 # T-192 Official OEM pressroom / brand studio photos for website (kept out of CC BY open data)
 Role: builder   Lane: WS3 (`data/images/`, `config/`) + WS1 (`pipeline/ev_pipeline/images/`, `pipeline/ev_pipeline/release/`, `pipeline/ev_pipeline/qa/`)   Wave: launch (pre-public redesign, Menno 2026-12-01, Decision 100)
-Status: review (Antigravity: batch T-192 oem-photos, 2026-12-02)
+Status: done (Antigravity: batch T-192 oem-photos, PR #314 `567d6a4`, published in Data release 9 #319 `6878daf`, 2026-12-04)
 
 ## Goal
 Replace amateur street-parked Wikimedia snapshots on the website with clean, official **OEM pressroom / brand studio photos** (Decision 100, matching EV Database quality) for the top 30–40 popular EV generations, while keeping `editorial-press` photos **strictly out of the CC BY 4.0 open-data download** (`open/`) so our open dataset remains 100% CC BY clean.
@@ -35,3 +35,4 @@ Decision 100 (Menno 2026-12-01, supersedes Decisions 081/083 for website display
 - **Next step for publishing:** Trigger `gh workflow run data-refresh.yml` (rule G-70) after merge to fetch the 38 new press photos into the next data release (`images.tar`).
 
 ## Review
+- PR #314 (fresh independent reviewer, 2026-12-02, `3e86d0d`, `#issuecomment-7362176790`): `PASS` (merged `567d6a4`, published in Data release 9 PR #319 `6878daf`).
