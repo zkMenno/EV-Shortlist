@@ -878,13 +878,20 @@ describe("trip distance must-have (T-185, Decision 101)", () => {
     expect(tripRangeMin(100, true)).toBe(140);
   });
 
-  it("replaces the profile's range floor only when it asks more", () => {
+  it("replaces the profile's range floor only when it asks more, and checks real_range_winter_km under strictWinter", () => {
     const long = resolveProfile(A({ role: "only", trips: "monthly", charge: "home", area: "town", km: 150, back: true }))!;
     const range = presetsFor(long).filter((p) => p.field === "real_range_km");
     expect(range).toHaveLength(1);
     expect(range[0]).toMatchObject({ min: 340, from: "trip", tripKm: 300 });
     const strict = resolveProfile(A({ role: "only", trips: "monthly", charge: "home", area: "town", km: 150, back: true, strictWinter: true }))!;
-    expect(presetsFor(strict).find((p) => p.field === "real_range_km")).toMatchObject({ min: 420, from: "trip", tripKm: 300 });
+    const winterPreset = presetsFor(strict).find((p) => p.field === "real_range_winter_km");
+    expect(winterPreset).toMatchObject({ min: 340, from: "trip", tripKm: 300 });
+    // High mild range (430 km) with poor winter range (280 km) fails strictWinter; 350 km winter passes.
+    expect(presetCheck(row("poor-winter", { real_range_km: 430, real_range_winter_km: 280 }), winterPreset!)).toBe("fail");
+    expect(presetCheck(row("good-winter", { real_range_km: 400, real_range_winter_km: 350 }), winterPreset!)).toBe("pass");
+    // Missing winter range falls back to 80% of mild range (425 * 0.8 = 340 -> pass; 400 * 0.8 = 320 -> fail).
+    expect(presetCheck(row("fallback-pass", { real_range_km: 425, real_range_winter_km: null }), winterPreset!)).toBe("pass");
+    expect(presetCheck(row("fallback-fail", { real_range_km: 400, real_range_winter_km: null }), winterPreset!)).toBe("fail");
     const short = resolveProfile(A({ role: "only", trips: "monthly", charge: "home", area: "town", km: 50 }))!;
     expect(presetsFor(short).find((p) => p.field === "real_range_km")).toMatchObject({ min: 300, from: "road-tripper" });
   });
@@ -953,14 +960,33 @@ describe("hero count breakdown: pricedTotal and fitDriving (T-179)", () => {
     expect(noBudget.qualifying).toBe(4);
   });
 
-  it("keeps pricedTotal uncapped above TOP_N while priced stays capped at 10", () => {
+  it("keeps pricedTotal uncapped above TOP_N while priced stays capped at 10, and sorts all matching cars before TOP_N slicing", () => {
     const twelve = Array.from({ length: 12 }, (_, i) =>
-      scored(row(`c${i}`, { model_id: `c${i}`, generation_id: `c${i}-g`, ...ok, used_bands: { NL: [model(2022, 20000)] } }), "road-tripper", 60 + i),
+      scored(
+        row(`c${i}`, {
+          model_id: `c${i}`,
+          generation_id: `c${i}-g`,
+          ...ok,
+          real_range_winter_km: i === 0 ? 480 : 300 + i,
+          used_bands: { NL: [model(2022, i === 0 ? 12000 : 20000 + i * 500)] },
+        }),
+        "road-tripper",
+        60 + i,
+      ),
     );
     const res = rankHero(twelve, roadTripper, q(30000), on);
     expect(res.priced).toBe(10);
     expect(res.pricedTotal).toBe(12);
     expect(res.fitDriving).toBe(12);
+    expect(res.picks.some((p) => p.row.variant_id === "c0")).toBe(false);
+
+    const byPrice = rankHero(twelve, roadTripper, { ...q(30000), sort: "price" }, on);
+    expect(byPrice.picks[0]?.row.variant_id).toBe("c0");
+    expect(byPrice.picks[0]?.rank).toBe(1);
+
+    const byWinter = rankHero(twelve, roadTripper, { ...q(30000), sort: "winter" }, on);
+    expect(byWinter.picks[0]?.row.variant_id).toBe("c0");
+    expect(byWinter.picks[0]?.rank).toBe(1);
   });
 });
 
@@ -968,14 +994,21 @@ describe("Used / New mode filtering & diagnosis (T-194)", () => {
   const on = { hasScores: true, ownerEras: {} };
   const ok = { dc_km_per_20min: 150, real_range_km: 400, boot_l: 450 };
 
-  it("in New mode, ranks only on_sale_new cars by price_new and diagnoses discontinued cars as notNew", () => {
+  it("in New mode, ranks only on_sale_new cars by price_new and diagnoses discontinued cars as notNew without a bogus New budget reason", () => {
     const newCar = scored(
       row("new-ev", { model_id: "new-ev", generation_id: "new-ev-g", ...ok, on_sale_new: true, price_new: { NL: { amount: 39000, currency: "EUR" } } }),
       "road-tripper",
       80,
     );
     const oldCar = scored(
-      row("old-ev", { model_id: "old-ev", generation_id: "old-ev-g", ...ok, on_sale_new: false, used_bands: { NL: [[2021, 18000, 20000, 22000, 0]] } }),
+      row("old-ev", {
+        model_id: "old-ev",
+        generation_id: "old-ev-g",
+        ...ok,
+        on_sale_new: false,
+        price_new: { NL: { amount: 65000, currency: "EUR" } },
+        used_bands: { NL: [[2021, 18000, 20000, 22000, 0]] },
+      }),
       "road-tripper",
       90,
     );
@@ -986,7 +1019,10 @@ describe("Used / New mode filtering & diagnosis (T-194)", () => {
 
     const diag = diagnoseCar(oldCar, roadTripper, qNew, res, { ownerEras: {} });
     expect(diag.status).toBe("filtered-out");
-    if (diag.status === "filtered-out") expect(diag.reasons.some((r) => r.kind === "notNew")).toBe(true);
+    if (diag.status === "filtered-out") {
+      expect(diag.reasons.some((r) => r.kind === "notNew")).toBe(true);
+      expect(diag.reasons.some((r) => r.kind === "budget")).toBe(false);
+    }
   });
 });
 

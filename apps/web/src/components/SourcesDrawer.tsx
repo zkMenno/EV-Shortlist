@@ -12,6 +12,7 @@ import { priceHowText } from "@/lib/price-how";
 import type { HeroPick, PriceFit } from "@/lib/shortlist";
 import type { Level } from "@/lib/state";
 import type { PhotoRef } from "./CarPhoto";
+import { trapTab } from "./focus-trap";
 import { Num } from "./Num";
 import { numLabels } from "./num-labels";
 
@@ -29,20 +30,30 @@ export interface SourcesDrawerProps {
 
 export function SourcesDrawer({ pick, photo, currency, locale, level, release, sources, t, onClose }: SourcesDrawerProps) {
   const closeRef = useRef<HTMLButtonElement>(null);
+  const dialogRef = useRef<HTMLDivElement>(null);
+  const onCloseRef = useRef(onClose);
+
+  useEffect(() => {
+    onCloseRef.current = onClose;
+  }, [onClose]);
 
   useEffect(() => {
     if (!pick) return;
     const prev = document.activeElement instanceof HTMLElement ? document.activeElement : null;
     closeRef.current?.focus();
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") onClose();
+      if (e.key === "Escape") {
+        if (!e.defaultPrevented) onCloseRef.current();
+        return;
+      }
+      if (e.key === "Tab" && dialogRef.current) trapTab(e, dialogRef.current);
     };
     window.addEventListener("keydown", onKey);
     return () => {
       window.removeEventListener("keydown", onKey);
       prev?.focus();
     };
-  }, [pick, onClose]);
+  }, [pick]);
 
   if (!pick) return null;
   const { row, price, result } = pick;
@@ -55,11 +66,12 @@ export function SourcesDrawer({ pick, photo, currency, locale, level, release, s
       className="evs-drawer-backdrop"
       role="presentation"
       onClick={(e) => {
-        if (e.target === e.currentTarget) onClose();
+        if (e.target === e.currentTarget) onCloseRef.current();
       }}
       data-testid="sources-drawer"
     >
       <div
+        ref={dialogRef}
         role="dialog"
         aria-modal="true"
         aria-labelledby="sources-drawer-title"

@@ -3,7 +3,6 @@
 // own filters and params (src/lib/state.ts), so a shared hero link opens the same table below.
 import {
   AREAS,
-  asksTrips,
   CHARGES,
   CONDITIONS,
   DAILY_TRIP_KM,
@@ -19,44 +18,10 @@ import {
 } from "./shortlist";
 import { defaultFilters, EXPLORE_PARAM_KEYS, fromSearchParams, toSearchParams, defaultState, type ExploreFilters } from "./state";
 
-/**
- * T-132: the hero asks one question at a time. The order is fixed. "results" is the top 10. The step
- * is in the URL (`q`), so the back button goes to the previous question and a shared link opens the
- * same screen.
- *
- * T-183 (Menno 2026-11-29: "3 steps, but some steps have 3–4 questions"): two questions per stop.
- * Stop 1 "Where" = country + where you live; stop 2 "Your driving" = what the car is for + charging;
- * stop 3 = budget. "use" asks car role and long trips in one tap: only the three profiles they pick
- * differ (shortlist_rules.yaml pickers), so the answers, URL params and scores are unchanged.
- */
+/** Legacy step ids kept for URL compatibility (q= param). */
 export const HERO_STEPS = ["country", "area", "use", "charge", "budget", "results"] as const;
 export type HeroStep = (typeof HERO_STEPS)[number];
-/** The driving questions (progress road stop 2). */
-export const DRIVING_STEPS = ["use", "charge"] as const satisfies readonly HeroStep[];
-/** The questions at the first stop, after the country. */
-export const WHERE_STEPS = ["area"] as const satisfies readonly HeroStep[];
-/** Old step ids in shared links (before T-183) → today's step. */
 const LEGACY_STEPS: Record<string, HeroStep> = { role: "use", trips: "use" };
-
-/** One tap for car role + long trips (T-183). Each answer picks one base profile. */
-export const CAR_USES = ["trips", "daily", "second"] as const;
-export type CarUse = (typeof CAR_USES)[number];
-
-/** The use answer the role + trips answers mean (null until both are known). */
-export function carUseOf(a: Answers): CarUse | null {
-  if (a.role === "second") return "second";
-  if (a.role === null || a.trips === null) return null;
-  return a.trips === "never" ? "daily" : "trips";
-}
-
-/** Role + trips for a use answer. A visitor's own role (only/main) is kept; it doesn't change the profile. */
-export function answersForCarUse(u: CarUse, a: Answers): Pick<Answers, "role" | "trips"> {
-  if (u === "second") return { role: "second", trips: null };
-  const role = a.role === "only" || a.role === "main" ? a.role : "main";
-  if (u === "daily") return { role, trips: "never" };
-  // Keep a more precise old answer (monthly, often) when it already means road trips.
-  return { role, trips: a.trips && a.trips !== "never" ? a.trips : "few_a_year" };
-}
 
 /**
  * T-185 (Menno 2026-11-29): the "use" question asks the furthest place the visitor wants to reach
@@ -75,18 +40,11 @@ export function answersForTrip(t: { km: number | null; back: boolean; second: bo
   return { role, trips: a.trips && a.trips !== "never" ? a.trips : "few_a_year", km, back: t.back };
 }
 
-/** Is this question answered? */
-export function answered(step: HeroStep, a: Answers): boolean {
-  if (step === "use") return carUseOf(a) !== null;
-  if (step === "charge" || step === "area") return a[step] !== null;
-  return true;
-}
-
 export const HERO_SORTS = ["match", "price", "winter", "dc"] as const;
 export type HeroSort = (typeof HERO_SORTS)[number];
 
 export interface HeroState {
-  /** Explicit step from the URL; null = work it out from the answers (heroStep). */
+  /** Explicit step from the URL (kept for legacy shared links). */
   step: HeroStep | null;
   answers: Answers;
   budget: number | null;
@@ -204,9 +162,10 @@ export function hasExplicitHeroInput(s: HeroState): boolean {
 export function effectiveHero(s: HeroState, currency: "EUR" | "GBP"): { answers: Answers; budget: number | null } {
   if (hasExplicitHeroInput(s)) {
     const a = { ...s.answers };
-    // Ensure a complete profile even for partial URLs like ?km=300&budget=25000
+    // Ensure a complete profile even for partial URLs like ?budget=25000 or ?cond=new.
     if (a.role === null) a.role = "main";
     if (a.role !== "second" && a.trips === null) {
+      if (a.km === null) a.km = 250;
       const need = tripNeedKm(a);
       a.trips = need !== null && need <= DAILY_TRIP_KM ? "never" : "few_a_year";
     }
@@ -246,8 +205,8 @@ export function heroFromSearchParams(src: ParamSource): HeroState {
     .filter((x, i, a) => a.indexOf(x) === i)
     .sort();
   s.filters = fromSearchParams(src).filters;
-  // Decision 101: &winter=1 is the Hero's strict-winter toggle, not Explore's 1 km winterMin filter.
-  if (strictWinter && s.filters.winterMin === 1) s.filters.winterMin = null;
+  // Hero uses km + strictWinter (&winter=1), never Explore's numeric winterMin filter.
+  s.filters.winterMin = null;
   // Trip fit is parked (Decision 051); the hero never carries it.
   s.filters.tripFit = false;
   return s;
@@ -276,8 +235,7 @@ export function heroOwnParams(s: HeroState): URLSearchParams {
 /** Hero params + the refine filters as Explore writes them. */
 export function heroToSearchParams(s: HeroState): URLSearchParams {
   const p = heroOwnParams(s);
-  toSearchParams({ ...defaultState(), filters: s.filters }).forEach((v, k) => {
-    if (k === "winter" && s.answers.strictWinter) return;
+  toSearchParams({ ...defaultState(), filters: { ...s.filters, winterMin: null } }).forEach((v, k) => {
     p.set(k, v);
   });
   return p;
@@ -293,50 +251,4 @@ export function mergeHeroIntoUrl(href: string, s: HeroState): string {
   for (const k of [...HERO_PARAM_KEYS, ...filterKeys]) url.searchParams.delete(k);
   heroToSearchParams(s).forEach((v, k) => url.searchParams.set(k, v));
   return url.pathname + url.search + url.hash;
-}
-
-// ── Steps (T-132, T-183) ────────────────────────────────────────────────────────────────────
-
-/**
- * The screen to show. An explicit step wins. Without one: no answers → country; a full profile →
- * results (old shared links open the top 10); else the first unanswered question.
- */
-export function heroStep(s: HeroState): HeroStep {
-  const a = s.answers;
-  const complete = a.role !== null && (!asksTrips(a) || a.trips !== null);
-  if (s.step && (s.step !== "results" || complete)) return s.step;
-  const any = a.role !== null || a.trips !== null || a.charge !== null || a.area !== null || s.budget !== null;
-  if (!any) return "country";
-  if (complete) return "results";
-  const unanswered = [...WHERE_STEPS, ...DRIVING_STEPS].filter((st) => !answered(st, a));
-  return unanswered[0] ?? "results";
-}
-
-/** The step after this one. */
-export function nextStep(step: HeroStep): HeroStep {
-  const i = HERO_STEPS.indexOf(step);
-  return HERO_STEPS[Math.min(i + 1, HERO_STEPS.length - 1)] ?? "results";
-}
-
-/** The step before this one (country is first). */
-export function prevStep(step: HeroStep): HeroStep {
-  const i = HERO_STEPS.indexOf(step);
-  return HERO_STEPS[Math.max(i - 1, 0)] ?? "country";
-}
-
-/** Progress road stop (0 where · 1 your driving · 2 budget · 3 shortlist). */
-export function roadStop(step: HeroStep): 0 | 1 | 2 | 3 {
-  if (step === "country" || step === "area") return 0;
-  if (step === "budget") return 2;
-  if (step === "results") return 3;
-  return 1;
-}
-
-/** "question n of m" inside a stop with more than one question (null for budget and results). */
-export function stopQuestion(step: HeroStep): { n: number; of: number } | null {
-  for (const qs of [["country", ...WHERE_STEPS], DRIVING_STEPS] as readonly (readonly HeroStep[])[]) {
-    const i = qs.indexOf(step);
-    if (i >= 0) return { n: i + 1, of: qs.length };
-  }
-  return null;
 }

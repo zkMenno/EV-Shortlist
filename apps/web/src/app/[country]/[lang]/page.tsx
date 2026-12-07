@@ -11,9 +11,7 @@ import { getClientDict, getT } from "@/i18n";
 import { clientCatalogueKey, getCatalogue } from "@/lib/catalogue";
 import { chargingLinks } from "@/lib/charging-links";
 import { sourceMeta, toExploreRow } from "@/lib/explore-data";
-import { financeProfile } from "@/lib/finance-profiles";
 import { effectiveHero, heroFromSearchParams } from "@/lib/hero-state";
-import { article, articleTitle } from "@/lib/learn";
 import { LISTING_SITES } from "@/lib/listings";
 import { rankHero, resolveProfile, type UsedBands } from "@/lib/shortlist";
 import { generationPhotos } from "@/lib/photos";
@@ -73,23 +71,10 @@ export default async function ExplorePage({ params, searchParams }: Props) {
         presetsOff: hero.presetsOff,
         usedBands,
         nowYear,
+        sort: hero.sort ?? "match",
       }, { hasScores })
     : null;
-  const makes = [...new Map(all.map((r) => [r.make_id, r.make_name])).entries()]
-    .map(([id, name]) => ({ id, name }))
-    .sort((a, b) => a.name.localeCompare(b.name));
   const tax = localizeTaxonomy(cat.taxonomy(), lang);
-  const heroTerms = Object.fromEntries(
-    [
-      "real-range", "loan", "apr", "loan-term", "deposit", "total-cost-over-term", "used-price", "new-price",
-      "shortlist", "road-tripper", "daily-driver", "runabout", "kerbside-charger", "home-area", "keep-8-years", "budget", "real-winter-range",
-    ].map((id) => [id, tax.terms[id]]),
-  );
-  const learnLinks = ["winter-range", "charging-2026", "batteries-health", "batteries", "battery-health", "chemistries"]
-    .map((slug) => article(slug))
-    .filter((a): a is NonNullable<typeof a> => !!a)
-    .slice(0, 3)
-    .map((a) => ({ slug: a.slug, title: articleTitle(a, lang), href: `${siteBase(country, lang)}/learn/${a.slug}` }));
   const dataUrl = `/data/catalogue-${clientCatalogueKey(cat)}.json`;
   const photos = Object.fromEntries(
     Object.entries(generationPhotos(cat.generations())).map(([id, p]) => [
@@ -114,13 +99,9 @@ export default async function ExplorePage({ params, searchParams }: Props) {
         sources={sourceMeta(cat.sources())}
         dataUrl={dataUrl}
         total={all.length}
-        finance={financeProfile(cfg.code)}
         usedBands={usedBands}
         nowYear={nowYear}
-        makes={makes}
         listingSites={[...LISTING_SITES[country]].sort((a, b) => a.priority - b.priority)}
-        terms={heroTerms}
-        learnLinks={learnLinks}
         photos={photos}
       />
       <PopularUsed

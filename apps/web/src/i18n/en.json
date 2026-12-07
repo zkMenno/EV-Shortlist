@@ -1038,7 +1038,7 @@
   "finder.trip.oneWay": "One way",
   "finder.trip.return": "Return",
   "finder.trip.need": "Needs ≥ {need} km mild real range (+10% buffer)",
-  "finder.trip.needWinter": "Needs ≥ {need} km mild range (strict −10 °C winter)",
+  "finder.trip.needWinter": "Needs ≥ {need} km winter range (−10 °C, +10% buffer)",
   "finder.trip.strictWinter": "Even in freezing winter (−10 °C)",
   "finder.charge.home": "Home wallbox",
   "finder.charge.street": "Street / public",
@@ -1078,7 +1078,7 @@
   "finder.missing.reason.budget": "Typical used price ({price}) is above your {budget} budget.",
   "finder.missing.reason.budgetNew": "New list price ({price}) is above your {budget} budget.",
   "finder.missing.reason.range": "Needs {need} km mild range (this car has {have} km).",
-  "finder.missing.reason.rangeStrict": "Freezing-winter toggle needs {need} km mild range (this car has {have} km).",
+  "finder.missing.reason.rangeStrict": "Freezing-winter toggle needs {need} km winter range (−10 °C; this car has {have} km).",
   "finder.missing.reason.voltage": "Filtered to {want} (this car is {have}).",
   "finder.missing.reason.body": "Filtered to {want} (this car is {have}).",
   "finder.missing.reason.boot": "Boot filter needs {need} L (this car has {have} L).",
@@ -1115,5 +1115,10 @@
   "detail.watch.slowDc": "Slower rapid charging (+{km} km in 20 min)",
   "detail.watch.airCooled": "Air-cooled battery pack (slower back-to-back DC stops)",
   "detail.watch.noHeatPump": "No heat pump — higher winter cabin heating draw",
-  "detail.watch.smallBoot": "Compact boot ({l} L)"
+  "detail.watch.smallBoot": "Compact boot ({l} L)",
+  "finder.trip.any": "Any distance",
+  "finder.missing.none": "No matching EVs found in the catalogue.",
+  "finder.nerd.summary": "Score {score}/100 · {band} · Release {release}",
+  "finder.closest.winter": "{km} km winter",
+  "finder.closest.misses": "misses {list}"
 }

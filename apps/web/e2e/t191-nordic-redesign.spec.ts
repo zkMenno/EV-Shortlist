@@ -53,20 +53,27 @@ test("Decision 101 regression: France + 300 km + €25k includes Renault Mégane
   await expect(megane).toBeVisible();
   await expect(megane.getByTestId("winter-stop-pill")).toContainText("1 short stop in winter");
 
-  // Open slide-over Sources & licences drawer and close with Escape
+  // Open slide-over Sources & licences drawer; Escape on an inner <Num> popover closes only the popover, then Escape closes drawer
   await megane.getByTestId("sources-drawer-btn").click();
-  await expect(page.getByTestId("sources-drawer")).toBeVisible();
+  const drawer = page.getByTestId("sources-drawer");
+  await expect(drawer).toBeVisible();
+  const numBtn = drawer.locator('button[aria-expanded]').first();
+  if ((await numBtn.count()) > 0) {
+    await numBtn.click();
+    await page.keyboard.press("Escape");
+    await expect(drawer).toBeVisible();
+  }
   await page.keyboard.press("Escape");
-  await expect(page.getByTestId("sources-drawer")).toHaveCount(0);
+  await expect(drawer).toHaveCount(0);
 
-  // Toggle "Even in freezing winter" (&winter=1): Mégane EV60 is excluded, and "Missing a car?" explains why + restores it
+  // Toggle "Even in freezing winter" (&winter=1): checks actual winter range >= 340 km, excludes Mégane EV60, and "Missing a car?" explains why + restores it
   await page.getByTestId("strict-winter-toggle").check();
   await expect(page).toHaveURL(/[?&]winter=1/);
-  await expect(page.getByTestId("trip-floor-readout")).toContainText("420 km");
+  await expect(page.getByTestId("trip-floor-readout")).toContainText("340 km winter");
   await expect(megane).toHaveCount(0);
 
   await page.getByTestId("missing-car-input").fill("Megane EV60");
-  await expect(page.getByTestId("missing-car-results")).toContainText("420 km");
+  await expect(page.getByTestId("missing-car-results")).toContainText("340 km winter");
   await page.getByTestId("missing-car-adjust").first().click();
   await expect(megane).toBeVisible();
 });

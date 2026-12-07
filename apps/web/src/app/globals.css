@@ -149,10 +149,6 @@ body {
 
 .evs-photo { position: relative; width: 100%; aspect-ratio: 3 / 2; overflow: hidden; border-radius: 10px; background: var(--surface-sunk); }
 .evs-photo--card { aspect-ratio: 16 / 9; }
-.evs-photo--hero { aspect-ratio: 21 / 9; max-height: 420px; border-radius: 14px; }
-@media (max-width: 640px) {
-  .evs-photo--hero { aspect-ratio: 16 / 10; }
-}
 .evs-photo__img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .evs-photo--none { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; color: var(--ink-3); border: 1px dashed var(--line); }
 .evs-photo__icon { width: 64px; height: 32px; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }

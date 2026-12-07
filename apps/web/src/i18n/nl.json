@@ -1023,7 +1023,7 @@
   "finder.trip.oneWay": "Enkele reis",
   "finder.trip.return": "Heen en terug",
   "finder.trip.need": "Vereist ≥ {need} km echt bereik (+10% marge)",
-  "finder.trip.needWinter": "Vereist ≥ {need} km echt bereik (streng −10 °C winter)",
+  "finder.trip.needWinter": "Vereist ≥ {need} km winterbereik (−10 °C, +10% marge)",
   "finder.trip.strictWinter": "Ook bij strenge vorst (−10 °C)",
   "finder.charge.home": "Thuislader",
   "finder.charge.street": "Straat / publiek",
@@ -1063,7 +1063,7 @@
   "finder.missing.reason.budget": "Tweedehandsprijs ({price}) ligt boven je budget van {budget}.",
   "finder.missing.reason.budgetNew": "Nieuwprijs ({price}) ligt boven je budget van {budget}.",
   "finder.missing.reason.range": "Vereist {need} km echt bereik (deze auto haalt {have} km).",
-  "finder.missing.reason.rangeStrict": "Winterstand vereist {need} km echt bereik (deze auto haalt {have} km).",
+  "finder.missing.reason.rangeStrict": "De vorst-optie vereist {need} km winterbereik (−10 °C; deze auto heeft {have} km).",
   "finder.missing.reason.voltage": "Gefilterd op {want} (deze auto is {have}).",
   "finder.missing.reason.body": "Gefilterd op {want} (deze auto is {have}).",
   "finder.missing.reason.boot": "Kofferbakfilter vereist {need} L (deze auto heeft {have} L).",
@@ -1103,5 +1103,10 @@
   "detail.watch.slowDc": "Langzamer snelladen (+{km} km in 20 min)",
   "detail.watch.airCooled": "Luchtgekoeld accupakket (langzamer bij meerdere snellaadstops)",
   "detail.watch.noHeatPump": "Geen warmtepomp — hoger verbruik bij koude verwarming",
-  "detail.watch.smallBoot": "Compacte kofferbak ({l} L)"
+  "detail.watch.smallBoot": "Compacte kofferbak ({l} L)",
+  "finder.trip.any": "Elke afstand",
+  "finder.missing.none": "Geen overeenkomende EV's gevonden in de catalogus.",
+  "finder.nerd.summary": "Score {score}/100 · {band} · Release {release}",
+  "finder.closest.winter": "{km} km winter",
+  "finder.closest.misses": "mist {list}"
 }

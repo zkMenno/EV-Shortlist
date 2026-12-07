@@ -26,11 +26,9 @@
     "budget": "node scripts/budget.mjs",
     "fetch-release": "node scripts/fetch-release.mjs",
     "theme": "node scripts/theme.mjs",
-    "scenes": "node scripts/scenes.mjs",
     "verify": "node scripts/verify.mjs"
   },
   "dependencies": {
-    "@ariakit/react": "^0.4.44",
     "@ev/schema": "workspace:*",
     "next": "16.4.6",
     "react": "19.3.1",

@@ -61,9 +61,9 @@ describe("feature map", () => {
           steps: [{ goto: "/nl/en" }, { follow: "@hero-countries a" }, { click: "@ghost-input" }],
           expect: [
             { visible: "(//*[@data-testid='removed-widget'])[1]", what: "w", why: "y" },
-            { visible: "@hero-brands-input", what: "w", why: "y" },
-            { visible: "@hero-country-nl", what: "w", why: "y" },
-            { visible: "@hero-budget-30000", what: "w", why: "y" },
+            { visible: "@finder-country", what: "w", why: "y" },
+            { visible: "@filter-voltage-800v", what: "w", why: "y" },
+            { visible: "@budget-pill-25000", what: "w", why: "y" },
           ],
         },
       ],

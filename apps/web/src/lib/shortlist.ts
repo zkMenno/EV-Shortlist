@@ -154,15 +154,21 @@ export function tripRangeMin(needKm: number, strictWinter = false): number {
   return Math.ceil(needKm / denom / 10) * 10;
 }
 
+/** Effective winter (-10 °C) range: catalogue winter range, falling back to 80% of mild real range. */
+export function effectiveWinterRangeKm(row: Pick<ExploreRow, "real_range_winter_km" | "real_range_km">): number | null {
+  if (typeof row.real_range_winter_km === "number" && Number.isFinite(row.real_range_winter_km)) {
+    return row.real_range_winter_km;
+  }
+  if (typeof row.real_range_km === "number" && Number.isFinite(row.real_range_km)) {
+    return Math.round(row.real_range_km * WINTER_SHARE);
+  }
+  return null;
+}
+
 /** Decision 101: true when a car covers the trip in mild weather but its winter (-10 °C) range is below the trip. */
 export function needsWinterStop(row: Pick<ExploreRow, "real_range_winter_km" | "real_range_km">, tripKm: number | null): boolean {
   if (tripKm === null || !(tripKm > 0)) return false;
-  const winter =
-    typeof row.real_range_winter_km === "number"
-      ? row.real_range_winter_km
-      : typeof row.real_range_km === "number"
-        ? Math.round(row.real_range_km * WINTER_SHARE)
-        : null;
+  const winter = effectiveWinterRangeKm(row);
   return winter !== null && winter < tripKm;
 }
 
@@ -213,7 +219,7 @@ export function resolveProfile(a: Answers, rules: ShortlistRules = RULES): Resol
 
 // ── Filter presets ("Set by your profile") ──────────────────────────────────────────────────
 
-export const PRESET_FIELDS = ["dc_km_per_20min", "real_range_km", "boot_l", "length_mm", "ac_kw", "seats", "towing_kg"] as const;
+export const PRESET_FIELDS = ["dc_km_per_20min", "real_range_km", "real_range_winter_km", "boot_l", "length_mm", "ac_kw", "seats", "towing_kg"] as const;
 export type PresetField = (typeof PRESET_FIELDS)[number];
 
 export interface ActivePreset extends RulePreset {
@@ -235,11 +241,13 @@ export function presetsFor(rp: ResolvedProfile): ActivePreset[] {
       else if (dir === "min" ? (pre.min ?? 0) > (out[i]!.min ?? 0) : (pre.max ?? Infinity) < (out[i]!.max ?? Infinity)) out[i] = next;
     }
   }
-  // T-185 / Decision 101: the trip the visitor named, when it asks more range than the profile does.
+  // T-185 / Decision 101: mild real range >= trip / 0.9 by default; strict winter checks actual
+  // winter (-10 °C) range >= trip / 0.9 (falling back to 80% of mild when winter range is absent).
   if (rp.tripKm) {
-    const min = tripRangeMin(rp.tripKm, Boolean(rp.strictWinter));
-    const i = out.findIndex((o) => o.field === "real_range_km" && o.min !== undefined);
-    const trip: ActivePreset = { field: "real_range_km", min, why: {}, from: "trip", tripKm: rp.tripKm };
+    const min = tripRangeMin(rp.tripKm, false);
+    const field: PresetField = rp.strictWinter ? "real_range_winter_km" : "real_range_km";
+    const i = out.findIndex((o) => o.field === field && o.min !== undefined);
+    const trip: ActivePreset = { field, min, why: {}, from: "trip", tripKm: rp.tripKm };
     if (i < 0) out.push(trip);
     else if (min > (out[i]!.min ?? 0)) out[i] = trip;
   }
@@ -247,6 +255,7 @@ export function presetsFor(rp: ResolvedProfile): ActivePreset[] {
 }
 
 function fieldValue(row: ExploreRow, field: string): number | null {
+  if (field === "real_range_winter_km") return effectiveWinterRangeKm(row);
   const v = (row as unknown as Record<string, unknown>)[field];
   return typeof v === "number" && Number.isFinite(v) ? v : null;
 }
@@ -571,6 +580,8 @@ export interface HeroQuery {
   presetsOff: readonly string[];
   usedBands?: UsedBands;
   nowYear: number;
+  /** Finder sort order applied across all matching priced cars before TOP_N slicing. */
+  sort?: "match" | "price" | "winter" | "dc";
 }
 
 export interface HeroPick {
@@ -950,6 +961,21 @@ export function rankHero(
   // With a budget, at most UNPRICED_MAX unpriced fill-ins follow the priced cars (T-152).
   const pricedAll = sorted.filter((p) => p.price !== null);
   const unpricedAll = sorted.filter((p) => p.price === null);
+  const sortMode = q.sort ?? "match";
+  if (sortMode !== "match") {
+    pricedAll.sort((a, b) => {
+      if (sortMode === "price") {
+        return (a.price!.amount - b.price!.amount) || b.result.score - a.result.score;
+      }
+      if (sortMode === "winter") {
+        return (b.row.real_range_winter_km ?? -1) - (a.row.real_range_winter_km ?? -1) || b.result.score - a.result.score;
+      }
+      if (sortMode === "dc") {
+        return (b.row.dc_km_per_20min ?? -1) - (a.row.dc_km_per_20min ?? -1) || b.result.score - a.result.score;
+      }
+      return 0;
+    });
+  }
   const pricedTop = pricedAll.slice(0, TOP_N);
   const room = TOP_N - pricedTop.length;
   const fill = unpricedAll.slice(0, q.budget === null ? room : Math.min(room, UNPRICED_MAX));
@@ -1031,7 +1057,8 @@ export function diagnoseCar(
   if (hit) return { status: "in-shortlist", rank: hit.rank, row: hit.row };
 
   const out: FilterOutReason[] = [];
-  if (q.cond === "new" && row.on_sale_new !== true) {
+  const notNew = q.cond === "new" && row.on_sale_new !== true;
+  if (notNew) {
     out.push({ kind: "notNew" });
   }
   const f = q.filters;
@@ -1054,14 +1081,14 @@ export function diagnoseCar(
     const dir = p.min !== undefined ? "min" : "max";
     const need = (dir === "min" ? p.min : p.max) ?? 0;
     const have = fieldValue(row, p.field);
-    if (p.field === "real_range_km" && dir === "min") {
-      out.push({ kind: "range", have, need, strictWinter: Boolean(rp.strictWinter) });
+    if ((p.field === "real_range_km" || p.field === "real_range_winter_km") && dir === "min") {
+      out.push({ kind: "range", have, need, strictWinter: p.field === "real_range_winter_km" });
     } else {
       out.push({ kind: "preset", field: p.field, have, need, dir });
     }
   }
 
-  if (q.budget !== null) {
+  if (q.budget !== null && !notNew) {
     const pf = priceFit(row, { ...q, yearMin: f.yearMin, yearMax: f.yearMax });
     if (pf.status === "over") {
       const any = priceFit(row, { ...q, budget: null, yearMin: f.yearMin, yearMax: f.yearMax });

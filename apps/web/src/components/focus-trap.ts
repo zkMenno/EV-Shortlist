@@ -1,4 +1,4 @@
-// Shared focus-trap helpers for phone bottom sheets (Explore.tsx, HeroSheet.tsx).
+// Shared focus-trap helpers for modal sheets and drawers (Explore.tsx, SourcesDrawer.tsx).
 // Uses layout rects + computed visibility instead of `offsetParent !== null`, which returns null for
 // `position: fixed` elements and non-null for `visibility: hidden` elements (T-188).
 
