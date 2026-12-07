@@ -1,6 +1,6 @@
 # T-194 Used / New toggle with dynamic budget ranges in the live 3-step Finder
 Role: builder   Lane: apps/web/ (WS2)   Wave: pre-public polish
-Status: review (Antigravity: batch T-194 used-new-toggle, 2026-12-04)
+Status: done (Antigravity: batch T-194 used-new-toggle, PR #318 `aafda8b`, 2026-12-07)
 
 ## Goal
 Add a clean segmented **Used | New** toggle in Step 1 of the live 3-step Finder (`apps/web/`), defaulting to Used (`&cond=new` in URL when New, omitted when Used), with dynamic Used/New budget quick-picks and slider ranges, new list price filtering/display, and zero used-only disclaimers in New mode.
@@ -33,3 +33,4 @@ Add a clean segmented **Used | New** toggle in Step 1 of the live 3-step Finder 
 
 ## Review
 - Fresh Antigravity reviewer, 2026-12-04, head `c6c18a8`: R1–R3, D6–D8, D10, D13: pass; R0: fail/pending (`CHATS.md` merge conflict with `origin/main` prevented CI from running on `c6c18a8` — merge `origin/main`, resolve `CHATS.md`, push, and get green CI on new head; per G-47 code review stands if code/test/i18n files stay byte-identical). Connected-code sweep (G-77): 0 must-fix findings (1 non-blocking nit on `Hero.tsx` top-edge widen-budget label). PR comment: https://github.com/zkMenno/EV-Shortlist/pull/318#issuecomment-7411263079.
+- Merged PR #318 (`aafda8b`, `Images` `47878989456` green on staging with Release 9; follow-up audit fixes in PR #321 `0cbbb68`, `#issuecomment-7493350013`).

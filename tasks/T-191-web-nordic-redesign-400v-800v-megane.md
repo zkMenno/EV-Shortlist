@@ -1,6 +1,6 @@
 # T-191 Nordic Automotive Editorial web redesign, live 3-step UX, 400V/800V filter & Mégane range fix
 Role: builder   Lane: WS2 (`apps/web/`, `docs/design/`)   Wave: launch (pre-public redesign, Menno 2026-12-01)
-Status: doing — Antigravity: batch T-191 redesign (2026-12-02)
+Status: done (Antigravity: batch T-191 redesign, PR #312 `167fc93`, 2026-12-02)
 
 ## Goal
 Replace the current utility/cartoon look and 5-screen blind wizard with a sharp **Nordic Automotive Editorial** design and intuitive live-updating 3-step UX (Decision 099), add a **400V vs 800V** battery architecture filter, fix the **France + 300 km + €25k Renault Mégane E-Tech EV60** miss (Decision 101), and give car detail pages a studio hero photo and clean progressive provenance disclosure.
@@ -50,3 +50,4 @@ Decisions 051, 065, 082, 095, 097, 099, 101; Menno feedback 2026-12-01; A-39 scr
 
 ## Review
 
+- PR #312 (fresh independent reviewer, 2026-12-02, `f0431e9`, `#issuecomment-7350716164`): `PASS` (`R0–R3, D6–D10, D13: pass`; merged `167fc93`, followed by gate PR #315 `smoke-web` `hero-card` PASS `#issuecomment-7364712043` and post-redesign audit PR #321 `0cbbb68` PASS WITH NITS `#issuecomment-7493350013`).
