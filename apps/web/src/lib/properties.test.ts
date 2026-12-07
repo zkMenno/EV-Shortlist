@@ -124,11 +124,9 @@ const heroArb: fc.Arbitrary<HeroState> = fc
     budget: fc.option(fc.integer({ min: 1, max: BUDGET_MAX }), { nil: null }),
     cond: fc.constantFrom(...CONDITIONS),
     presetsOff: subsetInOrder(PRESET_FIELDS).map((a) => [...a].sort()),
-    filters: filtersArb.map((f) => ({ ...f, tripFit: false })), // trip fit is parked (Decision 051)
+    filters: filtersArb.map((f) => ({ ...f, tripFit: false, winterMin: null })), // trip fit is parked (Decision 051); Hero uses strictWinter instead of winterMin
     sort: fc.constantFrom("match" as const, "price" as const, "winter" as const, "dc" as const),
-  })
-  // Decision 101: &winter=1 is Hero's strictWinter toggle, not a 1 km Explore winterMin filter.
-  .map((h) => (h.answers.strictWinter || h.filters.winterMin === 1 ? { ...h, filters: { ...h.filters, winterMin: null } } : h));
+  });
 
 /** Every complete picker answer set → its profile. */
 const PROFILES: ResolvedProfile[] = [];

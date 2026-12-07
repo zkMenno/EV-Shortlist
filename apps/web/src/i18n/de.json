@@ -1024,7 +1024,7 @@
   "finder.trip.oneWay": "One way",
   "finder.trip.return": "Return",
   "finder.trip.need": "Needs ≥ {need} km mild real range (+10% buffer)",
-  "finder.trip.needWinter": "Needs ≥ {need} km mild range (strict −10 °C winter)",
+  "finder.trip.needWinter": "Benötigt ≥ {need} km Winterreichweite (−10 °C, +10 % Puffer)",
   "finder.trip.strictWinter": "Even in freezing winter (−10 °C)",
   "finder.charge.home": "Home wallbox",
   "finder.charge.street": "Street / public",
@@ -1060,7 +1060,7 @@
   "finder.missing.viewCar": "Open car page",
   "finder.missing.reason.budget": "Typical used price ({price}) is above your {budget} budget.",
   "finder.missing.reason.range": "Needs {need} km mild range (this car has {have} km).",
-  "finder.missing.reason.rangeStrict": "Freezing-winter toggle needs {need} km mild range (this car has {have} km).",
+  "finder.missing.reason.rangeStrict": "Die Frost-Option erfordert {need} km Winterreichweite (−10 °C; dieses Auto hat {have} km).",
   "finder.missing.reason.voltage": "Filtered to {want} (this car is {have}).",
   "finder.missing.reason.body": "Filtered to {want} (this car is {have}).",
   "finder.missing.reason.boot": "Boot filter needs {need} L (this car has {have} L).",
@@ -1104,5 +1104,10 @@
   "finder.sources.newListNote": "Hersteller-Listenpreis für dieses Land.",
   "finder.missing.reason.notNew": "Derzeit nicht als Neuwagen erhältlich — wechsle zu Gebraucht.",
   "finder.missing.reason.budgetNew": "Neupreis ({price}) liegt über deinem Budget von {budget}.",
-  "finder.verdict.fallbackNew": "Ausgewogenes neues E-Auto für deine Fahrten und dein Budget."
+  "finder.verdict.fallbackNew": "Ausgewogenes neues E-Auto für deine Fahrten und dein Budget.",
+  "finder.trip.any": "Beliebige Distanz",
+  "finder.missing.none": "Keine passenden E-Autos im Katalog gefunden.",
+  "finder.nerd.summary": "Score {score}/100 · {band} · Release {release}",
+  "finder.closest.winter": "{km} km Winter",
+  "finder.closest.misses": "verfehlt {list}"
 }

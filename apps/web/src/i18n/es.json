@@ -1024,7 +1024,7 @@
   "finder.trip.oneWay": "One way",
   "finder.trip.return": "Return",
   "finder.trip.need": "Needs ≥ {need} km mild real range (+10% buffer)",
-  "finder.trip.needWinter": "Needs ≥ {need} km mild range (strict −10 °C winter)",
+  "finder.trip.needWinter": "Requiere ≥ {need} km de autonomía en invierno (−10 °C, +10 % margen)",
   "finder.trip.strictWinter": "Even in freezing winter (−10 °C)",
   "finder.charge.home": "Home wallbox",
   "finder.charge.street": "Street / public",
@@ -1060,7 +1060,7 @@
   "finder.missing.viewCar": "Open car page",
   "finder.missing.reason.budget": "Typical used price ({price}) is above your {budget} budget.",
   "finder.missing.reason.range": "Needs {need} km mild range (this car has {have} km).",
-  "finder.missing.reason.rangeStrict": "Freezing-winter toggle needs {need} km mild range (this car has {have} km).",
+  "finder.missing.reason.rangeStrict": "La opción de invierno extremo requiere {need} km de autonomía en invierno (−10 °C; este coche tiene {have} km).",
   "finder.missing.reason.voltage": "Filtered to {want} (this car is {have}).",
   "finder.missing.reason.body": "Filtered to {want} (this car is {have}).",
   "finder.missing.reason.boot": "Boot filter needs {need} L (this car has {have} L).",
@@ -1104,5 +1104,10 @@
   "finder.sources.newListNote": "Precio de tarifa del fabricante para este país.",
   "finder.missing.reason.notNew": "No se vende nuevo actualmente — cambia a Segunda mano para verlo.",
   "finder.missing.reason.budgetNew": "El precio nuevo ({price}) supera tu presupuesto de {budget}.",
-  "finder.verdict.fallbackNew": "Coche eléctrico nuevo equilibrado para tus viajes y presupuesto."
+  "finder.verdict.fallbackNew": "Coche eléctrico nuevo equilibrado para tus viajes y presupuesto.",
+  "finder.trip.any": "Cualquier distancia",
+  "finder.missing.none": "No se encontraron vehículos eléctricos coincidentes en el catálogo.",
+  "finder.nerd.summary": "Puntuación {score}/100 · {band} · Release {release}",
+  "finder.closest.winter": "{km} km invierno",
+  "finder.closest.misses": "no alcanza {list}"
 }

@@ -1024,7 +1024,7 @@
   "finder.trip.oneWay": "One way",
   "finder.trip.return": "Return",
   "finder.trip.need": "Needs ≥ {need} km mild real range (+10% buffer)",
-  "finder.trip.needWinter": "Needs ≥ {need} km mild range (strict −10 °C winter)",
+  "finder.trip.needWinter": "Richiede ≥ {need} km di autonomia invernale (−10 °C, +10% margine)",
   "finder.trip.strictWinter": "Even in freezing winter (−10 °C)",
   "finder.charge.home": "Home wallbox",
   "finder.charge.street": "Street / public",
@@ -1060,7 +1060,7 @@
   "finder.missing.viewCar": "Open car page",
   "finder.missing.reason.budget": "Typical used price ({price}) is above your {budget} budget.",
   "finder.missing.reason.range": "Needs {need} km mild range (this car has {have} km).",
-  "finder.missing.reason.rangeStrict": "Freezing-winter toggle needs {need} km mild range (this car has {have} km).",
+  "finder.missing.reason.rangeStrict": "L'opzione gelo richiede {need} km di autonomia invernale (−10 °C; questa auto ha {have} km).",
   "finder.missing.reason.voltage": "Filtered to {want} (this car is {have}).",
   "finder.missing.reason.body": "Filtered to {want} (this car is {have}).",
   "finder.missing.reason.boot": "Boot filter needs {need} L (this car has {have} L).",
@@ -1104,5 +1104,10 @@
   "finder.sources.newListNote": "Prezzo di listino del costruttore per questo paese.",
   "finder.missing.reason.notNew": "Non attualmente in vendita nuovo — passa a Usata per vederlo.",
   "finder.missing.reason.budgetNew": "Il prezzo di listino ({price}) supera il tuo budget di {budget}.",
-  "finder.verdict.fallbackNew": "Auto elettrica nuova equilibrata per i tuoi viaggi e budget."
+  "finder.verdict.fallbackNew": "Auto elettrica nuova equilibrata per i tuoi viaggi e budget.",
+  "finder.trip.any": "Qualsiasi distanza",
+  "finder.missing.none": "Nessun veicolo elettrico corrispondente trovato nel catalogo.",
+  "finder.nerd.summary": "Punteggio {score}/100 · {band} · Release {release}",
+  "finder.closest.winter": "{km} km inverno",
+  "finder.closest.misses": "manca {list}"
 }

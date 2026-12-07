@@ -7,7 +7,7 @@
 // Regular horizontal filter bar (400V/800V, Body type, Boot, Heat pump, Sort), studio 16:10 cards,
 // slide-over Sources & licences drawer, "Missing a car?" instant lookup & "Just outside your filters".
 import Link from "next/link";
-import { useEffect, useId, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
 import type { Body, Country, Currency } from "@ev/schema";
 import { COUNTRIES, COUNTRY_SLUGS, type CountrySlug, type Lang } from "@/config/countries";
 import { makeT, type Dict, type MsgKey, type T } from "@/i18n/t";
@@ -15,7 +15,6 @@ import { loadClientCatalogue } from "@/lib/client-catalogue";
 import { compareStore, COMPARE_MAX } from "@/lib/compare-store";
 import type { ExploreRow, SourceEntry } from "@/lib/explore-data";
 import { publishAnswers, publishFilters } from "@/lib/filter-bus";
-import type { FinanceProfileView } from "@/lib/finance";
 import { formatMoney, formatNumber, formatYears, localeFor } from "@/lib/format";
 import {
   adjustBudgetForCondition,
@@ -44,7 +43,6 @@ import {
   type UsedBands,
 } from "@/lib/shortlist";
 import { BODIES, defaultFilters, type ExploreFilters } from "@/lib/state";
-import type { UiTerm } from "@/lib/taxonomy";
 import { useLevel } from "@/lib/use-level";
 import { useListStore } from "@/lib/use-list-store";
 import { variantHref } from "@/app/[country]/[lang]/ev/_lib/routes";
@@ -65,13 +63,9 @@ export interface HeroProps {
   sources: Record<string, SourceEntry>;
   dataUrl: string;
   total: number;
-  finance: FinanceProfileView | null;
   usedBands: UsedBands;
   nowYear: number;
-  makes: { id: string; name: string }[];
   listingSites: ListingSite[];
-  terms: Record<string, UiTerm | undefined>;
-  learnLinks?: { slug: string; title: string; href: string }[];
   photos?: Record<string, PhotoRef>;
 }
 
@@ -173,7 +167,9 @@ export function Hero(props: HeroProps) {
   const eff = useMemo(() => effectiveHero(hero, props.currency), [hero, props.currency]);
   const profile = useMemo(() => resolveProfile(eff.answers), [eff.answers]);
   const needKm = tripNeedKm(eff.answers);
-  const minMildKm = needKm ? tripRangeMin(needKm, Boolean(eff.answers.strictWinter)) : null;
+  const rangePresetField = eff.answers.strictWinter ? "real_range_winter_km" : "real_range_km";
+  const minRangeKm = needKm && !hero.presetsOff.includes(rangePresetField) ? tripRangeMin(needKm, false) : null;
+  const closeDrawer = useCallback(() => setDrawerPick(null), []);
 
   const query = useMemo(
     () => ({
@@ -184,8 +180,9 @@ export function Hero(props: HeroProps) {
       presetsOff: hero.presetsOff,
       usedBands: props.usedBands,
       nowYear: props.nowYear,
+      sort: hero.sort ?? "match",
     }),
-    [props.code, hero.cond, eff.budget, hero.filters, hero.presetsOff, props.usedBands, props.nowYear],
+    [props.code, hero.cond, eff.budget, hero.filters, hero.presetsOff, props.usedBands, props.nowYear, hero.sort],
   );
 
   const result = useMemo<HeroResult | null>(() => {
@@ -194,25 +191,7 @@ export function Hero(props: HeroProps) {
     return rankHero(rows, profile, query, { hasScores: props.hasScores });
   }, [profile, rows, props.initialResult, query, props.hasScores]);
 
-  const sortedPicks = useMemo(() => {
-    const list = result?.picks ?? [];
-    const sort = hero.sort ?? "match";
-    if (sort === "match") return list;
-    return [...list].sort((a, b) => {
-      if (sort === "price") {
-        const pa = a.price?.amount ?? Infinity;
-        const pb = b.price?.amount ?? Infinity;
-        return pa - pb;
-      }
-      if (sort === "winter") {
-        return (b.row.real_range_winter_km ?? 0) - (a.row.real_range_winter_km ?? 0);
-      }
-      if (sort === "dc") {
-        return (b.row.dc_km_per_20min ?? 0) - (a.row.dc_km_per_20min ?? 0);
-      }
-      return 0;
-    });
-  }, [result, hero.sort]);
+  const sortedPicks = result?.picks ?? [];
 
   // Updater that marks state dirty and ensures effective answers are materialized in state.
   const updateHero = (fn: (prev: HeroState, currentEff: { answers: HeroState["answers"]; budget: number | null }) => HeroState) => {
@@ -529,7 +508,9 @@ export function Hero(props: HeroProps) {
                 {t("finder.step2")}
               </label>
               <span className="text-base font-bold tabular-nums text-[var(--action)]" data-testid="trip-readout">
-                {formatNumber(tripVal, locale, 0)} km{eff.answers.back ? ` × 2` : ""}
+                {eff.answers.km === null
+                  ? t("finder.trip.any")
+                  : `${formatNumber(tripVal, locale, 0)} km${eff.answers.back ? ` × 2` : ""}`}
               </span>
             </div>
 
@@ -579,9 +560,9 @@ export function Hero(props: HeroProps) {
               />
               <div className="mt-1 flex items-center justify-between gap-2 text-[11px] tabular-nums text-[var(--ink-3)]">
                 <span>50 km</span>
-                {minMildKm ? (
+                {minRangeKm ? (
                   <span className="truncate font-medium text-[var(--ink-2)]" data-testid="trip-floor-readout">
-                    {t(eff.answers.strictWinter ? "finder.trip.needWinter" : "finder.trip.need", { need: formatNumber(minMildKm, locale, 0) })}
+                    {t(eff.answers.strictWinter ? "finder.trip.needWinter" : "finder.trip.need", { need: formatNumber(minRangeKm, locale, 0) })}
                   </span>
                 ) : null}
                 <span>600 km</span>
@@ -636,7 +617,7 @@ export function Hero(props: HeroProps) {
             data-testid="missing-car-results"
           >
             {lookupResults.length === 0 ? (
-              <p className="text-sm text-[var(--ink-2)]">No matching EVs found in the catalogue.</p>
+              <p className="text-sm text-[var(--ink-2)]">{t("finder.missing.none")}</p>
             ) : (
               <ul className="divide-y divide-[var(--line)]">
                 {lookupResults.map((diag) => {
@@ -973,7 +954,11 @@ export function Hero(props: HeroProps) {
                   {/* Nerd mode inline score summary (when ?level=nerd) */}
                   {level === "nerd" ? (
                     <p className="mb-3 text-xs tabular-nums text-[var(--ink-3)]" data-testid="hero-nerd">
-                      Score {formatNumber(pick.result.score, locale, 1)}/100 · {pick.result.band} · Release {props.release}
+                      {t("finder.nerd.summary", {
+                        score: formatNumber(pick.result.score, locale, 1),
+                        band: pick.result.band,
+                        release: props.release,
+                      })}
                     </p>
                   ) : null}
 
@@ -1100,6 +1085,15 @@ export function Hero(props: HeroProps) {
           <ul className="mt-4 divide-y divide-[var(--line)]">
             {result.closest.map((c) => {
               const name = `${c.row.make_name} ${c.row.model_name} ${c.row.variant_name}`;
+              const canAdjust = c.misses.length > 0 && c.result.band !== "ruled-out";
+              const missReasons: FilterOutReason[] = c.misses.map((m) =>
+                (m.field === "real_range_km" || m.field === "real_range_winter_km") && m.dir === "min"
+                  ? { kind: "range", have: m.have, need: m.need, strictWinter: m.field === "real_range_winter_km" }
+                  : { kind: "preset", field: m.field, have: m.have, need: m.need, dir: m.dir },
+              );
+              const missList = c.misses
+                .map((m) => `${m.field.replace(/_/g, " ")} (${m.have ?? "—"} vs ${m.need})`)
+                .join(", ");
               return (
                 <li key={c.row.variant_id} className="flex flex-wrap items-center justify-between gap-3 py-3 first:pt-0 last:pb-0">
                   <div className="min-w-0">
@@ -1108,28 +1102,30 @@ export function Hero(props: HeroProps) {
                     </Link>
                     <p className="text-xs text-[var(--ink-2)] tabular-nums">
                       {priceRangeLabel(c.price, props.currency, locale, t, isNew)}
-                      {typeof c.row.real_range_winter_km === "number" ? ` · ${formatNumber(c.row.real_range_winter_km, locale, 0)} km winter` : ""}
-                      {c.misses.length
-                        ? ` · misses ${c.misses.map((m) => `${m.field.replace(/_/g, " ")} (${m.have ?? "—"} vs ${m.need})`).join(", ")}`
+                      {typeof c.row.real_range_winter_km === "number"
+                        ? ` · ${t("finder.closest.winter", { km: formatNumber(c.row.real_range_winter_km, locale, 0) })}`
                         : ""}
+                      {c.misses.length ? ` · ${t("finder.closest.misses", { list: missList })}` : ""}
                     </p>
                   </div>
                   <div className="flex items-center gap-2">
-                    <button
-                      type="button"
-                      onClick={() =>
-                        updateHero((prev, cur) => ({
-                          ...prev,
-                          answers: cur.answers,
-                          budget: cur.budget,
-                          presetsOff: [...new Set([...prev.presetsOff, ...c.misses.map((m) => m.field)])],
-                        }))
-                      }
-                      className="min-h-11 rounded-lg border border-[var(--line-strong)] bg-[var(--surface)] px-3 py-1.5 text-xs font-semibold text-[var(--ink)] hover:border-[var(--ink)]"
-                      data-testid="closest-widen-btn"
-                    >
-                      {t("finder.missing.adjust")}
-                    </button>
+                    {canAdjust ? (
+                      <button
+                        type="button"
+                        onClick={() => adjustFiltersForReasons(missReasons)}
+                        className="min-h-11 rounded-lg border border-[var(--line-strong)] bg-[var(--surface)] px-3 py-1.5 text-xs font-semibold text-[var(--ink)] hover:border-[var(--ink)]"
+                        data-testid="closest-widen-btn"
+                      >
+                        {t("finder.missing.adjust")}
+                      </button>
+                    ) : (
+                      <Link
+                        href={variantHref(props.base, c.row)}
+                        className="min-h-11 inline-flex items-center rounded-lg border border-[var(--line-strong)] bg-[var(--surface)] px-3 py-1.5 text-xs font-semibold text-[var(--ink)] hover:border-[var(--ink)]"
+                      >
+                        {t("finder.missing.viewCar")}
+                      </Link>
+                    )}
                   </div>
                 </li>
               );
@@ -1148,7 +1144,7 @@ export function Hero(props: HeroProps) {
         release={props.release}
         sources={props.sources}
         t={t}
-        onClose={() => setDrawerPick(null)}
+        onClose={closeDrawer}
       />
     </section>
   );
